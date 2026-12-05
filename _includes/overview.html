@@ -13,7 +13,7 @@
       <span lang="{{ edition.lang }}"{% unless edition.lang == page.lang %} aria-hidden="true"{% endunless %}>{{ site.data.labels[edition.lang].lead }}</span>
       {% endfor %}
     </p>
-    <div class="actions"><a class="button primary" href="{{ quick.url | relative_url }}">{{ ui.quick }}&nbsp;→</a><a class="button" href="{{ atlas.url | relative_url }}">{{ atlas.title }}</a><a class="button" href="{{ board.url | relative_url }}">{{ board.title }}</a></div>
+    <div class="actions"><a class="button primary" href="{{ quick.url | relative_url }}"><span class="btn-emoji" aria-hidden="true">{{ site.data.icons.pages['quick-start'] }}</span>{{ ui.quick }}&nbsp;→</a><a class="button" href="{{ atlas.url | relative_url }}"><span class="btn-emoji" aria-hidden="true">{{ site.data.icons.pages['system-atlas'] }}</span>{{ atlas.title }}</a><a class="button" href="{{ board.url | relative_url }}"><span class="btn-emoji" aria-hidden="true">{{ site.data.icons.pages['project-board'] }}</span>{{ board.title }}</a></div>
   </div>
   <figure class="assembly" data-hero data-model="{{ '/assets/hero-arm.json' | relative_url }}?v={{ site.github.build_revision }}">
     <img src="{{ '/assets/five-axis-arm.png' | relative_url }}?pose=reclined" width="850" height="655" alt="{{ ui.cadAlt }}">
@@ -43,9 +43,7 @@
   <div><h2 id="course-project">{{ ui.origins }}</h2><p>{{ ui.archiveText }}</p></div>
   <div class="archive-links"><a href="{{ site.report_pdf }}">{% if page.lang == 'en' %}Download report (PDF){% else %}下载原版报告（PDF）{% endif %} ↓</a><a href="{{ archive.url | relative_url }}">{{ ui.archive }} →</a></div>
 </section>
-{% assign tutorials = guides | where: 'section', 'Learning' %}
-{% assign other_guides = guides | where_exp: 'item', 'item.section != "Learning"' %}
-{% if tutorials.size > 0 %}{% include guide-directory.html items=tutorials heading=ui.sections.Learning anchor="tutorials" %}{% endif %}
-{% include guide-directory.html items=other_guides heading=ui.directory anchor="handbook-guides" %}
+{% include home-theory.html %}
+{% include home-sections.html %}
 
 {% include contributors.html %}

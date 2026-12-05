@@ -1,0 +1,15 @@
+{% assign theory = guides | where: 'section', 'Learning' %}{% assign theory_subs = theory | group_by: 'subgroup' %}
+<section class="home-block" aria-labelledby="tutorials">
+  <div class="home-head"><h2 id="tutorials">{{ ui.sections.Learning }}</h2><p>{{ ui.homeTheory }}</p></div>
+  {% for sub in theory_subs %}
+  {% if theory_subs.size > 1 %}<h3 class="home-sub">{{ ui.subgroups[sub.name] }}</h3>{% endif %}
+  <div class="theory-grid">
+    {% for item in sub.items %}<a class="theory-card"{% if item.legacy %} id="{{ item.legacy }}"{% endif %} href="{{ item.url | relative_url }}">
+      <span class="theory-icon" aria-hidden="true">{{ site.data.icons.pages[item.translation_key] | default: "📄" }}</span>
+      <strong>{{ item.nav_title | default: item.title }}</strong>
+      <small>{{ item.summary }}</small>
+      <span class="theory-go" aria-hidden="true">→</span>
+    </a>{% endfor %}
+  </div>
+  {% endfor %}
+</section>

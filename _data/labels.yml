@@ -14,6 +14,13 @@ en:
   edit: Edit this page
   next: Next
   pages: pages
+  homeTheory: Principles behind the arm, each worked through on Remibot.
+  blurbs:
+    Start here: First steps on the arm, safe working and where to look when something breaks.
+    Robot reference: How Remibot is built and run, from launch profiles to the gripper and the console.
+    Practice: Hands-on procedures on the hardware and for recording and checking experiments.
+    Experiments: Dated reports of what was run on the arm and what came out.
+    Project: Board, roadmap, demos, references and the first-semester archive.
   sectionsLabel: Handbook sections
   tabs:
     Robot reference: Reference
@@ -66,6 +73,13 @@ zh-CN:
   edit: 编辑本页
   next: 下一章
   pages: 页
+  homeTheory: 机械臂背后的原理，每一篇都落到 Remibot 上。
+  blurbs:
+    Start here: 第一次上手、安全操作，以及出问题时去哪里找答案。
+    Robot reference: Remibot 是怎样搭起来、怎样运行的，从启动模式到夹爪和上位机。
+    Practice: 硬件上的动手步骤，以及录制和检查实验的方法。
+    Experiments: 按日期记录在机械臂上做了什么、结果如何。
+    Project: 看板、路线图、演示、参考文献和第一学期的归档。
   sectionsLabel: 手册分区
   repository: GitHub 上的源码
   sections:
