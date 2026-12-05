@@ -45,7 +45,7 @@ en:
     reports: Reports
     current: WS 2026/27
     archive: SS 2026
-  lead: A hands-on guide to our five-axis research arm. Set up the ROS workspace, follow a joint command and measure how the physical arm responds.
+  lead: The open handbook of Remibot, a five-axis kitchen arm built by students. Theory worked through on the real arm, hands-on procedures, dated experiment reports and the project's progress, in English and Chinese.
   quick: Quick start
   resources: Hardware resources
   cad: Five-axis assembly
@@ -102,7 +102,7 @@ zh-CN:
     reports: 报告
     current: WS 2026/27
     archive: SS 2026
-  lead: 从配置 ROS 工作空间开始，跟随一条关节指令穿过控制栈，再用实测数据检查五轴机械臂的响应。
+  lead: Remibot 的开放手册。Remibot 是一台由学生搭建的五轴厨房机械臂；这里有落到实机上的理论教程、动手的实践步骤、按日期记录的实验报告和项目进展，中英双语。
   quick: 快速开始
   resources: 硬件资料
   cad: 五轴机械臂总成

@@ -4,7 +4,7 @@
   {% for group in ui.sections %}{% assign section_key = group[0] %}{% if section_key == 'Learning' or section_key == 'Start here' or section_key == 'Project' %}{% continue %}{% endif %}
     {% assign members = guides | where: 'section', section_key %}{% if members.size == 0 %}{% continue %}{% endif %}
     {% assign first = members | first %}
-    <div class="section-card">
+    <div class="section-card" data-theme="{{ section_key | slugify }}">
       <a class="section-card-head" href="{{ first.url | relative_url }}">{% assign section_icon = site.data.icons.sections[section_key] %}<span class="section-card-icon">{% include nav-symbol.html name=section_icon %}</span><strong>{{ group[1] }}</strong><span class="section-card-count">{{ members.size }}</span></a>
       <p>{{ ui.blurbs[section_key] }}</p>
       <div class="section-chips">{% for item in members %}<a{% if item.legacy %} id="{{ item.legacy }}"{% endif %} href="{{ item.url | relative_url }}" title="{{ item.summary | escape }}"><span aria-hidden="true">{{ site.data.icons.pages[item.translation_key] | default: "📄" }}</span>{{ item.nav_title | default: item.title }}</a>{% endfor %}</div>

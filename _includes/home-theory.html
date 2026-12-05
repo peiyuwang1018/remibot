@@ -4,7 +4,7 @@
   <div class="theory-split">
   {% for sub in theory_subs %}
     {% assign picks = sub.items | where: 'featured', true %}{% if picks.size < 2 %}{% assign picks = sub.items %}{% endif %}
-    <div class="theory-block">
+    <div class="theory-block" data-theme="{{ sub.name }}">
       <div class="theory-block-head"><h3>{{ ui.subgroups[sub.name] }}</h3><span class="section-card-count">{{ sub.items.size }}</span></div>
       <div class="theory-grid">
         {% for item in picks limit:2 %}<a class="theory-card"{% if item.legacy %} id="{{ item.legacy }}"{% endif %} href="{{ item.url | relative_url }}">
