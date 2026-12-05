@@ -2,17 +2,16 @@
 layout: handbook
 lang: zh-CN
 translation_key: gripper-servo
-title: Arduino Uno 夹爪舵机
+title: 夹爪舵机台架测试（Arduino Uno）
 nav_title: "夹爪舵机（Arduino）"
 summary: 给三线舵机接线，用串口点动摇臂，再用卡尺标定两指开度。
 section: Learning
 subgroup: hardware
 nav_order: 13
 permalink: /guides/gripper-servo_CN/
-widget: gripper-viewer
 ---
 
-六轴夹爪方案用一个位置舵机驱动两个手指。舵盘上的摇臂充当曲柄，连杆推动滑块，将舵机转角转换为两指的开合。台架测试只需要夹爪这一路，机械臂可以保持断电。
+[夹爪](../gripper_CN/)用一个位置舵机驱动两个手指。舵盘上的摇臂充当曲柄，连杆推动滑块，将舵机转角转换为两指的开合。台架测试只需要夹爪这一路，机械臂可以保持断电。
 
 ## 1. 接线与供电
 {: #wiring}
@@ -20,8 +19,8 @@ widget: gripper-viewer
 准备 Uno R3 兼容板、USB **数据线**、三线位置舵机和稳压电源。本例按经典 ATmega328P 版 Uno 编写。采购或接线时核对板卡丝印、舵机型号与插头定义。连续旋转舵机用脉宽控制转速，不适用这套开度标定。
 
 <figure class="report-figure">
-<a href="{{ '/assets/gripper-wiring.svg' | relative_url }}"><img src="{{ '/assets/gripper-wiring.svg' | relative_url }}" width="800" height="310" style="height:auto" alt="接线图：PC 经 USB 连 Uno，D9 连舵机 SIG，独立电源正极连 V+，Uno、舵机与电源负极在黑点处共地。"></a>
-<figcaption>黑点是共地点。图中按端子功能排布，实物插头的引脚顺序和线色以舵机手册为准。点图可放大。</figcaption>
+<a href="{{ '/assets/gripper-wiring-uno_CN.svg' | relative_url }}"><img src="{{ '/assets/gripper-wiring-uno_CN.svg' | relative_url }}" width="1080" height="600" style="height:auto" alt="俯视的 Arduino Uno R3，USB 线连到电脑；数字排针上的 D9 接舵机信号线，13 号引脚旁的 GND 接到共地点，舵机地线和台式电源负极也接到这里；电源正极接舵机 V+；Uno 的 5V 引脚标注为不给舵机供电。"></a>
+<figcaption>Uno R3 按板框和排针位置等比例绘制。Uno 只用到两个引脚：数字排针上的 <b>~9</b>，以及 13 号引脚旁的 <b>GND</b>（任何一个 GND 都可以）。线色只是常见配色，并不通用，以舵机手册为准。点图可放大。</figcaption>
 </figure>
 
 | 从 | 接到 | 用途 |
@@ -87,47 +86,3 @@ widget: gripper-viewer
 | Ubuntu 找不到串口 | 插拔 Uno，对照 `lsusb` 与 `ls -l /dev/serial/by-id/`。部分兼容板只有 `/dev/ttyUSB*` 或 `/dev/ttyACM*`，检查数据线和设备权限。 |
 | 上传失败或收不到回执 | 关闭占用同一端口的 ROS 节点或串口监视器。重新打开端口后发 `STATUS`，核对波特率和行结束符。 |
 | 有回执，舵机不动 | 先看回执脉宽是否变化。断电核对 SIG/D9 与共地，检查舵机电源端的电压。可以卸下连杆复测，区分电气故障和机构卡滞。 |
-
-## 6. 机械设计（2026-12-05）
-{: #cad}
-
-Peiyu 在 12 月 5 日完成了夹爪 CAD（12 月 4 日完成约 95%，最后补上的是短连杆铰接处的轴系）。设计沿用上文的方案：中间壳体里的一个位置舵机通过曲柄和两根短连杆同时驱动两个手指（近景图中两指之间的圆形零件是连杆的端部），手指在两条平行的直线导轨上滑动。手指是带加强筋的打印外壳，夹持面上有垫片（渲染图中为琥珀色）。
-
-<figure class="tfig ss26-plate">
-  <div class="ss26-clip landscape clip-single">
-    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="完成的夹爪 CAD：俯视和轴测的边线、隐藏线与着色显示，爆炸图，手指在直线导轨上，然后是装在机械臂上的夹爪" poster="{{ '/assets/gripper-cad-2026-12-05.jpg' | relative_url }}">
-      <source src="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}" type="video/mp4">
-      <a href="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}">12 月 5 日夹爪 CAD</a>
-    </video>
-  </div>
-  <figcaption><b>12 月 5 日完成的夹爪 CAD。</b>俯视和轴测两个视角（边线、隐藏线、着色），按装配顺序炸开的爆炸图，手指与两条直线导轨，然后是装在机械臂上的夹爪。01–05、07、08 由 Fusion 截图剪辑，06 爆炸图由导出的 STEP 渲染；18 秒，无声音。</figcaption>
-</figure>
-
-下面是同一份 STEP 模型，可以旋转、拆开。整个夹爪共 110 个零件：33 个设计件和外购件，77 个螺钉和螺母。四个铰点各由一个轴肩螺钉（MSB04-10）、一个推力轴承（5909K1）和一个铜衬套组成；在零件清单里悬停对应的行就能找到它们。
-
-<figure class="tfig gview-fig">
-  <div class="gview" data-model="{{ '/assets/gripper-model' | relative_url }}"></div>
-  <figcaption><b>夹爪模型，12 月 5 日。</b>用按钮或滑条把它炸开。零件按装配顺序依次拆下：先是螺钉，然后是手臂转接件、手指、曲柄和带铰点的连杆、滑块连接件，最后滑块沿导轨滑出。几何来自 Fusion 导出的 STEP（1.6 MB），滚动到这里时才加载。</figcaption>
-</figure>
-
-<figure class="report-figure">
-<a href="{{ '/assets/gripper-cad-2026-12-04-arm.png' | relative_url }}"><img src="{{ '/assets/gripper-cad-2026-12-04-arm.png' | relative_url }}" width="1097" height="812" style="height:auto" alt="五轴机械臂装上夹爪的渲染图：底座、肩部、带同步带传动的大臂、腕部执行器，以及朝左的双指夹爪。"></a>
-<figcaption>装在机械臂上的夹爪（CAD，12 月 4 日）。</figcaption>
-</figure>
-
-<figure class="report-figure">
-<a href="{{ '/assets/gripper-cad-2026-12-04-front.png' | relative_url }}"><img src="{{ '/assets/gripper-cad-2026-12-04-front.png' | relative_url }}" width="771" height="644" style="height:auto" alt="从腕部一侧看夹爪的近景渲染：中间壳体顶部是舵机，前面是圆形的腕部接口，两个手指装在滑块上，沿两条平行直线导轨运动。"></a>
-<figcaption>从腕部一侧看：中间壳体、舵机和两条导轨。</figcaption>
-</figure>
-
-<figure class="report-figure">
-<a href="{{ '/assets/gripper-cad-2026-12-04-side.png' | relative_url }}"><img src="{{ '/assets/gripper-cad-2026-12-04-side.png' | relative_url }}" width="630" height="494" style="height:auto" alt="从前方看两个手指的近景渲染：黑色带加强筋的手指结构和琥珀色垫片，装在两条直线导轨的滑块上。"></a>
-<figcaption>两个手指及夹持垫片。</figcaption>
-</figure>
-
-| 项目 | 状态 |
-| --- | --- |
-| 整体 CAD | 已完成（12 月 5 日） |
-| 短连杆铰接处的轴系 | 已画完（12 月 5 日）；12 月 4 日时唯一未完成的部分 |
-| 打印 | 设计定型后（看板项 *打印夹爪零件*） |
-| 台架测试 | 零件打印后按本页第 1–4 节进行 |

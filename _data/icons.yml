@@ -5,6 +5,7 @@ sections:
   Experiments: flask-conical
   Project: folders
 pages:
+  gripper: "🤏"
   gripper-servo: "🛠️"
   mab-control-modes: "🎛️"
   quick-start: "🚀"

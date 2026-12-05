@@ -1316,6 +1316,37 @@
     {
       "date": "2026-12-05",
       "title": [
+        "Gripper gets its own page; navigation reworked",
+        "夹爪单独成页；导航重构"
+      ],
+      "note": [
+        "The gripper moved out of the servo tutorial onto its own page under Robot reference (video, 3D model, a carousel of the new CAD views, parts). The servo tutorial keeps the bench test and has a wiring figure with the Uno R3 drawn to scale. The handbook sections are now tabs in the top bar; in the sidebar only the current section is open, the others fold away.",
+        "夹爪从舵机教程中移出，在“机器人参考”下单独成页（视频、3D 模型、新 CAD 视图轮播、零件表）。舵机教程只保留台架测试，接线图换成按比例绘制的 Uno R3。手册各分区改为顶栏标签；侧栏只展开当前分区，其余折叠。"
+      ],
+      "branch": null,
+      "url": null,
+      "reports": [
+        {
+          "page": "gripper",
+          "anchor": null,
+          "label": [
+            "Gripper",
+            "夹爪"
+          ]
+        },
+        {
+          "page": "gripper-servo",
+          "anchor": "wiring",
+          "label": [
+            "Gripper servo bench test",
+            "夹爪舵机台架测试"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": [
         "Gripper exploded view and 3D model",
         "夹爪爆炸图与 3D 模型"
       ],
@@ -1327,11 +1358,11 @@
       "url": null,
       "reports": [
         {
-          "page": "gripper-servo",
-          "anchor": "cad",
+          "page": "gripper",
+          "anchor": "model",
           "label": [
-            "Gripper, mechanical design",
-            "夹爪机械设计"
+            "Gripper",
+            "夹爪"
           ]
         }
       ]
@@ -1350,11 +1381,11 @@
       "url": null,
       "reports": [
         {
-          "page": "gripper-servo",
-          "anchor": "cad",
+          "page": "gripper",
+          "anchor": "motion",
           "label": [
-            "Gripper, mechanical design",
-            "夹爪机械设计"
+            "Gripper",
+            "夹爪"
           ]
         }
       ]
@@ -1556,11 +1587,11 @@
       "url": null,
       "reports": [
         {
-          "page": "gripper-servo",
-          "anchor": "cad",
+          "page": "gripper",
+          "anchor": "motion",
           "label": [
-            "Gripper, mechanical design",
-            "夹爪机械设计"
+            "Gripper",
+            "夹爪"
           ]
         }
       ]

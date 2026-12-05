@@ -2,17 +2,16 @@
 layout: handbook
 lang: en
 translation_key: gripper-servo
-title: Arduino Uno gripper servo
+title: Gripper servo bench test (Arduino Uno)
 nav_title: "Gripper servo (Arduino)"
 summary: Wire a three-wire servo, jog the horn over USB serial and calibrate the gap between the fingers.
 section: Learning
 subgroup: hardware
 nav_order: 13
 permalink: /guides/gripper-servo/
-widget: gripper-viewer
 ---
 
-The six-axis gripper design uses one positional servo for both fingers. The horn acts as a crank and the connecting rod turns its rotation into slider travel. The arm can stay powered down throughout this bench test.
+The [gripper](../gripper/) uses one positional servo for both fingers. The horn acts as a crank and the connecting rod turns its rotation into slider travel. The arm can stay powered down throughout this bench test.
 
 ## 1. Wiring and power
 {: #wiring}
@@ -20,8 +19,8 @@ The six-axis gripper design uses one positional servo for both fingers. The horn
 Use an Uno R3-compatible board, a USB **data cable**, a three-wire positional servo and a regulated supply. The sketch targets the classic ATmega328P Uno. Check the board markings, servo model and connector pinout. Continuous-rotation servos interpret pulse width as speed and cannot use this opening calibration.
 
 <figure class="report-figure">
-<a href="{{ '/assets/gripper-wiring.svg' | relative_url }}"><img src="{{ '/assets/gripper-wiring.svg' | relative_url }}" width="800" height="310" style="height:auto" alt="PC USB to Uno, D9 to servo signal, external supply positive to servo V+, and one shared ground between supply, servo and Uno."></a>
-<figcaption>The dot marks the common ground. Terminal positions in this schematic show electrical function. Use the servo datasheet for connector order and wire colours. Select the figure to enlarge it.</figcaption>
+<a href="{{ '/assets/gripper-wiring-uno.svg' | relative_url }}"><img src="{{ '/assets/gripper-wiring-uno.svg' | relative_url }}" width="1080" height="600" style="height:auto" alt="Arduino Uno R3 seen from above with the USB cable to the PC; pin D9 on the digital header wired to the servo signal lead, the GND pin next to pin 13 wired to a common ground node that also takes the servo ground and the bench supply negative; the supply positive goes to the servo V+ lead; the Uno 5V pin is marked as not for the servo."></a>
+<figcaption>The Uno R3 is drawn to scale from its board outline and header positions. Only two Uno pins are used: <b>~9</b> on the digital header and the <b>GND</b> next to pin 13 (any GND pin works). Lead colours are typical, not universal: check the servo datasheet. Select the figure to enlarge it.</figcaption>
 </figure>
 
 | From | To | Purpose |
@@ -87,47 +86,3 @@ The planned gripper node runs on the Ubuntu 22.04 PC and owns the Uno’s USB se
 | No serial port on Ubuntu | Compare `lsusb` and `ls -l /dev/serial/by-id/` before and after plugging in the Uno. Some clones expose only `/dev/ttyUSB*` or `/dev/ttyACM*`. Check the data cable and device permissions. |
 | Upload fails or no reply | Close the ROS node or serial monitor holding the port. Reopen the port, send `STATUS`, and check baud rate and line ending. |
 | Replies arrive but the shaft stays still | Check that the reported pulse changes. With power off, verify SIG/D9 and common ground. Check voltage at the servo supply. Repeat unloaded to isolate a jammed linkage. |
-
-## 6. Mechanical design (5 Dec 2026)
-{: #cad}
-
-Peiyu finished the gripper CAD on 5 Dec (about 95 % on 4 Dec; the pin joints of the short connecting rods were the last part). The design follows the plan above: one positional servo in the central housing drives both fingers through a crank and two short connecting rods (the round parts between the fingers in the close-ups are the rod ends), and the fingers ride on two parallel linear guides. The fingers are ribbed printed shells with pads on the gripping faces (amber in the renders).
-
-<figure class="tfig ss26-plate">
-  <div class="ss26-clip landscape clip-single">
-    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="The finished gripper CAD: edges, hidden lines and shaded views from above and at an angle, an exploded view, the fingers on their linear guides, then the gripper on the arm" poster="{{ '/assets/gripper-cad-2026-12-05.jpg' | relative_url }}">
-      <source src="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}" type="video/mp4">
-      <a href="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}">Gripper CAD, 5 Dec</a>
-    </video>
-  </div>
-  <figcaption><b>The finished gripper CAD, 5 Dec.</b> From above and at an angle (edges, hidden lines, shaded), an exploded view in assembly order, the fingers on their two linear guides, then the gripper on the arm. Steps 01–05, 07 and 08 are cut from Fusion screenshots; the exploded view (06) is rendered from the STEP export. 18 s, no sound.</figcaption>
-</figure>
-
-The same STEP export can be turned and taken apart below. It has 110 parts: 33 designed or bought parts and 77 screws and nuts. Each of the four pin joints is a shoulder screw (MSB04-10) with a thrust bearing (5909K1) and a bronze bushing; hover their rows in the parts list to find them.
-
-<figure class="tfig gview-fig">
-  <div class="gview" data-model="{{ '/assets/gripper-model' | relative_url }}"></div>
-  <figcaption><b>Gripper model, 5 Dec.</b> Explode it with the button or the slider. The parts come off in assembly order: screws, arm connector, fingers, crank and linkage with the pin joints, slider connectors, and last the carriages slide off the rails. Geometry from the Fusion STEP export (1.6 MB), loaded when you scroll here.</figcaption>
-</figure>
-
-<figure class="report-figure">
-<a href="{{ '/assets/gripper-cad-2026-12-04-arm.png' | relative_url }}"><img src="{{ '/assets/gripper-cad-2026-12-04-arm.png' | relative_url }}" width="1097" height="812" style="height:auto" alt="Render of the five-axis arm with the gripper mounted at the wrist: base, shoulder, upper arm with belt drive, wrist actuator and the two-finger gripper pointing to the left."></a>
-<figcaption>The gripper on the arm (CAD, 4 Dec).</figcaption>
-</figure>
-
-<figure class="report-figure">
-<a href="{{ '/assets/gripper-cad-2026-12-04-front.png' | relative_url }}"><img src="{{ '/assets/gripper-cad-2026-12-04-front.png' | relative_url }}" width="771" height="644" style="height:auto" alt="Close-up render of the gripper from the wrist side: the central housing with the servo on top and the round wrist interface, two fingers on carriages running along two parallel linear guide rails."></a>
-<figcaption>Gripper from the wrist side: central housing, servo and the two guide rails.</figcaption>
-</figure>
-
-<figure class="report-figure">
-<a href="{{ '/assets/gripper-cad-2026-12-04-side.png' | relative_url }}"><img src="{{ '/assets/gripper-cad-2026-12-04-side.png' | relative_url }}" width="630" height="494" style="height:auto" alt="Close-up render of the two fingers from the front: ribbed black finger structures with amber pads, mounted on carriages of the two linear guides."></a>
-<figcaption>The two fingers with their pads.</figcaption>
-</figure>
-
-| Item | Status |
-| --- | --- |
-| Overall CAD | complete (5 Dec) |
-| Pin joints of the short connecting rods | drawn (5 Dec); the last open item on 4 Dec |
-| Printing | after the design is frozen (board item *Print gripper components*) |
-| Bench test | sections 1–4 of this page once the parts are printed |

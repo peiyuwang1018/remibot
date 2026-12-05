@@ -314,3 +314,36 @@ if (navigator.clipboard) {
     view.observe(video);
   }
 })();
+
+// Image carousels: arrows, dots, swipe (scroll snap); advances on its own while in view until the reader takes over.
+document.querySelectorAll("[data-carousel]").forEach(box => {
+  const track = box.querySelector(".carousel-track");
+  const slides = Array.from(track.children);
+  if (slides.length < 2) return;
+  const make = (cls, label) => { const b = document.createElement("button"); b.type = "button"; b.className = "carousel-btn " + cls; b.setAttribute("aria-label", label); box.append(b); return b; };
+  const prev = make("prev", local("Previous picture", "上一张")), next = make("next", local("Next picture", "下一张"));
+  const dots = document.createElement("div"); dots.className = "carousel-dots";
+  const count = document.createElement("span"); count.className = "carousel-count";
+  const dotButtons = slides.map((_, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", local("Picture ", "第 ") + (i + 1) + local("", " 张")); b.addEventListener("click", () => { stop(); go(i); }); dots.append(b); return b; });
+  dots.append(count);
+  track.after(dots);
+  let index = 0, timer = null, visible = false, stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const go = i => { index = (i + slides.length) % slides.length; track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: "smooth" }); };
+  function show() {
+    index = Math.round(track.scrollLeft / track.clientWidth);
+    dotButtons.forEach((b, i) => b.setAttribute("aria-current", String(i === index)));
+    count.textContent = (index + 1) + " / " + slides.length;
+    prev.disabled = index === 0; next.disabled = index === slides.length - 1;
+  }
+  function stop() { stopped = true; clearInterval(timer); }
+  function run() { clearInterval(timer); if (!stopped && visible) timer = setInterval(() => go(index + 1), 5500); }
+  prev.addEventListener("click", () => { stop(); go(index - 1); });
+  next.addEventListener("click", () => { stop(); go(index + 1); });
+  track.addEventListener("scroll", () => requestAnimationFrame(show), { passive: true });
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(e => track.addEventListener(e, stop, { passive: true }));
+  box.addEventListener("mouseenter", () => clearInterval(timer)); box.addEventListener("mouseleave", run);
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; run(); }, { threshold: 0.5 }).observe(track);
+  track.tabIndex = 0;
+  track.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(index + 1); if (e.key === "ArrowLeft") go(index - 1); });
+  show();
+});

@@ -22,6 +22,8 @@ Not covered by this license (each keeps its own terms):
   assets/ubuntu-mark.svg, assets/ros-mark.svg, assets/references/*). They are
   trademarks of their owners and are shown only to identify them.
 - Lucide icons: ISC License, see assets/licenses/lucide.txt.
+- GitHub mark (top bar link): from GitHub's Octicons, MIT License; the mark is a
+  trademark of GitHub, Inc. and only identifies the link to the repository.
 - Temml: MIT License, see the header of assets/math/temml.min.js.
 - three.js, bundled in assets/gripper-viewer.js: MIT License, see the end of
   that file.

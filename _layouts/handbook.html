@@ -44,7 +44,9 @@
         <a class="nav-item" href="{{ home.url | relative_url }}"{% if page.home %} aria-current="page"{% endif %}>{% include nav-symbol.html name="house" %}<span class="nav-text">{{ ui.home }}</span></a>
         {% for group in ui.sections %}{% assign section_key = group[0] %}
         {% assign members = guides | where: 'section', section_key %}
-        <div class="nav-group"><div class="group-label">{% assign section_icon = site.data.icons.sections[section_key] %}{% include nav-symbol.html name=section_icon %}{{ group[1] }}</div>
+        {% assign open_here = false %}{% if page.section == section_key %}{% assign open_here = true %}{% endif %}{% if page.home and forloop.first %}{% assign open_here = true %}{% endif %}
+        <details class="nav-group" data-section="{{ section_key | slugify }}"{% if open_here %} open{% endif %}>
+          <summary class="group-label">{% assign section_icon = site.data.icons.sections[section_key] %}{% include nav-symbol.html name=section_icon %}<span class="group-name">{{ group[1] }}</span><span class="group-count" aria-label="{{ members.size }} {{ ui.pages }}">{{ members.size }}</span><span class="group-chevron" aria-hidden="true"></span></summary>
           {% assign subs = members | group_by: 'subgroup' %}
           {% for sub in subs %}
           {% if sub.name == nil or sub.name == '' %}
@@ -59,7 +61,7 @@
           </div>
           {% endif %}
           {% endfor %}
-        </div>
+        </details>
         {% endfor %}
       </nav>
       <footer class="side-footer"><span>{{ ui.updated }}</span><time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%Y-%m-%d' }}</time><a class="license" href="https://github.com/peiyuwang1018/remibot/blob/gh-pages/LICENSE" rel="license">{{ ui.license }}</a></footer>
@@ -67,8 +69,8 @@
   </aside>
   <div class="reading">
     <header class="top">
-      <div class="crumb"><a href="{{ home.url | relative_url }}">{{ ui.handbook }}</a><span aria-hidden="true">/</span><span>{% if page.home %}{{ home_label }}{% else %}{{ ui.sections[page.section] }}{% endif %}</span></div>
-      <div class="tools"><nav class="languages" aria-label="{{ ui.language }}">{% for alt in translations %}<a lang="{{ alt.lang }}" hreflang="{{ alt.lang }}" href="{{ alt.url | relative_url }}"{% if alt.lang == page.lang %} aria-current="page"{% endif %}>{% if alt.lang == 'en' %}EN{% else %}中文{% endif %}</a>{% endfor %}</nav><a class="repository" href="{{ site.repo_url }}">GitHub ↗</a></div>
+      <nav class="sections" aria-label="{{ ui.sectionsLabel }}">{% for group in ui.sections %}{% assign section_key = group[0] %}{% assign first = guides | where: 'section', section_key | first %}<a class="section-tab" href="{{ first.url | relative_url }}"{% if page.section == section_key %} aria-current="true"{% endif %}>{% assign section_icon = site.data.icons.sections[section_key] %}{% include nav-symbol.html name=section_icon %}<span>{{ group[1] }}</span></a>{% endfor %}</nav>
+      <div class="tools"><nav class="languages" aria-label="{{ ui.language }}">{% for alt in translations %}<a lang="{{ alt.lang }}" hreflang="{{ alt.lang }}" href="{{ alt.url | relative_url }}"{% if alt.lang == page.lang %} aria-current="page"{% endif %}>{% if alt.lang == 'en' %}EN{% else %}中文{% endif %}</a>{% endfor %}</nav><a class="repository" href="{{ site.repo_url }}" title="{{ ui.repository }}"><svg class="gh-mark" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a></div>
     </header>
     <main id="main" tabindex="-1"{% if page.widget %} class="widget-page {{ page.widget }}-page"{% endif %}>
     {% if page.home %}

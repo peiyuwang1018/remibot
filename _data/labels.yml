@@ -13,6 +13,9 @@ en:
   language: Language
   edit: Edit this page
   next: Next
+  pages: pages
+  sectionsLabel: Handbook sections
+  repository: Source on GitHub
   sections:
     Start here: Start here
     Robot reference: Robot reference
@@ -24,6 +27,7 @@ en:
     hardware: Hardware practice
     system: System
     features: Features
+    components: Components
     methods: Methods
     reports: Reports
     current: WS 2026/27
@@ -56,6 +60,9 @@ zh-CN:
   language: 页面语言
   edit: 编辑本页
   next: 下一章
+  pages: 页
+  sectionsLabel: 手册分区
+  repository: GitHub 上的源码
   sections:
     Start here: 从这里开始
     Robot reference: 机器人参考
@@ -67,6 +74,7 @@ zh-CN:
     hardware: 硬件实践
     system: 系统
     features: 功能
+    components: 部件
     methods: 方法
     reports: 报告
     current: WS 2026/27

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600" font-family="Inter,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7eaed"/><stop offset=".5" stop-color="#c3c8cd"/><stop offset="1" stop-color="#a9afb5"/></linearGradient><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".18"/></filter></defs>
+<rect width="1080" height="600" fill="#fff"/>
+<g transform="translate(30 300)"><rect x="0" y="0" width="92" height="62" rx="5" fill="#f4f6f8" stroke="#56606d" stroke-width="1.6"/><rect x="7" y="7" width="78" height="44" rx="2" fill="#dfe6ee"/><path d="M-8 68 h108 l-8 8 h-92 z" fill="#e6e9ed" stroke="#56606d" stroke-width="1.4"/></g>
+<text x="76" y="400" font-size="13" fill="#323943" text-anchor="middle">电脑（USB 数据线）</text>
+<path d="M122 320 C 150 320, 128 261.0, 138.2 261.0" fill="none" stroke="#244d79" stroke-width="5" stroke-linecap="round"/>
+<rect x="132.2" y="252.0" width="20" height="18" rx="2" fill="#56606d"/>
+<g filter="url(#sh)">
+<polygon points="190.0,168.0 586.2,168.0 601.5,183.2 601.5,395.1 586.2,410.3 586.2,472.8 577.1,488.0 190.0,488.0" fill="#0f7c83" stroke="#09595e" stroke-width="1.5"/>
+<circle cx="273.8" cy="183.2" r="9.6" fill="#fff" stroke="#c9d3d6" stroke-width="2.5"/>
+<circle cx="281.4" cy="472.8" r="9.6" fill="#fff" stroke="#c9d3d6" stroke-width="2.5"/>
+<circle cx="586.2" cy="213.7" r="9.6" fill="#fff" stroke="#c9d3d6" stroke-width="2.5"/>
+<circle cx="586.2" cy="381.4" r="9.6" fill="#fff" stroke="#c9d3d6" stroke-width="2.5"/>
+<rect x="152.2" y="225.0" width="97.8" height="72.0" rx="2" fill="url(#steel)" stroke="#7d868f" stroke-width="1.2"/>
+<rect x="152.2" y="240.0" width="15.0" height="42.0" fill="#5c646c"/>
+<rect x="179.2" y="411.6" width="85.2" height="54.0" rx="2" fill="#1f2328" stroke="#000" stroke-width="1"/>
+<circle cx="197.2" cy="438.6" r="15.6" fill="#3a3f45"/>
+<rect x="202.0" y="177.6" width="36.0" height="36.0" rx="2" fill="#d4d8dc"/><circle cx="220.0" cy="195.6" r="9.6" fill="#b23a3a"/>
+<rect x="295.0" y="255.0" width="30.0" height="30.0" fill="#202326" transform="rotate(45 310.0 270.0)"/>
+<rect x="337.0" y="366.0" width="228.0" height="45.6" rx="2" fill="#1b1e22"/>
+<circle cx="348.4" cy="388.8" r="7.2" fill="#2c3036"/>
+<rect x="345.4" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="345.4" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="360.6" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="360.6" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="375.9" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="375.9" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="391.1" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="391.1" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="406.4" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="406.4" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="421.6" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="421.6" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="436.8" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="436.8" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="452.1" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="452.1" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="467.3" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="467.3" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="482.6" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="482.6" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="497.8" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="497.8" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="513.0" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="513.0" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="528.3" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="528.3" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="543.5" y="361.2" width="6.0" height="4.8" fill="#c9cdd2"/>
+<rect x="543.5" y="411.6" width="6.0" height="4.8" fill="#c9cdd2"/>
+<text x="451.0" y="393.6" font-size="9" fill="#8a9097" text-anchor="middle" font-family="IBM Plex Mono,monospace">ATMEGA328P</text>
+<rect x="337.0" y="309.0" width="60.0" height="20.4" rx="10.2" fill="url(#steel)" stroke="#7d868f"/>
+<rect x="563.8" y="312.0" width="13.2" height="13.2" fill="#16181b"/>
+<rect x="563.8" y="327.2" width="13.2" height="13.2" fill="#16181b"/>
+<rect x="563.8" y="342.5" width="13.2" height="13.2" fill="#16181b"/>
+<rect x="579.0" y="312.0" width="13.2" height="13.2" fill="#16181b"/>
+<rect x="579.0" y="327.2" width="13.2" height="13.2" fill="#16181b"/>
+<rect x="579.0" y="342.5" width="13.2" height="13.2" fill="#16181b"/>
+<rect x="364.0" y="219.6" width="9.6" height="6.0" fill="#f2a600"/><text x="368.8" y="237.6" font-size="8" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif">L</text>
+<rect x="383.2" y="219.6" width="9.6" height="6.0" fill="#f2a600"/><text x="388.0" y="237.6" font-size="8" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif">TX</text>
+<rect x="402.4" y="219.6" width="9.6" height="6.0" fill="#f2a600"/><text x="407.2" y="237.6" font-size="8" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif">RX</text>
+<rect x="532.0" y="246.0" width="9.6" height="6.0" fill="#3ccf6b"/><text x="536.8" y="264.0" font-size="8" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif">ON</text>
+<text x="466.0" y="303.0" font-size="26" font-weight="800" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif" letter-spacing="1">UNO</text>
+<text x="460.0" y="221.4" font-size="8" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif" letter-spacing=".5">DIGITAL (PWM ~)</text>
+<text x="410.8" y="447.6" font-size="8" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif" letter-spacing=".5">POWER</text>
+<text x="533.2" y="447.6" font-size="8" fill="#e9f4f4" text-anchor="middle" font-family="Inter,sans-serif" letter-spacing=".5">ANALOG IN</text>
+<rect x="310.4" y="175.6" width="152.4" height="15.2" fill="#15171a"/>
+<rect x="471.9" y="175.6" width="121.9" height="15.2" fill="#15171a"/>
+<rect x="350.0" y="465.2" width="121.9" height="15.2" fill="#15171a"/>
+<rect x="487.2" y="465.2" width="91.4" height="15.2" fill="#15171a"/>
+<rect x="315.0" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="318.0" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 318.0 198.2)" font-family="Inter,sans-serif" dy="2.4">SCL</text>
+<rect x="330.3" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="333.3" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 333.3 198.2)" font-family="Inter,sans-serif" dy="2.4">SDA</text>
+<rect x="345.5" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="348.5" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 348.5 198.2)" font-family="Inter,sans-serif" dy="2.4">AREF</text>
+<rect x="360.8" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="363.8" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 363.8 198.2)" font-family="Inter,sans-serif" dy="2.4">GND</text>
+<rect x="376.0" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="379.0" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 379.0 198.2)" font-family="Inter,sans-serif" dy="2.4">13</text>
+<rect x="391.2" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="394.2" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 394.2 198.2)" font-family="Inter,sans-serif" dy="2.4">12</text>
+<rect x="406.5" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="409.5" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 409.5 198.2)" font-family="Inter,sans-serif" dy="2.4">~11</text>
+<rect x="421.7" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="424.7" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 424.7 198.2)" font-family="Inter,sans-serif" dy="2.4">~10</text>
+<rect x="437.0" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="440.0" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 440.0 198.2)" font-family="Inter,sans-serif" dy="2.4">~9</text>
+<rect x="452.2" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="455.2" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 455.2 198.2)" font-family="Inter,sans-serif" dy="2.4">8</text>
+<rect x="476.6" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="479.6" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 479.6 198.2)" font-family="Inter,sans-serif" dy="2.4">7</text>
+<rect x="491.8" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="494.8" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 494.8 198.2)" font-family="Inter,sans-serif" dy="2.4">~6</text>
+<rect x="507.0" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="510.0" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 510.0 198.2)" font-family="Inter,sans-serif" dy="2.4">~5</text>
+<rect x="522.3" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="525.3" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 525.3 198.2)" font-family="Inter,sans-serif" dy="2.4">4</text>
+<rect x="537.5" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="540.5" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 540.5 198.2)" font-family="Inter,sans-serif" dy="2.4">~3</text>
+<rect x="552.8" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="555.8" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 555.8 198.2)" font-family="Inter,sans-serif" dy="2.4">2</text>
+<rect x="568.0" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="571.0" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 571.0 198.2)" font-family="Inter,sans-serif" dy="2.4">TX→1</text>
+<rect x="583.2" y="180.2" width="6" height="6" fill="#6b7076"/>
+<text x="586.2" y="198.2" font-size="7" fill="#e9f4f4" text-anchor="end" transform="rotate(-90 586.2 198.2)" font-family="Inter,sans-serif" dy="2.4">RX←0</text>
+<rect x="354.6" y="469.8" width="6" height="6" fill="#6b7076"/>
+<rect x="369.9" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="372.9" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 372.9 462.8)" font-family="Inter,sans-serif" dy="2.4">IOREF</text>
+<rect x="385.1" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="388.1" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 388.1 462.8)" font-family="Inter,sans-serif" dy="2.4">RESET</text>
+<rect x="400.4" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="403.4" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 403.4 462.8)" font-family="Inter,sans-serif" dy="2.4">3V3</text>
+<rect x="415.6" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="418.6" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 418.6 462.8)" font-family="Inter,sans-serif" dy="2.4">5V</text>
+<rect x="430.8" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="433.8" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 433.8 462.8)" font-family="Inter,sans-serif" dy="2.4">GND</text>
+<rect x="446.1" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="449.1" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 449.1 462.8)" font-family="Inter,sans-serif" dy="2.4">GND</text>
+<rect x="461.3" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="464.3" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 464.3 462.8)" font-family="Inter,sans-serif" dy="2.4">VIN</text>
+<rect x="491.8" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="494.8" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 494.8 462.8)" font-family="Inter,sans-serif" dy="2.4">A0</text>
+<rect x="507.0" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="510.0" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 510.0 462.8)" font-family="Inter,sans-serif" dy="2.4">A1</text>
+<rect x="522.3" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="525.3" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 525.3 462.8)" font-family="Inter,sans-serif" dy="2.4">A2</text>
+<rect x="537.5" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="540.5" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 540.5 462.8)" font-family="Inter,sans-serif" dy="2.4">A3</text>
+<rect x="552.8" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="555.8" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 555.8 462.8)" font-family="Inter,sans-serif" dy="2.4">A4</text>
+<rect x="568.0" y="469.8" width="6" height="6" fill="#6b7076"/>
+<text x="571.0" y="462.8" font-size="7" fill="#e9f4f4" text-anchor="start" transform="rotate(-90 571.0 462.8)" font-family="Inter,sans-serif" dy="2.4">A5</text>
+</g>
+<text x="76" y="420" font-size="12" fill="#244d79" font-weight="600" text-anchor="middle">供电 · 上传 · 串口</text>
+<g filter="url(#sh)"><rect x="736" y="154" width="308" height="20" rx="4" fill="#2a2e34"/><rect x="770" y="126" width="240" height="76" rx="6" fill="#33383f"/><circle cx="752" cy="164" r="5" fill="#fff"/><circle cx="1028" cy="164" r="5" fill="#fff"/><circle cx="960" cy="164" r="26" fill="#3e444c"/><circle cx="960" cy="164" r="10" fill="#d9dde1"/><path d="M953 104 h14 l5 60 -5 60 h-14 l-5 -60 z" fill="#f4f5f6" stroke="#b9bec4"/><circle cx="960" cy="164" r="5" fill="#9aa1a8"/></g>
+<text x="830" y="169" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">位置舵机</text>
+<path d="M764 184 C 724 184, 700 238, 674 238" fill="none" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/>
+<path d="M764 190 C 724 190, 700 250, 674 250" fill="none" stroke="#d33c2c" stroke-width="4" stroke-linecap="round"/>
+<path d="M764 196 C 724 196, 700 262, 674 262" fill="none" stroke="#f28c28" stroke-width="4" stroke-linecap="round"/>
+<rect x="656" y="230" width="18" height="40" rx="2" fill="#16181b"/>
+<text x="890" y="282" font-size="11.5" fill="#56606d" text-anchor="middle">常见线色：棕 GND · 红 V+ · 橙 信号；因型号而异，以手册为准</text>
+<g filter="url(#sh)"><rect x="850" y="400" width="190" height="120" rx="8" fill="#f4f6f8" stroke="#56606d" stroke-width="1.6"/><rect x="866" y="416" width="96" height="40" rx="3" fill="#1b2a1f"/><text x="914" y="444" font-size="20" fill="#7ef0a0" text-anchor="middle" font-family="IBM Plex Mono,monospace">V  A</text><circle cx="990" cy="436" r="13" fill="#d7dbe0" stroke="#8d949b"/><circle cx="910" cy="490" r="11" fill="#d33c2c"/><circle cx="980" cy="490" r="11" fill="#22262b"/><text x="910" y="494.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">+</text><text x="980" y="494.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">−</text></g>
+<text x="945" y="542" font-size="13" fill="#323943" text-anchor="middle" font-weight="600">台式电源</text>
+<text x="945" y="560" font-size="11.5" fill="#56606d" text-anchor="middle">电压按舵机额定值设置</text>
+<path d="M440.0 183.2 V 140 H 630 V 262 H 656" fill="none" stroke="#f28c28" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M363.8 183.2 V 92 H 560" fill="none" stroke="#323943" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M560 92 H 642 V 238 H 656" fill="none" stroke="#323943" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M560 92 V 66 H 1058 V 490 H 991" fill="none" stroke="#323943" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M899 490 H 735 V 250 H 656" fill="none" stroke="#c2412c" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="560" cy="92" r="6" fill="#323943"/>
+<circle cx="440.0" cy="183.2" r="6.5" fill="none" stroke="#f28c28" stroke-width="2.4"/><circle cx="363.8" cy="183.2" r="6.5" fill="none" stroke="#323943" stroke-width="2.4"/>
+<text x="452.0" y="132" font-size="13" fill="#b45f06" font-weight="650">D9 → 舵机信号（PWM）</text>
+<text x="353.8" y="150" font-size="13" fill="#323943" font-weight="650" text-anchor="end">GND → 共地</text>
+<circle cx="418.6" cy="472.8" r="6.5" fill="none" stroke="#c2412c" stroke-width="2.4"/>
+<path d="M418.6 479.8 V 520 H 446.6" fill="none" stroke="#c2412c" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="452.6" y="524.5" font-size="13" fill="#c2412c" font-weight="650">× 5V 引脚：不给舵机供电</text>
+<text x="179.2" y="532.0" font-size="11.5" fill="#56606d">无需圆口电源供电</text>
+<text x="22" y="582" font-size="12.5" fill="#56606d">共地：电源负极、舵机 GND 和 Uno GND 在圆点处汇合。</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowOThiZTU4Mi0yOGFjLTQ0MGYtYWM4ZC0zMDM5MDc2MDY3NmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAg4SSc9Qva7E5NrtZFK2T0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4M2JjZWU2Mi0xOWFiLTQyZTItOWYwMS0xNGQyMzhkMDVlNTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo3Qz6ldqwQtQuOUdC8jibTAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUXf4bNGnq9pVa8ZL2yPGKfiTXfFmisK4tuQqi35PAfWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaA6ueVcQI4nwdkpsW1MIfTcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINu4RjRapeWAkWtoT+fQlOb5GGfOW18EW1fXmJIru0xvZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUQKZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA5OGJlNTgyLTI4YWMtNDQwZi1hYzhkLTMwMzkwNzYwNjc2Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjlkZDA4MjYzLWJmN2ItNGYyZS1hN2FkLWNjYTcyMGQzMjg0ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBRd/hs0aer2lVrxkvbI8Yp+JNd8WaKwri25CqLfk8B9aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg1zzofDjShTopFmD/JxeBKz70+NNrXL7Z1O4q2aXTu+OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg8+0sgeom4RMyNCm5wf4qK8NWSDU91IN+Yeiw5bj7JsJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPJjlU6gV1VGcAc5XLKZRRjQn/UikvB7tfc56j5ZKXiA8PMg5fwNeTEZM6UIi+mVE1/7Og47w7IWDsWaU2mS7wg=</c2pa:manifest></metadata></svg>
