@@ -86,13 +86,12 @@ summary: J2 的驱动（MAB MD20，CAN ID 12）指示灯不亮，也不在总线
 
 有三件事只在 J2 身上同时成立。第一，它的引线受力最大：从底座上来的线要跨过肩关节，而肩关节转动时带着整条手臂的重量；驱动 12 到驱动 13 的线也跨过 J2。第二，只有它的引线被返修过：11 月 29 日查出 CAN 在 J2 接口处被线拉断之后，引线改为直接焊在板上，再用热熔胶盖住（图 1 的标记 1），焊点直接受力，又看不见。第三，拖动示教时它动得最多：J2 被拖得最快，触发接住最多，12 月 3 日还在手动切断电源时掉落过一次。
 
-| 假设 | 可能性 | 能解释 | 不能解释 |
-| --- | --- | --- | --- |
-| **1. 返修过的引线在受力时间歇断开，最可能是地线** | 最高 | 为什么只有 J2；11 月 29 日 J2 接口处 CAN 断开；12 月 3 日在同一 J2 角度复位；为什么只坏了 3.3 V 的器件（见下文） | — |
-| **2. 3.3 V 上的陶瓷电容开裂，或返修留下的锡珠、线头** | 中 | 运动中复位，之后变成永久短路 | 为什么复位总在同一角度 |
-| **3. 拖动示教时的静电放电** | 低 | CAN 收发器损坏（这类损坏通常表现为电源对地短路） | 为什么是 J2、为什么在那个角度 |
-| **4. 电机回灌能量或过热** | 不太可能 | — | 坏在 3.3 V，而 12 V 和 5 V 完好；复位后 MOSFET 只有 34 °C |
-{: .notation}
+<div class="hypo-list">
+<div class="hypo"><div class="hypo-head"><span class="hypo-n">1</span><span class="hypo-title">返修过的引线在受力时间歇断开，最可能是地线</span><span class="hypo-meter" aria-label="可能性: 最高"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>最高</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>为什么只有 J2；11 月 29 日 J2 接口处 CAN 断开；12 月 3 日在同一 J2 角度复位；为什么只坏了 3.3 V 的器件（见下文）</div><div><span class="hypo-k">不能解释</span>—</div></div></div>
+<div class="hypo"><div class="hypo-head"><span class="hypo-n">2</span><span class="hypo-title">3.3 V 上的陶瓷电容开裂，或返修留下的锡珠、线头</span><span class="hypo-meter" aria-label="可能性: 中"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><em>中</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>运动中复位，之后变成永久短路</div><div><span class="hypo-k">不能解释</span>为什么复位总在同一角度</div></div></div>
+<div class="hypo"><div class="hypo-head"><span class="hypo-n">3</span><span class="hypo-title">拖动示教时的静电放电</span><span class="hypo-meter" aria-label="可能性: 低"><i class="on"></i><i class="on"></i><i></i><i></i><em>低</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>CAN 收发器损坏（这类损坏通常表现为电源对地短路）</div><div><span class="hypo-k">不能解释</span>为什么是 J2、为什么在那个角度</div></div></div>
+<div class="hypo"><div class="hypo-head"><span class="hypo-n">4</span><span class="hypo-title">电机回灌能量或过热</span><span class="hypo-meter" aria-label="可能性: 不太可能"><i class="on"></i><i></i><i></i><i></i><em>不太可能</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>—</div><div><span class="hypo-k">不能解释</span>坏在 3.3 V，而 12 V 和 5 V 完好；复位后 MOSFET 只有 34 °C</div></div></div>
+</div>
 
 **为什么假设 1 会打坏 3.3 V 的器件。** 如果驱动的电源线瞬间断开，单片机掉电复位，这正是 12 月 3 日看到的情况。如果断开的是**地线**，而 CAN 线仍把驱动 12 和相邻驱动连在一起，板子的地就会「浮」起来，它的供电电流只能另找路径回到电源。能走的路就是 CAN 接口：收发器，以及单片机引脚上的保护二极管，它们都在 3.3 V 这一侧；12 V 和 5 V 那一级不在这条路径上。接触每重新接通一次，都相当于一次带电插拔，还会带来电压尖峰。反复多次，最终的结果就是某个 3.3 V 器件损坏、这条电源线对地短路，与测量结果一致。
 

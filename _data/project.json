@@ -1083,7 +1083,8 @@
       "depends": [
         "check6",
         "tr-camera",
-        "grip-node"
+        "grip-node",
+        "ep-convert"
       ],
       "dates": null,
       "branch": null,
@@ -1104,7 +1105,8 @@
       ],
       "owners": [],
       "depends": [
-        "demos"
+        "demos",
+        "sim-eval"
       ],
       "dates": null,
       "branch": null,
@@ -1114,6 +1116,209 @@
         "脚本化的抓取放置基线，以及在独立起始位姿上评估的 ACT 策略；成功、人工干预和失败一起报告。"
       ],
       "parent": "reproduce"
+    },
+    {
+      "id": "sim-il",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Imitation learning in simulation",
+        "仿真中的模仿学习"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [],
+      "dates": [
+        "2026-12-07",
+        "2027-01-08"
+      ],
+      "branch": null,
+      "status": "active",
+      "detail": [
+        "Main route while drive 12 is repaired (until early January): build the whole learning pipeline in MuJoCo, from model and tasks through demonstrations, converter, training and evaluation, so that after the repair only the data source changes from simulation to the arm. Plan and done criteria in the handbook upgrade plan; principles in Theory › Learning-based control.",
+        "驱动 12 送修期间（到 1 月初）的主路线：在 MuJoCo 里搭起完整的学习流程，从模型、任务、示范、转换器到训练和评估。修好之后只需把数据来源从仿真换成实机。计划和完成标准见手册升级计划；原理见理论教程 › 学习式控制。"
+      ]
+    },
+    {
+      "id": "sim-mjcf",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "MuJoCo model of the five-axis arm",
+        "五轴机械臂的 MuJoCo 模型"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [],
+      "dates": [
+        "2026-12-07",
+        "2026-12-13"
+      ],
+      "branch": null,
+      "status": "planned",
+      "detail": [
+        "MJCF from the URDF (meshes, inertias, limits), position actuators tuned to behave like the drives in POSITION_PID, a simplified gripper, a table and a camera where the D435i will sit. Done when the model loads in the console's MuJoCo viewport, joint directions and limits match the arm, and the static gravity torques agree with gravity_model.py.",
+        "由 URDF 生成 MJCF（网格、惯量、限位），位置执行器调到与驱动的 POSITION_PID 表现相近，加入简化夹爪、桌面，以及放在 D435i 计划位置的相机。完成标准：模型能在上位机的 MuJoCo 视口中加载，关节方向和限位与实机一致，静态重力矩与 gravity_model.py 吻合。"
+      ],
+      "parent": "sim-il"
+    },
+    {
+      "id": "sim-env",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Simulation tasks and environment",
+        "仿真任务与环境"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "sim-mjcf"
+      ],
+      "dates": [
+        "2026-12-10",
+        "2026-12-16"
+      ],
+      "branch": null,
+      "status": "planned",
+      "detail": [
+        "A Python environment around the model with two tasks: A, reach a fixed working pose from varied starting poses (joint angles only, the camera-free experiment of the behaviour cloning chapter); B, reach or push an object placed at random, observed by the simulated camera. Reset with seeded initial conditions so that evaluation sets are fixed.",
+        "围绕模型的 Python 环境，两个任务：A，从不同起始姿态到达固定工作姿态（只用关节角，即行为克隆章中不需要相机的实验）；B，到达或推动随机摆放的物体，由仿真相机观测。用带种子的初始条件复位，保证评估集合固定。"
+      ],
+      "parent": "sim-il"
+    },
+    {
+      "id": "ep-convert",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Episode converter shared by simulation and arm",
+        "仿真与实机共用的片段转换器"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [],
+      "dates": [
+        "2026-12-08",
+        "2026-12-14"
+      ],
+      "branch": null,
+      "status": "planned",
+      "detail": [
+        "One code path from a recording to a training episode in the LeRobot dataset format: trim idle stretches, drop catches, resample to the policy rate, action = next joint target, attach camera frames by timestamp, split by episode. Tested on the teach recordings of 3–4 Dec and on simulated episodes.",
+        "从录制到 LeRobot 数据集格式训练片段的同一条代码路径：裁掉静止段、去掉接住段、重采样到策略频率、动作取下一步关节目标、按时间戳挂相机帧、按片段划分。用 12 月 3–4 日的示教录制和仿真片段测试。"
+      ],
+      "parent": "sim-il"
+    },
+    {
+      "id": "sim-demos",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Scripted demonstrations in simulation",
+        "仿真中的脚本化示范"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "sim-env",
+        "ep-convert"
+      ],
+      "dates": [
+        "2026-12-14",
+        "2026-12-20"
+      ],
+      "branch": null,
+      "status": "planned",
+      "detail": [
+        "Generate demonstrations for tasks A and B with a scripted planner (and optionally noise injection, as DART does), recorded in the same raw format as a teach recording and passed through the converter.",
+        "用脚本化规划器为任务 A 和 B 生成示范（可选噪声注入，类似 DART），录成与示教录制相同的原始格式，再经过转换器。"
+      ],
+      "parent": "sim-il"
+    },
+    {
+      "id": "sim-eval",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Evaluation harness",
+        "评估工具"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "sim-env"
+      ],
+      "dates": [
+        "2026-12-14",
+        "2026-12-22"
+      ],
+      "branch": null,
+      "status": "planned",
+      "detail": [
+        "Fixed initial-condition sets, success criteria per task, failure categories, success rate with its Wilson interval, and the distance from the demonstrations over time to measure compounding error. The same harness later runs on the arm.",
+        "固定的初始条件集合、每个任务的成功标准、失败分类、带 Wilson 区间的成功率，以及离示范的距离随时间的变化（用来测误差累积）。之后同一套工具用于实机。"
+      ],
+      "parent": "sim-il"
+    },
+    {
+      "id": "sim-bc",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Behaviour cloning baseline in simulation",
+        "仿真中的行为克隆基线"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "sim-demos",
+        "sim-eval"
+      ],
+      "dates": [
+        "2026-12-17",
+        "2026-12-23"
+      ],
+      "branch": null,
+      "status": "planned",
+      "detail": [
+        "Task A: a small MLP with squared error, then a mixture output; with and without joint velocities in the observation. Results go into the behaviour cloning chapter as a simulation section.",
+        "任务 A：先用平方误差训练小型多层感知机，再换成混合高斯输出；观测中分别带与不带关节速度。结果写进行为克隆章的仿真小节。"
+      ],
+      "parent": "sim-il"
+    },
+    {
+      "id": "sim-act",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "ACT and Diffusion Policy in simulation",
+        "仿真中的 ACT 与 Diffusion Policy"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "sim-bc"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2027-01-08"
+      ],
+      "branch": null,
+      "status": "planned",
+      "detail": [
+        "Task B with camera observations: train ACT and Diffusion Policy with LeRobot on the Legion's GPU and compare them with the BC baseline on the same evaluation set.",
+        "任务 B（相机观测）：在 Legion 的 GPU 上用 LeRobot 训练 ACT 和 Diffusion Policy，在同一评估集合上与 BC 基线比较。"
+      ],
+      "parent": "sim-il"
     },
     {
       "id": "asm",
@@ -1313,6 +1518,29 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-05",
+      "title": [
+        "Main route while drive 12 is away: imitation learning in simulation",
+        "驱动 12 送修期间的主路线：仿真中的模仿学习"
+      ],
+      "note": [
+        "The repair of drive 12 may take until early January. Until then the main line of work moves to simulation: a MuJoCo model of the five-axis arm, two tasks (reach a working pose from varied starts; reach or push an object seen by a simulated camera), scripted demonstrations, one episode converter for simulation and arm, an evaluation harness, a behaviour cloning baseline, then ACT and Diffusion Policy with LeRobot. After the repair only the data source changes. Seven tasks on the board under Imitation learning in simulation.",
+        "驱动 12 的维修可能要到 1 月初。在此之前，主要工作转到仿真：五轴机械臂的 MuJoCo 模型；两个任务（从不同起点到达工作姿态；到达或推动由仿真相机看到的物体）；脚本化示范；仿真与实机共用的片段转换器；评估工具；行为克隆基线；然后用 LeRobot 训练 ACT 和 Diffusion Policy。修好之后只需换数据来源。看板上「仿真中的模仿学习」下新增七项任务。"
+      ],
+      "branch": null,
+      "url": null,
+      "reports": [
+        {
+          "page": "project-board",
+          "anchor": null,
+          "label": [
+            "Board",
+            "看板"
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-05",
       "title": [
