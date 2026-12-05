@@ -45,7 +45,7 @@
         {% for group in ui.sections %}{% assign section_key = group[0] %}
         {% assign members = guides | where: 'section', section_key %}{% if members.size > 0 %}
         {% assign open_here = false %}{% if page.section == section_key or section_key == 'Start here' or section_key == 'Project' %}{% assign open_here = true %}{% endif %}
-        <details class="nav-group" data-section="{{ section_key | slugify }}"{% if open_here %} open{% endif %}>
+        <details class="nav-group" data-section="{{ section_key | slugify }}" data-theme="{{ section_key | slugify }}"{% if open_here %} open{% endif %}>
           <summary class="group-label">{% assign section_icon = site.data.icons.sections[section_key] %}{% include nav-symbol.html name=section_icon %}<span class="group-name">{{ group[1] }}</span><span class="group-count" aria-label="{{ members.size }} {{ ui.pages }}">{{ members.size }}</span><span class="group-chevron" aria-hidden="true"></span></summary>
           {% assign subs = members | group_by: 'subgroup' %}
           {% for sub in subs %}{% if sub.name == nil or sub.name == '' %}{% for item in sub.items %}{% include nav-link.html item=item %}{% endfor %}{% endif %}{% endfor %}
@@ -56,7 +56,7 @@
             <div class="sub-items">{% for item in sub.items %}{% include nav-link.html item=item %}{% endfor %}</div>
           </details>
           {% else %}
-          <div class="nav-sub"><div class="sub-label">{{ ui.subgroups[sub.name] }}</div>
+          <div class="nav-sub" data-theme="{{ sub.name }}"><div class="sub-label">{{ ui.subgroups[sub.name] }}</div>
             <div class="sub-items">{% for item in sub.items %}{% include nav-link.html item=item %}{% endfor %}</div>
           </div>
           {% endif %}

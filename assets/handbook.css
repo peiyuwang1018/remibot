@@ -115,7 +115,7 @@ kbd { color: var(--muted); font: 11px var(--mono); border: 1px solid var(--line)
 main { max-width: 1210px; margin: 0 auto; padding: clamp(25px,3.3vw,53px) clamp(20px,4vw,64px) 65px; }
 h1, h2, h3 { color: var(--ink); line-height: 1.18; text-wrap: balance; }
 .hero { --title-size: clamp(46px,5.3vw,76px); display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); gap: clamp(20px,3.1vw,50px); align-items: start; }
-.hero-copy { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.hero-copy { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; }
 .hero h1 { margin: 0; font-weight: 740; font-size: var(--title-size); letter-spacing: -.075em; line-height: .99; }
 .hero-title { display: flex; align-items: center; gap: .16em; }
 .hero-mark { display: block; width: calc(.76em * 115 / 86); height: .76em; flex: none; }
@@ -476,7 +476,8 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 
 /* ---- home: theme colours for theory blocks and section cards ---- */
 [data-theme="principles"]   { --tc: #a15c07; --tw: #fdf7ec; --tb: #f1dfbf; }
-[data-theme="lbc"]          { --tc: #2f6fb3; --tw: #eef5fd; --tb: #cfe0f4; }
+[data-theme="lbc"]          { --tc: #0e7490; --tw: #ecf7fa; --tb: #c3e2eb; }
+[data-theme="learning"]     { --tc: #a15c07; --tw: #fdf7ec; --tb: #f1dfbf; }
 [data-theme="robot-reference"] { --tc: #4f46e5; --tw: #f3f3fe; --tb: #dcdbfa; }
 [data-theme="practice"]     { --tc: #15803d; --tw: #f0f9f3; --tb: #cde9d6; }
 [data-theme="experiments"]  { --tc: #be185d; --tw: #fdf2f7; --tb: #f4d3e2; }
@@ -494,3 +495,15 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 .section-card[data-theme] .section-card-icon { color: var(--tc); border-color: var(--tb); }
 .section-card[data-theme] .section-chips a { border-color: var(--tb); }
 .section-card[data-theme] .section-chips a:hover { background: #fff; border-color: var(--tc); color: var(--tc); }
+
+.hero { margin-top: calc(-1 * clamp(10px, 1vw, 16px)); }
+.hero-copy { padding-top: 2px; }
+
+/* ---- sidebar: same theme colours as the home page ---- */
+.nav-group[data-theme] .group-count { background: var(--tw, var(--blue-wash)); color: var(--tc, var(--blue)); box-shadow: inset 0 0 0 1px var(--tb, transparent); }
+.nav-group[data-theme] > .group-label .group-chevron { background: var(--tw, var(--blue-wash)); box-shadow: inset 0 0 0 1px var(--tb, transparent); }
+.nav-group[data-theme] > .group-label .group-chevron::after { border-color: var(--tc, var(--blue)); }
+.nav-group[data-theme] > .group-label:hover .group-chevron { background: var(--tb, #d6e5f7); }
+.nav-group[data-theme][open] > .group-label .group-chevron { background: transparent; box-shadow: none; }
+.nav-group[data-theme][open] > .group-label .group-chevron::after { border-color: var(--muted); }
+.nav-sub[data-theme="principles"] > .sub-label, .nav-sub[data-theme="lbc"] > .sub-label { color: var(--tc); }
