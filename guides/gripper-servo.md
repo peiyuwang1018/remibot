@@ -5,7 +5,7 @@ translation_key: gripper-servo
 title: Gripper servo bench test (Arduino Uno)
 nav_title: "Gripper servo (Arduino)"
 summary: Wire a three-wire servo, jog the horn over USB serial and calibrate the gap between the fingers.
-section: Learning
+section: Practice
 subgroup: hardware
 nav_order: 13
 permalink: /guides/gripper-servo/

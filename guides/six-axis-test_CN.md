@@ -3,7 +3,7 @@ layout: handbook
 lang: zh-CN
 translation_key: six-axis-test
 title: 六轴记录器测试
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 16
 permalink: /guides/six-axis-test_CN/

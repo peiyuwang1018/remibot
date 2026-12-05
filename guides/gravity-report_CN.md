@@ -5,7 +5,6 @@ translation_key: gravity-report
 title: 重力与摩擦实验报告（2026-12-02）
 nav_title: "重力与摩擦报告（12-02）"
 section: Experiments
-subgroup: reports
 nav_order: 18
 permalink: /guides/gravity-report_CN/
 summary: 重力模型和双向保持测试的原理与实现、第一次实机结果、摩擦是怎么显现出来的，以及摩擦辨识和阻抗控制的计划。

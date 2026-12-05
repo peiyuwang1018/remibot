@@ -2,10 +2,13 @@ sections:
   Start here: compass
   Robot reference: bot
   Learning: book-open
+  Practice: wrench
   Experiments: flask-conical
   Project: folders
 pages:
   gripper: "🤏"
+  learning-overview: "🧠"
+  behavior-cloning: "🐑"
   gripper-servo: "🛠️"
   mab-control-modes: "🎛️"
   quick-start: "🚀"
@@ -31,6 +34,7 @@ pages:
   operator-console: "🖥️"
   drag-teaching: "🖐️"
   teach-report: "🧾"
+  drive12-report: "🔬"
   gravity-friction: "🏋️"
   impedance-control: "🌀"
   inverse-kinematics: "📐"

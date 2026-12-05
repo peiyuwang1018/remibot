@@ -3,7 +3,7 @@ layout: handbook
 lang: en
 translation_key: record-a-run
 title: Record a run
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 14
 permalink: /guides/record-a-run/

@@ -5,7 +5,6 @@ translation_key: gravity-report
 title: Gravity and friction report (2 Dec 2026)
 nav_title: "Gravity & friction (2 Dec)"
 section: Experiments
-subgroup: reports
 nav_order: 18
 permalink: /guides/gravity-report/
 summary: How the gravity model and the two-sided holding test work, what the first hardware run showed, how friction became visible, and the plan for friction identification and impedance control.

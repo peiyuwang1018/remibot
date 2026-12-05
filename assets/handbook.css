@@ -102,10 +102,10 @@ kbd { color: var(--muted); font: 11px var(--mono); border: 1px solid var(--line)
 .repository { display: inline-flex; align-items: center; gap: 6px; }
 .top .repository:hover { text-decoration: none; color: var(--ink); }
 .gh-mark { display: block; flex: none; }
-@media (max-width: 1280px) { .section-tab .nav-symbol { display: none; } }
-@media (max-width: 1120px) { .crumb > a, .crumb > span[aria-hidden] { display: none; } }
-@media (max-width: 960px) { .crumb { display: none; } .top-right { flex: 1; justify-content: space-between; } .repository span { display: none; } .top .section-tab { padding-inline: 7px; } }
-@media (max-width: 760px) { .sections { overflow-x: auto; scrollbar-width: none; min-width: 0; } .sections::-webkit-scrollbar { display: none; } .section-panel, .tab-chevron { display: none; } .top-right { gap: 8px; } }
+@media (max-width: 1560px) { .section-tab .nav-symbol { display: none; } }
+@media (max-width: 1360px) { .crumb > a, .crumb > span[aria-hidden] { display: none; } }
+@media (max-width: 1240px) { .crumb { display: none; } .top-right { flex: 1; justify-content: space-between; } .repository span { display: none; } .top .section-tab { padding-inline: 7px; } }
+@media (max-width: 1240px) { .top-right { min-width: 0; gap: 8px; } .sections { overflow-x: auto; scrollbar-width: none; min-width: 0; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); } .sections::-webkit-scrollbar { display: none; } .section-panel, .tab-chevron { display: none; } }
 .top a { color: inherit; text-decoration: none; }
 .top a:hover { color: var(--ink); text-decoration: underline; }
 .repository { font-weight: 650; white-space: nowrap; }
@@ -383,3 +383,33 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 .carousel-dots button[aria-current="true"] { width: 22px; background: var(--blue); }
 .carousel-count { margin-left: 8px; font: 11.5px var(--mono); color: var(--muted); }
 @media print { .carousel-track { display: block; border: 0; } .carousel-btn, .carousel-dots { display: none; } }
+
+/* ---- interactive figures of the learning-based control chapters (assets/il-demos.js) ---- */
+.il-fig { margin: 1.4rem 0 1.8rem; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.il-fig figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.il-fig figcaption b { color: var(--ink); font-weight: 650; margin-right: 4px; }
+.il-ctls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-bottom: 10px; font-size: 13px; }
+.il-ctl { display: inline-flex; align-items: center; gap: 9px; color: var(--body); }
+.il-ctl input[type=range] { width: 150px; accent-color: #2f6fb3; }
+.il-check input { accent-color: #2f6fb3; width: 15px; height: 15px; }
+.il-val { min-width: 3.6em; font: 12px var(--mono); color: #2f6fb3; }
+.il-btn { font: 600 12.5px var(--sans); color: var(--blue); background: var(--blue-wash); border: 1px solid #c9dbf1; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.il-btn:hover { background: #dbe8f8; }
+.il-plot { position: relative; }
+.il-plot + .il-plot { margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.il-canvas { display: block; width: 100%; }
+.prose p.il-read { margin: 8px 0 0; font-size: 13.5px; color: var(--body); min-height: 2.9em; }
+.il-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.il-legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.il-tip { position: fixed; z-index: 50; max-width: 320px; padding: 6px 10px; border-radius: 6px; background: var(--ink); color: #fff; font: 500 12.5px/1.45 var(--sans); pointer-events: none; box-shadow: 0 3px 12px rgba(0,0,0,.18); }
+.il-tips [data-tip] { cursor: help; outline: none; }
+.il-tips [data-tip]:hover > rect, .il-tips [data-tip]:focus > rect { stroke-width: 2.4; filter: drop-shadow(0 2px 4px rgba(36,77,121,.18)); }
+.il-tips svg { display: block; width: 100%; height: auto; }
+.il-wrow { display: grid; grid-template-columns: 5.6em 4.2em auto 4.2em auto minmax(120px,1fr) 8.4em; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+.il-wrow input { width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; font: 13px var(--mono); }
+.il-wof { color: var(--muted); white-space: nowrap; }
+.il-wbar { position: relative; height: 18px; border-radius: 9px; background: #f1f3f6; cursor: help; }
+.il-wci { position: absolute; top: 4px; height: 10px; border-radius: 5px; background: rgba(47,111,179,.32); }
+.il-wdot { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #2f6fb3; box-shadow: 0 0 0 2px #fff; }
+.il-wout { font: 12px var(--mono); color: var(--body); text-align: right; white-space: nowrap; }
+@media (max-width: 720px) { .il-wrow { grid-template-columns: 5em 3.6em auto 3.6em auto; } .il-wbar, .il-wout { grid-column: 1 / -1; } .il-wout { text-align: left; } .il-ctl input[type=range] { width: 120px; } }

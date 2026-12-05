@@ -5,7 +5,6 @@ translation_key: teach-report
 title: 拖动示教实机测试报告（2026-12-03）
 nav_title: "拖动示教报告（12-03）"
 section: Experiments
-subgroup: reports
 nav_order: 19
 permalink: /guides/teach-report_CN/
 summary: 通过控制台在五轴臂上做了三轮拖动示教。J3 碰到驱动里的位置限位后失去力矩；J2 的驱动在拖动中途掉线并复位。包括时间线、证据、软件的反应和尚未解决的问题。
@@ -146,7 +145,7 @@ summary: 通过控制台在五轴臂上做了三轮拖动示教。J3 碰到驱�
 ## 6. 下一步
 {: #next}
 
-1. 测量 J2 的三相线和 12 号的接插件（4.3 节），再做慢速全行程测试。
+1. 测量 J2 的三相线和 12 号的接插件（4.3 节），再做慢速全行程测试。*12 月 5 日：绕组正常，但驱动 12 的 3.3 V 对地短路，见[驱动 12 排查](../drive12-report_CN/)。*
 2. 在真机上验证丢失驱动的处理（已写好，离线测试通过）：丢失一个驱动时锁住其余关节；驱动力矩不符合控制律时，按丢失驱动处理。
 3. 下次测试前先在 home 标记处 Initialize（J2 的零点已丢失）。
 4. [测试记录](../drag-teaching_CN/#test)中仍未测试的项：示教中急停、回放、在真机上使用 Shut Down、MoveIt TOTG 警告。

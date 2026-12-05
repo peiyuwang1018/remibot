@@ -3,7 +3,7 @@ layout: handbook
 lang: en
 translation_key: six-axis-test
 title: Six-axis recorder test
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 16
 permalink: /guides/six-axis-test/

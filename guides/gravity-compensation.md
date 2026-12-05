@@ -4,7 +4,7 @@ lang: en
 translation_key: gravity-compensation
 title: Evaluate gravity compensation
 nav_title: "Gravity compensation"
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 17
 permalink: /guides/gravity-compensation/

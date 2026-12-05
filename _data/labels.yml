@@ -15,20 +15,25 @@ en:
   next: Next
   pages: pages
   sectionsLabel: Handbook sections
+  tabs:
+    Robot reference: Reference
+    Experiments: Reports
   repository: Source on GitHub
   sections:
     Start here: Start here
     Robot reference: Robot reference
-    Learning: Tutorials
-    Experiments: Experiments
+    Learning: Theory
+    Practice: Practice
+    Experiments: Experiment reports
     Project: Project
   subgroups:
     principles: Robotics principles
-    hardware: Hardware practice
+    hardware: Hardware
+    lbc: Learning-based control
     system: System
     features: Features
     components: Components
-    methods: Methods
+    methods: Experiment methods
     reports: Reports
     current: WS 2026/27
     archive: SS 2026
@@ -66,16 +71,18 @@ zh-CN:
   sections:
     Start here: 从这里开始
     Robot reference: 机器人参考
-    Learning: 教程
-    Experiments: 实验
+    Learning: 理论教程
+    Practice: 实践教程
+    Experiments: 实验报告
     Project: 课程项目
   subgroups:
     principles: 机器人学原理
-    hardware: 硬件实践
+    hardware: 硬件
     system: 系统
     features: 功能
     components: 部件
-    methods: 方法
+    lbc: 学习式控制
+    methods: 实验方法
     reports: 报告
     current: WS 2026/27
     archive: SS 2026

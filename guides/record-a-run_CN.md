@@ -3,7 +3,7 @@ layout: handbook
 lang: zh-CN
 translation_key: record-a-run
 title: 记录一次实验
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 14
 permalink: /guides/record-a-run_CN/

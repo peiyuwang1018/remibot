@@ -5,7 +5,7 @@ translation_key: gripper-servo
 title: 夹爪舵机台架测试（Arduino Uno）
 nav_title: "夹爪舵机（Arduino）"
 summary: 给三线舵机接线，用串口点动摇臂，再用卡尺标定两指开度。
-section: Learning
+section: Practice
 subgroup: hardware
 nav_order: 13
 permalink: /guides/gripper-servo_CN/

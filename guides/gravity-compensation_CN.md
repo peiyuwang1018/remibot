@@ -3,7 +3,7 @@ layout: handbook
 lang: zh-CN
 translation_key: gravity-compensation
 title: 重力补偿评估
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 17
 permalink: /guides/gravity-compensation_CN/

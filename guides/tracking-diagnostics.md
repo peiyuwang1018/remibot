@@ -3,7 +3,7 @@ layout: handbook
 lang: en
 translation_key: tracking-diagnostics
 title: Diagnose joint tracking
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 15
 permalink: /guides/tracking-diagnostics/

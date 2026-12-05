@@ -3,7 +3,7 @@ layout: handbook
 lang: zh-CN
 translation_key: tracking-diagnostics
 title: 关节跟踪排错
-section: Experiments
+section: Practice
 subgroup: methods
 nav_order: 15
 permalink: /guides/tracking-diagnostics_CN/

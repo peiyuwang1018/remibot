@@ -5,7 +5,6 @@ translation_key: teach-report
 title: Drag teaching on the arm (3 Dec 2026)
 nav_title: "Drag teaching (3 Dec)"
 section: Experiments
-subgroup: reports
 nav_order: 19
 permalink: /guides/teach-report/
 summary: Three drag-teaching runs on the five-axis arm through the console. J3 went limp at its drive's position limit, and J2's drive dropped off and reset in the middle of a drag. Timeline, evidence, what the software did, and what is still open.
@@ -146,7 +145,7 @@ Two options for the powered case, decided after the J2 question is closed: raise
 ## 6. Next steps
 {: #next}
 
-1. Measure J2's phase wires and drive 12's connectors (section 4.3); repeat the slow full-range move.
+1. Measure J2's phase wires and drive 12's connectors (section 4.3); repeat the slow full-range move. *5 Dec: windings fine, but drive 12's 3.3 V rail is shorted to ground; see the [drive 12 diagnosis](../drive12-report/).*
 2. Try the lost-drive handling on the arm (written, offline tests pass): hold the remaining joints when a drive is lost, and treat a drive whose torque does not follow the control law as lost.
 3. Initialize at the home markers before the next run (J2's zero is lost).
 4. Still untested from the [test record](../drag-teaching/#test): ESTOP while teaching, replay, Shut Down on the arm, the MoveIt TOTG warning.
