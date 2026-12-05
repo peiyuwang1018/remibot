@@ -1316,12 +1316,35 @@
     {
       "date": "2026-12-05",
       "title": [
+        "Gripper exploded view and 3D model",
+        "夹爪爆炸图与 3D 模型"
+      ],
+      "note": [
+        "From the STEP export (110 parts, 77 of them screws and nuts) the gripper video gained an exploded view in assembly order, and the gripper page an interactive model: turn it, explode it with a slider, hover a part or a row of the parts list to see its name and where it sits.",
+        "根据导出的 STEP（110 个零件，其中 77 个螺钉和螺母），夹爪视频加入了按装配顺序炸开的爆炸图，夹爪页面加了可交互的 3D 模型：可以旋转、用滑条炸开，悬停零件或零件清单中的一行即可看到名称和安装位置。"
+      ],
+      "branch": null,
+      "url": null,
+      "reports": [
+        {
+          "page": "gripper-servo",
+          "anchor": "cad",
+          "label": [
+            "Gripper, mechanical design",
+            "夹爪机械设计"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": [
         "Gripper CAD complete",
         "夹爪 CAD 完成"
       ],
       "note": [
-        "Peiyu finished the gripper design, including the pin joints of the short connecting rods that were still open on 4 Dec. A short video cut from Fusion screenshots (top and angled views in edges, hidden lines and shaded, the fingers on their guides, the gripper on the arm) is on the gripper page. Next: confirm which parts to print, print them, then bench-test on the Uno. An exploded-view animation from Fusion may follow.",
-        "Peiyu 完成了夹爪设计，包括 12 月 4 日还没画的短连杆铰接轴系。夹爪页面加了一段由 Fusion 截图剪辑的短视频（俯视和轴测的边线、隐藏线、着色显示，手指与导轨，装在机械臂上的夹爪）。下一步：确认要打印的零件、打印，然后在 Uno 台架上测试。之后可能再补一段 Fusion 爆炸动画。"
+        "Peiyu finished the gripper design, including the pin joints of the short connecting rods that were still open on 4 Dec. A short video cut from Fusion screenshots (top and angled views in edges, hidden lines and shaded, the fingers on their guides, the gripper on the arm) is on the gripper page. Next: confirm which parts to print, print them, then bench-test on the Uno.",
+        "Peiyu 完成了夹爪设计，包括 12 月 4 日还没画的短连杆铰接轴系。夹爪页面加了一段由 Fusion 截图剪辑的短视频（俯视和轴测的边线、隐藏线、着色显示，手指与导轨，装在机械臂上的夹爪）。下一步：确认要打印的零件、打印，然后在 Uno 台架上测试。"
       ],
       "branch": null,
       "url": null,

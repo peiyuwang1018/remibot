@@ -290,3 +290,35 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
   .ss26-panel, .ss26-clip, .ss26-single { break-inside: avoid; }
 }
 .prose table.test-record td:last-child, .prose table.test-record th:last-child { min-width: 7.5em; }
+
+/* ---- gripper 3D viewer (assets/gripper-viewer.js) ---- */
+.gview-fig { container-type: inline-size; }
+.gview { display: grid; grid-template-columns: minmax(0,1fr) 236px; grid-template-areas: "stage parts" "bar parts" "help help"; gap: 0 14px; }
+.gview-stage { grid-area: stage; position: relative; aspect-ratio: 16 / 11; border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; touch-action: none; }
+.gview-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.gview-stage canvas:active { cursor: grabbing; }
+.gview-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; padding: 1rem; }
+.gview-tip { position: absolute; pointer-events: none; padding: 4px 9px; border-radius: 5px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 550; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.gview-bar { grid-area: bar; display: flex; align-items: center; gap: 10px; padding: 10px 0 0; }
+.gview-btn { font: 600 13px var(--sans); color: var(--blue); background: var(--blue-wash); border: 1px solid #c9dbf1; border-radius: 6px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+.gview-btn:hover:not(:disabled) { background: #dbe8f8; }
+.gview-btn:disabled { opacity: .5; cursor: default; }
+.gview-play { min-width: 6.2em; }
+.gview-range { flex: 1; min-width: 60px; accent-color: var(--blue); }
+.gview-pct { width: 3.2em; text-align: right; font: 12.5px var(--mono); color: var(--muted); }
+.gview-parts { grid-area: parts; position: relative; min-height: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--subtle); overflow: hidden; }
+.gview-parts-head { padding: 8px 12px; font-size: 12px; font-weight: 650; color: var(--muted); letter-spacing: .02em; border-bottom: 1px solid var(--line); }
+.gview-parts ul { position: absolute; top: 33px; bottom: 0; left: 0; right: 0; list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; }
+.gview-parts li { display: grid; grid-template-columns: 10px minmax(0,1fr) auto; align-items: center; gap: 8px; margin: 0; padding: 4px 12px; font-size: 12.5px; line-height: 1.35; color: var(--body); cursor: default; }
+.gview-parts li::before, .gview-parts li::marker { content: none; }
+.gview-parts li.is-lit { background: var(--blue-wash); color: var(--blue); }
+.gview-sw { width: 10px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.gview-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gview-qty { font: 12px var(--mono); color: var(--muted); }
+.gview-parts li.is-lit .gview-qty { color: var(--blue); }
+.gview-help { grid-area: help; margin: 8px 0 0 !important; font-size: 12.5px; color: var(--muted); }
+.gview.is-loading .gview-parts { visibility: hidden; }
+@container (max-width: 640px) {
+  .gview { grid-template-columns: minmax(0,1fr); grid-template-areas: "stage" "bar" "parts" "help"; }
+  .gview-parts { margin-top: 12px; height: 230px; }
+}

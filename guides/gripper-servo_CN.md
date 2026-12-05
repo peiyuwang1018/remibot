@@ -9,6 +9,7 @@ section: Learning
 subgroup: hardware
 nav_order: 13
 permalink: /guides/gripper-servo_CN/
+widget: gripper-viewer
 ---
 
 六轴夹爪方案用一个位置舵机驱动两个手指。舵盘上的摇臂充当曲柄，连杆推动滑块，将舵机转角转换为两指的开合。台架测试只需要夹爪这一路，机械臂可以保持断电。
@@ -94,12 +95,19 @@ Peiyu 在 12 月 5 日完成了夹爪 CAD（12 月 4 日完成约 95%，最后�
 
 <figure class="tfig ss26-plate">
   <div class="ss26-clip landscape clip-single">
-    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="完成的夹爪 CAD：俯视和轴测的边线、隐藏线与着色显示，手指在直线导轨上，然后是装在机械臂上的夹爪" poster="{{ '/assets/gripper-cad-2026-12-05.jpg' | relative_url }}">
+    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="完成的夹爪 CAD：俯视和轴测的边线、隐藏线与着色显示，爆炸图，手指在直线导轨上，然后是装在机械臂上的夹爪" poster="{{ '/assets/gripper-cad-2026-12-05.jpg' | relative_url }}">
       <source src="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}" type="video/mp4">
       <a href="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}">12 月 5 日夹爪 CAD</a>
     </video>
   </div>
-  <figcaption><b>12 月 5 日完成的夹爪 CAD。</b>俯视和轴测两个视角（边线、隐藏线、着色），手指与两条直线导轨，然后是装在机械臂上的夹爪。由 Fusion 截图剪辑而成；14 秒，无声音。</figcaption>
+  <figcaption><b>12 月 5 日完成的夹爪 CAD。</b>俯视和轴测两个视角（边线、隐藏线、着色），按装配顺序炸开的爆炸图，手指与两条直线导轨，然后是装在机械臂上的夹爪。01–05、07、08 由 Fusion 截图剪辑，06 爆炸图由导出的 STEP 渲染；18 秒，无声音。</figcaption>
+</figure>
+
+下面是同一份 STEP 模型，可以旋转、拆开。整个夹爪共 110 个零件：33 个设计件和外购件，77 个螺钉和螺母。四个铰点各由一个轴肩螺钉（MSB04-10）、一个推力轴承（5909K1）和一个铜衬套组成；在零件清单里悬停对应的行就能找到它们。
+
+<figure class="tfig gview-fig">
+  <div class="gview" data-model="{{ '/assets/gripper-model' | relative_url }}"></div>
+  <figcaption><b>夹爪模型，12 月 5 日。</b>用按钮或滑条把它炸开。零件按装配顺序依次拆下：先是螺钉，然后是手臂转接件、手指、曲柄和带铰点的连杆、滑块连接件，最后滑块沿导轨滑出。几何来自 Fusion 导出的 STEP（1.6 MB），滚动到这里时才加载。</figcaption>
 </figure>
 
 <figure class="report-figure">

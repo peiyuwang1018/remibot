@@ -9,6 +9,7 @@ section: Learning
 subgroup: hardware
 nav_order: 13
 permalink: /guides/gripper-servo/
+widget: gripper-viewer
 ---
 
 The six-axis gripper design uses one positional servo for both fingers. The horn acts as a crank and the connecting rod turns its rotation into slider travel. The arm can stay powered down throughout this bench test.
@@ -94,12 +95,19 @@ Peiyu finished the gripper CAD on 5 Dec (about 95 % on 4 Dec; the pin joints of 
 
 <figure class="tfig ss26-plate">
   <div class="ss26-clip landscape clip-single">
-    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="The finished gripper CAD: edges, hidden lines and shaded views from above and at an angle, the fingers on their linear guides, then the gripper on the arm" poster="{{ '/assets/gripper-cad-2026-12-05.jpg' | relative_url }}">
+    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="The finished gripper CAD: edges, hidden lines and shaded views from above and at an angle, an exploded view, the fingers on their linear guides, then the gripper on the arm" poster="{{ '/assets/gripper-cad-2026-12-05.jpg' | relative_url }}">
       <source src="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}" type="video/mp4">
       <a href="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}">Gripper CAD, 5 Dec</a>
     </video>
   </div>
-  <figcaption><b>The finished gripper CAD, 5 Dec.</b> From above and at an angle (edges, hidden lines, shaded), the fingers on their two linear guides, then the gripper on the arm. Cut from Fusion screenshots; 14 s, no sound.</figcaption>
+  <figcaption><b>The finished gripper CAD, 5 Dec.</b> From above and at an angle (edges, hidden lines, shaded), an exploded view in assembly order, the fingers on their two linear guides, then the gripper on the arm. Steps 01–05, 07 and 08 are cut from Fusion screenshots; the exploded view (06) is rendered from the STEP export. 18 s, no sound.</figcaption>
+</figure>
+
+The same STEP export can be turned and taken apart below. It has 110 parts: 33 designed or bought parts and 77 screws and nuts. Each of the four pin joints is a shoulder screw (MSB04-10) with a thrust bearing (5909K1) and a bronze bushing; hover their rows in the parts list to find them.
+
+<figure class="tfig gview-fig">
+  <div class="gview" data-model="{{ '/assets/gripper-model' | relative_url }}"></div>
+  <figcaption><b>Gripper model, 5 Dec.</b> Explode it with the button or the slider. The parts come off in assembly order: screws, arm connector, fingers, crank and linkage with the pin joints, slider connectors, and last the carriages slide off the rails. Geometry from the Fusion STEP export (1.6 MB), loaded when you scroll here.</figcaption>
 </figure>
 
 <figure class="report-figure">

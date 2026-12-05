@@ -23,6 +23,8 @@ Not covered by this license (each keeps its own terms):
   trademarks of their owners and are shown only to identify them.
 - Lucide icons: ISC License, see assets/licenses/lucide.txt.
 - Temml: MIT License, see the header of assets/math/temml.min.js.
+- three.js, bundled in assets/gripper-viewer.js: MIT License, see the end of
+  that file.
 - Latin Modern Math font: GUST Font License, see assets/math/FONT-LICENSE.txt.
 - Figures reproduced from papers, datasheets or vendor documentation keep
   their original copyright; their captions name the source.
