@@ -4,6 +4,7 @@ lang: zh-CN
 translation_key: inverse-kinematics
 title: 逆运动学
 summary: 从关节角到末端位姿，再反过来。正运动学、雅可比、解析与数值逆解、基于优化和学习的求解器、五轴臂够不到的地方，以及 MoveIt 的 IK 插件在 Remibot 上怎样配置。
+featured: true
 section: Learning
 subgroup: principles
 math: true

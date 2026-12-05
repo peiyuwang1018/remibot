@@ -1,15 +1,22 @@
 {% assign theory = guides | where: 'section', 'Learning' %}{% assign theory_subs = theory | group_by: 'subgroup' %}
 <section class="home-block" aria-labelledby="tutorials">
   <div class="home-head"><h2 id="tutorials">{{ ui.sections.Learning }}</h2><p>{{ ui.homeTheory }}</p></div>
+  <div class="theory-split">
   {% for sub in theory_subs %}
-  {% if theory_subs.size > 1 %}<h3 class="home-sub">{{ ui.subgroups[sub.name] }}</h3>{% endif %}
-  <div class="theory-grid">
-    {% for item in sub.items %}<a class="theory-card"{% if item.legacy %} id="{{ item.legacy }}"{% endif %} href="{{ item.url | relative_url }}">
-      <span class="theory-icon" aria-hidden="true">{{ site.data.icons.pages[item.translation_key] | default: "📄" }}</span>
-      <strong>{{ item.nav_title | default: item.title }}</strong>
-      <small>{{ item.summary }}</small>
-      <span class="theory-go" aria-hidden="true">→</span>
-    </a>{% endfor %}
-  </div>
+    {% assign picks = sub.items | where: 'featured', true %}{% if picks.size < 2 %}{% assign picks = sub.items %}{% endif %}
+    <div class="theory-block">
+      <div class="theory-block-head"><h3>{{ ui.subgroups[sub.name] }}</h3><span class="section-card-count">{{ sub.items.size }}</span></div>
+      <div class="theory-grid">
+        {% for item in picks limit:2 %}<a class="theory-card"{% if item.legacy %} id="{{ item.legacy }}"{% endif %} href="{{ item.url | relative_url }}">
+          <span class="theory-icon" aria-hidden="true">{{ site.data.icons.pages[item.translation_key] | default: "📄" }}</span>
+          <strong>{{ item.nav_title | default: item.title }}</strong>
+          <small>{{ item.summary }}</small>
+          <span class="theory-go" aria-hidden="true">→</span>
+        </a>{% endfor %}
+      </div>
+      {% assign shown = picks | slice: 0, 2 | map: 'url' %}{% assign rest = "" | split: "" %}{% for item in sub.items %}{% unless shown contains item.url %}{% assign rest = rest | push: item %}{% endunless %}{% endfor %}
+      {% if rest.size > 0 %}<p class="theory-more">{{ ui.alsoIn }}{% for item in rest %}<a href="{{ item.url | relative_url }}" title="{{ item.summary | escape }}"><span aria-hidden="true">{{ site.data.icons.pages[item.translation_key] }}</span>{{ item.nav_title | default: item.title }}</a>{% endfor %}</p>{% endif %}
+    </div>
   {% endfor %}
+  </div>
 </section>

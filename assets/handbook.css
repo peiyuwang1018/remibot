@@ -434,7 +434,14 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 .home-head h2 { margin: 0; font-size: clamp(18px,1.4vw,21px); letter-spacing: -.02em; font-weight: 660; }
 .home-head p { margin: 0; color: var(--muted); font-size: 13.5px; }
 .home-sub { margin: 18px 0 10px; color: var(--muted); font-size: 11.5px; font-weight: 680; letter-spacing: .07em; text-transform: uppercase; }
-.theory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.theory-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.theory-block { min-width: 0; }
+.theory-block-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.theory-block-head h3 { margin: 0; color: var(--muted); font-size: 11.5px; font-weight: 680; letter-spacing: .07em; text-transform: uppercase; }
+.theory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.theory-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 2px 0; color: var(--muted); font-size: 12.5px; }
+.theory-more a { display: inline-flex; gap: 5px; color: var(--body); text-decoration: none; border-bottom: 1px solid var(--line); }
+.theory-more a:hover { color: var(--blue); border-color: currentColor; }
 .theory-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, #fff 0%, #fafbfc 100%); color: var(--body); text-decoration: none; transition: transform .16s, box-shadow .16s, border-color .16s; }
 .theory-card:hover { transform: translateY(-2px); border-color: #b9cfea; box-shadow: 0 10px 24px rgba(36,77,121,.10); }
 .theory-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 6px; border-radius: 12px; background: var(--blue-wash); font-size: 22px; }
@@ -442,7 +449,7 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 .theory-card small { color: var(--muted); font-size: 13px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .theory-go { position: absolute; top: 18px; right: 18px; color: #9aa4b1; transition: transform .16s, color .16s; }
 .theory-card:hover .theory-go { color: var(--blue); transform: translateX(3px); }
-.section-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.section-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .section-card { padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--subtle); }
 .section-card-head { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .section-card-head:hover strong { text-decoration: underline; }
@@ -456,6 +463,8 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 .section-chips a span { font-size: 13px; }
 .btn-emoji { margin-right: 6px; font-size: 1.05em; }
 .hero .actions { max-width: 470px; }
+@media (max-width: 1100px) { .theory-split { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .section-cards { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
   .theory-grid { grid-template-columns: 1fr; gap: 10px; }
   .theory-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; row-gap: 2px; padding: 14px 36px 14px 14px; }

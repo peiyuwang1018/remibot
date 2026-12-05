@@ -5,6 +5,7 @@ translation_key: impedance-control
 title: 阻抗控制（基于 MAB 驱动）
 nav_title: "阻抗控制"
 summary: 从弹簧–阻尼律到 Remibot 上的柔顺保持与拖动示教：MD20 算什么、上位机补什么、增益怎样经过传动比换算，以及怎样无跳变地切换模式。
+featured: true
 section: Learning
 subgroup: principles
 math: true

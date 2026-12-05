@@ -1,7 +1,7 @@
 <section class="home-block" aria-labelledby="handbook-guides">
   <div class="home-head"><h2 id="handbook-guides">{{ ui.directory }}</h2></div>
   <div class="section-cards">
-  {% for group in ui.sections %}{% assign section_key = group[0] %}{% if section_key == 'Learning' %}{% continue %}{% endif %}
+  {% for group in ui.sections %}{% assign section_key = group[0] %}{% if section_key == 'Learning' or section_key == 'Start here' or section_key == 'Project' %}{% continue %}{% endif %}
     {% assign members = guides | where: 'section', section_key %}{% if members.size == 0 %}{% continue %}{% endif %}
     {% assign first = members | first %}
     <div class="section-card">

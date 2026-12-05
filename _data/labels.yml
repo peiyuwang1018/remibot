@@ -15,6 +15,7 @@ en:
   next: Next
   pages: pages
   homeTheory: Principles behind the arm, each worked through on Remibot.
+  alsoIn: Also
   blurbs:
     Start here: First steps on the arm, safe working and where to look when something breaks.
     Robot reference: How Remibot is built and run, from launch profiles to the gripper and the console.
@@ -74,6 +75,7 @@ zh-CN:
   next: 下一章
   pages: 页
   homeTheory: 机械臂背后的原理，每一篇都落到 Remibot 上。
+  alsoIn: 另有
   blurbs:
     Start here: 第一次上手、安全操作，以及出问题时去哪里找答案。
     Robot reference: Remibot 是怎样搭起来、怎样运行的，从启动模式到夹爪和上位机。

@@ -4,6 +4,7 @@ lang: en
 translation_key: inverse-kinematics
 title: Inverse kinematics
 summary: From joint angles to the tool pose and back. Forward kinematics, the Jacobian, analytical and numerical IK, optimisation- and learning-based solvers, what a five-axis arm cannot reach, and how MoveIt's IK plugin is set up on Remibot.
+featured: true
 section: Learning
 subgroup: principles
 math: true

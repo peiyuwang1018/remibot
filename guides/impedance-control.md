@@ -5,6 +5,7 @@ translation_key: impedance-control
 title: Impedance control on MAB drives
 nav_title: "Impedance control"
 summary: From the spring–damper law to soft holding and drag teaching on Remibot. What the MD20 computes, what the host adds, how gains pass through a transmission, and how to switch modes without a jump.
+featured: true
 section: Learning
 subgroup: principles
 math: true

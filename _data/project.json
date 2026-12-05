@@ -1521,6 +1521,19 @@
     {
       "date": "2026-12-05",
       "title": [
+        "Theory: two learning chapters published; home page in cards",
+        "理论教程：发布两篇学习章节；首页改为卡片"
+      ],
+      "note": [
+        "Overview: robot learning (observations, actions and data on Remibot; imitation versus reinforcement learning) and Behaviour cloning (fitting a policy to demonstrations, compounding error, averaging of multimodal demonstrations, the first experiment) are now under Theory › Learning-based control. The home page shows Theory as two blocks, robotics principles and learning-based control, with two featured chapters each, and the reference, practice and report sections as three compact cards.",
+        "「总览：机器人学习」（Remibot 上的观测、动作和数据；模仿学习与强化学习）和「行为克隆」（策略如何拟合示范、误差累积、多模态示范被平均、第一个实验）已发布在 理论教程 › 学习式控制 下。首页的理论部分分成机器人学原理和学习式控制两块，各展示两篇代表章节；机器人参考、实践教程和实验报告以三张紧凑卡片列出。"
+      ],
+      "branch": null,
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "title": [
         "Main route while drive 12 is away: imitation learning in simulation",
         "驱动 12 送修期间的主路线：仿真中的模仿学习"
       ],
