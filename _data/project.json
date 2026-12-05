@@ -656,10 +656,10 @@
       "depends": [],
       "dates": null,
       "branch": null,
-      "status": "active",
+      "status": "done",
       "detail": [
-        "About 95 % complete on 4 Dec: crank, two short connecting rods, two parallel linear guides, printed fingers with pads. Remaining: the pin joints of the short rods (shoulder screws, washers or thrust needle bearings).",
-        "12 月 4 日完成约 95%：曲柄、两根短连杆、两条平行直线导轨、带垫片的打印手指。剩余：短连杆铰接处的轴系（塞打螺丝、垫片或推力滚针轴承）。"
+        "Complete on 5 Dec: crank, two short connecting rods with their pin joints, two parallel linear guides, printed fingers with pads. A 14 s video of the CAD is on the gripper page.",
+        "12 月 5 日完成：曲柄、两根短连杆及其铰接轴系、两条平行直线导轨、带垫片的打印手指。夹爪页面有一段 14 秒的 CAD 视频。"
       ],
       "parent": "gripper"
     },
@@ -1316,6 +1316,29 @@
     {
       "date": "2026-12-05",
       "title": [
+        "Gripper CAD complete",
+        "夹爪 CAD 完成"
+      ],
+      "note": [
+        "Peiyu finished the gripper design, including the pin joints of the short connecting rods that were still open on 4 Dec. A short video cut from Fusion screenshots (top and angled views in edges, hidden lines and shaded, the fingers on their guides, the gripper on the arm) is on the gripper page. Next: confirm which parts to print, print them, then bench-test on the Uno. An exploded-view animation from Fusion may follow.",
+        "Peiyu 完成了夹爪设计，包括 12 月 4 日还没画的短连杆铰接轴系。夹爪页面加了一段由 Fusion 截图剪辑的短视频（俯视和轴测的边线、隐藏线、着色显示，手指与导轨，装在机械臂上的夹爪）。下一步：确认要打印的零件、打印，然后在 Uno 台架上测试。之后可能再补一段 Fusion 爆炸动画。"
+      ],
+      "branch": null,
+      "url": null,
+      "reports": [
+        {
+          "page": "gripper-servo",
+          "anchor": "cad",
+          "label": [
+            "Gripper, mechanical design",
+            "夹爪机械设计"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": [
         "Handbook upgrade begins: licences, start pages, colour semantics",
         "手册升级开始：许可证、入门页面、颜色语义"
       ],
@@ -1503,8 +1526,8 @@
         "夹爪 CAD 完成约 95%"
       ],
       "note": [
-        "Peiyu finished about 95 % of the gripper design: one positional servo in the central housing drives both fingers through a crank and two short connecting rods, the fingers run on two parallel linear guides, and the printed fingers carry pads on the gripping faces. Remaining: the pin joints of the short rods (shoulder screws, washers or thrust needle bearings). Renders of the gripper alone and on the arm are on the gripper page. Next: finish the pin joints, freeze the design, then print and bench-test.",
-        "Peiyu 完成了夹爪设计的约 95%：中间壳体里的一个位置舵机通过曲柄和两根短连杆同时驱动两个手指，手指在两条平行直线导轨上滑动，打印的手指在夹持面上装有垫片。剩余：短连杆铰接处的轴系（塞打螺丝、垫片或推力滚针轴承）。夹爪单独和装在机械臂上的渲染图放在夹爪页面。下一步：完成铰接轴系、定型，然后打印并做台架测试。"
+        "Peiyu finished about 95 % of the gripper design: one positional servo in the central housing drives both fingers through a crank and two short connecting rods, the fingers run on two parallel linear guides, and the printed fingers carry pads on the gripping faces. Remaining: the pin joints of the short rods (shoulder screws, washers or thrust needle bearings). Renders of the gripper alone and on the arm are on the gripper page. Next: finish the pin joints, freeze the design, then print and bench-test. Completed on 5 Dec, pin joints included.",
+        "Peiyu 完成了夹爪设计的约 95%：中间壳体里的一个位置舵机通过曲柄和两根短连杆同时驱动两个手指，手指在两条平行直线导轨上滑动，打印的手指在夹持面上装有垫片。剩余：短连杆铰接处的轴系（塞打螺丝、垫片或推力滚针轴承）。夹爪单独和装在机械臂上的渲染图放在夹爪页面。下一步：完成铰接轴系、定型，然后打印并做台架测试。12 月 5 日已完成，包括铰接轴系。"
       ],
       "branch": null,
       "url": null,

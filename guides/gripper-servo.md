@@ -87,10 +87,20 @@ The planned gripper node runs on the Ubuntu 22.04 PC and owns the Uno’s USB se
 | Upload fails or no reply | Close the ROS node or serial monitor holding the port. Reopen the port, send `STATUS`, and check baud rate and line ending. |
 | Replies arrive but the shaft stays still | Check that the reported pulse changes. With power off, verify SIG/D9 and common ground. Check voltage at the servo supply. Repeat unloaded to isolate a jammed linkage. |
 
-## 6. Mechanical design (4 Dec 2026)
+## 6. Mechanical design (5 Dec 2026)
 {: #cad}
 
-Peiyu finished about 95 % of the gripper CAD on 4 Dec. The design follows the plan above: one positional servo in the central housing drives both fingers through a crank and two short connecting rods (the round parts between the fingers in the close-ups are the rod ends), and the fingers ride on two parallel linear guides. The fingers are ribbed printed shells with pads on the gripping faces (amber in the renders).
+Peiyu finished the gripper CAD on 5 Dec (about 95 % on 4 Dec; the pin joints of the short connecting rods were the last part). The design follows the plan above: one positional servo in the central housing drives both fingers through a crank and two short connecting rods (the round parts between the fingers in the close-ups are the rod ends), and the fingers ride on two parallel linear guides. The fingers are ribbed printed shells with pads on the gripping faces (amber in the renders).
+
+<figure class="tfig ss26-plate">
+  <div class="ss26-clip landscape clip-single">
+    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="The finished gripper CAD: edges, hidden lines and shaded views from above and at an angle, the fingers on their linear guides, then the gripper on the arm" poster="{{ '/assets/gripper-cad-2026-12-05.jpg' | relative_url }}">
+      <source src="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/gripper-cad-2026-12-05.mp4' | relative_url }}">Gripper CAD, 5 Dec</a>
+    </video>
+  </div>
+  <figcaption><b>The finished gripper CAD, 5 Dec.</b> From above and at an angle (edges, hidden lines, shaded), the fingers on their two linear guides, then the gripper on the arm. Cut from Fusion screenshots; 14 s, no sound.</figcaption>
+</figure>
 
 <figure class="report-figure">
 <a href="{{ '/assets/gripper-cad-2026-12-04-arm.png' | relative_url }}"><img src="{{ '/assets/gripper-cad-2026-12-04-arm.png' | relative_url }}" width="1097" height="812" style="height:auto" alt="Render of the five-axis arm with the gripper mounted at the wrist: base, shoulder, upper arm with belt drive, wrist actuator and the two-finger gripper pointing to the left."></a>
@@ -109,7 +119,7 @@ Peiyu finished about 95 % of the gripper CAD on 4 Dec. The design follows the pl
 
 | Item | Status |
 | --- | --- |
-| Overall CAD | about 95 % (4 Dec) |
-| Remaining 5 % | pin joints of the short connecting rods: shoulder screws, washers or thrust needle bearings |
+| Overall CAD | complete (5 Dec) |
+| Pin joints of the short connecting rods | drawn (5 Dec); the last open item on 4 Dec |
 | Printing | after the design is frozen (board item *Print gripper components*) |
 | Bench test | sections 1–4 of this page once the parts are printed |
