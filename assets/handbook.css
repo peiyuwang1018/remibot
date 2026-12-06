@@ -507,3 +507,5 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 .nav-group[data-theme][open] > .group-label .group-chevron { background: transparent; box-shadow: none; }
 .nav-group[data-theme][open] > .group-label .group-chevron::after { border-color: var(--muted); }
 .nav-sub[data-theme="principles"] > .sub-label, .nav-sub[data-theme="lbc"] > .sub-label { color: var(--tc); }
+
+.prose .wrap pre, .prose .wrap pre code { white-space: pre-wrap; word-break: break-word; }

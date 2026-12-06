@@ -8,7 +8,7 @@ Reports, without changing anything:
 - a parent whose status does not follow its children (done only when all children are done,
   in progress when any child is in progress);
 - a task in progress or planned whose end date has passed;
-- a task marked done whose dependencies are not done;
+- a task marked done whose dependencies are not done, or without a completion date;
 - missing English or Chinese title or detail.
 Exit code 1 if anything is reported.
 """
@@ -51,6 +51,8 @@ for t in tasks:
             problems.append(f"{t['id']}: done but children are {sorted(states)}")
     if t["status"] != "done" and t.get("dates") and t["dates"][1] < today:
         problems.append(f"{t['id']}: {t['status']} but its end date {t['dates'][1]} has passed")
+    if t["status"] == "done" and not t.get("dates"):
+        problems.append(f"{t['id']}: done without a completion date")
     if t["status"] == "done":
         open_deps = [d for d in t.get("depends") or [] if d in by_id and by_id[d]["status"] != "done"]
         if open_deps:

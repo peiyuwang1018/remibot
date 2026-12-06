@@ -22,7 +22,7 @@
   options(status,[["open",t("Open tasks","未完成")],["all",all],...Object.entries(labels)]);
   function matches(x){return !branch.value || (branch.value==="none"?!x.branch:x.branch===branch.value);}
   function dates(task){
-    if(!task.dates)return unscheduled;
+    if(!task.dates)return task.status==="done"?t("Date not recorded","完成日期未记"):unscheduled;
     const [start,end]=task.dates;
     return (task.status==="done"?"":t("Target ","暂定 ")) + (start===end?start:start+" → "+end.slice(start.slice(0,4)===end.slice(0,4)?5:0));
   }
@@ -65,6 +65,7 @@ function card(task) {
   function infoRow(list,title,items){const dt=node("dt","",title),dd=node("dd");items.forEach((item,i)=>{if(i)dd.append(" · ");dd.append(item);});if(!items.length)dd.textContent="—";list.append(dt,dd);}
   function taskContent(task) {
     const attrs=node("dl","task-attrs");
+    infoRow(attrs,t("Task id","任务 id"),[node("code","task-id",task.id)]);
     infoRow(attrs,t("Phase / lane","阶段 / 泳道"),[local(data.phases[task.phase]),local(data.lanes[task.lane])]);
     infoRow(attrs,t("Date / state","日期 / 状态"),[dates(task),labels[task.status]]);
     infoRow(attrs,t("Owners","负责人"),[avatars(task)]);

@@ -92,7 +92,10 @@
         "P"
       ],
       "depends": [],
-      "dates": null,
+      "dates": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
       "branch": null,
       "status": "done",
       "detail": [
@@ -115,7 +118,10 @@
       "depends": [
         "gravity5"
       ],
-      "dates": null,
+      "dates": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
       "branch": "main",
       "status": "done",
       "detail": [
@@ -569,7 +575,10 @@
         "P"
       ],
       "depends": [],
-      "dates": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-06"
+      ],
       "branch": null,
       "status": "done",
       "detail": [
@@ -704,7 +713,10 @@
         "P"
       ],
       "depends": [],
-      "dates": null,
+      "dates": [
+        "2026-12-05",
+        "2026-12-05"
+      ],
       "branch": null,
       "status": "done",
       "detail": [
@@ -764,14 +776,14 @@
         "打印夹爪零件"
       ],
       "owners": [
-        "M"
+        "P"
       ],
       "depends": [
         "grip-cad"
       ],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
         "Confirm which gripper parts need printing once the design is selected.",
         "夹爪定型后确认需打印的零件。"
@@ -959,7 +971,7 @@
       "depends": [],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
         "Tentative rebuild window; mark complete after physical assembly and joint checks. The window of 30 Nov – 6 Dec has passed: arm design, printing and purchase have not started, and six-sw waits for freeze5. Dates removed on 4 Dec until the arm design has a date.",
         "改装时间为暂定窗口，待实物装配及逐轴检查后登记完成。 11 月 30 日至 12 月 6 日的窗口已过：机械臂设计、打印和采购都还没开始，six-sw 还要等 freeze5。12 月 4 日移除日期，等机械臂设计有了日期再排。"
@@ -978,9 +990,12 @@
         "M"
       ],
       "depends": [],
-      "dates": null,
+      "dates": [
+        "2026-11-28",
+        "2026-11-28"
+      ],
       "branch": null,
-      "status": "planned",
+      "status": "done",
       "detail": [
         "List mounting features and fasteners for the rebuild.",
         "整理改装所需的固定接口与紧固件。"
@@ -999,9 +1014,12 @@
       "depends": [
         "fixture"
       ],
-      "dates": null,
+      "dates": [
+        "2026-11-28",
+        "2026-11-28"
+      ],
       "branch": null,
-      "status": "planned",
+      "status": "done",
       "detail": [
         "Purchase list and quantities depend on the fixture design.",
         "采购清单和数量取决于固定件方案。"
@@ -1017,14 +1035,14 @@
         "打印机械臂零件"
       ],
       "owners": [
-        "M"
+        "P"
       ],
       "depends": [
         "arm-design"
       ],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
         "Use the released arm CAD revision and record the printed set.",
         "按已确定的 CAD 版本打印，并记录零件批次。"
@@ -1393,6 +1411,29 @@
       "parent": "sim-il"
     },
     {
+      "id": "demo-design",
+      "lane": 0,
+      "phase": 1,
+      "title": [
+        "Demo scenario design",
+        "演示任务场景设计"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [],
+      "dates": [
+        "2026-12-06",
+        "2026-12-20"
+      ],
+      "branch": null,
+      "status": "active",
+      "detail": [
+        "Decide what the final demonstration is before building it: the scenario (current lean: desk tidying, the robot tidying while a person works at a distance), related work, and a concrete specification the simulation tasks, the language and vision explorations and the arm can all build towards. Agreed with Björn and Prof. Rönnau.",
+        "动手做之前先确定最终演示是什么：场景（目前倾向桌面整理，人在旁边工作、机器人保持距离收拾）、相关工作，以及一份具体的规格，让仿真任务、语言与视觉方向的探索和实机都朝同一个目标做。需与 Björn 和 Rönnau 教授商定。"
+      ]
+    },
+    {
       "id": "asm",
       "lane": 4,
       "phase": 2,
@@ -1403,10 +1444,12 @@
       "owners": [
         "P"
       ],
-      "depends": [],
+      "depends": [
+        "demo-design"
+      ],
       "dates": null,
       "branch": null,
-      "status": "active",
+      "status": "planned",
       "detail": [
         "Direction under review (6 Dec): desk tidying. Staging, progress tracking, mistake reports and tidy-up for one designed kit; milestones M1–M4 in the design page.",
         "方向待定（12 月 6 日）：倾向桌面整理。 针对一套专门设计的装配件，完成备料、进度跟踪、错误提示和收拾；里程碑 M1–M4 见设计页面。"
@@ -1415,10 +1458,10 @@
     {
       "id": "asm-design",
       "lane": 0,
-      "phase": 2,
+      "phase": 1,
       "title": [
-        "Agree the assembly demo design",
-        "确定装配演示的设计"
+        "Agree the demo direction",
+        "确定演示方向"
       ],
       "owners": [
         "P"
@@ -1434,7 +1477,49 @@
         "6 Dec: Peiyu leans towards desk tidying as the demo (the robot tidies while the person works), in stages: v0 sort 30–40 mm cubes into boxes in simulation, v1 desk objects with an LLM deciding where each goes from a few user examples, v2 on the arm. The design page and the tasks below are to be revised once this is agreed. Review the design page with Björn and Prof. Rönnau; fix the kit, the products, the deadline and the stream owners.",
         "12 月 6 日：Peiyu 倾向把演示定为桌面整理（人工作时机器人收拾），分级：v0 仿真中把 30–40 mm 方块按颜色收进盒子，v1 换成桌面物品、LLM 根据用户的几个例子决定放哪，v2 上实机。确定后再修改设计页和下面的任务。 与 Björn 和 Rönnau 教授讨论设计页面；确定装配件、成品、截止时间和各工作线负责人。"
       ],
-      "parent": "asm"
+      "parent": "demo-design"
+    },
+    {
+      "id": "demo-lit",
+      "lane": 0,
+      "phase": 1,
+      "title": [
+        "Related work on tidying and distanced collaboration",
+        "桌面整理与保持距离协作的相关工作"
+      ],
+      "owners": [],
+      "depends": [],
+      "dates": null,
+      "branch": null,
+      "status": "planned",
+      "parent": "demo-design",
+      "detail": [
+        "Short survey: TidyBot (LLM summarising a user's placement preferences), tabletop rearrangement benchmarks, and human–robot collaboration where the robot works beside rather than with the person. Output: one page in References with what each work does and what Remibot takes from it.",
+        "简短调研：TidyBot（用 LLM 归纳用户的摆放偏好）、桌面重排类基准，以及机器人在人旁边而不是与人一起操作的人机协作工作。产出：参考与探索页里一页，写清每项工作做了什么、Remibot 借鉴什么。"
+      ]
+    },
+    {
+      "id": "demo-spec",
+      "lane": 0,
+      "phase": 1,
+      "title": [
+        "Scenario specification",
+        "场景规格"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "asm-design"
+      ],
+      "dates": null,
+      "branch": null,
+      "status": "planned",
+      "parent": "demo-design",
+      "detail": [
+        "Objects (sizes within the 0–80 mm gripper opening), receptacles, table layout within the arm's reach on its 55 mm adapter, where the person works, the camera placement, what counts as tidy, and the metrics. Staged as v0 (cubes into boxes in simulation), v1 (desk objects, LLM placement rules) and v2 (on the arm).",
+        "物品（尺寸在夹爪 0–80 mm 开口内）、收纳处、在 55 mm 转接座上的机械臂工作空间内的桌面布局、人的工作区、相机位置、「收拾好」的判定和评价指标。分级为 v0（仿真中方块进盒子）、v1（桌面物品、LLM 摆放规则）、v2（实机）。"
+      ]
     },
     {
       "id": "asm-kit",
