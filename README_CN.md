@@ -1,6 +1,30 @@
 # Kitchen Arm Workspace
 
-基于 MAB Robotics MD80 系列执行器搭建的 5-DOF 串联机械臂（Remibot 项目），实现了从 **MoveIt2 轨迹规划** 到 **实体机械臂电机指令** 的完整闭环控制链路，并支持手柄（joystick）手动控制。
+基于 MAB Robotics MD80 系列执行器搭建的 5-DOF 串联机械臂（Remibot 项目），实现了从 **MoveIt2 轨迹规划** 到 **实体机械臂电机指令** 的完整闭环控制链路，并支持手柄（joystick）手动控制。带夹爪的六轴版本正在开发中。
+
+<p align="center">
+  <img src="docs/images/arm-five-axis.jpg" width="760" alt="The five-axis Remibot arm on the lab table, replaying a drag-taught trajectory">
+  <br><sub>五轴机械臂回放一条拖动示教的轨迹（2026 年 12 月 4 日）</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/console-operator.jpg" alt="Operator console: state buttons, live 3D view of the arm, feedback and torque table, state graph"></td>
+    <td width="50%"><img src="docs/images/trajectory-editor.jpg" alt="Trajectory editor: joint angles of a recording over time, with tools to cut, smooth and slow it down"></td>
+  </tr>
+  <tr>
+    <td><sub><b>上位机</b>（Qt）：系统状态与请求、实时 3D 视图、反馈与保持力矩、状态图</sub></td>
+    <td><sub><b>轨迹编辑器</b>：裁剪、平滑、放慢录制的轨迹，每个版本都按驱动限位检查</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/drag-teaching.jpg" alt="Guiding the arm by hand in compliant mode"></td>
+    <td><img src="docs/images/six-axis-mujoco.jpg" alt="Six-axis arm with the gripper in the MuJoCo simulation"></td>
+  </tr>
+  <tr>
+    <td><sub><b>拖动示教</b>：在柔顺模式下用手带动机械臂，录制、编辑、回放</sub></td>
+    <td><sub><b>带夹爪的六轴机械臂</b>，MuJoCo 仿真（分支 <code>sim/il</code>、<code>feat/six-axis</code>，进行中）</sub></td>
+  </tr>
+</table>
 
 ---
 

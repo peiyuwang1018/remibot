@@ -1,6 +1,30 @@
 # Kitchen Arm Workspace
 
-A 5-DOF serial robotic arm (Remibot project) built on MAB Robotics MD20 series actuators, implementing a full control loop from **MoveIt2 trajectory planning** to **real motor commands**, with joystick manual control support.
+A 5-DOF serial robotic arm (Remibot project) built on MAB Robotics MD20 series actuators, implementing a full control loop from **MoveIt2 trajectory planning** to **real motor commands**, with joystick manual control support. A six-axis version with a gripper is in progress.
+
+<p align="center">
+  <img src="docs/images/arm-five-axis.jpg" width="760" alt="The five-axis Remibot arm on the lab table, replaying a drag-taught trajectory">
+  <br><sub>The five-axis arm replaying a drag-taught trajectory (4 Dec 2026)</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/console-operator.jpg" alt="Operator console: state buttons, live 3D view of the arm, feedback and torque table, state graph"></td>
+    <td width="50%"><img src="docs/images/trajectory-editor.jpg" alt="Trajectory editor: joint angles of a recording over time, with tools to cut, smooth and slow it down"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Operator console</b> (Qt): system state and requests, live 3D view, feedback and holding torque, state graph</sub></td>
+    <td><sub><b>Trajectory editor</b>: cut, smooth and slow down a recording; every version is checked against the drive limits</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/drag-teaching.jpg" alt="Guiding the arm by hand in compliant mode"></td>
+    <td><img src="docs/images/six-axis-mujoco.jpg" alt="Six-axis arm with the gripper in the MuJoCo simulation"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Drag teaching</b>: guide the arm by hand in compliant mode, record, edit and replay</sub></td>
+    <td><sub><b>Six-axis arm with gripper</b> in MuJoCo (branches <code>sim/il</code>, <code>feat/six-axis</code>; in progress)</sub></td>
+  </tr>
+</table>
 
 ---
 
