@@ -50,7 +50,7 @@ On a Linux machine without a display, set `MUJOCO_GL=egl` for offscreen renderin
 | --- | --- | --- |
 | `remibot_sim/model/` | S1 | params.yaml, generated remibot.xml, scene.xml |
 | `cad/` | S1 | simplified Fusion STEP of arm and gripper |
-| `remibot_sim/model/parts/` | S1 | per-link meshes from the STEP |
+| `remibot_sim/model/parts/` | S1 | per-link meshes from the STEP: `<link>.stl` visual (12k faces), `<link>_collision.stl` (3k), `<link>_view.stl` for the console |
 | `tools/` | S1 | cad_to_parts.py, build_urdf.py, urdf_to_mjcf.py, check_model.py |
 | `scripts/check_env.py` | | environment check |
 

@@ -78,6 +78,7 @@ def set_inertial(link: ET.Element, mass: float, com: np.ndarray, inertia: np.nda
 
 
 def set_geometry(link: ET.Element, mesh: str, rgba: str) -> None:
+    """mesh: path without .stl; visual uses <mesh>.stl, collision <mesh>_collision.stl."""
     for tag in ("visual", "collision"):
         for old in link.findall(tag):
             link.remove(old)
@@ -85,7 +86,7 @@ def set_geometry(link: ET.Element, mesh: str, rgba: str) -> None:
         el = ET.SubElement(link, tag)
         ET.SubElement(el, "origin", xyz="0 0 0", rpy="0 0 0")
         geom = ET.SubElement(el, "geometry")
-        ET.SubElement(geom, "mesh", filename=mesh)
+        ET.SubElement(geom, "mesh", filename=f"{mesh}.stl" if tag == "visual" else f"{mesh}_collision.stl")
         if tag == "visual":
             material = ET.SubElement(el, "material", name="")
             ET.SubElement(material, "color", rgba=rgba)
@@ -140,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         mass, com, inertia, by_class = lump(groups[name], params["mass_model"])
         total += mass
         set_inertial(link, mass, com, inertia)
-        set_geometry(link, f"{mesh_rel}/{name}.stl", GROUP_COLOURS.get(name, "0.8 0.8 0.8 1"))
+        set_geometry(link, f"{mesh_rel}/{name}", GROUP_COLOURS.get(name, "0.8 0.8 0.8 1"))
         detail = ", ".join(f"{k} {v:.3f}" for k, v in sorted(by_class.items()))
         print(f"{name:13} {mass:8.3f}  {np.array2string(com, precision=4, suppress_small=True):>30}  {detail}")
     print(f"{'total':13} {total:8.3f}")

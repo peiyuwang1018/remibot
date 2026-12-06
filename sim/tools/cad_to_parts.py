@@ -10,7 +10,9 @@ base and two fingers by their lateral position. Each solid also gets a material 
 `motor` (a 50-55 mm cylinder), or the first match under `cad.classes`, else `printed`.
 
 Outputs, both under remibot_sim/model/:
-  parts/<group>.stl   one decimated mesh per group, in that group's link frame (metres)
+  parts/<group>.stl            visual mesh per group, in that group's link frame (metres)
+  parts/<group>_collision.stl  the same, decimated further for contacts
+  parts/<group>_view.stl       the same, decimated for the console's live view (numpy + QPainter)
   parts.yaml          per solid: group, class, volume, centre of mass and geometric
                       inertia in the link frame; build_urdf.py turns these into masses
 
@@ -27,6 +29,7 @@ import numpy as np
 import yaml
 
 SIM_DIR = Path(__file__).resolve().parents[1]
+MIN_SOLID_FACES = 24   # a decimated solid keeps at least this many faces
 REPO_ROOT = SIM_DIR.parent
 MODEL_DIR = SIM_DIR / "remibot_sim" / "model"
 PARAMS = MODEL_DIR / "params.yaml"
@@ -40,18 +43,22 @@ def link_origins(params: dict) -> dict[str, np.ndarray]:
     return origin
 
 
-def tessellate(step: Path):
+def tessellate(step: Path, mesh_opts: dict | None = None):
+    """Surface mesh of every solid. mesh_opts: curvature (elements per 2 pi of a curved
+    edge), size_max and size_min (mm); see cad.mesh in params.yaml."""
     import gmsh
     import trimesh
+
+    opts = {"curvature": 10, "size_max": 8.0, "size_min": 0.6, **(mesh_opts or {})}
 
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.option.setNumber("Geometry.OCCImportLabels", 1)
     gmsh.model.occ.importShapes(str(step))
     gmsh.model.occ.synchronize()
-    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 10)
-    gmsh.option.setNumber("Mesh.MeshSizeMax", 8)
-    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.6)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", opts["curvature"])
+    gmsh.option.setNumber("Mesh.MeshSizeMax", opts["size_max"])
+    gmsh.option.setNumber("Mesh.MeshSizeMin", opts["size_min"])
     gmsh.option.setNumber("Mesh.Algorithm", 6)
     gmsh.model.mesh.generate(2)
     solids, last = [], ""
@@ -77,6 +84,26 @@ def tessellate(step: Path):
         solids.append({"tag": t, "path": name or last, "named": bool(name), "mesh": mesh})
     gmsh.finalize()
     return solids
+
+
+def quadric_decimate(mesh, target: int):
+    """Quadric decimation down to about target faces. fast-simplification stops early on
+    large reductions (212k -> 12k faces when asked for 5k), so it is repeated until it gets
+    there; the surface area stays within 1 %."""
+    import fast_simplification
+    import trimesh
+
+    # Work at a size of about 100 units: in metres the quadric thresholds collapse
+    # whole features (a link lost 6 % of its area at 1.5k faces), in millimetres they do not.
+    k = 100.0 / max(float(mesh.extents.max()), 1e-9)
+    vertices, faces = mesh.vertices * k, mesh.faces
+    for _ in range(8):
+        if len(faces) <= target:
+            break
+        reduction = min(0.98, 1.0 - target / len(faces))
+        vertices, faces = fast_simplification.simplify(
+            np.asarray(vertices, dtype=np.float32), np.asarray(faces, dtype=np.int32), target_reduction=reduction)
+    return trimesh.Trimesh(np.asarray(vertices, dtype=float) / k, faces, process=True)
 
 
 def is_motor(mesh, scale: float) -> bool:
@@ -105,11 +132,12 @@ def main(argv: list[str] | None = None) -> int:
     step = REPO_ROOT / cad["step"]
     cache = SIM_DIR / "out" / "cad_cache.pkl"
     import hashlib, pickle
-    key = hashlib.sha256(step.read_bytes()).hexdigest()
+    mesh_opts = cad.get("mesh") or {}
+    key = hashlib.sha256(step.read_bytes() + repr(sorted(mesh_opts.items())).encode()).hexdigest()
     if cache.exists() and pickle.loads(cache.read_bytes())[0] == key:
         solids = pickle.loads(cache.read_bytes())[1]
     else:
-        solids = tessellate(step)
+        solids = tessellate(step, mesh_opts)
         cache.parent.mkdir(exist_ok=True)
         cache.write_bytes(pickle.dumps((key, solids)))
     out_dir = MODEL_DIR / "parts"
@@ -147,13 +175,29 @@ def main(argv: list[str] | None = None) -> int:
         if not skip_visual:
             groups.setdefault(group, []).append(mesh)
 
+    def decimated(meshes: list, target: float):
+        """Decimate solid by solid, each to its share of target by surface area, so small
+        solids keep their shape and the closed solids stay closed."""
+        area = sum(m.area for m in meshes) or 1.0
+        out = []
+        for mesh in meshes:
+            share = max(MIN_SOLID_FACES, int(target * mesh.area / area))
+            out.append(quadric_decimate(mesh, share))
+        return trimesh.util.concatenate(out)
+
+    total_area = sum(m.area for meshes in groups.values() for m in meshes)
     for group, meshes in groups.items():
-        merged = trimesh.util.concatenate(meshes)
-        target = cad.get("max_faces", 20000)
-        if len(merged.faces) > target:
-            merged = merged.simplify_quadric_decimation(face_count=target)
-        merged.export(out_dir / f"{group}.stl")
-        print(f"parts/{group}.stl: {len(meshes)} solids, {len(merged.faces)} faces")
+        area = sum(m.area for m in meshes)
+        visual = decimated(meshes, cad.get("max_faces", 20000))
+        visual.export(out_dir / f"{group}.stl")
+        collision = decimated(meshes, cad.get("collision_faces", 3000))
+        collision.export(out_dir / f"{group}_collision.stl")
+        # The live view shares one budget across all links, by surface area.
+        view = decimated(meshes, cad.get("view_faces", 8000) * area / total_area)
+        view.export(out_dir / f"{group}_view.stl")
+        print(f"parts/{group}: {len(meshes)} solids, {area * 1e4:.0f} cm2; faces visual {len(visual.faces)} "
+              f"({visual.area / area:.3f} of the area), collision {len(collision.faces)} "
+              f"({collision.area / area:.3f}), view {len(view.faces)} ({view.area / area:.3f})")
 
     summary = {}
     for r in records:

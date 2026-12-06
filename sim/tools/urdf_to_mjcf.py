@@ -30,16 +30,20 @@ MODEL_DIR = SIM_DIR / "remibot_sim" / "model"
 DEFAULT_PARAMS = MODEL_DIR / "params.yaml"
 DEFAULT_OUT = MODEL_DIR / "remibot.xml"
 
-# Arm geoms collide with objects in the scene (contype 1) but not with each other.
+# Arm collision geoms collide with objects in the scene (contype 1) but not with each other.
 ARM_CONTYPE = 2
 ARM_CONAFFINITY = 1
+# Geom groups: the fine visual meshes are drawn (group 2) and never collide; the coarser
+# collision meshes are in group 3, hidden unless the viewer turns that group on.
+VISUAL_GROUP = 2
+COLLISION_GROUP = 3
 
 
 def load_urdf_text(urdf: Path, mesh_dir: Path) -> str:
     text = urdf.read_text(encoding="utf-8")
     text = re.sub(r"package://[^/\"]+/meshes/", "", text)
     compiler = (
-        f'<mujoco><compiler meshdir="{mesh_dir.as_posix()}" discardvisual="true" '
+        f'<mujoco><compiler meshdir="{mesh_dir.as_posix()}" discardvisual="false" '
         f'fusestatic="false" balanceinertia="true" strippath="true"/></mujoco>'
     )
     text, n = re.subn(r"(<robot\b[^>]*>)", r"\1" + compiler, text, count=1)
@@ -64,8 +68,13 @@ def build(urdf: Path, params: dict, out: Path) -> mujoco.MjSpec:
         print(f"warning: no actuator parameters for {unparametrised}; they stay passive", file=sys.stderr)
 
     for geom in spec.geoms:
+        if geom.contype == 0 and geom.conaffinity == 0:   # URDF <visual>
+            geom.group = VISUAL_GROUP
+            continue
         geom.contype = ARM_CONTYPE
         geom.conaffinity = ARM_CONAFFINITY
+        geom.group = COLLISION_GROUP
+        geom.rgba = [0.5, 0.5, 0.5, 0.4]
 
     for name, p in params["joints"].items():
         joint = spec.joint(name)

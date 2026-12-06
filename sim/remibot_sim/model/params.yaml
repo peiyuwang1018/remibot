@@ -53,7 +53,13 @@ cad:
     - {match: ".", class: printed_envelope}
   hide_classes: [steel, bronze]
   hide_below_cm3: 2.0
-  max_faces: 8000
+  # Surface mesh of the STEP (gmsh): elements per 2 pi of a curved edge, element size in mm.
+  # 36 per turn keeps the motor cylinders and fillets round; was 10 (6 Dec, first model).
+  mesh: {curvature: 36, size_max: 4.0, size_min: 0.3}
+  # Faces per link after quadric decimation, for each use of the mesh:
+  max_faces: 12000          # <link>.stl: visual (MuJoCo rendering, RViz)
+  collision_faces: 3000     # <link>_collision.stl: contacts in MuJoCo and MoveIt
+  view_faces: 10000         # <link>_view.stl: all links together, for the console's live view
 
 # Mass model for build_urdf.py. Densities in g/cm^3, lumped masses in kg.
 # printed_envelope: the arm's simplified printed parts, whose cavities and holes were removed.
