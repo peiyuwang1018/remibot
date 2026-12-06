@@ -8,7 +8,7 @@ File: ~/remibot_teach/<name>.json (REMIBOT_TEACH_DIR overrides the folder).
 <name> is the recording's fixed id (teach_YYYYmmdd_HHMMSS); the operator gives it a
 title and a description, which are the only fields ever changed after saving.
     {"format": 2, "name": id, "title": ..., "description": ..., "created": ISO time,
-     "joints": [joint1..joint5], "rate_hz": 100, "duration": s, "samples": n,
+     "joints": [joint1..jointN], "rate_hz": 100, "duration": s, "samples": n,
      "points":     [[t, q1..q5], ...]     joint side, rad, t from 0
      "velocities": [[dq1..dq5], ...]      rad/s, or null
      "torques":    [[tau1..tau5], ...]    measured joint torque N*m, or null
@@ -27,7 +27,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Sequence
 
-JOINTS = ("joint1", "joint2", "joint3", "joint4", "joint5")
+from remibot_console.arm import ARM  # noqa: E402
+
+JOINTS = ARM.joints  # joint1..joint5, or joint1..joint6 on the six-axis arm
 TEACH_DIR = Path(os.environ.get("REMIBOT_TEACH_DIR", "~/remibot_teach")).expanduser()
 TRASH = ".trash"
 FORMAT = 2
@@ -35,14 +37,9 @@ READABLE_FORMATS = (1, 2)
 TITLE_MAX = 80
 # Replay through the trajectory bridge in POSITION_PID (used by the state manager,
 # and by the library tab to tell beforehand whether a recording can be replayed).
-REPLAY_LIMITS = (
-    (-math.pi, math.pi),
-    (0.0, 2.618),
-    (0.0, 2.182),
-    (-1.833, 1.222),
-    (-2.0 * math.pi, 2.0 * math.pi),
-)
-REPLAY_MAX_SPEED = (0.5, 0.5, 0.5, 0.8, 0.8)   # rad/s; slower recordings are kept as taught
+REPLAY_LIMITS = tuple(ARM.limits)  # joint side, the same band as the mapper and the drives
+# rad/s; slower recordings are kept as taught. J1-J3 0.5, the wrist joints 0.8.
+REPLAY_MAX_SPEED = (0.5, 0.5, 0.5) + (0.8,) * (len(JOINTS) - 3)
 REPLAY_DT_SEC = 0.05
 STILL_RAD = 0.002          # motion below this at either end counts as standing still
 MIN_DURATION_SEC = 0.5
@@ -57,7 +54,7 @@ class Recording:
     name: str
     path: Path
     times: tuple            # s, starting at 0
-    positions: tuple        # tuple of 5-tuples, joint side, rad
+    positions: tuple        # tuple of N-tuples (one value per joint), joint side, rad
     velocities: tuple | None = None
     torques: tuple | None = None
     events: tuple = ()      # (t, phase, detail)
@@ -92,7 +89,7 @@ def _row(values, digits: int, what: str, t) -> list | None:
 def save_recording(samples: Sequence, directory: Path = TEACH_DIR, name: str | None = None,
                    rate_hz: float = 100.0, events: Sequence = (), title: str = "",
                    description: str = "", meta: dict | None = None) -> Path:
-    """samples: (t, q) or (t, q, dq, tau); q five joint angles, dq and tau five values or
+    """samples: (t, q) or (t, q, dq, tau); q one angle per joint, dq and tau one value per joint or
     None. Times (also of events) are shifted to start at the first sample."""
     if len(samples) < 2:
         raise RecordingError("a recording needs at least two samples")
@@ -148,9 +145,11 @@ def _read(path: Path) -> dict:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise RecordingError(f"cannot read {Path(path).name}: {exc}") from exc
-    if not isinstance(data, dict) or data.get("format") not in READABLE_FORMATS \
-            or list(data.get("joints", [])) != list(JOINTS):
-        raise RecordingError(f"{Path(path).name}: unsupported format or joint list")
+    if not isinstance(data, dict) or data.get("format") not in READABLE_FORMATS:
+        raise RecordingError(f"{Path(path).name}: unsupported format")
+    if list(data.get("joints", [])) != list(JOINTS):
+        raise RecordingError(f"{Path(path).name}: recorded with {len(data.get('joints') or [])} joints, "
+                             f"this arm has {len(JOINTS)}")
     return data
 
 

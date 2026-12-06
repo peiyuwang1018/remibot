@@ -35,7 +35,7 @@ import numpy as np
 from . import teach_recording as tr
 
 DT = 0.01                                   # s, resampling step of an edited version
-MAX_ACCEL = (2.5, 2.5, 2.5, 4.0, 4.0)       # rad/s^2, above this a version gets a warning
+MAX_ACCEL = (2.5, 2.5, 2.5) + (4.0,) * (len(tr.JOINTS) - 3)   # rad/s^2, above this a version gets a warning
 DRIVE_MARGIN = 0.02                         # rad kept clear of the drive position limits
 JUMP = 0.05                                 # rad between neighbouring samples
 END_SPEED = 0.05                            # rad/s, an end faster than this is "still moving"
@@ -68,7 +68,7 @@ DRIVE_LIMITS = drive_limits()
 @dataclass
 class Track:
     t: np.ndarray                     # (N,) s, from 0, increasing
-    q: np.ndarray                     # (N, 5) rad
+    q: np.ndarray                     # (N, joints) rad
     events: list = field(default_factory=list)   # (t, phase, detail)
 
     @property

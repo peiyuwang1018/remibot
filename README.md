@@ -56,7 +56,11 @@ This repository logically spans two ROS2 workspaces:
 kitchen_arm_ws/
 ├── src/                        # ROS2 package source (URDF, MoveIt config, etc.)
 │   ├── remibot_console/        # Qt operator console and ROS2 renderer nodes
-│   └── remibot_bringup/        # Integrated console/system launch package
+│   ├── remibot_bringup/        # Integrated console/system launch package
+│   ├── kitchen_arm.SLDASM/     # 5-DOF URDF and meshes (package kitchen_arm)
+│   ├── kitchen_arm_moveit_config/  # 5-DOF MoveIt config
+│   ├── remibot_description/    # 6-DOF URDF and meshes, with the gripper
+│   └── remibot6_moveit_config/ # 6-DOF MoveIt config
 ├── scripts/                    # Core control/debug scripts for this project (details below)
 ├── build/ install/ log/        # colcon build artifacts (excluded via .gitignore)
 ├── start_kitchen_arm.sh        # One-click launch script
@@ -263,7 +267,18 @@ record while idle and does not delete old runs.
 
 | File | Purpose |
 |---|---|
-| `motor_config.yaml` | Maps motor CAN ID / gear ratio (`gear_ratio`) / direction (`direction`) per joint. Source of truth for all control scripts. |
+| `motor_config.yaml` | 5-DOF arm: CAN ID, gear ratio (`gear_ratio`), direction (`direction`) and joint limits per joint, plus the URDF, MoveIt package and poses file of that arm. Source of truth for all control scripts and the console. |
+| `motor_config_6dof.yaml` | The same for the 6-DOF arm with the gripper. The ids and directions of joint5 and joint6 and the joint5 limits are marked as unchecked. |
+| `arm_config.py` | Loads the selected file. `python3 scripts/arm_config.py` prints the arm in use. |
+| `impedance_test_6dof.yaml`, `gravity_hold_poses_6dof.yaml` | 6-DOF versions of the drag-teaching settings and the holding-test poses, chosen automatically. |
+
+**Five or six axes.** `REMIBOT_ARM=5dof` (default) or `REMIBOT_ARM=6dof` selects the arm for every script, the state manager and the console; `REMIBOT_MOTOR_CONFIG=<file>` overrides it. The launch file takes `arm:=6dof` and `start_kitchen_arm.sh` reads `REMIBOT_ARM`; both pass the choice to every process they start. Joint names stay `joint1`…`jointN`: on six axes `joint5` is the new wrist joint and `joint6` is the tool roll (the former `joint5`). Recordings remember their joint list, so a 5-DOF recording is not replayed on the 6-DOF arm.
+
+```bash
+REMIBOT_ARM=6dof python3 scripts/arm_config.py
+REMIBOT_ARM=6dof ./start_kitchen_arm.sh mock
+ros2 launch remibot_bringup kitchen_arm_system.launch.py profile:=mock arm:=6dof
+```
 
 `gear_ratio` conversion formula (**division**, motor-side rotation amplitude < output-side, since the larger gear is on the motor side and the smaller gear is on the output side):
 
@@ -345,6 +360,7 @@ Pressing `Ctrl+C` triggers a `trap cleanup` that shuts down all launched backgro
 | MANUAL | Left stick left/right, up/down | joint1 / joint2 |
 | MANUAL | Right stick up/down, left/right | joint3 / joint5 |
 | MANUAL | L2 / R2 triggers | joint4 (differential control) |
+| MANUAL, 6-DOF | Back paddles left / right | joint5 − / + (the right stick's left/right turns joint6, the tool roll) |
 | POT_ABOVE | L1 / R1 | Stir clockwise / counter-clockwise (enters STIRRING) |
 | STIRRING | □ | Stop immediately, **returns to POT_ABOVE (not IDLE)** — take further action from POT_ABOVE before navigating to other preset positions |
 

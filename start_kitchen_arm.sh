@@ -7,6 +7,13 @@ MOTOR_WS="${HOME}/motor_test_ws"
 PYTHON="/usr/bin/python3"
 PROFILE="${1:-hardware}"
 DRY_RUN="${REMIBOT_TMUX_DRY_RUN:-false}"
+# Arm: REMIBOT_ARM=5dof (default) or 6dof, e.g. REMIBOT_ARM=6dof ./start_kitchen_arm.sh mock
+ARM="${REMIBOT_ARM:-5dof}"
+case "${ARM}" in
+    5dof) MOTOR_CONFIG="${WS}/scripts/motor_config.yaml"; MOVEIT_PKG="kitchen_arm_moveit_config"; POSES_NAME="poses.yaml" ;;
+    6dof) MOTOR_CONFIG="${WS}/scripts/motor_config_6dof.yaml"; MOVEIT_PKG="remibot6_moveit_config"; POSES_NAME="poses_6dof.yaml" ;;
+    *) echo "REMIBOT_ARM must be 5dof or 6dof, got ${ARM}" >&2; exit 2 ;;
+esac
 
 PROFILE_OUTPUT="$(
     PYTHONPATH="${WS}/src/remibot_bringup" "${PYTHON}" - "${PROFILE}" <<'PY'
@@ -37,7 +44,7 @@ enabled() {
     [[ "${FLAGS[$1]}" == "true" ]]
 }
 
-KITCHEN_PREFIX="source /opt/ros/humble/setup.bash && source ${WS}/install/setup.bash"
+KITCHEN_PREFIX="source /opt/ros/humble/setup.bash && source ${WS}/install/setup.bash && export REMIBOT_ARM=${ARM} REMIBOT_MOTOR_CONFIG=${MOTOR_CONFIG} REMIBOT_WS=${WS}"
 if [[ "${FLAGS[simulated_drives]}" == "true" ]]; then
     # Mock recordings stay apart from the arm's: ~/remibot_teach_mock unless set.
     MOCK_TEACH_DIR="${REMIBOT_TEACH_DIR:-${HOME}/remibot_teach_mock}"
@@ -79,20 +86,20 @@ add_pane() {
     fi
 }
 
-echo "Active profile: ${PROFILE}"
+echo "Active profile: ${PROFILE} | arm: ${ARM}"
 echo "Controller: ${FLAGS[controller_type]} | GUI backend: ${FLAGS[gui_backend]}"
 
 if enabled start_moveit; then
     case "${FLAGS[controller_type]}" in
         fake_hardware)
-            MOVEIT_COMMAND="${KITCHEN_PREFIX} && ros2 launch kitchen_arm_moveit_config demo.launch.py"
+            MOVEIT_COMMAND="${KITCHEN_PREFIX} && ros2 launch ${MOVEIT_PKG} demo.launch.py"
             ;;
         mujoco)
             echo "WARNING: MuJoCo bridge is deferred; preview uses fake_hardware."
-            MOVEIT_COMMAND="${KITCHEN_PREFIX} && ros2 launch kitchen_arm_moveit_config demo.launch.py"
+            MOVEIT_COMMAND="${KITCHEN_PREFIX} && ros2 launch ${MOVEIT_PKG} demo.launch.py"
             ;;
         candle|none)
-            MOVEIT_COMMAND="${KITCHEN_PREFIX} && (ros2 launch kitchen_arm_moveit_config rsp.launch.py &) && (ros2 launch kitchen_arm_moveit_config static_virtual_joint_tfs.launch.py &) && (ros2 launch kitchen_arm_moveit_config moveit_rviz.launch.py &) && ros2 launch kitchen_arm_moveit_config move_group.launch.py"
+            MOVEIT_COMMAND="${KITCHEN_PREFIX} && (ros2 launch ${MOVEIT_PKG} rsp.launch.py &) && (ros2 launch ${MOVEIT_PKG} static_virtual_joint_tfs.launch.py &) && (ros2 launch ${MOVEIT_PKG} moveit_rviz.launch.py &) && ros2 launch ${MOVEIT_PKG} move_group.launch.py"
             ;;
     esac
     add_pane "MoveIt (${FLAGS[controller_type]})" "${MOVEIT_COMMAND}"
@@ -154,7 +161,7 @@ if enabled start_state_manager; then
         STATE_PREFIX="${KITCHEN_PREFIX}"
     fi
     add_pane "System state manager" \
-        "${STATE_PREFIX} && sleep 15 && echo '启动 system_state_manager...' && ros2 run remibot_console system_state_manager --ros-args -p poses_file:=${WS}/src/remibot_bringup/config/poses.yaml -p simulated_drives:=${FLAGS[simulated_drives]}"
+        "${STATE_PREFIX} && sleep 15 && echo '启动 system_state_manager...' && ros2 run remibot_console system_state_manager --ros-args -p poses_file:=${WS}/src/remibot_bringup/config/${POSES_NAME} -p simulated_drives:=${FLAGS[simulated_drives]}"
 fi
 
 if enabled start_kitchen_scene; then

@@ -3,7 +3,7 @@
 ## Project Purpose
 
 This repository is the ROS2 workspace and single source of truth for a
-5-DOF kitchen robot arm and its Qt/PySide operator console. The console should
+kitchen robot arm (5-DOF in the lab; 6-DOF with gripper selected by `REMIBOT_ARM=6dof`) and its Qt/PySide operator console. The console should
 support robot state monitoring, homing status, manual/joystick teleoperation,
 waypoint and teaching trajectory capture, motor diagnostics, PID tuning, tool
 identification, and ROS2/RViz/MuJoCo integration.
@@ -47,6 +47,13 @@ Static validation without GUI launch:
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -c "import ast, pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('src/remibot_console').rglob('*.py') if '__pycache__' not in p.parts]; print('ast ok')"
 ```
+
+## Arm Configuration
+
+- Joint names, drive ids, transmissions and limits come from `scripts/motor_config.yaml`
+  (5-DOF) or `scripts/motor_config_6dof.yaml`, loaded by `scripts/arm_config.py`; the
+  console reads them through `remibot_console/arm.py`. Do not add joint lists or limits
+  to individual scripts.
 
 ## Architecture Rules
 

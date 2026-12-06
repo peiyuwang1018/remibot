@@ -14,5 +14,6 @@ fi
 
 ros2 launch remibot_bringup kitchen_arm_system.launch.py \
   kitchen_ws:="${KITCHEN_WS}" \
+  arm:="${REMIBOT_ARM:-5dof}" \
   motor_ws:="${MOTOR_WS}" \
   start_joy_control:="${START_JOY_CONTROL:-false}"

@@ -54,7 +54,11 @@
 kitchen_arm_ws/
 ├── src/                        # ROS2 功能包源码（URDF、MoveIt配置等）
 │   ├── remibot_console/        # Qt 操作台与 ROS2 渲染节点
-│   └── remibot_bringup/        # 操作台/系统集成启动包
+│   ├── remibot_bringup/        # 操作台/系统集成启动包
+│   ├── kitchen_arm.SLDASM/     # 五轴 URDF 与网格（包名 kitchen_arm）
+│   ├── kitchen_arm_moveit_config/  # 五轴 MoveIt 配置
+│   ├── remibot_description/    # 六轴 URDF 与网格（含夹爪）
+│   └── remibot6_moveit_config/ # 六轴 MoveIt 配置
 ├── scripts/                    # 本项目的核心控制/调试脚本（见下方详细说明）
 ├── build/ install/ log/        # colcon 编译产物（已在 .gitignore 中排除）
 ├── start_kitchen_arm.sh        # 一键启动脚本
@@ -233,7 +237,18 @@ sudo apt install ros-humble-rosbag2-storage-mcap
 
 | 文件 | 作用 |
 |---|---|
-| `motor_config.yaml` | 电机 ID / 减速比（`gear_ratio`）/ 方向（`direction`）的映射表，是所有控制脚本的数据来源 |
+| `motor_config.yaml` | 五轴：每个关节的电机 ID、减速比（`gear_ratio`）、方向（`direction`）和关节限位，以及这台机械臂的 URDF、MoveIt 包和姿态文件。所有控制脚本和操作台的数据来源 |
+| `motor_config_6dof.yaml` | 六轴（含夹爪）的同一份表。joint5、joint6 的 ID 和方向以及 joint5 限位标注为待实机确认 |
+| `arm_config.py` | 读取所选的文件。`python3 scripts/arm_config.py` 打印当前机械臂 |
+| `impedance_test_6dof.yaml`、`gravity_hold_poses_6dof.yaml` | 拖动示教参数和保持力矩测试姿态的六轴版本，自动选用 |
+
+**五轴还是六轴。** `REMIBOT_ARM=5dof`（默认）或 `REMIBOT_ARM=6dof` 为所有脚本、状态管理器和操作台选择机械臂；`REMIBOT_MOTOR_CONFIG=<文件>` 优先于它。launch 文件用参数 `arm:=6dof`，`start_kitchen_arm.sh` 读取 `REMIBOT_ARM`，二者都会把选择传给启动的每个进程。关节名仍是 `joint1`…`jointN`：六轴上 `joint5` 是新增的腕部关节，`joint6` 是工具滚转（原来的 `joint5`）。录制文件记录了关节列表，五轴的录制不会在六轴上回放。
+
+```bash
+REMIBOT_ARM=6dof python3 scripts/arm_config.py
+REMIBOT_ARM=6dof ./start_kitchen_arm.sh mock
+ros2 launch remibot_bringup kitchen_arm_system.launch.py profile:=mock arm:=6dof
+```
 
 `gear_ratio` 换算公式（**除法**，电机侧转动幅度 < 输出侧，因大齿轮在电机侧、小齿轮在输出侧）：
 
@@ -315,6 +330,7 @@ chmod +x start_kitchen_arm.sh
 | MANUAL | 左摇杆左右 / 上下 | joint1 / joint2 |
 | MANUAL | 右摇杆上下 / 左右 | joint3 / joint5 |
 | MANUAL | L2 / R2 扳机 | joint4（差分控制） |
+| MANUAL，六轴 | 背键 左 / 右 | joint5 − / +（右摇杆左右控制 joint6，即工具滚转） |
 | POT_ABOVE | L1 / R1 | 顺 / 逆时针搅拌（进入 STIRRING） |
 | STIRRING | □ | 立即停止，**回到 POT_ABOVE（不是直接回 IDLE）**——需要从 POT_ABOVE 再进行下一步操作，才能前往其他预设位置 |
 

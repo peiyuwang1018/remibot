@@ -11,6 +11,7 @@ from launch.actions import (
     ExecuteProcess,
     IncludeLaunchDescription,
     OpaqueFunction,
+    SetEnvironmentVariable,
     TimerAction,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -37,6 +38,13 @@ LEGACY_OVERRIDES = {
     "start_mapper": "start_joint4_mapper",
     "start_joy_arm_control": "start_joy_control",
     "start_kitchen_scene": "start_scene",
+}
+# arm:=5dof|6dof selects the joint table (scripts/arm_config.py), the MoveIt package
+# and the named poses. Every process started here gets REMIBOT_ARM,
+# REMIBOT_MOTOR_CONFIG and REMIBOT_WS, so scripts, state manager and GUI agree.
+ARMS = {
+    "5dof": {"motor_config": "motor_config.yaml", "moveit": "kitchen_arm_moveit_config", "poses": "poses.yaml"},
+    "6dof": {"motor_config": "motor_config_6dof.yaml", "moveit": "remibot6_moveit_config", "poses": "poses_6dof.yaml"},
 }
 MOTOR_INIT_DELAY_SEC = 2.0
 KITCHEN_SCENE_DELAY_SEC = 8.0
@@ -105,8 +113,8 @@ def _script_process(
     )
 
 
-def _moveit_actions(controller_type: str) -> list:
-    moveit_share = Path(get_package_share_directory("kitchen_arm_moveit_config"))
+def _moveit_actions(controller_type: str, moveit_package: str = "kitchen_arm_moveit_config") -> list:
+    moveit_share = Path(get_package_share_directory(moveit_package))
     launch_dir = moveit_share / "launch"
     if controller_type == "fake_hardware":
         launch_names = ["demo.launch.py"]
@@ -134,11 +142,21 @@ def _system_actions(context, *_args, **_kwargs):
     motor_ws = Path(LaunchConfiguration("motor_ws").perform(context)).expanduser()
     python_executable = LaunchConfiguration("python_executable").perform(context)
     scripts_dir = kitchen_ws / "scripts"
+    arm_name = LaunchConfiguration("arm").perform(context).strip().lower()
+    if arm_name not in ARMS:
+        raise ValueError(f"Launch argument 'arm' must be one of {sorted(ARMS)}, got {arm_name!r}")
+    arm = ARMS[arm_name]
+    motor_config = scripts_dir / arm["motor_config"]
     poses_file = (
         Path(get_package_share_directory("remibot_bringup"))
         / "config"
-        / "poses.yaml"
+        / arm["poses"]
     )
+    arm_env = {
+        "REMIBOT_ARM": arm_name,
+        "REMIBOT_MOTOR_CONFIG": str(motor_config),
+        "REMIBOT_WS": str(kitchen_ws),
+    }
 
     flags = {
         name: _resolve_flag(context, profile, name)
@@ -178,7 +196,7 @@ def _system_actions(context, *_args, **_kwargs):
     )
 
     logger = get_logger("remibot_bringup.profile")
-    logger.info(f"Using Remibot profile: {profile_name}")
+    logger.info(f"Using Remibot profile: {profile_name}, arm: {arm_name} ({motor_config})")
     if flags["start_gui"] and gui_backend == "none":
         raise ValueError(
             "start_gui=true requires gui_backend=ros2, ros2_state, or mock"
@@ -194,7 +212,9 @@ def _system_actions(context, *_args, **_kwargs):
     simulated = simulated_drives(
         {"start_state_manager": flags["start_state_manager"], "controller_type": effective_controller}
     )
-    kitchen_prefix = _source_prefix(kitchen_ws)
+    kitchen_prefix = _source_prefix(kitchen_ws) + "".join(
+        f" && export {key}={shlex.quote(value)}" for key, value in arm_env.items()
+    )
     mock_env = {}
     if simulated:
         # Mock recordings stay apart from the arm's.
@@ -205,7 +225,7 @@ def _system_actions(context, *_args, **_kwargs):
         f"{kitchen_prefix} && source "
         f"{shlex.quote(str(motor_ws / 'install' / 'setup.bash'))}"
     )
-    actions = []
+    actions = [SetEnvironmentVariable(key, value) for key, value in arm_env.items()]
 
     if profile_name == "hardware":
         logger.info(
@@ -217,7 +237,7 @@ def _system_actions(context, *_args, **_kwargs):
         )
 
     if flags["start_moveit"]:
-        actions.extend(_moveit_actions(effective_controller))
+        actions.extend(_moveit_actions(effective_controller, arm["moveit"]))
     if flags["start_candle"]:
         actions.append(
             ExecuteProcess(
@@ -457,6 +477,11 @@ def generate_launch_description():
             "motor_ws", default_value=str(Path("~/motor_test_ws").expanduser())
         ),
         DeclareLaunchArgument("python_executable", default_value="/usr/bin/python3"),
+        DeclareLaunchArgument(
+            "arm",
+            default_value=os.environ.get("REMIBOT_ARM", "5dof"),
+            description="Arm: 5dof (kitchen_arm, default) or 6dof (remibot6 with gripper)",
+        ),
     ]
     arguments.extend(
         _profile_flag_argument(name)

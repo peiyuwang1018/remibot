@@ -190,10 +190,13 @@ class ArmModel:
 
 
 class ArmView(QWidget):
-    def __init__(self, urdf: Path | str | None, joint_names=("joint1", "joint2", "joint3", "joint4", "joint5"),
+    def __init__(self, urdf: Path | str | None, joint_names=None,
                  parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setMinimumSize(240, 160)
+        if joint_names is None:
+            from ...config import ROS_JOINT_NAMES
+            joint_names = ROS_JOINT_NAMES.values()
         self.joint_names = list(joint_names)
         self.q = {name: 0.0 for name in self.joint_names}
         self.model: ArmModel | None = None

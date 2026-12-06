@@ -12,6 +12,7 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>kitchen_arm_moveit_config</exec_depend>
+  <exec_depend>remibot6_moveit_config</exec_depend>
   <exec_depend>remibot_console</exec_depend>
   <exec_depend>joy</exec_depend>
 

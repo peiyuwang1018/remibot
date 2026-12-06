@@ -59,6 +59,7 @@ from trajectory_msgs.msg import JointTrajectoryPoint
 from builtin_interfaces.msg import Duration as DurationMsg
 
 from remibot_console import teach_recording
+from remibot_console.arm import ARM
 
 
 LAYER2_STABLE_STATES = {"WAITING_MANUAL_INIT", "STOWED", "READY", "TEACHING"}
@@ -108,8 +109,8 @@ class PoseConfigurationError(ValueError):
 
 
 def _joint_vector(value: Any, key: str) -> tuple[float, ...]:
-    if not isinstance(value, list) or len(value) != 5:
-        raise PoseConfigurationError(f"poses.{key}.joints must contain exactly 5 values")
+    if not isinstance(value, list) or len(value) != ARM.size:
+        raise PoseConfigurationError(f"poses.{key}.joints must contain exactly {ARM.size} values")
     if any(isinstance(item, bool) or not isinstance(item, (int, float)) for item in value):
         raise PoseConfigurationError(f"poses.{key}.joints must contain only numeric values")
     joints = tuple(float(item) for item in value)
@@ -848,14 +849,9 @@ class DriveFeedbackMonitor:
         return tuple(values)
 
 
-MANUAL_JOG_LIMITS = (
-    (-math.pi, math.pi),
-    (0.0, 2.618),
-    (0.0, 2.182),
-    (-1.833, 1.222),
-    (-2.0 * math.pi, 2.0 * math.pi),
-)
-MANUAL_JOG_SPEED = (0.3, 0.3, 0.3, 0.3, 0.6)  # rad/s at full stick
+MANUAL_JOG_LIMITS = tuple(ARM.limits)
+# rad/s at full stick; the tool roll (last joint) turns faster.
+MANUAL_JOG_SPEED = (0.3,) * (ARM.size - 1) + (0.6,)
 MANUAL_JOG_DEADZONE = 0.15
 MANUAL_JOG_MAX_LEAD = 0.15  # rad the target may run ahead of the measured joint
 MANUAL_JOG_MAX_DT = 0.1
@@ -867,8 +863,9 @@ MANUAL_JOG_LAYER3_STATES = {"IDLE", "PREP_POSE", "OVER_POT"}
 class ManualJog:
     """Integrate stick deflection into joint-space targets for MANUAL mode.
 
-    Left stick: joint1 (left/right) and joint2 (up/down); right stick: joint5
-    (left/right) and joint3 (up/down); L2/R2 triggers: joint4.  The target is
+    Left stick: joint1 (left/right) and joint2 (up/down); right stick: tool roll
+    (left/right; joint5 on five axes, joint6 on six) and joint3 (up/down); L2/R2
+    triggers: joint4. Six axes only: the back paddles (left -, right +) move joint5.  The target is
     clamped to the joint limits and may not run more than MANUAL_JOG_MAX_LEAD
     ahead of the measured joint, so a blocked joint does not wind up a jump.
     """
@@ -902,8 +899,10 @@ class ManualJog:
             return 0.0
         return max(0.0, min(1.0, (1.0 - value) / 2.0))
 
-    def stick_velocities(self, axes: Sequence[float]) -> tuple[float, ...]:
+    def stick_velocities(self, axes: Sequence[float], buttons: Sequence[int] = ()) -> tuple[float, ...]:
         from kitchen_qt.joy_mapping import (
+            BTN_BACK_L,
+            BTN_BACK_R,
             AXIS_L2,
             AXIS_LEFT_LR,
             AXIS_LEFT_UD,
@@ -918,11 +917,16 @@ class ManualJog:
         trigger = self._deadzone(
             self._trigger(axes, 0, AXIS_L2) - self._trigger(axes, 1, AXIS_R2)
         )
+        def held(index: int) -> float:
+            return 1.0 if index < len(buttons) and buttons[index] else 0.0
+
+        wrist = (held(BTN_BACK_R) - held(BTN_BACK_L),) if ARM.size == 6 else ()
         deflection = (
             axis(AXIS_LEFT_LR),
             axis(AXIS_LEFT_UD),
             axis(AXIS_RIGHT_UD),
             trigger,
+            *wrist,
             axis(AXIS_RIGHT_LR),
         )
         return tuple(value * speed for value, speed in zip(deflection, MANUAL_JOG_SPEED))
@@ -933,9 +937,10 @@ class ManualJog:
         measured: Sequence[float],
         now: float,
         last_command: Optional[Sequence[float]] = None,
+        buttons: Sequence[int] = (),
     ) -> Optional[tuple[float, ...]]:
         """Return the next joint target, or None while the sticks are centred."""
-        velocities = self.stick_velocities(axes)
+        velocities = self.stick_velocities(axes, buttons)
         if not any(velocities):
             self.reset()
             return None
@@ -1017,7 +1022,7 @@ class TransitionDebouncer:
         return previous is None or now - previous >= self.window_sec
 
 
-JOINT_NAMES = ("joint1", "joint2", "joint3", "joint4", "joint5")
+JOINT_NAMES = ARM.joints  # joint1..joint5, or joint1..joint6 on the six-axis arm
 # Replay of taught trajectories (POSITION_PID through the trajectory bridge).
 REPLAY_LIMITS = teach_recording.REPLAY_LIMITS
 REPLAY_MAX_SPEED = teach_recording.REPLAY_MAX_SPEED
@@ -1096,7 +1101,7 @@ def cartesian_attempt_can_retry(attempt: int) -> bool:
 
 
 def ordered_planning_joint_state(message: JointState) -> JointState:
-    """Copy the five arm joints into deterministic MoveIt group order."""
+    """Copy the arm joints into deterministic MoveIt group order."""
     indexes = {name: index for index, name in enumerate(message.name)}
     result = JointState()
     result.header = message.header
@@ -1110,7 +1115,7 @@ def ordered_planning_joint_state(message: JointState) -> JointState:
 
 
 def ordered_joint_positions(message: JointState) -> tuple[float, ...]:
-    """Extract the five arm positions from an IK result in planning order."""
+    """Extract the arm positions from an IK result in planning order."""
     indexes = {name: index for index, name in enumerate(message.name)}
     missing = [name for name in JOINT_NAMES if name not in indexes]
     if missing:
@@ -1226,6 +1231,7 @@ class SystemStateManager(Node):
         self._md_motion_pub = None
         self._manual_jog = ManualJog()
         self._latest_joy_axes: Sequence[float] = ()
+        self._latest_joy_buttons: Sequence[int] = ()
         self._latest_joy_at: Optional[float] = None
         self._last_joint_target: Optional[tuple[float, ...]] = None
         self._manual_jog_was_active = False
@@ -1466,7 +1472,8 @@ class SystemStateManager(Node):
             return
         measured = ordered_planning_joint_state(self._joint_state).position
         target = self._manual_jog.step(
-            self._latest_joy_axes, measured, now, self._last_joint_target
+            self._latest_joy_axes, measured, now, self._last_joint_target,
+            self._latest_joy_buttons,
         )
         if target is None:
             if self._manual_jog_was_active:
@@ -1485,6 +1492,7 @@ class SystemStateManager(Node):
     def _on_joy(self, message: Joy) -> None:
         self._joy_heartbeat.observe(time.monotonic())
         self._latest_joy_axes = tuple(float(value) for value in message.axes)
+        self._latest_joy_buttons = tuple(int(value) for value in message.buttons)
         self._latest_joy_at = time.monotonic()
         command, dpad = self._joy_mapper.map(
             message.axes,
@@ -2506,7 +2514,7 @@ class SystemStateManager(Node):
         request.header.frame_id = "base_link"
         request.header.stamp = self.get_clock().now().to_msg()
         request.group_name = "arm"
-        request.link_name = "link5"
+        request.link_name = ARM.tip_link  # link5 on five axes; tcp on six (stir poses are five-axis values)
         request.waypoints = [
             self._make_stir_pose(sign * 2.0 * math.pi * index / STIR_STEPS)
             for index in range(STIR_STEPS + 1)

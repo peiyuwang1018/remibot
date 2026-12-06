@@ -15,7 +15,10 @@ from rclpy.node import Node
 from sensor_msgs.msg import Image, JointState
 
 
-JOINT_NAMES = ["joint1", "joint2", "joint3", "joint4", "joint5"]
+from remibot_console.arm import ARM  # noqa: E402
+
+JOINT_NAMES = list(ARM.joints)
+ROLL_JOINT = JOINT_NAMES[-1]  # tool roll: joint5 on five axes, joint6 on six
 LINK_LENGTHS = [92, 88, 72, 54, 34]
 BG = (31, 41, 55)
 PANEL = (45, 55, 72)
@@ -202,7 +205,7 @@ class ConsoleVisualizationRenderer(Node):
         canvas.disc(points[-1][0], points[-1][1], 9, TIP)
 
     def _draw_roll_view(self, canvas: Canvas) -> None:
-        q5 = self.positions["joint5"]
+        q5 = self.positions[ROLL_JOINT]
         x, y, w, h = self._panels()[2]
         cx = x + w // 2
         cy = y + h // 2

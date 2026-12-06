@@ -61,8 +61,11 @@ class TrajectoryLanes(QWidget):
     selection_changed = Signal(float, float)     # start, end in s; (-1, -1) = none
     cursor_moved = Signal(float)
 
-    def __init__(self, labels=("J1", "J2", "J3", "J4", "J5"), parent: QWidget | None = None) -> None:
+    def __init__(self, labels=None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        if labels is None:
+            from ...config import JOINTS
+            labels = JOINTS
         self.labels = list(labels)
         self.setMinimumHeight(280)
         self.setMouseTracking(True)

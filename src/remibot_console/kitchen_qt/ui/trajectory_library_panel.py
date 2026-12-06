@@ -38,8 +38,9 @@ from remibot_console import teach_recording as tr
 
 from ..backend.base import StateBackend, SystemStateSnapshot
 from .widgets.trajectory_plot import TrajectoryPlot
+from ..config import JOINTS
 
-JOINT_LABELS = ("J1", "J2", "J3", "J4", "J5")
+JOINT_LABELS = tuple(JOINTS)  # J1..J5 or J1..J6, from the arm configuration
 NEW_RECORDING_SEC = 60.0      # a file this young after recording stopped gets the name prompt
 SHOWN_EVENTS = {"CATCH": "catch", "HOLD": "hold", "LOST": "lost", "FAULT": "fault"}
 

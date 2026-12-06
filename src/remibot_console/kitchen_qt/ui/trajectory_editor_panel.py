@@ -48,8 +48,9 @@ from remibot_console import teach_recording as tr
 from remibot_console import trajectory_edit as te
 
 from .widgets.trajectory_lanes import TrajectoryLanes
+from ..config import JOINTS
 
-JOINT_LABELS = ("J1", "J2", "J3", "J4", "J5")
+JOINT_LABELS = tuple(JOINTS)  # J1..J5 or J1..J6, from the arm configuration
 SHOWN_EVENTS = {"CATCH": "catch", "HOLD": "hold", "LOST": "lost", "FAULT": "fault"}
 LEVEL_STYLE = {"error": ("#c0392b", "Error"), "warning": ("#b7791f", "Warning"), "info": ("#6b7280", "Note")}
 COLLISION_SCRIPT = "trajectory_collision_check.py"

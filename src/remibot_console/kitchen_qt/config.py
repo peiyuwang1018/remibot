@@ -8,15 +8,11 @@ try:
 except ImportError:  # pragma: no cover - optional dependency for lightweight mock installs
     yaml = None
 
-JOINTS = ["J1", "J2", "J3", "J4", "J5"]
+from remibot_console.arm import ARM  # five or six joints, from scripts/motor_config*.yaml
+
+JOINTS = list(ARM.labels)
 ROS_JOINT_NAMES = {ui_name: f"joint{index + 1}" for index, ui_name in enumerate(JOINTS)}
-JOINT_LIMITS_RAD = {
-    "J1": (-3.1416, 3.1416),
-    "J2": (0.0, 2.6180),
-    "J3": (0.0, 2.1817),
-    "J4": (-1.8326, 1.2217),
-    "J5": (-6.2832, 6.2832),
-}
+JOINT_LIMITS_RAD = dict(zip(JOINTS, ARM.limits))
 HISTORY_LEN = 240
 DATA_HZ = 30
 UI_HZ = 20
@@ -72,6 +68,10 @@ def find_mjcf(cli_arg: str | Path | None = None, data_dir: Path = DEFAULT_DATA_D
     if configured:
         return str(Path(str(configured)).expanduser())
 
+    if ARM.size != 5:
+        # The bundled MJCF is the five-axis arm; the six-axis model lives in sim/ on sim/il.
+        return None
+
     for bundled in DEFAULT_MJCF_PATHS:
         if bundled.exists():
             return str(bundled)
@@ -108,6 +108,20 @@ def find_urdf(cli_arg: str | Path | None = None, data_dir: Path = DEFAULT_DATA_D
     configured = config.get("urdf_path")
     if configured:
         return str(Path(str(configured)).expanduser())
+
+    if ARM.size != 5:
+        # Six axes: the description package, from the source tree or the install space.
+        if ARM.urdf and Path(ARM.urdf).exists():
+            return ARM.urdf
+        try:
+            from ament_index_python.packages import get_package_share_directory
+
+            share_urdf = Path(get_package_share_directory("remibot_description")) / "urdf" / "remibot6.urdf"
+            if share_urdf.exists():
+                return str(share_urdf)
+        except Exception:
+            pass
+        return None
 
     for bundled in DEFAULT_URDF_PATHS:
         if bundled.exists():
