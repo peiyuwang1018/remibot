@@ -960,6 +960,27 @@
       "parent": "six-sw"
     },
     {
+      "id": "tool-jog",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Six-DOF tool jog with the joystick",
+        "手柄末端六自由度点动"
+      ],
+      "owners": [],
+      "depends": [
+        "urdf6"
+      ],
+      "dates": null,
+      "branch": "feat/six-axis",
+      "status": "active",
+      "detail": [
+        "Move the gripper instead of single joints: in MANUAL mode the PS button switches to the tool jog; left stick forward/back and left/right, R2/L2 up/down, right stick pitch and yaw, back paddles roll. Damped least-squares IK on the URDF every 50 ms with joint speed and limit checks, a lead limit and a lowest tool height. 6 Dec: written and checked in tests and in MuJoCo (cross-talk up to 5 mm and 1.2 deg there). Still open: a run in mock mode with the real joystick, then on the arm (five axes first: position only).",
+        "操作夹爪而不是单个关节：MANUAL 模式下按 PS 键切到末端点动；左摇杆前后、左右，R2/L2 升降，右摇杆俯仰和偏航，背键滚转。每 50 ms 在 URDF 上做一次阻尼最小二乘逆解，带关节速度和限位检查、超前量限制和末端最低高度。12 月 6 日：已写好，并在测试和 MuJoCo 中检查（MuJoCo 中串扰最多 5 mm、1.2°）。仍待：用真手柄在 mock 模式下试，再上实机（先在五轴上试，只控制位置）。"
+      ],
+      "parent": "six-sw"
+    },
+    {
       "id": "rebuild",
       "lane": 4,
       "phase": 1,
@@ -1675,6 +1696,19 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-06",
+      "title": [
+        "Joystick: six-DOF tool jog",
+        "手柄：末端六自由度点动"
+      ],
+      "note": [
+        "Besides jogging one joint per stick axis, MANUAL mode now has a tool jog (PS button): three translations in the base frame and pitch, yaw and roll about the tool's own axes. The state manager solves the inverse kinematics every tick (damped least squares on the URDF), slows down near singular poses, locks joints at their limits and keeps the joint jog's speed and lead limits. On five axes the position comes first. Checked with an ideal arm in tests and in MuJoCo with the six-axis model; not yet tried with a joystick.",
+        "除了每个摇杆轴控制一个关节，MANUAL 模式现在多了末端点动（PS 键切换）：在底座坐标中平移三个方向，并绕末端自身坐标轴俯仰、偏航和滚转。状态管理器每个周期做一次逆解（基于 URDF 的阻尼最小二乘），靠近奇异位形时减速，关节到限位时锁住，并沿用关节点动的速度和超前量限制。五轴上优先保证位置。已在测试中用理想机械臂、在 MuJoCo 中用六轴模型检查；尚未用真手柄试过。"
+      ],
+      "branch": "feat/six-axis",
+      "url": "/tree/feat/six-axis"
+    },
     {
       "date": "2026-12-06",
       "title": [

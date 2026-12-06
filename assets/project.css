@@ -291,3 +291,41 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
   .rm-goal .rm-when { grid-column:1 / -1; text-align:left; margin-top:-4px; }
   .rm-goal.is-task { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Joystick layout (_includes/joystick.html, data in _data/joystick.yml) */
+.joypad { margin: 10px 0 24px; }
+.jp-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.jp-tabs button { font:inherit; font-size:13.5px; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--body); cursor:pointer; }
+.jp-tabs button:hover { border-color:#9fb3c8; }
+.jp-tabs button[aria-selected="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+.jp-figure { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fbfcfd; }
+.jp-figure svg { display:block; width:100%; min-width:760px; height:auto; font-family:var(--sans); }
+.jp-body { fill:#e9edf2; stroke:#b9c3ce; stroke-width:2; }
+.jp-shoulder { fill:#dfe5eb; stroke:#b9c3ce; stroke-width:1.5; }
+.jp-touch { fill:#dde3ea; stroke:#c5ced8; }
+.jp-dpad { fill:#cfd7e0; stroke:#aab5c1; }
+.jp-well { fill:#dde3ea; }
+.jp-back { fill:none; stroke:#9aa6b2; stroke-width:1.6; stroke-dasharray:5 4; }
+.jp-back-text { font-size:16px; fill:#8a96a3; text-anchor:middle; }
+.jp-c { --jp-on: 1; }
+.jp-lead { fill:none; stroke:#285d98; stroke-width:1.4; opacity:calc(.25 + .5 * var(--jp-on)); }
+.jp-c .jp-key { fill:#fff; stroke:#285d98; stroke-width:2.2; }
+.jp-c .jp-dot { fill:#285d98; stroke:#fff; stroke-width:2; }
+.jp-c .jp-glyph { fill:none; stroke:#285d98; stroke-width:2; }
+.jp-c:not(.m-x) .jp-key, .jp-c .jp-dot { transition: opacity .15s; }
+.joypad .jp-c { opacity: calc(.35 + .65 * var(--jp-on)); }
+.joypad .jp-c .jp-lead { stroke-dasharray: calc((1 - var(--jp-on)) * 4) calc((1 - var(--jp-on)) * 4); }
+.jp-c.hover .jp-lead { stroke-width:2.6; opacity:1; }
+.jp-c.hover .jp-key, .jp-c.hover .jp-dot { stroke-width:3; }
+.jp-box { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:center; padding:2px 12px; border-radius:8px; font-size:19px; line-height:1.28; color:var(--body); }
+.jp-box p { margin:0; }
+.jp-box strong { color:var(--ink); margin-right:4px; }
+.jp-box.jp-left { text-align:right; border-right:3px solid #285d98; background:#fff; }
+.jp-box.jp-right { text-align:left; border-left:3px solid #285d98; background:#fff; }
+.joypad .jp-c .jp-box { border-color: rgba(40, 93, 152, calc(.15 + .85 * var(--jp-on))); }
+.jp-c.hover .jp-box { background:var(--blue-wash); }
+.jp-table { margin-top:10px; }
+.jp-table summary { cursor:pointer; font-size:14px; color:var(--blue); }
+.jp-table table { font-size:13.5px; }
+.jp-none { color:#a0aab5; }
+.prose p.jp-source { font-size:13px; color:var(--muted); margin-top:6px; }

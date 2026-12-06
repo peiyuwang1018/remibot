@@ -1,0 +1,144 @@
+---
+layout: handbook
+lang: en
+translation_key: tool-jog
+title: Tool jog
+nav_title: "Tool jog"
+section: Robot reference
+subgroup: features
+math: true
+nav_order: 6.6
+permalink: /guides/tool-jog/
+summary: Move and turn the gripper with the joystick instead of commanding one joint at a time. How to enter it, what each control does, the speed and safety limits, the inverse kinematics in every control cycle, and how five and six axes differ.
+---
+
+<ul class="chapter-map">
+<li class="cm-learn"><strong>In this chapter</strong>Operating the tool jog, its frames, speeds and limits, each step of the inverse kinematics, and what the tests and the simulation showed.</li>
+<li class="cm-code"><strong>Code</strong><code>remibot_console/cartesian_jog.py</code>, <code>remibot_console/kinematics.py</code>, <code>system_state_manager.py</code>, <code>kitchen_qt/joy_mapping.py</code></li>
+<li class="cm-next"><strong>Theory</strong><a href="../inverse-kinematics/#jacobian">Inverse kinematics › Differential kinematics and singularities</a></li>
+</ul>
+
+The joint jog gives each stick axis one joint. The tool jog moves the gripper itself: push a stick and the gripper translates along the base frame or turns about its own axes, and the state manager turns that motion into joint targets every cycle.
+
+| Item | Status (2026-12-06) |
+| --- | --- |
+| Code | On branch `feat/six-axis`, not yet in `main` |
+| Checked | Unit tests (ideal arm) and closed loop on the six-axis MuJoCo model; results in [§7](#checks) |
+| Not yet | A run with the real joystick in mock mode; the arm (five axes first, position only) |
+
+## 1. Entering and leaving
+{: #enter}
+
+The tool jog works where the joint jog works: MANUAL mode, READY at IDLE, PREP_POSE or OVER_POT, fresh feedback, no move in progress.
+
+1. Press **Circle** for MANUAL.
+2. Press **PS** for the tool jog. The console's title bar shows `Operation: MANUAL · TOOL JOG` and the state manager logs `Manual jog: tool`.
+3. Push the sticks to move the gripper; when you let go, the drives hold the last target.
+4. Press **PS** again for the joint jog.
+
+Switching clears both jogs, so nothing continues from an old target.
+
+## 2. Controls
+{: #keys}
+
+{% include joystick.html mode="tool" %}
+
+## 3. Directions and frames
+{: #frames}
+
+| Input | Motion | Frame |
+| --- | --- | --- |
+| Left stick up/down | Forward / back | x axis of `base_link` |
+| Left stick left/right | Left / right | y axis of the base (left is positive) |
+| R2 / L2 | Up / down | z axis of the base |
+| Right stick up/down | Pitch: up lifts the gripper's tip | the gripper's own y axis |
+| Right stick left/right | Yaw: left turns left | the gripper's own z axis |
+| Right / left back paddle | Roll | the gripper's own x axis (where it points) |
+
+Translations use the base frame: for an operator standing next to the arm, forward is always the same direction, wherever J1 has turned. Rotations use the gripper's own axes, so pitch always lifts or lowers its tip. Rotations turn about the tool centre point between the finger pads (six axes; the `link5` origin on five axes), so the TCP stays where it is and the other joints compensate.
+
+Without a rotation input the gripper keeps its orientation; without a translation input the TCP keeps its position.
+
+## 4. Speeds and limits
+{: #limits}
+
+| Limit | Value | Note |
+| --- | --- | --- |
+| Translation | up to 5 cm/s | stick fully deflected; 15 % dead zone |
+| Rotation | up to 0.5 rad/s (about 29°/s) | often slower about the TCP: the whole arm moves and reaches the joint speed limit first |
+| Joint speed | as in the joint jog: 0.3 rad/s, 0.6 rad/s for the last joint | a faster step is scaled down as a whole, keeping its direction |
+| Joint limits | software limits from `motor_config*.yaml`, 0.001 rad margin | a joint at its limit is locked and the others re-solved |
+| Lead | target at most 0.15 rad ahead of the measured joints | as in the joint jog: a blocked joint does not build up a jump |
+| Lowest height | TCP not below 2 cm under `base_link` (about 3.5 cm above the table) | limits going down only; a TCP already lower is not pushed up |
+| Singular poses | slows down near them | see [§5](#solver) |
+
+Like the joint jog, **the tool jog checks no collisions**: it does not know objects, cables or the camera on the table, nor the arm's own links. Push slowly and watch the arm.
+
+## 5. What happens in every cycle
+{: #solver}
+
+The state manager calls `CartesianJog.step` every 50 ms:
+
+1. **Move the desired pose.** The sticks give a tool velocity: translation $$\mathbf v$$ in the base frame and rotation $$\boldsymbol\omega$$ in the gripper frame (turned into the base frame with the current desired orientation). Integrating it moves the desired TCP position and orientation.
+2. **One damped least-squares IK step.** At the current joint target $$\mathbf q$$ the URDF gives the TCP Jacobian $$\mathbf J$$ (6 × joints) and the pose error $$\mathbf e$$ (position difference and the rotation vector of the orientation difference). Rotation errors weigh 0.1 m/rad, $$\mathbf W = \mathrm{diag}(1,1,1,0.1,0.1,0.1)$$, and with the SVD $$\mathbf W\mathbf J = \mathbf U\boldsymbol\Sigma\mathbf V\T$$:
+
+   $$
+   \Delta\mathbf q = \sum_k \frac{\sigma_k}{\sigma_k^2 + \lambda^2}\,\mathbf v_k\,\mathbf u_k\T\,\mathbf W\mathbf e,
+   \qquad
+   \lambda^2 =
+   \begin{cases}
+   0 & \sigma_{\min} \ge 0.015\\
+   \left(1 - (\sigma_{\min}/0.015)^2\right)\cdot 0.01^2 & \sigma_{\min} < 0.015
+   \end{cases}
+   $$
+
+   Away from singular poses $$\lambda = 0$$ and the step is the pseudo-inverse; near them the damping grows, the joint speeds stay bounded and the arm slows down instead of swinging (see [Inverse kinematics › Numerical IK](../inverse-kinematics/#numerical)).
+3. **Speed, limits, lead.** A step faster than the joint speed limits is scaled down as a whole; joints that would cross a limit are locked, their columns removed from $$\mathbf J$$ and the step solved again; finally the lead limit applies.
+4. **No build-up.** If the pose the joint target reaches is more than 5 mm or 0.05 rad from the desired pose (held back by a limit, a singular pose or the lead), the desired pose is pulled back to it. After you let go, the arm therefore does not chase a motion that was blocked.
+
+The first push starts from the last joint target sent, if it is within 0.2 rad of the measured joints, otherwise from the measured joints, as in the joint jog, so gravity sag does not become a step down.
+
+**Where the singular poses are.** On six axes, J4 and J6 line up at J5 = ±90° (wrist singularity), right at the edge of the placeholder J5 limits; with the arm stretched out the position directions degenerate as well. In working poses the smallest singular value of $$\mathbf W\mathbf J$$ is about 0.03–0.05 and about 0.01 at J5 = 80°, so the damping only acts close to those poses.
+
+## 6. Five and six axes
+{: #five-six}
+
+With six joints, all six quantities of the tool pose can be commanded independently.
+
+Five joints cannot make every six-dimensional motion. Position errors weigh ten times more than rotation errors, so **on five axes the position comes first**:
+
+- Forward/back and up/down: the gripper keeps its orientation.
+- Sideways: J1 has to turn and the gripper yaws with it (67 mm sideways and about 25° of yaw in 2 s).
+- Rotations the arm cannot make while holding the position are dropped; the gripper stays where it is.
+
+## 7. What was checked
+{: #checks}
+
+| Check | Result |
+| --- | --- |
+| Jacobian against finite differences | agrees for six and five axes at the working pose (error < 1e-5) |
+| Forward kinematics | five-axis prep TCP at (0.061, 0, 0.207) m; the old joystick script measured (0.060, 0, 0.205) m with `tf2_echo` |
+| Ideal arm, six axes | every input moves along or about its own axis only; under 2 mm of translation and 0.5° of rotation in the other directions |
+| Speeds and limits | yawing into the wrist limit: every step within the joint speeds and limits, ending with `joint limit` |
+| Lead | with the arm not moving, the target stays within 0.15 rad of it |
+| Closed loop on the six-axis MuJoCo model (position actuators, gravity) | every direction right; cross-talk up to about 5 mm and 1.2°, from the actuators' sag changing with the pose |
+
+The unit tests are in `src/remibot_console/test/test_cartesian_jog.py`.
+
+## 8. Changing controls and settings
+{: #change}
+
+- **Controls**: button and axis numbers are in `kitchen_qt/joy_mapping.py` (the PS button is `BTN_JOG_FRAME`); which input moves the tool how is in `CartesianJog.twist` in `cartesian_jog.py`. After changing the code, change [`_data/joystick.yml`]({{ site.repo_url }}/blob/gh-pages/_data/joystick.yml) in this handbook; the drawing and the table above follow.
+- **Speeds and limits**: the constants at the top of `cartesian_jog.py`, for example `LINEAR_SPEED`, `ANGULAR_SPEED`, `FLOOR_Z` and `ROTATION_WEIGHT`.
+- **Forward along the gripper instead of the base x axis**: turn the translation into the gripper frame in `twist` as well (multiply by the current orientation), a one-line change.
+
+## 9. Where the code is
+{: #code}
+
+| File | Contents |
+| --- | --- |
+| `src/remibot_console/remibot_console/kinematics.py` | forward kinematics and geometric Jacobian of a URDF chain (numpy only) |
+| `src/remibot_console/remibot_console/cartesian_jog.py` | sticks to tool velocity, the IK step, the limits |
+| `src/remibot_console/remibot_console/system_state_manager.py` | switching the jog (`_toggle_jog_frame`), the 50 ms call (`_manual_jog_tick`), `manual_jog` in the published state |
+| `src/remibot_console/kitchen_qt/joy_mapping.py` | button numbers |
+| `src/remibot_console/kitchen_qt/ui/system_state_panels.py` | `TOOL JOG` in the title bar |

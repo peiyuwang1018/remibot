@@ -146,18 +146,9 @@ summary: 通过状态管理器操作机械臂的 Qt 控制台：每个界面的�
 ### 3.7 手柄
 {: #joystick}
 
-手柄发送的请求和按钮相同，状态管理器按同样的规则处理。
+手柄发送的请求和按钮相同，状态管理器按同样的规则处理。点上方的模式查看该模式下每个键的作用；“全部键位”表列出所有模式和代码里的常量。末端点动的细节见[末端点动](../tool-jog_CN/)。
 
-| 按键 | 何时 | 作用 |
-| --- | --- | --- |
-| **Options** | 任何时候 | 急停 |
-| **Circle** | 稳定状态 | 切换 AUTO/MANUAL |
-| **Share** | STOWED / TEACHING / READY 下的 PREP_POSE（AUTO） | 进入示教 / 退出示教 / Replay Latest |
-| **L1** | TEACHING | 开始或停止录制 |
-| **Triangle** / **Cross** | READY 下的 IDLE 或 OVER_POT / PREP_POSE 或 OVER_POT | 去 prep / 回 IDLE |
-| **Square** | READY 下的 PREP_POSE（AUTO）/ STIRRING | 去锅上方 / 停止搅拌 |
-| **L1** / **R1** | READY 下的 OVER_POT（AUTO） | 顺时针 / 逆时针搅拌 |
-| 摇杆、L2/R2 | MANUAL，READY 下的 IDLE、PREP_POSE 或 OVER_POT | 左摇杆 J1（左右）和 J2（上下），右摇杆 J5 和 J3，扳机 J4 |
+{% include joystick.html %}
 
 ## 4. Mock 模式：不接驱动使用完整控制台
 {: #mock}

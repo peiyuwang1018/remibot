@@ -146,18 +146,9 @@ In ESTOP, **Shut Down** is allowed after a warning: the drives are released, so 
 ### 3.7 Joystick
 {: #joystick}
 
-The joystick sends the same requests as the buttons; the state manager applies the same rules.
+The joystick sends the same requests as the buttons; the state manager applies the same rules. Pick a mode above the drawing to see what each control does there; the table under it lists every mode and the constants in the code. The tool jog is explained in [Tool jog](../tool-jog/).
 
-| Button | When | Does |
-| --- | --- | --- |
-| **Options** | always | Emergency Stop |
-| **Circle** | stable states | Toggle AUTO/MANUAL |
-| **Share** | STOWED / TEACHING / READY at PREP_POSE (AUTO) | Enter Teaching / Exit Teaching / Replay Latest |
-| **L1** | TEACHING | Start or stop recording |
-| **Triangle** / **Cross** | READY at IDLE or OVER_POT / at PREP_POSE or OVER_POT | Prep pose / back to IDLE |
-| **Square** | READY at PREP_POSE (AUTO) / STIRRING | Over pot / stop stirring |
-| **L1** / **R1** | READY at OVER_POT (AUTO) | Stir clockwise / counter-clockwise |
-| Sticks, L2/R2 | MANUAL, READY at IDLE, PREP_POSE or OVER_POT | Left stick J1 (left/right) and J2 (up/down), right stick J5 and J3, triggers J4 |
+{% include joystick.html %}
 
 ## 4. Mock mode: the whole console without drives
 {: #mock}
