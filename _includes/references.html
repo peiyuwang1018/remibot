@@ -9,8 +9,13 @@
   {% include reference-cards.html category='design' %}
   <p class="ref-subgroup">{% if cn %}运动规划与运行环境{% else %}Motion planning &amp; runtime{% endif %}</p>
   {% include reference-cards.html category='runtime' %}
+  <p class="ref-subgroup">{% if cn %}学习与仿真{% else %}Learning &amp; simulation{% endif %}</p>
+  {% include reference-cards.html category='learning' %}
 </section>
 <section class="reference-section research" aria-labelledby="explore">
   <h2 id="explore">{% if cn %}研究工作{% else %}Research works{% endif %}</h2>
+  <p class="ref-subgroup">{% if cn %}模仿学习{% else %}Imitation learning{% endif %}</p>
+  {% include reference-cards.html category='research-il' %}
+  <p class="ref-subgroup">{% if cn %}感知与运动学{% else %}Sensing &amp; kinematics{% endif %}</p>
   {% include reference-cards.html category='research' %}
 </section>

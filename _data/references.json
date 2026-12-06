@@ -131,6 +131,65 @@
     "artwork_source": "https://github.com/canonical/ubuntu-desktop-provision/blob/main/apps/ubuntu_bootstrap/assets/welcome/logo-light.svg"
   },
   {
+    "id": "mujoco",
+    "title": "MuJoCo",
+    "credit": "Google DeepMind · Todorov, Erez & Tassa, IROS 2012",
+    "category": "learning",
+    "en": "Physics engine for the simulation route while drive 12 is repaired. sim/tools/urdf_to_mjcf.py turns the SolidWorks URDF into the arm model without editing the URDF; tasks, scripted demonstrations and evaluation run on it.",
+    "cn": "驱动 12 送修期间仿真路线的物理引擎。sim/tools/urdf_to_mjcf.py 把 SolidWorks 导出的 URDF 转成机械臂模型，不改 URDF；仿真任务、脚本化示范和评估都在它上面跑。",
+    "links": [
+      [
+        "Site",
+        "主页",
+        "https://mujoco.org/"
+      ],
+      [
+        "Python bindings",
+        "Python 接口",
+        "https://mujoco.readthedocs.io/en/stable/python.html"
+      ],
+      [
+        "Paper · IROS 2012",
+        "论文 · IROS 2012",
+        "https://doi.org/10.1109/IROS.2012.6386109"
+      ],
+      [
+        "Remibot sim folder",
+        "本项目仿真目录",
+        "https://github.com/peiyuwang1018/remibot/tree/sim/il/sim"
+      ]
+    ],
+    "logo": "/assets/references/mujoco.png",
+    "artwork_source": "https://github.com/google-deepmind/mujoco/tree/main/doc/_static/favicons"
+  },
+  {
+    "id": "lerobot",
+    "title": "LeRobot",
+    "credit": "Hugging Face · Cadene et al., ICLR 2026",
+    "category": "learning",
+    "en": "Dataset format, training and evaluation for imitation-learning policies such as ACT and Diffusion Policy. Our episode converter writes both simulated demonstrations and drag-teaching recordings into its dataset format, so the two sources share one training path.",
+    "cn": "模仿学习策略（ACT、Diffusion Policy 等）的数据集格式、训练和评估。项目的片段转换器把仿真示范和拖动示教录制都写成它的数据集格式，两种数据走同一条训练流程。",
+    "links": [
+      [
+        "Code · GitHub",
+        "代码 · GitHub",
+        "https://github.com/huggingface/lerobot"
+      ],
+      [
+        "Documentation",
+        "文档",
+        "https://huggingface.co/docs/lerobot"
+      ],
+      [
+        "Paper · arXiv",
+        "论文 · arXiv",
+        "https://arxiv.org/abs/2602.22818"
+      ]
+    ],
+    "logo": "/assets/references/lerobot.png",
+    "artwork_source": "https://github.com/huggingface/lerobot/blob/main/media/readme/lerobot-logo-thumbnail.png"
+  },
+  {
     "id": "flexitac",
     "title": "FlexiTac",
     "credit": "Binghao Huang · Yunzhu Li",
@@ -182,5 +241,65 @@
       ]
     ],
     "category": "research"
+  },
+  {
+    "id": "act",
+    "title": "ACT · Action Chunking with Transformers",
+    "credit": "Tony Z. Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn · RSS 2023",
+    "abbr": "ACT",
+    "category": "research-il",
+    "status": [
+      "Planned in simulation",
+      "计划先在仿真中验证"
+    ],
+    "en": "Predicts a chunk of future actions at once instead of one step at a time, which shortens the horizon over which errors compound. Planned for task B in simulation, trained with LeRobot on the Legion GPU and compared with the behaviour-cloning baseline on the same evaluation set.",
+    "cn": "一次预测未来一段动作而不是逐步预测，缩短误差累积的步数。计划用于仿真任务 B：在 Legion GPU 上用 LeRobot 训练，与行为克隆基线在同一评估集合上比较。",
+    "links": [
+      [
+        "Project",
+        "项目主页",
+        "https://tonyzhaozh.github.io/aloha/"
+      ],
+      [
+        "Paper · arXiv",
+        "论文 · arXiv",
+        "https://arxiv.org/abs/2304.13705"
+      ],
+      [
+        "Behaviour cloning chapter",
+        "行为克隆章节",
+        "@behavior-cloning"
+      ]
+    ]
+  },
+  {
+    "id": "diffusion-policy",
+    "title": "Diffusion Policy",
+    "credit": "Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin Burchfiel, Shuran Song · RSS 2023",
+    "abbr": "DP",
+    "category": "research-il",
+    "status": [
+      "Planned in simulation",
+      "计划先在仿真中验证"
+    ],
+    "en": "Generates an action sequence by iterative denoising, so demonstrations that solve the task in different ways are kept apart instead of averaged into one motion. Planned after ACT on the same simulated task and evaluation set.",
+    "cn": "通过逐步去噪生成动作序列，用不同方式完成任务的示范不会被平均成一个动作。计划在 ACT 之后，用同一个仿真任务和评估集合测试。",
+    "links": [
+      [
+        "Project",
+        "项目主页",
+        "https://diffusion-policy.cs.columbia.edu/"
+      ],
+      [
+        "Paper · arXiv",
+        "论文 · arXiv",
+        "https://arxiv.org/abs/2303.04137"
+      ],
+      [
+        "Robot learning overview",
+        "机器人学习总览",
+        "@learning-overview"
+      ]
+    ]
   }
 ]

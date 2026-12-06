@@ -11,7 +11,9 @@
         {% else %}
           <span class="ref-abbr" aria-hidden="true">{{ card.abbr }}</span>
         {% endif %}
-        {% if card.category == 'research' %}
+        {% if card.status %}
+          <span class="ref-status">{% if cn %}{{ card.status[1] }}{% else %}{{ card.status[0] }}{% endif %}</span>
+        {% elsif card.category == 'research' %}
           <span class="ref-status">{% if cn %}待实机验证{% else %}Bench validation pending{% endif %}</span>
         {% endif %}
       </div>
