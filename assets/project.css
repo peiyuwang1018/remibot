@@ -203,3 +203,8 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 .subtask .text-link { justify-self:start; text-align:left; }
 .side-footer .license { width: 100%; color: var(--muted); text-decoration: none; }
 .side-footer .license:hover { color: var(--blue); text-decoration: underline; }
+
+.detail-hint { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:30; padding:8px 16px; border:1px solid #c9dbf1; border-radius:999px; background:#fff; color:#173f70; font:600 13px/1.3 inherit; box-shadow:0 8px 22px rgba(36,77,121,.16); cursor:pointer; animation:hint-in .18s ease-out; }
+.detail-hint:hover { background:var(--blue-wash, #eef5fd); }
+.detail-hint[hidden] { display:none; }
+@keyframes hint-in { from { opacity:0; transform:translate(-50%,6px); } to { opacity:1; transform:translate(-50%,0); } }

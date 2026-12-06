@@ -56,7 +56,7 @@ function card(task) {
     }
     if(task.branch)button.append(node("small","branch-tag",task.branch));
     if(task.status!=="planned")button.append(node("small","task-status",labels[task.status]));
-    button.onclick=()=>selectTask(task.id,true);return button;
+    button.onclick=e=>selectTask(task.id,e.detail===0?"keyboard":"pointer");return button;
   }
   function taskLink(id) {
     const b=node("button","text-link",local(byId.get(id).title));
@@ -94,6 +94,15 @@ function card(task) {
       document.getElementById(button.getAttribute("aria-controls")).hidden=!open;
     }
   }
+  const hint=node("button","detail-hint",t("Task details below ↓","任务详情在下方 ↓"));
+  hint.type="button";hint.hidden=true;root.append(hint);
+  hint.onclick=()=>{detail.scrollIntoView({block:"start",behavior:"smooth"});hideHint();};
+  function hideHint(){hint.hidden=true;}
+  function showHint(){
+    const r=detail.getBoundingClientRect();
+    hint.hidden=!(r.top>window.innerHeight-40);
+  }
+  window.addEventListener("scroll",()=>{if(!hint.hidden&&detail.getBoundingClientRect().top<window.innerHeight-80)hideHint();},{passive:true});
   function selectTask(id,focus) {
     const task=byId.get(id);if(!task)return;
     selected=id;
@@ -111,7 +120,7 @@ function card(task) {
       swim.querySelectorAll("[data-task]").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.task===goal)));
       const header=node("div","detail-head"),close=node("button","",t("Close","关闭"));
       close.onclick=()=>{
-        selected=null;detail.hidden=true;
+        selected=null;detail.hidden=true;hideHint();
         const card=swim.querySelector('[data-task="'+goalOf(id)+'"]');
         if(card){card.setAttribute("aria-pressed","false");card.focus();}
         syncUrl();lines();
@@ -120,7 +129,13 @@ function card(task) {
       if(task.parent&&byId.has(task.parent)){const up=node("small","detail-parent",local(byId.get(task.parent).title)+" ›");head.prepend(up);}
       header.append(head,close);
       detail.replaceChildren(header,...taskContent(task));detail.hidden=false;
-      if(focus){detail.scrollIntoView({block:"nearest"});detail.tabIndex=-1;detail.focus({preventScroll:true});}
+      detail.tabIndex=-1;
+      if(focus==="pointer"){
+        // A mouse click keeps the page still; a hint offers the details if they are below the fold.
+        detail.focus({preventScroll:true});showHint();
+      } else if(focus){
+        detail.scrollIntoView({block:"nearest",behavior:"smooth"});detail.focus({preventScroll:true});
+      }
       lines();
     }
     syncUrl();
