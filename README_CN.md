@@ -330,11 +330,18 @@ chmod +x start_kitchen_arm.sh
 
 ## 7. 分支与版本
 
-- `main` 是唯一长期存在的代码分支，存放 5-DOF 机械臂代码，必须通过离线测试（source ROS 后，逐个文件运行 `python3 -m pytest src/remibot_console/test`）。
-- 开发在从 `main` 拉出的短期分支 `feat/<主题>` 或 `fix/<主题>` 上进行，快进合并或通过 PR 合回 `main` 后删除。
-- `gh-pages` 发布[实验室手册](https://peiyuwang1018.github.io/remibot/)，包括按日期记录的工作日志。
-- 标签标记固定版本：`v0.x-…` 为里程碑，`hw-YYYY-MM-DD-…` 为实机验证过的提交，`archive/…` 为保留但不再开发的工作。
-- 路线：先在 5-DOF 上完成重力补偿和阻抗控制，打 `v1.0-5dof` 标签。之后 6-DOF 在本仓库的 `main` 上继续（仓库已于 2026-11-30 由 `kitchen_arm_ws` 改名为 `remibot`）；5-DOF 的后续修复放在 `maint/5dof` 分支。本地文件夹 `~/kitchen_arm_ws` 名字不变。
+| 分支 | 内容 | 规则 |
+| --- | --- | --- |
+| `main` | 实验室里正在运行的机械臂，目前是 5-DOF：ROS 2 工作空间、上位机、驱动脚本和测试。 | 唯一长期存在的代码分支。必须通过离线测试（source ROS 后，逐个文件运行 `python3 -m pytest src/remibot_console/test`）。除非任务说明另有指定，实验室电脑都跑 `main`。 |
+| `sim/il` | `sim/` 里的仿真与模仿学习：带夹爪的六轴机械臂 MuJoCo 模型、任务、示范、数据集转换和评估。纯 Python，用 `uv` 管理，不依赖 ROS；`sim/COLCON_IGNORE` 让 `colcon build` 跳过它。 | 从 `main` 拉出；`main` 有更新时把 `main` 合并进来。流程稳定后合入 `main`。任务说明放在 `sim/tasks/`。 |
+| `feat/<主题>`、`fix/<主题>` | 一次只做一项改动，从 `main` 拉出；仿真相关的从 `sim/il` 拉出（例如 `feat/wrist-camera`）。 | 快进合并或通过 PR 合回后删除。每次实验都要记下提交号，因为分支名之后会消失。 |
+| `gh-pages` | [实验室手册](https://peiyuwang1018.github.io/remibot/)和按日期记录的工作日志；独立历史，不含代码。 | 在单独的 worktree 里编辑。 |
+
+标签标记固定版本：`v0.x-…` 为里程碑（`v0.3-5dof-lift` 是带升降柱的课程演示版本），`hw-YYYY-MM-DD-…` 为实机验证过的提交，`archive/…` 为保留但不再开发的工作，`course-report-ss2026` 为第一学期报告的发布版本。
+
+路线：J2 执行器更换之前，`main` 保持 5-DOF；之后 6-DOF 升级在本仓库的 `main` 上继续（仓库已于 2026-11-30 由 `kitchen_arm_ws` 改名为 `remibot`），升级前先打 `v1.0-5dof` 标签，5-DOF 的后续修复放在 `maint/5dof`。本地文件夹 `~/kitchen_arm_ws` 名字不变。
+
+历史：2026-12-06，`main` 快进到 `feat/impedance-control`（它已包含 `feat/gravity-compensation` 的全部提交），两个分支随后删除。手册旧页面里提到这两个分支时都附有提交号，这些提交都在 `main` 上。
 
 具体命令见手册的 [Git 工作流](https://peiyuwang1018.github.io/remibot/guides/git-workflow_CN/)。
 
