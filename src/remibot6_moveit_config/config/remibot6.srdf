@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantic description of the six-axis Remibot (src/remibot_description/urdf/remibot6.urdf).
+     Written by hand on 6 Dec 2026 after kitchen_arm_moveit_config. The disabled pairs come from
+     a mesh collision scan (trimesh + FCL) at the zero pose and 6000 random poses within the
+     joint limits, fingers at their zero opening:
+       Adjacent  parent and child link;
+       Default   in contact at the zero pose (home rests on the base markers);
+       Never     no contact in any sample.
+     Regenerate with the MoveIt Setup Assistant if the meshes change. -->
+<robot name="remibot6">
+    <group name="arm">
+        <chain base_link="base_link" tip_link="tcp"/>
+    </group>
+    <group name="gripper">
+        <joint name="finger_left"/>
+        <joint name="finger_right"/>
+    </group>
+    <group_state name="Home" group="arm">
+        <joint name="joint1" value="0"/>
+        <joint name="joint2" value="0"/>
+        <joint name="joint3" value="0"/>
+        <joint name="joint4" value="0"/>
+        <joint name="joint5" value="0"/>
+        <joint name="joint6" value="0"/>
+    </group_state>
+    <group_state name="Prep" group="arm">
+        <joint name="joint1" value="0"/>
+        <joint name="joint2" value="0.471"/>
+        <joint name="joint3" value="0.436"/>
+        <joint name="joint4" value="0.035"/>
+        <joint name="joint5" value="0"/>
+        <joint name="joint6" value="0"/>
+    </group_state>
+    <group_state name="Open" group="gripper">
+        <joint name="finger_left" value="0.0141"/>
+    </group_state>
+    <group_state name="Closed" group="gripper">
+        <joint name="finger_left" value="-0.0259"/>
+    </group_state>
+    <end_effector name="gripper" parent_link="tcp" group="gripper" parent_group="arm"/>
+
+    <disable_collisions link1="base_link" link2="link1" reason="Adjacent"/>
+    <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
+    <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
+    <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
+    <disable_collisions link1="link4" link2="link5" reason="Adjacent"/>
+    <disable_collisions link1="link5" link2="gripper_base" reason="Adjacent"/>
+    <disable_collisions link1="gripper_base" link2="finger_left" reason="Adjacent"/>
+    <disable_collisions link1="gripper_base" link2="finger_right" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="link2" reason="Default"/>
+    <disable_collisions link1="finger_left" link2="finger_right" reason="Default"/>
+    <disable_collisions link1="link1" link2="link3" reason="Never"/>
+    <disable_collisions link1="link3" link2="link5" reason="Never"/>
+    <disable_collisions link1="link3" link2="gripper_base" reason="Never"/>
+    <disable_collisions link1="link4" link2="gripper_base" reason="Never"/>
+    <disable_collisions link1="link3" link2="finger_left" reason="Never"/>
+    <disable_collisions link1="link4" link2="finger_left" reason="Never"/>
+    <disable_collisions link1="link5" link2="finger_left" reason="Never"/>
+    <disable_collisions link1="link3" link2="finger_right" reason="Never"/>
+    <disable_collisions link1="link4" link2="finger_right" reason="Never"/>
+    <disable_collisions link1="link5" link2="finger_right" reason="Never"/>
+</robot>

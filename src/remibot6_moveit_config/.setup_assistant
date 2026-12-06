@@ -1,0 +1,19 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: remibot_description
+    relative_path: urdf/remibot6.urdf
+  srdf:
+    relative_path: config/remibot6.srdf
+  package_settings:
+    author_name: Peiyu Wang
+    author_email: uyfql@student.kit.edu
+    generated_timestamp: 1796558400
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro

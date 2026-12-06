@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Six-axis Remibot with the servo gripper. Copied from sim/remibot_sim/model/remibot.urdf (sim/il) by src/remibot_description/tools/import_sim_urdf.py; regenerate rather than edit. Origin of that file: kinematics from params.yaml, geometry from sim/cad/remibot_simplified_with_gripper.step, masses from params.yaml mass_model. Do not edit by hand. -->
+<robot name="remibot6">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0466603 1.65534e-05 0.0191173" rpy="0 0 0" />
+      <mass value="0.199792" />
+      <inertia ixx="0.000164452" ixy="1.42909e-07" ixz="5.655e-05" iyy="0.000590755" iyz="-1.24224e-07" izz="0.000621889" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/base_link.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.25 0.25 0.27 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link1">
+    <inertial>
+      <origin xyz="4.48878e-06 -1.02243e-07 0.0632573" rpy="0 0 0" />
+      <mass value="0.378722" />
+      <inertia ixx="0.000173488" ixy="-5.99323e-09" ixz="-5.64378e-10" iyy="0.000153442" iyz="-5.92182e-10" izz="0.000170831" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link1.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.92 0.92 0.93 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link2">
+    <inertial>
+      <origin xyz="-0.172216 4.76478e-06 0.0729191" rpy="0 0 0" />
+      <mass value="0.599697" />
+      <inertia ixx="0.00106943" ixy="-5.75355e-07" ixz="0.00136882" iyy="0.0035427" iyz="2.64878e-07" izz="0.00284827" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link2.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.25 0.25 0.27 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link3">
+    <inertial>
+      <origin xyz="0.0862255 -0.00131827 -0.011318" rpy="0 0 0" />
+      <mass value="0.431649" />
+      <inertia ixx="0.000240083" ixy="-3.21e-05" ixz="0.000140813" iyy="0.000684542" iyz="4.90794e-06" izz="0.000648892" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link3.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.92 0.92 0.93 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link3.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link4">
+    <inertial>
+      <origin xyz="0.0466108 7.19263e-06 0.0507597" rpy="0 0 0" />
+      <mass value="0.278063" />
+      <inertia ixx="0.000147897" ixy="-5.76646e-09" ixz="-3.68164e-05" iyy="0.000163819" iyz="-2.49624e-09" izz="0.000144526" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link4.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.25 0.25 0.27 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link4.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link5">
+    <inertial>
+      <origin xyz="0.0115705 4.04703e-06 -0.0590428" rpy="0 0 0" />
+      <mass value="0.186125" />
+      <inertia ixx="7.24589e-05" ixy="-4.49183e-09" ixz="3.92402e-07" iyy="6.23083e-05" iyz="8.35507e-09" izz="5.36812e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link5.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.92 0.92 0.93 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/link5.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_base">
+    <inertial>
+      <origin xyz="0.0551096 1.87298e-05 -0.00368967" rpy="0 0 0" />
+      <mass value="0.199664" />
+      <inertia ixx="0.000190417" ixy="-2.68693e-08" ixz="-5.95799e-06" iyy="0.000102897" iyz="-5.60787e-06" izz="0.000167538" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/gripper_base.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.6 0.68 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/gripper_base.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="link1" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.1416" upper="3.1416" effort="0" velocity="0" />
+  </joint>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0 0 0.065" rpy="0 0 0" />
+    <parent link="link1" />
+    <child link="link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="0.0" upper="2.618" effort="0" velocity="0" />
+  </joint>
+  <joint name="joint3" type="revolute">
+    <origin xyz="-0.21751 0 0.10143" rpy="0 0 0" />
+    <parent link="link2" />
+    <child link="link3" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0.0" upper="2.1817" effort="0" velocity="0" />
+  </joint>
+  <joint name="joint4" type="revolute">
+    <origin xyz="0.17517 0 -0.04143" rpy="0 0 0" />
+    <parent link="link3" />
+    <child link="link4" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.8326" upper="1.2217" effort="0" velocity="0" />
+  </joint>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0.04954 0 0.0548" rpy="0 0 0" />
+    <parent link="link4" />
+    <child link="link5" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="0" velocity="0" />
+  </joint>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0.0109 0 -0.0608" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="gripper_base" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-6.2832" upper="6.2832" effort="0" velocity="0" />
+  </joint>
+  <link name="finger_left">
+    <inertial>
+      <origin xyz="0.0945243 0.0380421 0.000109875" rpy="0 0 0" />
+      <mass value="0.118759" />
+      <inertia ixx="4.47165e-05" ixy="7.45209e-06" ixz="2.30496e-07" iyy="0.000131019" iyz="1.76975e-07" izz="9.83408e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/finger_left.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.45 0.75 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/finger_left.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="finger_left" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="gripper_base" />
+    <child link="finger_left" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.0259" upper="0.0141" effort="20" velocity="0.1" />
+  </joint>
+  <link name="finger_right">
+    <inertial>
+      <origin xyz="0.0945247 -0.0380426 -0.000112589" rpy="0 0 0" />
+      <mass value="0.118762" />
+      <inertia ixx="4.4719e-05" ixy="-7.45432e-06" ixz="-2.40169e-07" iyy="0.000131026" iyz="1.77565e-07" izz="9.83486e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/finger_right.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.45 0.75 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://remibot_description/meshes/finger_right.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="finger_right" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="gripper_base" />
+    <child link="finger_right" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-0.0259" upper="0.0141" effort="20" velocity="0.1" />
+    <mimic joint="finger_left" multiplier="1" offset="0" />
+  </joint>
+  <link name="tcp" />
+  <joint name="tcp_joint" type="fixed">
+    <origin xyz="0.124 0 0" rpy="0 0 0" />
+    <parent link="gripper_base" />
+    <child link="tcp" />
+  </joint>
+</robot>
