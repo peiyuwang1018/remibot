@@ -15,7 +15,7 @@ import arm_config  # noqa: E402
 from remibot_console.cartesian_jog import CartesianJog  # noqa: E402
 from remibot_console.kinematics import Chain, rotation_log  # noqa: E402
 from kitchen_qt.joy_mapping import (  # noqa: E402
-    AXIS_L2, AXIS_LEFT_LR, AXIS_LEFT_UD, AXIS_R2, AXIS_RIGHT_LR, AXIS_RIGHT_UD, BTN_BACK_R,
+    AXIS_DPAD_H, AXIS_DPAD_V, AXIS_L2, AXIS_LEFT_LR, AXIS_LEFT_UD, AXIS_R2, AXIS_RIGHT_LR, AXIS_RIGHT_UD,
 )
 
 DT = 0.05
@@ -95,33 +95,33 @@ class SixAxisJogTest(unittest.TestCase):
         return (p1 - p0), r0.T @ rotation_log(r1 @ r0.T)
 
     def test_each_translation_moves_the_tool_along_its_axis_only(self):
-        for index, value, direction in ((AXIS_LEFT_UD, 1.0, 0), (AXIS_LEFT_LR, 1.0, 1), (AXIS_R2, -1.0, 2)):
+        # left stick up: forward at 5 cm/s; D-pad left (-1) and up (-1): left and up at 3 cm/s
+        for index, value, direction, least in ((AXIS_LEFT_UD, 1.0, 0, 0.08), (AXIS_DPAD_H, -1.0, 1, 0.05),
+                                               (AXIS_DPAD_V, -1.0, 2, 0.05)):
             with self.subTest(index=index):
                 axes = rest()
                 axes[index] = value
                 dp, drot = self.moved(axes)
-                self.assertGreater(dp[direction], 0.08)               # about 5 cm/s for 2 s
+                self.assertGreater(dp[direction], least)
                 self.assertLess(np.abs(np.delete(dp, direction)).max(), 0.002)
                 self.assertLess(np.abs(drot).max(), math.radians(0.5))
 
     def test_each_rotation_turns_about_the_tool_axis_only(self):
-        cases = ((AXIS_RIGHT_UD, 1.0, None, 1, -1), (AXIS_RIGHT_LR, 1.0, None, 2, +1), (None, 0, BTN_BACK_R, 0, +1))
-        for index, value, button, axis, sign in cases:
+        # right stick up: pitch (tip up, negative about y); left stick left: yaw left (+z);
+        # right stick right (-1): roll clockwise seen from behind (+x)
+        cases = ((AXIS_RIGHT_UD, 1.0, 1, -1), (AXIS_LEFT_LR, 1.0, 2, +1), (AXIS_RIGHT_LR, -1.0, 0, +1))
+        for index, value, axis, sign in cases:
             with self.subTest(axis=axis):
                 axes = rest()
-                buttons = [0] * 13
-                if index is not None:
-                    axes[index] = value
-                if button is not None:
-                    buttons[button] = 1
-                dp, drot = self.moved(axes, buttons)
+                axes[index] = value
+                dp, drot = self.moved(axes)
                 self.assertGreater(sign * drot[axis], math.radians(10))
                 self.assertLess(np.abs(np.delete(drot, axis)).max(), math.radians(0.5))
                 self.assertLess(np.abs(dp).max(), 0.002)
 
     def test_joint_speeds_and_limits_hold(self):
         axes = rest()
-        axes[AXIS_RIGHT_LR] = 1.0                     # yaw until the wrist reaches its limit
+        axes[AXIS_LEFT_LR] = 1.0                      # yaw until the wrist reaches its limit
         jog = self.jog()
         q = work_pose(self.arm)
         t = 0.0
@@ -145,7 +145,7 @@ class SixAxisJogTest(unittest.TestCase):
     def test_floor(self):
         jog = CartesianJog(self.chain, self.arm.limit_list, self.speed, 0.15, floor_z=0.15)
         axes = rest()
-        axes[AXIS_L2] = -1.0                           # down
+        axes[AXIS_DPAD_V] = 1.0                        # D-pad down
         q = drive(jog, work_pose(self.arm), axes, seconds=4.0)
         self.assertGreater(self.chain.forward(q)[0][2], 0.15 - 0.003)
 
@@ -159,11 +159,11 @@ class FiveAxisJogTest(unittest.TestCase):
         arm, chain = load("5dof")
         jog = CartesianJog(chain, arm.limit_list, (0.3,) * 4 + (0.6,), 0.15)
         axes = rest()
-        axes[AXIS_LEFT_LR] = 1.0          # sideways: the five-axis arm has to turn the tool to get there
+        axes[AXIS_DPAD_H] = -1.0          # sideways: the five-axis arm has to turn the tool to get there
         q0 = work_pose(arm)
         q1 = drive(jog, q0, axes)
         dp = chain.forward(q1)[0] - chain.forward(q0)[0]
-        self.assertGreater(dp[1], 0.05)
+        self.assertGreater(dp[1], 0.03)
         self.assertLess(abs(dp[2]), 0.002)
 
 

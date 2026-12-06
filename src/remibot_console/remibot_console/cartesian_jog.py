@@ -1,8 +1,9 @@
 """Joystick jog of the tool centre point in six degrees of freedom (MANUAL mode).
 
-The sticks command a twist of the tool: three translations in base_link (forward/back,
-left/right, up/down as the operator sees the arm) and three rotations about the tool's
-own axes (pitch, yaw, roll). Every tick:
+The joystick commands a twist of the tool: three translations in base_link (forward/back
+on the left stick, left/right and up/down on the D-pad, as the operator sees the arm) and
+three rotations about the tool's own axes (yaw on the left stick, pitch and roll on the
+right stick). Every tick:
 
 1. the twist moves a desired tool pose (position and orientation);
 2. one damped least-squares step of closed-loop inverse kinematics moves the joint
@@ -30,7 +31,7 @@ import numpy as np
 
 from .kinematics import Chain, axis_angle, rotation_log
 
-LINEAR_SPEED = 0.05        # m/s at full stick
+LINEAR_SPEED = 0.05        # m/s at full stick (the D-pad moves at 0.6 of it, see TOOL_JOG_INPUTS)
 ANGULAR_SPEED = 0.5        # rad/s at full stick
 DEADZONE = 0.15
 ROTATION_WEIGHT = 0.1      # m per rad: position errors count ten times more than rotation errors
@@ -52,16 +53,32 @@ def _deadzone(value: float) -> float:
     return math.copysign((abs(value) - DEADZONE) / (1.0 - DEADZONE), value)
 
 
+# Which input moves the tool how. Each motion: (kind, input, sign, speed fraction).
+#   kind "axis" reads a stick or D-pad axis (sticks get a dead zone, the D-pad is -1/0/+1);
+#   sign flips the direction; fraction scales LINEAR_SPEED or ANGULAR_SPEED.
+# Change a binding here and in the handbook's _data/joystick.yml. Input names are the
+# constants in kitchen_qt/joy_mapping.py.
+TOOL_JOG_INPUTS = {
+    "x":     ("axis", "AXIS_LEFT_UD", +1, 1.0),    # left stick up: forward (+x of base_link)
+    "y":     ("axis", "AXIS_DPAD_H", -1, 0.6),     # D-pad left (-1): left (+y), 3 cm/s
+    "z":     ("axis", "AXIS_DPAD_V", -1, 0.6),     # D-pad up (-1): up (+z), 3 cm/s
+    "roll":  ("axis", "AXIS_RIGHT_LR", -1, 1.0),   # right stick right: clockwise seen from behind the gripper
+    "pitch": ("axis", "AXIS_RIGHT_UD", -1, 1.0),   # right stick up: lift the tip (negative about the tool's y)
+    "yaw":   ("axis", "AXIS_LEFT_LR", +1, 1.0),    # left stick left: turn left (about the tool's z)
+}
+STICK_AXES = {"AXIS_LEFT_LR", "AXIS_LEFT_UD", "AXIS_RIGHT_LR", "AXIS_RIGHT_UD"}
+
+
 class CartesianJog:
     """Integrate stick deflection into joint targets that move the tool in Cartesian space.
 
-    Stick layout (PS4-style, see kitchen_qt.joy_mapping):
-      left stick up/down      forward / back (base_link +x / -x)
-      left stick left/right   left / right (+y / -y)
-      R2 / L2                 up / down (+z / -z)
-      right stick up/down     pitch the tool up / down
-      right stick left/right  yaw the tool left / right
-      right / left back paddle  roll the tool (about its pointing axis) + / -
+    Layout (TOOL_JOG_INPUTS above; PS4-style names from kitchen_qt.joy_mapping):
+      left stick up/down      forward / back (base_link x)
+      left stick left/right   yaw left / right (about the tool's z)
+      D-pad up/down           up / down (base_link z)
+      D-pad left/right        left / right (base_link y)
+      right stick up/down     pitch the tool's tip up / down
+      right stick left/right  roll about the tool's pointing axis
     """
 
     def __init__(self, chain: Chain, limits: Sequence[tuple], joint_speed: Sequence[float],
@@ -74,7 +91,6 @@ class CartesianJog:
         self.max_lead = float(max_lead)
         self.floor_z = float(floor_z)
         self.weights = np.array([1.0, 1.0, 1.0] + [ROTATION_WEIGHT] * 3)
-        self._trigger_seen_at_rest = [False, False]
         self.status = ""               # why the last step was held back, for the log
         self.reset()
 
@@ -85,37 +101,23 @@ class CartesianJog:
 
     # --- input ------------------------------------------------------------------
 
-    def _trigger(self, axes: Sequence[float], slot: int, index: int) -> float:
-        """0..1 for a trigger that rests at +1; ignored until it has been seen at rest
-        (some drivers report 0 before the first press)."""
-        if index >= len(axes):
-            return 0.0
-        value = float(axes[index])
-        if value > 0.9:
-            self._trigger_seen_at_rest[slot] = True
-        if not self._trigger_seen_at_rest[slot]:
-            return 0.0
-        return max(0.0, min(1.0, (1.0 - value) / 2.0))
-
     def twist(self, axes: Sequence[float], buttons: Sequence[int] = ()) -> np.ndarray:
         """(vx, vy, vz) in base_link, m/s, then (wx, wy, wz) about the tool axes, rad/s."""
-        from kitchen_qt.joy_mapping import (
-            AXIS_L2, AXIS_LEFT_LR, AXIS_LEFT_UD, AXIS_R2, AXIS_RIGHT_LR, AXIS_RIGHT_UD,
-            BTN_BACK_L, BTN_BACK_R,
-        )
+        from kitchen_qt import joy_mapping
 
-        def axis(index: int) -> float:
-            return _deadzone(axes[index]) if index < len(axes) else 0.0
+        def value(name: str) -> float:
+            index = getattr(joy_mapping, name)
+            if index >= len(axes):
+                return 0.0
+            raw = float(axes[index])
+            return _deadzone(raw) if name in STICK_AXES else float(round(raw))
 
-        def held(index: int) -> float:
-            return 1.0 if index < len(buttons) and buttons[index] else 0.0
+        def motion(key: str) -> float:
+            _kind, name, sign, fraction = TOOL_JOG_INPUTS[key]
+            return sign * fraction * value(name)
 
-        lift = _deadzone(self._trigger(axes, 1, AXIS_R2) - self._trigger(axes, 0, AXIS_L2))
-        linear = np.array([axis(AXIS_LEFT_UD), axis(AXIS_LEFT_LR), lift]) * LINEAR_SPEED
-        # Tool frame: x points out of the gripper, z up at the zero pose. Stick up lifts the
-        # nose, which is a negative rotation about the tool's y axis.
-        angular = np.array([held(BTN_BACK_R) - held(BTN_BACK_L), -axis(AXIS_RIGHT_UD),
-                            axis(AXIS_RIGHT_LR)]) * ANGULAR_SPEED
+        linear = np.array([motion("x"), motion("y"), motion("z")]) * LINEAR_SPEED
+        angular = np.array([motion("roll"), motion("pitch"), motion("yaw")]) * ANGULAR_SPEED
         return np.concatenate([linear, angular])
 
     # --- solver -----------------------------------------------------------------
