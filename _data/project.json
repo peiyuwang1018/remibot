@@ -864,11 +864,11 @@
         "arm-design"
       ],
       "dates": null,
-      "branch": null,
+      "branch": "feat/six-axis",
       "status": "active",
       "detail": [
-        "6 Dec: a first six-axis URDF is generated from the STEP for simulation (sim/remibot_sim/model/remibot.urdf; J5 and J6 direction and range are placeholders). Still open: zero pose and signs against the built arm, and the MoveIt/console version. Export from the released CAD; check frames, zero pose, axis signs, limits, masses and inertias against the parts; collision meshes. The console's 3D view and the collision check use it as is.",
-        "12 月 6 日：已从 STEP 生成第一版六轴 URDF 供仿真使用（sim/remibot_sim/model/remibot.urdf；J5、J6 的方向和行程为占位值）。仍待：对照装好的实物核对零位和方向，以及 MoveIt / 上位机用的版本。 从发布的 CAD 导出；对照实物检查坐标系、零位、轴方向、限位、质量和惯量；碰撞网格。上位机的 3D 视图和碰撞检查直接使用它。"
+        "6 Dec, ROS version: src/remibot_description/urdf/remibot6.urdf on feat/six-axis, copied from the sim model by tools/import_sim_urdf.py, with a tcp frame between the pads. 6 Dec: a first six-axis URDF is generated from the STEP for simulation (sim/remibot_sim/model/remibot.urdf; J5 and J6 direction and range are placeholders). Still open: zero pose and signs against the built arm, and the MoveIt/console version. Export from the released CAD; check frames, zero pose, axis signs, limits, masses and inertias against the parts; collision meshes. The console's 3D view and the collision check use it as is.",
+        "12 月 6 日，ROS 版本：feat/six-axis 上的 src/remibot_description/urdf/remibot6.urdf，由 tools/import_sim_urdf.py 从仿真模型复制，加了两指垫中间的 tcp 坐标系。 12 月 6 日：已从 STEP 生成第一版六轴 URDF 供仿真使用（sim/remibot_sim/model/remibot.urdf；J5、J6 的方向和行程为占位值）。仍待：对照装好的实物核对零位和方向，以及 MoveIt / 上位机用的版本。 从发布的 CAD 导出；对照实物检查坐标系、零位、轴方向、限位、质量和惯量；碰撞网格。上位机的 3D 视图和碰撞检查直接使用它。"
       ],
       "parent": "six-sw"
     },
@@ -885,11 +885,11 @@
         "urdf6"
       ],
       "dates": null,
-      "branch": null,
-      "status": "planned",
+      "branch": "feat/six-axis",
+      "status": "active",
       "detail": [
-        "SRDF, groups, disabled collisions, kinematics solver, controllers; velocity and acceleration limits in joint_limits.yaml (without them TOTG falls back to 1 rad/s).",
-        "SRDF、规划组、禁用碰撞对、运动学求解器、控制器；在 joint_limits.yaml 里写速度和加速度限制（没有它们 TOTG 会退回 1 rad/s）。"
+        "6 Dec, first version on feat/six-axis: src/remibot6_moveit_config with groups arm (base_link to tcp) and gripper, fake hardware for both, disabled pairs from a mesh collision scan. Still open: velocity and acceleration limits, and a check with move_group on Ubuntu. SRDF, groups, disabled collisions, kinematics solver, controllers; velocity and acceleration limits in joint_limits.yaml (without them TOTG falls back to 1 rad/s).",
+        "12 月 6 日，第一版在 feat/six-axis：src/remibot6_moveit_config，规划组 arm（base_link 到 tcp）和 gripper，两者都有 fake hardware，禁用碰撞对来自网格碰撞扫描。仍待：速度和加速度限制，以及在 Ubuntu 上用 move_group 检查。 SRDF、规划组、禁用碰撞对、运动学求解器、控制器；在 joint_limits.yaml 里写速度和加速度限制（没有它们 TOTG 会退回 1 rad/s）。"
       ],
       "parent": "six-sw"
     },
@@ -907,11 +907,11 @@
         "freeze5"
       ],
       "dates": null,
-      "branch": null,
-      "status": "planned",
+      "branch": "feat/six-axis",
+      "status": "active",
       "detail": [
-        "motor_init, mapper, feedback bridge and trajectory bridge for IDs 11–16; firmware limits from set_hardware_limits.py; all six drives found at start-up.",
-        "ID 11–16 的 motor_init、映射节点、反馈桥和轨迹桥；用 set_hardware_limits.py 写固件限位；启动时六个驱动都能找到。"
+        "6 Dec, software side on feat/six-axis: every script reads the arm from scripts/motor_config_6dof.yaml when REMIBOT_ARM=6dof (ids 11–16, joint6 = the former joint5). Still open on the arm: the ids and directions of J5/J6 and the J5 limits, then set_hardware_limits.py. motor_init, mapper, feedback bridge and trajectory bridge for IDs 11–16; firmware limits from set_hardware_limits.py; all six drives found at start-up.",
+        "12 月 6 日，软件部分在 feat/six-axis：REMIBOT_ARM=6dof 时所有脚本从 scripts/motor_config_6dof.yaml 读取机械臂（ID 11–16，joint6 即原来的 joint5）。仍待实机：J5/J6 的 ID 和方向、J5 限位，然后运行 set_hardware_limits.py。 ID 11–16 的 motor_init、映射节点、反馈桥和轨迹桥；用 set_hardware_limits.py 写固件限位；启动时六个驱动都能找到。"
       ],
       "parent": "six-sw"
     },
@@ -951,11 +951,11 @@
         "j5home"
       ],
       "dates": null,
-      "branch": null,
-      "status": "planned",
+      "branch": "feat/six-axis",
+      "status": "active",
       "detail": [
-        "home, prep and work poses, calibration flow, teach controller ranges and gravity model, console tables and trajectory files for six joints.",
-        "home、prep 和工作位姿，标定流程，示教控制器的范围和重力模型，上位机表格和轨迹文件改为六个关节。"
+        "6 Dec, first version on feat/six-axis: state manager, teach controller, recordings, replay and console size themselves by the selected arm; poses_6dof.yaml and impedance_test_6dof.yaml (J5/J6 held) added; back paddles jog J5. Still open: the six-axis poses checked in simulation, gravity and friction measured on six axes. home, prep and work poses, calibration flow, teach controller ranges and gravity model, console tables and trajectory files for six joints.",
+        "12 月 6 日，第一版在 feat/six-axis：状态管理器、示教控制器、录制、回放和上位机按所选机械臂确定关节数；新增 poses_6dof.yaml 和 impedance_test_6dof.yaml（J5/J6 由弹簧保持）；背键点动 J5。仍待：在仿真中核对六轴姿态，在六轴上测量重力和摩擦。 home、prep 和工作位姿，标定流程，示教控制器的范围和重力模型，上位机表格和轨迹文件改为六个关节。"
       ],
       "parent": "six-sw"
     },
@@ -1675,6 +1675,19 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-06",
+      "title": [
+        "Six-axis software started on feat/six-axis: one joint table for both arms",
+        "六轴软件在 feat/six-axis 上开始：两台机械臂共用一张关节表"
+      ],
+      "note": [
+        "The joint lists and limits that each script kept for itself now come from one file per arm, selected with REMIBOT_ARM=5dof|6dof (scripts/arm_config.py; launch argument arm:=6dof). The five-axis values are unchanged, including the firmware limits. Added: motor_config_6dof.yaml, the ROS description remibot_description (from the sim model, 2.51 kg), remibot6_moveit_config, six-axis poses and drag settings. The console, state manager, recordings and manual jog follow the selected arm; the console runs with six joints in mock mode. 315 offline tests pass. Still to check on the arm: J5/J6 drive ids and directions, J5 limits; the J5 homing software is not written yet.",
+        "每个脚本各自维护的关节列表和限位，现在改为每台机械臂一个文件，用 REMIBOT_ARM=5dof|6dof 选择（scripts/arm_config.py；launch 参数 arm:=6dof）。五轴的数值不变，固件限位也不变。新增：motor_config_6dof.yaml、ROS 描述包 remibot_description（来自仿真模型，2.51 kg）、remibot6_moveit_config、六轴姿态和拖动参数。上位机、状态管理器、录制和手动点动都跟随所选机械臂；上位机在 mock 模式下以六个关节运行。315 项离线测试通过。仍待实机确认：J5/J6 的驱动 ID 和方向、J5 限位；J5 回零软件尚未编写。"
+      ],
+      "branch": "feat/six-axis",
+      "url": "/tree/feat/six-axis"
+    },
     {
       "date": "2026-12-06",
       "title": [
