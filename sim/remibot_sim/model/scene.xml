@@ -1,0 +1,24 @@
+<!-- Hand-written scene around the generated arm model. Edit freely; regenerate remibot.xml with tools/urdf_to_mjcf.py. -->
+<mujoco model="remibot_scene">
+  <include file="remibot.xml"/>
+
+  <option timestep="0.002" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960" azimuth="135" elevation="-25"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.6 0.6 0.6"/>
+  </visual>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.93 0.94 0.95" rgb2="0.86 0.88 0.9" width="512" height="512"/>
+    <material name="table" texture="grid" texrepeat="8 8"/>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.98 0.98 0.99" rgb2="0.82 0.85 0.89" width="256" height="256"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.4 -0.6 1.2" dir="-0.3 0.5 -1" diffuse="0.6 0.6 0.6"/>
+    <geom name="table" type="plane" size="0.8 0.8 0.02" material="table"/>
+    <!-- Planned D435i position, to be measured on the real setup. -->
+    <camera name="front" pos="0.75 0 0.45" xyaxes="0 1 0 -0.45 0 0.89" fovy="58"/>
+  </worldbody>
+</mujoco>

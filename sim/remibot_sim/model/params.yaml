@@ -1,0 +1,108 @@
+# Inputs for the model pipeline. Edit this file, never the generated files
+# (parts.yaml, parts/*.stl, remibot.urdf, remibot.xml). Paths are relative to the repository root.
+#
+#   tools/cad_to_parts.py   STEP -> parts/*.stl + parts.yaml   (only when the CAD changes)
+#   tools/build_urdf.py     kinematics + parts + mass_model -> remibot.urdf
+#   tools/urdf_to_mjcf.py   remibot.urdf + actuators + mount -> remibot.xml
+
+source_urdf: sim/remibot_sim/model/remibot.urdf
+mesh_dir: sim/remibot_sim/model/parts
+model_name: remibot
+
+# Six-axis kinematics at the zero pose. Every link frame is parallel to the base frame there;
+# `pos` is the joint position in the base frame (m), `axis` its positive direction.
+# joint1-joint4: SolidWorks URDF of the five-axis arm (src/kitchen_arm.SLDASM), unchanged;
+#   the J4 axis is also where the Fusion link3 tip is centred (to 0.6 mm).
+# joint5, joint6: axes of the MA-p-45-10 and MA-p-40-10 motors in the Fusion STEP (6 Dec 2026).
+#   Direction and range are placeholders until the six-axis drive mapping exists.
+kinematics:
+  - {name: joint1, parent: base_link, child: link1, pos: [0.0, 0.0, 0.0], axis: [0, 0, -1], range: [-3.1416, 3.1416]}
+  - {name: joint2, parent: link1, child: link2, pos: [0.0, 0.0, 0.065], axis: [0, 1, 0], range: [0.0, 2.618]}
+  - {name: joint3, parent: link2, child: link3, pos: [-0.21751, 0.0, 0.16643], axis: [0, -1, 0], range: [0.0, 2.1817]}
+  - {name: joint4, parent: link3, child: link4, pos: [-0.04234, 0.0, 0.125], axis: [0, -1, 0], range: [-1.8326, 1.2217]}
+  - {name: joint5, parent: link4, child: link5, pos: [0.0072, 0.0, 0.1798], axis: [0, 0, 1], range: [-1.5708, 1.5708]}
+  - {name: joint6, parent: link5, child: gripper_base, pos: [0.0181, 0.0, 0.119], axis: [-1, 0, 0], range: [-6.2832, 6.2832]}
+
+# The arm stands on an adapter; the table surface is `height` below the base_link origin.
+# The adapter is drawn as a box under the base footprint and collides with objects.
+mount: {height: 0.055, size: [0.175, 0.08], center: [-0.0425, 0.0]}
+
+cad:
+  step: sim/cad/remibot_simplified_with_gripper.step
+  # CAD axes -> base frame (Fusion y points along -x), and mm -> m.
+  rotation: [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+  scale: 0.001
+  links:
+    - {match: "Base_Link|home_limit", link: base_link}
+    - {match: "gripper_with_connector", link: gripper}
+    - {match: "Shapes/Link1|/Link1:", link: link1}
+    - {match: "Shapes/Link2", link: link2}
+    - {match: "Shapes/Link3", link: link3}
+    - {match: "Shapes/Link4", link: link4}
+    - {match: "Shapes/Link5", link: link5}
+  gripper:
+    parent: gripper_base
+    finger_parts: "Finger_|Slider_Connector|Middle_Link"
+    base_parts: "MGN7R:\\d/MGN7R$|/零部件1:1/零部件1$|Servo"
+    finger_offset: 0.025
+  classes:
+    - {match: "gripper_with_connector.*(ISO 4762|ISO 4032|ISO 7040|MSB04|MGN7)", class: steel}
+    - {match: "gripper_with_connector.*零部件4", class: bronze}
+    - {match: "gripper_with_connector.*Servo:1/Servo/=>", class: servo}
+    - {match: "gripper_with_connector", class: printed}
+    - {match: ".", class: printed_envelope}
+  hide_classes: [steel, bronze]
+  hide_below_cm3: 2.0
+  max_faces: 8000
+
+# Mass model for build_urdf.py. Densities in g/cm^3, lumped masses in kg.
+# printed_envelope: the arm's simplified printed parts, whose cavities and holes were removed.
+# motor: MAB catalogue mass of the actuator found in each group (the J1 motor sits in the fixed
+#   base and does not matter): MA-p-45-36 0.34 kg (55 x 54.4 mm), MA-p-45-10 0.25 kg (53 x 41.9 mm),
+#   MA-p-40-10 0.17 kg (53 x 35.9 mm). The CAD cylinders match these lengths.
+mass_model:
+  printed_envelope: 0.6
+  printed: 0.9
+  steel: 7.85
+  bronze: 8.8
+  servo: 0.055
+  motor:
+    link1: 0.34   # J2, MA-p-45-36
+    link2: 0.34   # J3, MA-p-45-36
+    link3: 0.25   # J4 drive, MA-p-45-10, belt 1.5:1
+    link4: 0.25   # J5, MA-p-45-10
+    link5: 0.17   # J6, MA-p-40-10
+
+# Joint-side actuator parameters (output shaft, after any external transmission).
+# kp [N*m/rad], kv [N*m*s/rad]: position actuator standing in for the MD20 POSITION_PID loop.
+#   Placeholders until compared with step responses from scripts/joint_step_test.py.
+# force [N*m]: peak torque at the joint (MAB): MA-p-45-36 24, MA-p-45-10 7, MA-p-40-10 4.1;
+#   J4 adds its 1.5:1 belt.
+# armature [kg*m^2]: reflected rotor inertia, estimate until identified.
+# damping, frictionloss: viscous and Coulomb friction, to be identified (gravity-compensation guide, section 5).
+joints:
+  joint1: {kp: 60.0, kv: 4.0, force: 24.0, armature: 0.02, damping: 0.2, frictionloss: 0.0}
+  joint2: {kp: 150.0, kv: 8.0, force: 24.0, armature: 0.02, damping: 0.2, frictionloss: 0.0}
+  joint3: {kp: 120.0, kv: 6.0, force: 24.0, armature: 0.02, damping: 0.2, frictionloss: 0.0}
+  joint4: {kp: 60.0, kv: 3.0, force: 10.5, armature: 0.01, damping: 0.1, frictionloss: 0.0}
+  joint5: {kp: 30.0, kv: 1.5, force: 7.0, armature: 0.005, damping: 0.05, frictionloss: 0.0}
+  joint6: {kp: 10.0, kv: 0.5, force: 4.1, armature: 0.005, damping: 0.05, frictionloss: 0.0}
+  # Gripper: one actuator on the left finger [m]; the right finger follows through the URDF mimic.
+  finger_left: {kp: 200.0, kv: 5.0, force: 20.0, armature: 0.0, damping: 1.0, frictionloss: 0.0}
+
+# Fingers: prismatic along +y (left) and -y (right) of gripper_base, zero at the CAD position,
+# positive opens. In the CAD the pad faces are 51.8 mm apart, so gap = 51.8 mm + 2q.
+# Usable gap 0-80 mm (the mechanism reaches about 85 mm): q from -25.9 mm to +14.1 mm.
+fingers: {lower: -0.0259, upper: 0.0141}
+
+# Lumped masses missing from the CAD, same meaning as gravity_model.py --payload.
+extra_masses: []
+
+# Tool centre point used by IK, scripted demonstrations and evaluation.
+# Midpoint between the finger pads (pads span x 88-160 mm from the J6 axis origin).
+tcp: {body: gripper_base, pos: [0.124, 0.0, 0.0]}
+
+# Named joint configurations, by joint name (rad or m); joints left out are 0.
+# "zero" is the URDF and MD20 zero pose.
+keyframes:
+  zero: {}
