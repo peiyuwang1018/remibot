@@ -128,7 +128,7 @@ These come from teleoperation pauses, not a controlled trial. Treat them as hypo
 
 ```bash
 cd ~/kitchen_arm_ws
-git fetch origin && git switch feat/gravity-compensation && git pull --ff-only
+git fetch origin && git switch main && git pull --ff-only
 bash scripts/gravity_hold_test.sh --dry-run   # route and model torques, no hardware
 bash scripts/gravity_hold_test.sh             # the real run, about 3 min
 ```
@@ -181,7 +181,7 @@ Conclusions:
 
 ```bash
 cd ~/kitchen_arm_ws
-git pull --ff-only                                       # on feat/gravity-compensation
+git pull --ff-only                                       # on main
 bash scripts/friction_sweep_test.sh --dry-run            # ranges, speeds, duration; no hardware
 bash scripts/friction_sweep_test.sh --joints joint2      # first run: one joint, about 1.5 min
 bash scripts/friction_sweep_test.sh                      # all joints, about 5 min

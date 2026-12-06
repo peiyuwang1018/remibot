@@ -49,7 +49,7 @@
       ],
       "depends": [],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "active",
       "detail": [
         "Gravity and friction compensation, impedance control and drag teaching on the five-axis arm, first as bench scripts, then through the console. Done when drag teaching, recording and replay run on the arm without drive faults and the result is tagged hw-….",
@@ -72,7 +72,7 @@
         "2026-12-02",
         "2026-12-02"
       ],
-      "branch": "feat/gravity-compensation",
+      "branch": "main",
       "status": "done",
       "detail": [
         "On feat/gravity-compensation: explain the measured holding torque with the model (J2 held 2.1–2.4 N·m at prep against 0.61 N·m before the phase-wire repair; measure again), then add gravity feedforward. Ends with an hw-… tag.",
@@ -116,7 +116,7 @@
         "gravity5"
       ],
       "dates": null,
-      "branch": "feat/gravity-compensation",
+      "branch": "main",
       "status": "done",
       "detail": [
         "One command: scripts/friction_sweep_test.sh (settings in scripts/friction_sweep.yaml). Each joint sweeps up and down around the turned prep pose at 0.05–0.3 rad/s; (up − down)/2 gives friction without the model, fitted as F_c + F_v·v for the mean and per direction; the first 0.1 rad after each reversal is left out, and the travel there is reported as compliance plus backlash. Smooth the sign at zero speed (tanh) before using it as feedforward.",
@@ -140,7 +140,7 @@
         "friction5"
       ],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "active",
       "detail": [
         "One command: scripts/impedance_test.sh on feat/impedance-control (settings in scripts/impedance_test.yaml). Stage A holds the turned prep pose in IMPEDANCE with a stiff spring and a slow ±0.05 rad dither, gravity feedforward on, off, on; the mean spring torque gives the true gravity and the remaining model error with friction averaged out. Stage B is drag teaching: K = 0, feedforward = model gravity (URDF + 0.4 kg on link3) + 50 % of the Coulomb friction, damping 1–2 N·m·s/rad; leaving a box around the pose or exceeding 0.8 rad/s catches the arm. Ends with an hw-… tag. J5 stays held; its identification moves to the six-axis arm. Console integration (3 Dec, ebaf2d1): teach_controller node, TEACHING states, recording to ~/remibot_teach and replay from PREP_POSE; see Drag teaching in the console. First runs through the console on 3 Dec: J3 stopped obeying at its drive position limit (ranges now kept inside the firmware limits) and drive 12 (J2) reset twice at J2 ≈ 1.1 rad (task drive12); lost-drive handling and two false stops fixed offline. Open: on-arm test of the lost-drive handling, ESTOP while teaching, replay and Shut Down; J2's lower drag limit depending on J1 (values for the angle band and the margin still to be chosen).",
@@ -182,7 +182,7 @@
       ],
       "depends": [],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "planned",
       "detail": [
         "With J1 within a band around home, J2 must stay a margin above home (the stow slot); outside that band J2 may lean back to home. The drag range is 0.25–1.70 rad on J2 today. Needs the band width and the margin, then the rule in the teach controller and a test.",
@@ -206,7 +206,7 @@
         "drive12"
       ],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "planned",
       "detail": [
         "Open steps of the 3 Dec test record: lost-drive handling (e.g. with a temporarily lowered J3 firmware limit), ESTOP while teaching, Replay Latest from PREP_POSE, Shut Down. See Drag teaching, section 4.",
@@ -227,7 +227,7 @@
       ],
       "depends": [],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "active",
       "detail": [
         "The Qt console used on the lab PC: state controls, feedback, teaching, trajectories and the operator layout. Later a web console for the iPad.",
@@ -271,7 +271,7 @@
       ],
       "depends": [],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "active",
       "detail": [
         "Written 4 Dec, offline tests only: window fits 658 px, Next actions in the header, live 3D arm from the measured angles, direct Workbench arm commands left out on hardware. To check on the arm: the 3D arm follows RViz, the GUI stays responsive while dragging.",
@@ -313,7 +313,7 @@
       ],
       "depends": [],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "active",
       "detail": [
         "Record a drag demonstration, name it, tidy it into a clean trajectory and replay it from the library; later replay with the camera running to collect image data.",
@@ -335,7 +335,7 @@
         "impedance5"
       ],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "active",
       "detail": [
         "Phase 1, written 4 Dec: recordings at 100 Hz with velocities, torques and events, titles, trajectory library tab, replay by id. To check on the arm: record, name, replay.",
@@ -358,7 +358,7 @@
         "tr-library"
       ],
       "dates": null,
-      "branch": "feat/impedance-control",
+      "branch": "main",
       "status": "active",
       "detail": [
         "Phase 2, written 4 Dec: trim, cut, shorten pauses, smooth, speed, freeze a joint; versions saved with their edit list; drive-limit, jump and collision checks; preview in RViz. To check on the arm: a saved version replays as previewed.",

@@ -25,12 +25,17 @@ summary: 把改动从 Mac 送到 Ubuntu 实验台，并为每次实验保存准�
 | --- | --- | --- |
 | `main` | 分支 | 不带升降台的 5-DOF 机械臂，必须通过离线测试 |
 | `feat/<主题>`、`fix/<主题>` | 分支 | 一次一个改动，从 `main` 拉出，合并后删除 |
+| `sim/il` | 分支 | `sim/` 中的仿真工作（纯 Python，不依赖 ROS），基于 `main`。 |
 | `gh-pages` | 分支 | 本手册和工作日志 |
 | `v0.3-5dof-lift` | 标签 | 最后一个带升降台的版本（课程演示），即原来 `main` 的 `a11ee42` |
 | `hw-YYYY-MM-DD-<主题>` | 标签 | 当天通过实机检查的提交；片段 ID 记在工作日志里 |
 | `archive/<名称>` | 标签 | 保留但不再开发的工作。`archive/wip-local-2026-11-29` 保存了实验室电脑上发现的、未提交的第 4 轮电机参数框架（mock 服务、`remibot_interfaces`） |
 
 分支名指向一条开发线，提交号标识一个固定版本。每次实验都记下提交号，分支删除后仍能找回同一份代码。旧日志条目里的链接用的是提交号，继续有效。
+
+### 2026 年 12 月 6 日的整理
+
+`feat/gravity-compensation` 已全部包含在 `feat/impedance-control` 里，而后者已经成为实际的工作主线（阻抗、拖动示教、上位机、mock 模式、许可证）。`main` 快进到它（[`962096e`](https://github.com/peiyuwang1018/remibot/commit/962096e)），两个分支随后删除。旧页面和日志里提到这两个分支时都附有提交号，这些提交都在 `main` 上。
 
 ### 2026 年 11 月 30 日的整理
 
@@ -42,8 +47,9 @@ summary: 把改动从 Mac 送到 Ubuntu 实验台，并为每次实验保存准�
 
 | 阶段 | 分支 | 完成标准 |
 | --- | --- | --- |
-| 5-DOF 重力补偿 | `feat/gravity-compensation` | 实测保持力矩能被模型在约定误差内解释；打 `hw-…` 标签 |
-| 5-DOF 阻抗控制 | `feat/impedance-control` | 阻抗模式加重力前馈，在实机上能保持和跟随姿态；打 `hw-…` 标签 |
+| 5-DOF 重力补偿 | `main`（来自 `feat/gravity-compensation`，2026-12-06 合并） | 实测保持力矩能被模型在约定误差内解释；打 `hw-…` 标签 |
+| 5-DOF 阻抗控制 | `main`（来自 `feat/impedance-control`，2026-12-06 合并） | 阻抗模式加重力前馈，在实机上能保持和跟随姿态；J2 执行器更换后打 `hw-…` 标签 |
+| 仿真与模仿学习 | `sim/il` | `sim/` 中的 MuJoCo 模型、任务、示范和评估；流程稳定后合入 `main` |
 | 冻结 5-DOF 版本 | `main` | 打 `v1.0-5dof` 标签；之后 5-DOF 的修复放在从该标签拉出的 `maint/5dof` 分支 |
 | 6-DOF 机械臂 | `main` | 在同一仓库中围绕新 URDF 重构 |
 

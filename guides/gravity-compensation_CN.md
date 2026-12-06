@@ -127,7 +127,7 @@ sha256sum "$segment"/gravity/*.csv /tmp/gravity_rerun/*.csv
 
 ```bash
 cd ~/kitchen_arm_ws
-git fetch origin && git switch feat/gravity-compensation && git pull --ff-only
+git fetch origin && git switch main && git pull --ff-only
 bash scripts/gravity_hold_test.sh --dry-run   # 只打印路线和模型力矩，不动硬件
 bash scripts/gravity_hold_test.sh             # 正式运行，约 3 分钟
 ```
@@ -180,7 +180,7 @@ bash scripts/gravity_hold_test.sh             # 正式运行，约 3 分钟
 
 ```bash
 cd ~/kitchen_arm_ws
-git pull --ff-only                                       # 在 feat/gravity-compensation 上
+git pull --ff-only                                       # 在 main 上
 bash scripts/friction_sweep_test.sh --dry-run            # 只打印范围、速度和时长，不动硬件
 bash scripts/friction_sweep_test.sh --joints joint2      # 第一次：只测一个关节，约 1.5 分钟
 bash scripts/friction_sweep_test.sh                      # 全部关节，约 5 分钟

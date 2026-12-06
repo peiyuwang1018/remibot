@@ -25,12 +25,17 @@ Since 30 November 2026, `main` is the only long-lived code branch. Use it unless
 | --- | --- | --- |
 | `main` | branch | The 5-DOF arm without the lift column. Must pass the offline tests. |
 | `feat/<topic>`, `fix/<topic>` | branch | One change at a time, branched from `main`. Deleted after it is merged. |
+| `sim/il` | branch | Simulation work in `sim/` (pure Python, no ROS), on top of `main`. |
 | `gh-pages` | branch | This handbook and the work log. |
 | `v0.3-5dof-lift` | tag | Last version with the lift column (the course demo), the old `main` at `a11ee42`. |
 | `hw-YYYY-MM-DD-<topic>` | tag | A commit that passed a hardware check on that date. Record the segment IDs in the work log. |
 | `archive/<name>` | tag | Work that is kept but not developed further. `archive/wip-local-2026-11-29` holds the uncommitted iteration-4 motor-parameter skeleton (mock service, `remibot_interfaces`) found on the lab PC. |
 
 A branch name points to a line of work. A commit ID identifies a fixed revision. Save the commit ID with each experiment so the same code can be recovered after its branch is deleted. Links in older log entries use commit IDs and keep working.
+
+### Tidy-up on 6 December 2026
+
+`feat/gravity-compensation` was fully contained in `feat/impedance-control`, which had become the working line (impedance, drag teaching, console, mock profile, licence). `main` was fast-forwarded to it ([`962096e`](https://github.com/peiyuwang1018/remibot/commit/962096e)) and both branches were deleted. Older pages and log entries name these branches together with commit IDs; the commits are all on `main`.
 
 ### Tidy-up on 30 November 2026
 
@@ -42,8 +47,9 @@ The repository was renamed from `kitchen_arm_ws` to `remibot` on 30 November 202
 
 | Stage | Branch | End point |
 | --- | --- | --- |
-| Gravity compensation on the 5-DOF arm | `feat/gravity-compensation` | Measured holding torque explained by the model within the agreed tolerance; tag `hw-…` |
-| Impedance control on the 5-DOF arm | `feat/impedance-control` | Impedance mode with gravity feedforward holds and follows poses on hardware; tag `hw-…` |
+| Gravity compensation on the 5-DOF arm | `main` (from `feat/gravity-compensation`, merged 6 Dec 2026) | Measured holding torque explained by the model within the agreed tolerance; tag `hw-…` |
+| Impedance control on the 5-DOF arm | `main` (from `feat/impedance-control`, merged 6 Dec 2026) | Impedance mode with gravity feedforward holds and follows poses on hardware; tag `hw-…` once the J2 actuator is replaced |
+| Simulation and imitation learning | `sim/il` | MuJoCo model, tasks, demonstrations and evaluation in `sim/`; merged into `main` when the pipeline is stable |
 | Freeze the 5-DOF version | `main` | Tag `v1.0-5dof`. Later 5-DOF fixes go on a `maint/5dof` branch created from that tag. |
 | 6-DOF arm | `main` | Restructured around the new URDF in the same repository |
 
