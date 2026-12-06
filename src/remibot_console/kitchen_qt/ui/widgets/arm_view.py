@@ -1,7 +1,8 @@
 """Live 3D view of the arm drawn from the URDF and the measured joint angles.
 
 Mirrors /joint_states in the console without RViz, MuJoCo or OpenGL: the URDF's
-visual meshes (binary STL) are thinned once to a few thousand triangles, and every
+visual meshes (binary STL) are thinned once to a few thousand triangles (or, where
+the description ships one, a pre-decimated <mesh>_view.stl is used as is), and every
 frame is a numpy forward-kinematics pass plus flat-shaded triangles drawn back to
 front with QPainter. It redraws only when an angle or the view changed, at most
 MAX_FPS times a second.
@@ -24,6 +25,7 @@ from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import QWidget
 
 MAX_TRIANGLES = 3000          # all links together, after thinning
+MAX_VIEW_TRIANGLES = 12000    # cap for pre-decimated <mesh>_view.stl files (about 10k on six axes)
 MAX_FPS = 15                  # enough to follow a hand-guided arm, keeps the GUI thread light
 ANGLE_EPS = math.radians(0.1)
 REACH = 0.30                  # m, about the arm's reach: sets the default zoom
@@ -152,6 +154,8 @@ class ArmModel:
             children.add(joint.child)
         self.root = next(l.get("name") for l in root.findall("link") if l.get("name") not in children)
         raw = {}
+        prepared: set = set()          # links whose triangles come from a *_view.stl
+        urdf_colours: dict = {}
         self.missing = []
         for link in root.findall("link"):
             visual = link.find("visual")
@@ -162,19 +166,37 @@ class ArmModel:
             if path is None:
                 self.missing.append(link.get("name"))
                 continue
+            view_mesh = path.with_name(f"{path.stem}_view{path.suffix}")
+            if view_mesh.is_file():
+                path = view_mesh
+                prepared.add(link.get("name"))
+            colour = visual.find("material/color")
+            if colour is not None:
+                # URDF colours (0..1), pulled into the range the flat shading below expects.
+                rgba = _floats(colour.get("rgba"), (0.5, 0.5, 0.5, 1.0))[:3]
+                urdf_colours[link.get("name")] = tuple(int(45 + 95 * c) for c in rgba)
             origin = visual.find("origin")
             tris = read_stl(path)
             rot = rpy_matrix(*_floats(origin.get("rpy") if origin is not None else None, (0, 0, 0)))
             xyz = _floats(origin.get("xyz") if origin is not None else None, (0, 0, 0))
             raw[link.get("name")] = tris @ rot.T + xyz
+        if raw and prepared == set(raw):
+            # Every link has a decimated view mesh: keep it, only cap the total.
+            max_triangles = max(max_triangles, MAX_VIEW_TRIANGLES)
         total = sum(len(t) for t in raw.values()) or 1
         self.meshes = []
         for name, tris in raw.items():
             share = max(60, int(max_triangles * len(tris) / total))
             thinned = thin(tris, share)
-            self.meshes.append(LinkMesh(name, thinned, LINK_COLOURS.get(name, (90, 95, 102)),
-                                        thinned.reshape(-1, 3).mean(axis=0)))
+            if prepared == set(raw):   # a description made for this view: its own colours
+                colour = urdf_colours.get(name) or LINK_COLOURS.get(name, (90, 95, 102))
+            else:
+                colour = LINK_COLOURS.get(name) or urdf_colours.get(name, (90, 95, 102))
+            self.meshes.append(LinkMesh(name, thinned, colour, thinned.reshape(-1, 3).mean(axis=0)))
         self.triangle_count = sum(len(m.triangles) for m in self.meshes)
+        # Default zoom from the chain length; never closer than the five-axis REACH.
+        chain = sum(float(np.linalg.norm(j.xyz)) for j in self.joints)
+        self.reach = max(REACH, 0.5 * chain)
 
     def poses(self, q: dict) -> dict:
         """link -> (R, p) in the base frame for joint angles q (rad, by URDF joint name)."""
@@ -335,7 +357,7 @@ class ArmView(QWidget):
             p.drawText(self.rect(), Qt.AlignCenter | Qt.TextWordWrap, self.message or "No model")
             return
         p.setRenderHint(QPainter.Antialiasing, False)
-        scale = 0.45 * min(self.width(), self.height()) / REACH * self.zoom   # px per m
+        scale = 0.45 * min(self.width(), self.height()) / self.model.reach * self.zoom   # px per m
         cx = self.width() / 2 + self.pan.x()
         cy = self.height() * 0.62 + self.pan.y()
         view = self.view_matrix()

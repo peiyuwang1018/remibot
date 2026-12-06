@@ -11,9 +11,15 @@ This script copies it into this package without changing kinematics or masses:
 
     git show origin/sim/il:sim/remibot_sim/model/remibot.urdf > /tmp/sim.urdf
     for p in base_link link1 link2 link3 link4 link5 gripper_base finger_left finger_right; do
-      git show origin/sim/il:sim/remibot_sim/model/parts/$p.stl > src/remibot_description/meshes/$p.stl
+      for s in "" _collision _view; do
+        git show origin/sim/il:sim/remibot_sim/model/parts/$p$s.stl > src/remibot_description/meshes/$p$s.stl
+      done
     done
     python3 src/remibot_description/tools/import_sim_urdf.py /tmp/sim.urdf
+
+Each link has three meshes: <link>.stl (visual, 12k faces), <link>_collision.stl
+(3k faces, used by MoveIt) and <link>_view.stl (a few hundred faces, read by the
+console's live 3D view instead of the visual mesh).
 """
 
 from __future__ import annotations
