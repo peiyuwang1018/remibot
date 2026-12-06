@@ -14,7 +14,8 @@
 
 set -e
 
-CONFIG_PATH=~/kitchen_arm_ws/scripts/motor_config.yaml   # ⚠️ 确认路径和你实际一致
+# 机械臂由 REMIBOT_ARM=5dof|6dof 选择（或 REMIBOT_MOTOR_CONFIG 指定文件），见 scripts/arm_config.py
+CONFIG_PATH=$(python3 -c "import sys; sys.path.insert(0, '$(dirname "$0")'); import arm_config; print(arm_config.config_path())")
 TUNE_SCRIPT="$(dirname "$0")/tune_motor.sh"
 
 JOINT=$1

@@ -1,0 +1,102 @@
+# Six-axis settings for scripts/impedance_test.sh (REMIBOT_ARM=6dof). All values on the
+# joint side (rad, rad/s, N·m); the script converts them for J4's 1.5 transmission.
+#
+# Started from impedance_test.yaml (five axes) on 6 Dec 2026, before the six-axis arm
+# was assembled: J1..J4 keep their values, J5 (new wrist joint) and J6 (tool roll, the
+# former J5) are held by a spring. Re-measure gravity (gravity_hold_test.sh) and
+# friction (friction_sweep_test.sh) on six axes before dragging J5 or J6 freely.
+
+pose: [1.867, 0.471, 0.436, 0.035, 0.0, 0.0]   # prep with J1 turned, same as the friction sweep
+# Where drag teaching in the console starts (teach_controller.py). Prep itself since
+# 4 Dec: the turned pose above is the bench test's, and turning J1 on every entry
+# only added a 107 deg swing (and a J1 step to every replay). Turn J1 by hand.
+teach_pose: [0.0, 0.471, 0.436, 0.035, 0.0, 0.0]
+
+# Gravity model: the six-axis URDF (src/remibot_description) already carries the
+# motor masses (2.51 kg in total), so the five-axis payload fit does not apply.
+payloads: []
+
+# Empirical correction on top of that model, from the stage-A runs of 2 Dec
+# (measured / URDF+payload): J2 1.05, 1.18, 1.08, 1.06, 1.11, 1.13, 1.09 -> 1.10;
+# J3 1.17, 1.04, 1.12 unscaled, then 1.04, 1.08, 1.02 with 1.11 -> 1.05 from the
+# last three, which also matched the operator: lifting the forearm felt a touch
+# easier than pushing it down while J3 was scaled 1.11.
+gravity_scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]   # not fitted on six axes yet
+
+# Coulomb friction from the 2 Dec five-axis sweeps; J5 and J6 not measured yet.
+friction: [0.51, 0.91, 0.41, 0.08, 0.0, 0.0]   # J2 is a new actuator: re-measure
+friction_eps: 0.03            # rad/s; tanh(v / eps) replaces sign(v). Was 0.05: J2 still
+                              # felt sticky when starting upwards.
+friction_deadband: 0.02       # rad/s treated as rest. Velocity noise at rest peaks at 0.02
+                              # (std 0.007); without this it flipped J2's compensation by
+                              # ±0.35 N·m and J1's by ±0.2 N·m on 2 Dec.
+
+# Six-axis model gravity peaks (URDF, over the joint ranges): J2 6.6, J3 2.8, J4 0.8,
+# J5 0.4 N·m; drive peaks J2/J3 24, J4 10.5 (joint side), J5 7, J6 4.1 N·m.
+max_torque: [4.0, 9.0, 5.0, 2.0, 1.5, 1.0]   # clamp on feedforward and drive output
+
+hold:                          # stage A: stiff spring, feedforward on / off / on
+  stiffness: [20, 30, 25, 8, 4, 4]
+  damping: [1.0, 1.5, 1.0, 0.3, 0.15, 0.15]
+  # The target swings slowly around the pose so friction acts in both directions
+  # and averages out, as in the two-sided holding test.
+  dither: [0.0, 0.05, 0.05, 0.05, 0.0, 0.0]   # amplitude per joint, rad
+  dither_hz: 0.25
+  phase_seconds: 8.0           # whole dither periods; the last 4 s are analysed
+  ramp_seconds: 1.0
+
+drag:                          # stage B: no spring, gravity + part of the friction
+  # 0 = free (follows the hand); > 0 = held by a spring at the angle where drag starts.
+  # J1..J4 free since the 2 Dec runs (J2/J3 first, then J1 and J4). J5 stays held on
+  # the five-axis arm: nothing is mounted on its output yet, so it has no load to
+  # compensate and no friction data (deferred to six axes).
+  stiffness: [0, 0, 0, 0, 4, 4]   # J5, J6 held until measured
+  # terminal speed = (hand torque - leftover friction) / damping. J2 lowered from
+  # 2.0 after the 2 Dec drag felt heavy on J2 (0.40 rad/s up, 0.23 down).
+  damping: [1.0, 1.5, 1.2, 0.3, 0.1, 0.1]
+  friction_fraction: 0.7       # was 0.5; J2 kept 0.46 N·m of its 0.91 N·m friction
+  # Optional torque dither against breakaway friction: a small alternating torque
+  # (N·m, per joint) that keeps the gearbox micro-moving. 0 = off. Try J2 0.15–0.25
+  # if starting a push still sticks; stop if it buzzes or the arm creeps.
+  dither_torque: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  dither_hz: 25.0
+  seconds: 60.0                # ends earlier with Enter
+  # Joint ranges while dragging (rad). Past an end a soft wall pushes back; past
+  # end + wall_margin the arm is caught.
+  # 3 Dec, first widening (from the box J2 0.25..0.85, J3 0.20..0.90, J4 -0.50..0.90
+  # around prep): a self-collision scan of the URDF meshes over J2 x J3 x J4 showed
+  # that only a folded forearm (small J3) lets the wrist reach the upper arm or the
+  # base, hence the J4 lower end below follows J3.
+  # 3 Dec, second run: J3 reached +2.127, the drive's firmware position limit
+  # (set_hardware_limits.py: 95 % of the software band), and went limp; it then
+  # sagged through its wall, so the catch could not bring it back. Every range plus
+  # wall_margin now stays 0.03 rad inside impedance_test.firmware_limits() (checked
+  # on load): J1 +-2.98, J2 -0.01..2.55, J3 -0.01..2.13, J4 -1.76..1.15.
+  # Not in the URDF, so not covered: cooktop, table, cables, camera. J2 below 0.25
+  # heads into the stowing slot. J1 is cleared for +-160 deg at prep only, so keep
+  # J2/J3 near prep while turning J1 far; the return brings J2..J5 to prep before
+  # J1 turns back.
+  # Six axes: the j4_lower_vs_j3 table below comes from the five-axis meshes; the
+  # larger wrist needs a new scan (sweep_collision_check.py) before J4 is dragged low.
+  range:
+    - [-2.60, 2.60]            # J1: +-160 deg is clear at prep (operator, 2 Dec); +-149 deg here
+    - [0.25, 1.70]             # J2: over_pot needs 1.55
+    - [0.20, 2.00]             # J3: catch at 2.06, firmware 2.127
+    - [-1.65, 1.00]            # J4: catch at -1.71 / 1.06, firmware -1.757 / 1.146; lower end also follows J3
+    - [-1.0, 1.0]              # J5: inside the +-90 deg placeholder limits
+    - [-1.0, 1.0]              # J6
+  # [J3, lowest J4] pairs, linear in between, constant outside. From a scan in
+  # 0.02-0.05 rad steps over J2 0.2..1.7: every point keeps 15 mm between links at
+  # the wall and 10 mm at the catch (0.06 rad further).
+  j4_lower_vs_j3:
+    - [0.20, -0.60]
+    - [0.25, -1.10]
+    - [0.30, -1.35]
+    - [0.33, -1.45]
+    - [0.36, -1.65]
+  # Per joint, rad/s; above it the arm is caught and held. J4 is light (0.08 N·m
+  # friction, damping 0.3) and its measured speed is noisy, so a flick of the
+  # wrist reached 0.83 rad/s on 2 Dec; it gets 1.5.
+  max_speed: [0.8, 0.8, 0.8, 1.5, 1.5, 1.5]
+  wall_stiffness: 10.0         # N·m/rad: soft wall that pushes back beyond a range end
+  wall_margin: 0.06            # rad past a range end where the arm is caught

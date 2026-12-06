@@ -41,29 +41,27 @@ from geometry_msgs.msg import PoseStamped, Pose, Point
 from visualization_msgs.msg import Marker
 import tf2_ros
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
+
 
 # ── 常量 ─────────────────────────────────────────────────────────────
 
-JOINT_NAMES = ['joint1', 'joint2', 'joint3', 'joint4', 'joint5']
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+JOINT_NAMES = list(ARM.joints)
+JOINT_LIMITS = ARM.limits
+_POSES = ARM.poses()
 
-JOINT_LIMITS = {
-    'joint1': (-math.pi,   math.pi),
-    'joint2': (0.0,        2.618),
-    'joint3': (0.0,        2.182),
-    'joint4': (-1.833,     1.222),
-    'joint5': (-2*math.pi, 2*math.pi),
-}
-
-HOME_JOINTS = [0.0, 0.0, 0.0, 0.0, 0.0]
-SAFE_JOINTS = [0.0, 0.471, 0.436, 0.035, 6.283]
-
-POT_JOINTS = [
-    math.radians(107),
-    math.radians(89),
-    math.radians(82),
-    math.radians(-81),
-    math.radians(0),
-]
+HOME_JOINTS = list(_POSES['home'])
+# Legacy SAFE_JOINTS used 6.283 on the roll joint; the shared prep pose keeps it at 0
+# (J5 stopped at ~5.97 rad on 2026-11-29/30, see poses.yaml).
+SAFE_JOINTS = list(_POSES['prep'])
+POT_JOINTS = list(_POSES.get('over_pot', _POSES['prep']))
+EEF_LINK = ARM.tip_link
+ROLL_INDEX = ARM.size - 1          # tool roll: joint5 on the five-axis arm, joint6 on the six-axis arm
 
 POT_TARGET = {
     'x':  -0.088,
@@ -75,7 +73,7 @@ POT_TARGET = {
     'qw':  0.7071,
 }
 
-# 用 `ros2 run tf2_ros tf2_echo base_link link5` 校准 home 和 safe 的值
+# 用 `ros2 run tf2_ros tf2_echo base_link link5`（六轴为 tcp）校准 home 和 safe 的值
 TARGET_EE_POSITIONS = {
     'home': {'x':  -0.007, 'y':  0.000, 'z':  0.126},
     'safe': {'x': 0.060, 'y':  0.000, 'z':  0.205},
@@ -98,6 +96,7 @@ AXIS_RIGHT_LR = 3
 AXIS_RIGHT_UD = 4
 AXIS_L2       = 2
 AXIS_R2       = 5
+AXIS_DPAD_UD  = 7   # 六轴：方向键上下控制 joint5
 
 BTN_CROSS    = 0
 BTN_CIRCLE   = 1
@@ -209,7 +208,7 @@ class JoyArmControl(Node):
             return
         try:
             t = self._tf_buffer.lookup_transform(
-                'base_link', 'link5', rclpy.time.Time())
+                'base_link', EEF_LINK, rclpy.time.Time())
             tr = t.transform.translation
         except Exception:
             return
@@ -292,7 +291,9 @@ class JoyArmControl(Node):
                 l2 = (1.0 - axes[AXIS_L2]) / 2.0
                 r2 = (1.0 - axes[AXIS_R2]) / 2.0
                 self.joint_positions[3] += (l2 - r2) * STEP
-                self.joint_positions[4] += dz(axes[AXIS_RIGHT_LR]) * STEP
+                self.joint_positions[ROLL_INDEX] += dz(axes[AXIS_RIGHT_LR]) * STEP
+                if ARM.size == 6 and len(axes) > AXIS_DPAD_UD:
+                    self.joint_positions[4] += axes[AXIS_DPAD_UD] * STEP
             for i, name in enumerate(JOINT_NAMES):
                 lo, hi = JOINT_LIMITS[name]
                 self.joint_positions[i] = max(lo, min(hi, self.joint_positions[i]))
@@ -497,7 +498,7 @@ class JoyArmControl(Node):
             req.header.frame_id  = 'base_link'
             req.header.stamp     = self.get_clock().now().to_msg()
             req.group_name       = 'arm'
-            req.link_name        = 'link5'
+            req.link_name        = EEF_LINK
             req.waypoints        = waypoints
             req.max_step         = STIR_EEF_STEP
             req.jump_threshold   = 0.0

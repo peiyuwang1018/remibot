@@ -23,21 +23,18 @@
 
 import sys
 import time
-import math
 import subprocess
 import yaml
+from pathlib import Path
 
-CONFIG_PATH = '/home/peiyu/kitchen_arm_ws/scripts/motor_config.yaml'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
 
-# ⚠️ 必须和 arm_joint_mapper.py / joy_arm_control.py 里的定义保持一致！
-# 三处重复维护，改了记得同步，否则限位互相对不上。
-JOINT_LIMITS = {
-    'joint1': (-math.pi,   math.pi),
-    'joint2': (0.0,        2.618),
-    'joint3': (0.0,        2.182),
-    'joint4': (-1.833,     1.222),
-    'joint5': (-2 * math.pi, 2 * math.pi),
-}
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+CONFIG_PATH = str(ARM.path)
+
+# 关节侧限位来自 motor_config*.yaml，与 mapper、轨迹桥和 GUI 共用同一份
+JOINT_LIMITS = ARM.limits
 
 # 安全余量：固件限位比软件限位（JOINT_LIMITS）再收紧一点，
 # 这样正常情况下软件层会先触发裁剪，固件限位只在软件层失效时才真正起作用，

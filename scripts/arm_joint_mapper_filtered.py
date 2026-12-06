@@ -7,10 +7,9 @@
       全臂 mapper，但启动脚本无需改动。
 
 其余逻辑（限位裁剪、方向/减速比换算）跟 arm_joint_mapper.py 完全一致，
-当前白名单覆盖 joint1-5，因此 hardware profile 处于全轴转发模式。
+默认白名单覆盖当前机械臂的全部关节（五轴 joint1-5，六轴 joint1-6），即全轴转发模式。
 """
 
-import math
 import yaml
 import rclpy
 from rclpy.node import Node
@@ -19,11 +18,18 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import Bool
 from candle_ros2.msg import MotionCmd
 
-CONFIG_PATH = '/home/peiyu/kitchen_arm_ws/scripts/motor_config.yaml'
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
+
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+CONFIG_PATH = str(ARM.path)
 
 # ⚠️ 只有这个白名单里的关节会被转发，其余的即使出现在目标消息里也会被忽略
-# 当前阶段：全部五轴已验证，J4今天单独确认过PID/固件限位状态正常，正式加入
-JOINTS_TO_FORWARD = ['joint1', 'joint2', 'joint3', 'joint4', 'joint5']
+# 默认转发当前机械臂的全部关节；隔离测试时改成例如 ['joint1', 'joint2']
+JOINTS_TO_FORWARD = list(ARM.joints)
 
 READY_QOS = QoSProfile(
     depth=1,
@@ -31,14 +37,8 @@ READY_QOS = QoSProfile(
     durability=DurabilityPolicy.TRANSIENT_LOCAL,
 )
 
-# 必须与 joy_arm_control.py 里的定义保持一致，改了记得同步
-JOINT_LIMITS = {
-    'joint1': (-math.pi,   math.pi),
-    'joint2': (0.0,        2.618),
-    'joint3': (0.0,        2.182),
-    'joint4': (-1.833,     1.222),
-    'joint5': (-2 * math.pi, 2 * math.pi),
-}
+# 关节侧限位来自 motor_config*.yaml（与 URDF 一致），所有脚本共用同一份
+JOINT_LIMITS = ARM.limits
 
 
 def forwarding_mode(configured_joints, joints_to_forward):

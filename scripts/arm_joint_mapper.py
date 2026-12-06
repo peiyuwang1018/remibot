@@ -11,7 +11,6 @@
   - 必须收到 /arm/motors_ready（来自 motor_init.py）之后才开始转发指令
 """
 
-import math
 import yaml
 import rclpy
 from rclpy.node import Node
@@ -20,7 +19,14 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import Bool
 from candle_ros2.msg import MotionCmd
 
-CONFIG_PATH = '/home/peiyu/kitchen_arm_ws/scripts/motor_config.yaml'
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
+
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+CONFIG_PATH = str(ARM.path)
 
 READY_QOS = QoSProfile(
     depth=1,
@@ -28,14 +34,8 @@ READY_QOS = QoSProfile(
     durability=DurabilityPolicy.TRANSIENT_LOCAL,
 )
 
-# 必须与 joy_arm_control.py 里的定义保持一致，改了记得同步
-JOINT_LIMITS = {
-    'joint1': (-math.pi,   math.pi),
-    'joint2': (0.0,        2.618),
-    'joint3': (0.0,        2.182),
-    'joint4': (-1.833,     1.222),
-    'joint5': (-2 * math.pi, 2 * math.pi),
-}
+# 关节侧限位来自 motor_config*.yaml（与 URDF 一致），所有脚本共用同一份
+JOINT_LIMITS = ARM.limits
 
 
 class ArmJointMapper(Node):

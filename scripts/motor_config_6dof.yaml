@@ -1,0 +1,50 @@
+# Six-axis arm with the servo gripper (REMIBOT_ARM=6dof). See scripts/arm_config.py.
+# Joint side q_joint = direction * gear_ratio * q_motor. Limits are joint side, rad: the band
+# the mapper clips to and set_hardware_limits.py writes into the drives (within 0.001 rad of
+# the URDF limits; changing them changes the firmware limits).
+#
+# joint1-joint4 keep the five-axis drives, transmissions and limits (J2 gets a new MA-p-45-36
+# with the same id). joint5 is the new wrist joint; joint6 is the tool roll that was joint5 on
+# the five-axis arm.
+#
+# TO CHECK ON THE ARM before the first powered move (passive_direction_check.py, then
+# set_hardware_limits.py):
+#   - joint5, joint6: drive ids 15 and 16 are assumptions; set them to the ids on the bus.
+#   - joint5, joint6: direction.
+#   - joint5: limits are a placeholder of +-90 deg until the hard stop is measured.
+arm: 6dof
+urdf: src/remibot_description/urdf/remibot6.urdf
+moveit_package: remibot6_moveit_config
+tip_link: tcp
+poses: src/remibot_bringup/config/poses_6dof.yaml
+motors:
+  joint1:
+    id: 11
+    gear_ratio: 1.0
+    direction: 1
+    limits: [-3.141592653589793, 3.141592653589793]
+  joint2:
+    id: 12
+    gear_ratio: 1.0
+    direction: 1
+    limits: [0.0, 2.618]
+  joint3:
+    id: 13
+    gear_ratio: 1.0
+    direction: 1
+    limits: [0.0, 2.182]
+  joint4:
+    id: 14
+    gear_ratio: 1.5
+    direction: -1
+    limits: [-1.833, 1.222]
+  joint5:
+    id: 15
+    gear_ratio: 1.0
+    direction: 1
+    limits: [-1.5708, 1.5708]
+  joint6:
+    id: 16
+    gear_ratio: 1.0
+    direction: 1
+    limits: [-6.283185307179586, 6.283185307179586]

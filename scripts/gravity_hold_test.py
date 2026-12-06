@@ -48,23 +48,21 @@ REPO = Path(__file__).resolve().parents[1]
 SCRIPTS = REPO / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
+import arm_config  # noqa: E402
 import gravity_model as gm  # noqa: E402
 
-MOTOR_CONFIG = SCRIPTS / "motor_config.yaml"
-POSES_FILE = SCRIPTS / "gravity_hold_poses.yaml"
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+MOTOR_CONFIG = ARM.path
+POSES_FILE = SCRIPTS / ("gravity_hold_poses.yaml" if ARM.size == 5 else f"gravity_hold_poses_{ARM.name}.yaml")
 OUT_DIR = Path("~/joint_tests").expanduser()
 MD_NODE_CMD = ["ros2", "launch", "candle_ros2", "md_node_launch.py"]
-JOINTS = ("joint1", "joint2", "joint3", "joint4", "joint5")
-OFFSET_JOINTS = (1, 2, 3)  # joint2..joint4 carry gravity load
-LIMITS = (
-    (-math.pi, math.pi),
-    (0.0, 2.618),
-    (0.0, 2.182),
-    (-1.833, 1.222),
-    (-2.0 * math.pi, 2.0 * math.pi),
-)
-HOME = (0.0, 0.0, 0.0, 0.0, 0.0)
-PREP = (0.0, 0.471, 0.436, 0.035, 0.0)
+JOINTS = ARM.joints
+N = len(JOINTS)
+OFFSET_JOINTS = (1, 2, 3)  # joint2..joint4 carry most of the gravity load
+LIMITS = ARM.limit_list
+_POSES = ARM.poses()
+HOME = _POSES["home"]
+PREP = _POSES["prep"]
 RATE_HZ = 100.0
 FEEDBACK_TIMEOUT = 0.3
 SETTLE_STILL_SEC = 2.0
@@ -306,9 +304,9 @@ def run_on_hardware(args, motors: list, plan: list, route_joint1: float, csv_pat
     class Tester(Node):
         def __init__(self):
             super().__init__("gravity_hold_test")
-            self.q = [math.nan] * 5
-            self.tau = [math.nan] * 5
-            self.seen = [0.0] * 5
+            self.q = [math.nan] * N
+            self.tau = [math.nan] * N
+            self.seen = [0.0] * N
             self.create_subscription(JointState, "/md/joint_states", self.on_state, 50)
             self.pub = self.create_publisher(MotionCmd, "/md/motion_command", 10)
             self.clients_ = {
@@ -367,8 +365,8 @@ def run_on_hardware(args, motors: list, plan: list, route_joint1: float, csv_pat
             cmd = MotionCmd()
             cmd.device_ids = list(ids)
             cmd.target_position = [float(m["d"] * q / m["g"]) for m, q in zip(motors, q_joint)]
-            cmd.target_velocity = [0.0] * 5
-            cmd.target_torque = [0.0] * 5
+            cmd.target_velocity = [0.0] * N
+            cmd.target_torque = [0.0] * N
             self.pub.publish(cmd)
 
         def spin_for(self, seconds):
@@ -435,8 +433,8 @@ def run_on_hardware(args, motors: list, plan: list, route_joint1: float, csv_pat
             rows.append([round(now - t0, 3), "hold" + side, label, *pose, *node.q, *node.tau])
             if now - begin >= HOLD_SETTLE_SEC:
                 record.append((tuple(node.q), tuple(node.tau)))
-        q = tuple(sum(s[0][k] for s in record) / len(record) for k in range(5))
-        tau = tuple(sum(s[1][k] for s in record) / len(record) for k in range(5))
+        q = tuple(sum(s[0][k] for s in record) / len(record) for k in range(N))
+        tau = tuple(sum(s[1][k] for s in record) / len(record) for k in range(N))
         holds.append(HoldResult(label, side, q, tau))
         print(f"  hold {label:<12} from {'above' if side == '+' else 'below'}: "
               + "  ".join(f"{j[-1]}:{t:+5.2f}" for j, t in zip(JOINTS, tau)) + "  N·m")
@@ -448,7 +446,7 @@ def run_on_hardware(args, motors: list, plan: list, route_joint1: float, csv_pat
         while not node.fresh() and time.monotonic() < deadline:
             rclpy.spin_once(node, timeout_sec=0.05)
         if not node.fresh():
-            missing = [ids[k] for k in range(5) if time.monotonic() - node.seen[k] > FEEDBACK_TIMEOUT]
+            missing = [ids[k] for k in range(N) if time.monotonic() - node.seen[k] > FEEDBACK_TIMEOUT]
             raise Abort(f"drives {missing} do not answer; check power and CAN first (can_watch.sh)")
 
         print(f"=== checking that the arm is still for {SETTLE_STILL_SEC:.0f} s")
@@ -460,7 +458,7 @@ def run_on_hardware(args, motors: list, plan: list, route_joint1: float, csv_pat
         input("\n  The arm must rest on the HOME markers. Path clear, hand on the supply?\n"
               "  Press Enter to zero at home and enable (Ctrl-C to cancel) ")
         node.call("zero", Generic.Request(device_ids=ids), "zero at home")
-        node.call("mode", SetMode.Request(device_ids=ids, mode=["POSITION_PID"] * 5), "set_mode POSITION_PID")
+        node.call("mode", SetMode.Request(device_ids=ids, mode=["POSITION_PID"] * N), "set_mode POSITION_PID")
         for _ in range(30):
             node.send(HOME)
             node.spin_for(0.01)

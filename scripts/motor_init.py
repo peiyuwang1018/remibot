@@ -23,7 +23,14 @@ from std_msgs.msg import Bool
 from sensor_msgs.msg import JointState
 from candle_ros2.srv import AddDevices, Generic, SetMode
 
-CONFIG_PATH = '/home/peiyu/kitchen_arm_ws/scripts/motor_config.yaml'
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
+
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+CONFIG_PATH = str(ARM.path)
 SETTLE_TIME = 5.0              # 上电静置观察时间(s)
 SETTLE_CHECK_INTERVAL = 0.5    # 静置检查采样间隔(s)
 SETTLE_MOVE_THRESHOLD = 0.01   # rad，超过这个位移视为"没有静止"，中止初始化

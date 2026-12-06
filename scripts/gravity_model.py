@@ -38,8 +38,24 @@ from typing import Iterable, Mapping, Sequence
 
 DEFAULT_GRAVITY = 9.81
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_URDF = REPO_ROOT / "src" / "kitchen_arm.SLDASM" / "urdf" / "kitchen_arm.urdf"
-DEFAULT_MOTOR_CONFIG = REPO_ROOT / "scripts" / "motor_config.yaml"
+
+def _selected_arm():
+    """URDF and motor config of the arm chosen by REMIBOT_ARM (scripts/arm_config.py)."""
+    import sys
+
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    try:
+        import arm_config
+
+        arm = arm_config.load()
+        return arm.urdf, arm.path
+    except Exception:  # noqa: BLE001 - fall back to the five-axis files
+        return None, None
+
+
+_ARM_URDF, _ARM_CONFIG = _selected_arm()
+DEFAULT_URDF = _ARM_URDF or REPO_ROOT / "src" / "kitchen_arm.SLDASM" / "urdf" / "kitchen_arm.urdf"
+DEFAULT_MOTOR_CONFIG = _ARM_CONFIG or REPO_ROOT / "scripts" / "motor_config.yaml"
 MOVABLE_TYPES = {"revolute", "continuous"}
 
 
@@ -182,6 +198,10 @@ def parse_urdf(path: Path | str) -> ChainModel:
     specs = []
     for joint in root_el.findall("joint"):
         joint_type = joint.get("type")
+        if joint_type == "prismatic":
+            # Gripper fingers: held at their zero opening. Their stroke moves a few
+            # tens of grams by a few cm; the model ignores that shift.
+            joint_type = "fixed"
         if joint_type not in MOVABLE_TYPES | {"fixed"}:
             raise ValueError(f"unsupported joint type {joint_type!r} for {joint.get('name')}")
         origin = joint.find("origin")

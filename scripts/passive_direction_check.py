@@ -15,6 +15,7 @@
     重新运行一次 motor_init.py（会重新zero并把全部关节重新使能）
 """
 
+import re
 import time
 import yaml
 import rclpy
@@ -22,9 +23,25 @@ from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from candle_ros2.srv import Generic
 
-CONFIG_PATH = '/home/peiyu/kitchen_arm_ws/scripts/motor_config.yaml'
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
+
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+CONFIG_PATH = str(ARM.path)
 OBSERVE_TIME = 5.0   # 每个关节观察窗口(s)，这段时间内你用手转动它
 MOVE_THRESHOLD = 0.01  # rad，超过这个变化量才认为"确实转动了"，否则视为没检测到移动
+
+
+def set_direction(text, joint_name, sign):
+    """Replace the direction value inside one joint's block of motor_config*.yaml."""
+    pattern = re.compile(rf'(^  {re.escape(joint_name)}:\n(?:    .*\n)*?    direction: )-?\d+', re.M)
+    new, count = pattern.subn(rf'\g<1>{int(sign)}', text, count=1)
+    if count != 1:
+        raise ValueError(f'{joint_name}: no direction line found')
+    return new
 
 
 class PassiveDirectionCheck(Node):
@@ -124,8 +141,11 @@ class PassiveDirectionCheck(Node):
         print(f'  {joint_name}: 编码器变化 {delta:+.4f} rad → direction = {sign}')
 
     def _save(self):
-        with open(CONFIG_PATH, 'w') as f:
-            yaml.safe_dump(self.config, f, allow_unicode=True, sort_keys=False)
+        # 只改各关节的 direction 行，保留文件里的注释（例如六轴的“待实机确认”说明）
+        text = Path(CONFIG_PATH).read_text(encoding='utf-8')
+        for name, sign in self.results.items():
+            text = set_direction(text, name, sign)
+        Path(CONFIG_PATH).write_text(text, encoding='utf-8')
         print(f'\n已写回 {CONFIG_PATH}：')
         for name, sign in self.results.items():
             print(f'  {name}: direction = {sign}')

@@ -50,8 +50,9 @@ sys.path.insert(0, str(SCRIPTS))
 import gravity_hold_test as gh  # noqa: E402
 import gravity_model as gm  # noqa: E402
 
-CONFIG_FILE = SCRIPTS / "impedance_test.yaml"
+CONFIG_FILE = SCRIPTS / ("impedance_test.yaml" if gh.N == 5 else f"impedance_test_{gh.ARM.name}.yaml")
 JOINTS = gh.JOINTS
+N = gh.N  # number of arm joints (5 or 6)
 RATE_HZ = 100.0
 # 2 Dec, first hardware run: after /md/set_mode the drives' target position reset
 # to 0, and a target equal to the one sent before the switch was not applied
@@ -97,16 +98,19 @@ def firmware_limits(motors: list | None = None) -> list:
 def load_config(path: Path = CONFIG_FILE) -> dict:
     cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     pose = tuple(float(v) for v in cfg["pose"])
+    if len(pose) != N:
+        raise ValueError(f"pose needs {N} values")
     if gh.clamp_pose(pose) != pose:
         raise ValueError("pose is outside the joint limits")
     teach_pose = tuple(float(v) for v in cfg.get("teach_pose", gh.PREP))
-    if len(teach_pose) != 5 or gh.clamp_pose(teach_pose) != teach_pose:
+    if len(teach_pose) != N or gh.clamp_pose(teach_pose) != teach_pose:
         raise ValueError("teach_pose is outside the joint limits")
 
     def five(values, name, minimum=0.0):
+        """One value per joint (five or six, by the arm)."""
         values = [float(v) for v in values]
-        if len(values) != 5 or any(v < minimum for v in values):
-            raise ValueError(f"{name} needs five values >= {minimum}")
+        if len(values) != N or any(v < minimum for v in values):
+            raise ValueError(f"{name} needs {N} values >= {minimum}")
         return values
 
     out = {
@@ -114,7 +118,7 @@ def load_config(path: Path = CONFIG_FILE) -> dict:
         "teach_pose": teach_pose,
         "payloads": [(str(p[0]), float(p[1]), tuple(float(v) for v in p[2])) for p in cfg.get("payloads") or []],
         "friction": five(cfg["friction"], "friction"),
-        "gravity_scale": five(cfg.get("gravity_scale", [1.0] * 5), "gravity_scale", 0.5),
+        "gravity_scale": five(cfg.get("gravity_scale", [1.0] * N), "gravity_scale", 0.5),
         "eps": float(cfg["friction_eps"]),
         "deadband": float(cfg.get("friction_deadband", 0.0)),
         "max_torque": five(cfg["max_torque"], "max_torque", 0.1),
@@ -130,17 +134,17 @@ def load_config(path: Path = CONFIG_FILE) -> dict:
                    "alpha": float(drag["friction_fraction"]), "seconds": float(drag["seconds"]),
                    "range": [(float(lo), float(hi)) for lo, hi in drag["range"]],
                    "max_speed": (five(drag["max_speed"], "drag.max_speed", 0.05)
-                                 if isinstance(drag["max_speed"], list) else [float(drag["max_speed"])] * 5),
+                                 if isinstance(drag["max_speed"], list) else [float(drag["max_speed"])] * N),
                    "wall": float(drag.get("wall_stiffness", 0.0)), "margin": float(drag.get("wall_margin", 0.0)),
-                   "dither": five(drag.get("dither_torque", [0.0] * 5), "drag.dither_torque"),
+                   "dither": five(drag.get("dither_torque", [0.0] * N), "drag.dither_torque"),
                    "dither_hz": float(drag.get("dither_hz", 25.0)),
                    "j4_lower_vs_j3": sorted((float(a), float(b)) for a, b in drag.get("j4_lower_vs_j3") or [])}
     if max(out["drag"]["dither"]) > 0.5:
         raise ValueError("drag.dither_torque above 0.5 N·m is not a dither any more")
     if out["drag"]["dither_hz"] * 2 > RATE_HZ:
         raise ValueError(f"dither_hz must stay below {RATE_HZ / 2} Hz (command rate {RATE_HZ} Hz)")
-    if len(out["drag"]["range"]) != 5:
-        raise ValueError("drag.range needs five [low, high] pairs")
+    if len(out["drag"]["range"]) != N:
+        raise ValueError(f"drag.range needs {N} [low, high] pairs")
     for k, (lo, hi) in enumerate(out["drag"]["range"]):
         limit_lo, limit_hi = gh.LIMITS[k]
         if not (limit_lo <= lo < hi <= limit_hi and lo <= pose[k] <= hi):
@@ -345,10 +349,10 @@ def run_on_hardware(args, cfg: dict, model: gm.GravityModel, csv_path: Path, ori
     class Bench(Node):
         def __init__(self):
             super().__init__("impedance_test")
-            self.q = [math.nan] * 5
-            self.dq = [0.0] * 5
-            self.tau = [math.nan] * 5
-            self.seen = [0.0] * 5
+            self.q = [math.nan] * N
+            self.dq = [0.0] * N
+            self.tau = [math.nan] * N
+            self.seen = [0.0] * N
             self.flip = 1.0
             self.create_subscription(JointState, "/md/joint_states", self.on_state, 50)
             self.pub = self.create_publisher(MotionCmd, "/md/motion_command", 10)
@@ -411,8 +415,8 @@ def run_on_hardware(args, cfg: dict, model: gm.GravityModel, csv_path: Path, ori
             cmd.device_ids = list(ids)
             self.flip = -self.flip  # never repeat a target, see JITTER
             cmd.target_position = [float(v + self.flip * JITTER) for v in to_actuator(motors, q=q_joint)]
-            cmd.target_velocity = [0.0] * 5
-            cmd.target_torque = [float(v) for v in to_actuator(motors, tau=tau_joint or [0.0] * 5)]
+            cmd.target_velocity = [0.0] * N
+            cmd.target_torque = [float(v) for v in to_actuator(motors, tau=tau_joint or [0.0] * N)]
             self.pub.publish(cmd)
 
         def set_gains(self, K, D, max_torque=None):
@@ -498,7 +502,7 @@ def run_on_hardware(args, cfg: dict, model: gm.GravityModel, csv_path: Path, ori
 
     def set_mode(name):
         nonlocal mode
-        node.call("mode", SetMode.Request(device_ids=ids, mode=[name] * 5), f"set_mode {name}")
+        node.call("mode", SetMode.Request(device_ids=ids, mode=[name] * N), f"set_mode {name}")
         mode = name
 
     def stiffen():
@@ -583,8 +587,8 @@ def run_on_hardware(args, cfg: dict, model: gm.GravityModel, csv_path: Path, ori
             loop(duration, step, f"A {name}")
             clock["t"] = start + duration
             if samples:
-                spring = [sum(s[k] for s, _ in samples) / len(samples) for k in range(5)]
-                modeled = [sum(m[k] for _, m in samples) / len(samples) for k in range(5)]
+                spring = [sum(s[k] for s, _ in samples) / len(samples) for k in range(N)]
+                modeled = [sum(m[k] for _, m in samples) / len(samples) for k in range(N)]
                 phases.append(HoldPhase(name, scale, spring, modeled))
 
         # --- stage B ---------------------------------------------------------
@@ -606,7 +610,7 @@ def run_on_hardware(args, cfg: dict, model: gm.GravityModel, csv_path: Path, ori
                 ranges = drag_ranges(q, drag)
                 k = outside_range(q, widen(ranges, drag["margin"]))
                 over = [abs(v) - m for v, m in zip(node.dq, drag["max_speed"])]
-                f = max(range(5), key=lambda i: over[i])
+                f = max(range(N), key=lambda i: over[i])
                 if k >= 0 or over[f] > 0:
                     caught["why"] = (f"{JOINTS[k]} went {drag['margin']} rad past its range {ranges[k]}"
                                      f" (at {q[k]:+.3f} rad)" if k >= 0

@@ -1,6 +1,7 @@
 import ast
 import importlib.util
 import math
+import sys
 from pathlib import Path
 import unittest
 
@@ -20,7 +21,10 @@ def load_limit_helpers():
                 selected.append(node)
         elif isinstance(node, ast.FunctionDef) and node.name in wanted_functions:
             selected.append(node)
-    namespace = {"math": math}
+    sys.path.insert(0, str(SCRIPT_PATH.parent))
+    import arm_config
+
+    namespace = {"math": math, "arm_config": arm_config}
     exec(
         compile(ast.Module(body=selected, type_ignores=[]), str(SCRIPT_PATH), "exec"),
         namespace,

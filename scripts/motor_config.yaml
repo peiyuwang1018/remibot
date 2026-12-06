@@ -1,21 +1,35 @@
+# Five-axis arm (default). Select an arm with REMIBOT_ARM=5dof|6dof; see scripts/arm_config.py.
+# Joint side q_joint = direction * gear_ratio * q_motor. Limits are joint side, rad: the band
+# the mapper clips to and set_hardware_limits.py writes into the drives (within 0.001 rad of
+# the URDF limits; changing them changes the firmware limits).
+arm: 5dof
+urdf: src/kitchen_arm.SLDASM/urdf/kitchen_arm.urdf
+moveit_package: kitchen_arm_moveit_config
+tip_link: link5
+poses: src/remibot_bringup/config/poses.yaml
 motors:
   joint1:
     id: 11
     gear_ratio: 1.0
     direction: 1
+    limits: [-3.141592653589793, 3.141592653589793]
   joint2:
     id: 12
     gear_ratio: 1.0
     direction: 1
+    limits: [0.0, 2.618]
   joint3:
     id: 13
     gear_ratio: 1.0
     direction: 1
+    limits: [0.0, 2.182]
   joint4:
     id: 14
     gear_ratio: 1.5
     direction: -1
+    limits: [-1.833, 1.222]
   joint5:
     id: 15
     gear_ratio: 1.0
     direction: 1
+    limits: [-6.283185307179586, 6.283185307179586]

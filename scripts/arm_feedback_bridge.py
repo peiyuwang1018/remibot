@@ -18,6 +18,7 @@ import math
 import json
 from pathlib import Path
 import re
+import sys
 import threading
 import time
 
@@ -29,7 +30,11 @@ from std_msgs.msg import String
 import yaml
 
 
-CONFIG_PATH = str(Path(__file__).with_name("motor_config.yaml"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
+
+ARM = arm_config.load()  # REMIBOT_ARM=5dof|6dof, see scripts/arm_config.py
+CONFIG_PATH = str(ARM.path)
 FEEDBACK_TOPIC = "/md/joint_states"
 JOINT_STATE_TOPIC = "/joint_states"
 STATUS_TOPIC = "/arm/feedback_status"
@@ -37,7 +42,7 @@ STATUS_RATE_HZ = 5.0
 PUBLISH_RATE_HZ = 20.0
 STALE_TIMEOUT_SEC = 0.5
 WARNING_REPEAT_SEC = 2.0
-EXPECTED_JOINTS = tuple(f"joint{index}" for index in range(1, 6))
+EXPECTED_JOINTS = ARM.joints
 
 
 @dataclass(frozen=True)

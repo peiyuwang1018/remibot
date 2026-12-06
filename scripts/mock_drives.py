@@ -44,6 +44,7 @@ import teach_controller as tc  # noqa: E402
 from remibot_console import teach_recording as tr  # noqa: E402
 
 JOINTS = gh.JOINTS
+N = gh.N  # number of arm joints (5 or 6)
 RATE_HZ = tc.RATE_HZ
 FEEDBACK_TIMEOUT = 0.5      # s without /joint_states before "no fresh feedback"
 ROUTE_DT = 0.05             # s between points of a positioning trajectory
@@ -211,8 +212,8 @@ def main() -> None:
         def __init__(self):
             super().__init__("mock_drives")
             self.core = MockTeachCore(teach_pose=teach_pose)
-            self.q = [math.nan] * 5
-            self.dq = [0.0] * 5
+            self.q = [math.nan] * N
+            self.dq = [0.0] * N
             self.seen = 0.0
             self._prev = None
             self._goal = None
@@ -247,7 +248,7 @@ def main() -> None:
             elif self._prev is not None and now - self._prev[0] > 1e-3:
                 dq = [(a - b) / (now - self._prev[0]) for a, b in zip(q, self._prev[1])]
             else:
-                dq = [0.0] * 5
+                dq = [0.0] * N
             self._prev = (now, q)
             self.q, self.dq, self.seen = q, dq, now
             if not self._ready_sent:

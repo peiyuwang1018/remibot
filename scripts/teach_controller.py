@@ -51,6 +51,7 @@ import impedance_test as it  # noqa: E402
 from remibot_console import teach_recording as tr  # noqa: E402
 
 JOINTS = gh.JOINTS
+N = gh.N  # number of arm joints (5 or 6)
 RATE_HZ = 100.0
 HOME_TOL = 0.05           # rad: every joint within this of 0 to count as home
 FEEDBACK_TIMEOUT = 0.3
@@ -76,7 +77,7 @@ OBEY_PHASES = {"DRAG", "CATCH", "HOLD"}   # IMPEDANCE with known gains and a tar
 @dataclass
 class Output:
     target: tuple | None = None          # joint-side targets to send, None = send nothing
-    tau: tuple = (0.0,) * 5
+    tau: tuple = (0.0,) * N
     gains: tuple | None = None           # (K, D, max_torque joint side) to publish once
     mode: str | None = None              # set_mode request to issue
     disable: bool = False
@@ -134,9 +135,9 @@ class TeachCore:
     events: list = field(default_factory=list)
     _since: float = 0.0
     _route: list = field(default_factory=list)
-    _hold: tuple = (0.0,) * 5
-    _catch_from: tuple = (0.0,) * 5
-    _catch_to: tuple = (0.0,) * 5
+    _hold: tuple = (0.0,) * N
+    _catch_from: tuple = (0.0,) * N
+    _catch_to: tuple = (0.0,) * N
     _mode_wait: str = ""
     _mode_result: bool | None = None
     _error_since: float | None = None
@@ -151,8 +152,8 @@ class TeachCore:
     _gains: tuple | None = None
     _gains_at: float = 0.0
     _obey_t: float | None = None
-    _obey_ema: list = field(default_factory=lambda: [0.0] * 5)
-    _obey_since: list = field(default_factory=lambda: [None] * 5)
+    _obey_ema: list = field(default_factory=lambda: [0.0] * N)
+    _obey_since: list = field(default_factory=lambda: [None] * N)
 
     # --- helpers ---------------------------------------------------------------
 
@@ -285,7 +286,7 @@ class TeachCore:
         self._ticks += 1
         if not self.active:
             return Output()
-        alive = tuple(bool(a) for a in alive) if alive is not None else (bool(fresh),) * 5
+        alive = tuple(bool(a) for a in alive) if alive is not None else (bool(fresh),) * N
         q, dq = tuple(q), tuple(dq)
         self._tau_now = tuple(tau) if tau is not None else None
         if self.phase == "LOST":
@@ -293,7 +294,7 @@ class TeachCore:
         if not all(alive):
             self._stale_since = self._stale_since or now
             if now - self._stale_since > FEEDBACK_TIMEOUT and self.phase != "FAULT":
-                lost = [k for k in range(5) if not alive[k]]
+                lost = [k for k in range(N) if not alive[k]]
                 return self._remember(now, self._lose(now, q, lost, "silent for more than 0.3 s"))
             return Output()
         self._stale_since = None
@@ -321,14 +322,14 @@ class TeachCore:
         if tau is None or self.phase not in OBEY_PHASES or last is None or gains is None \
                 or now - self._gains_at < OBEY_SETTLE:
             self._obey_t = None
-            self._obey_ema = [0.0] * 5
-            self._obey_since = [None] * 5
+            self._obey_ema = [0.0] * N
+            self._obey_since = [None] * N
             return -1, 0.0, 0.0
         K, D, limit = gains
         ramping = self.phase == "CATCH" and now - self._since < CATCH_RETURN_SEC
         a = 1.0 if self._obey_t is None else min(1.0, (now - self._obey_t) / OBEY_TAU)
         self._obey_t = now
-        for k in range(5):
+        for k in range(N):
             measured = tau[k]
             if measured is None or math.isnan(measured) or (ramping and K[k] > 0):
                 self._obey_ema[k], self._obey_since[k] = 0.0, None
@@ -348,7 +349,7 @@ class TeachCore:
         self._stop_recording(now)
         self._route = []
         names = ", ".join(self._joint_label(k) for k in lost)
-        if len(lost) >= 5:
+        if len(lost) >= N:
             self.recording = False
             self.active = False
             self._go("FAULT", now, "drive feedback lost while teaching")
@@ -425,7 +426,7 @@ class TeachCore:
             near = h + max(-SWITCH_SPAN, min(SWITCH_SPAN, r - h))   # long gaps are not trusted
             lo, hi = min(near, h) - it.SWITCH_TOL, max(near, h) + it.SWITCH_TOL
             excess.append(max(lo - a, a - hi, 0.0))
-        k = max(range(5), key=lambda i: excess[i])
+        k = max(range(N), key=lambda i: excess[i])
         if excess[k] > 0.0:
             self.recording = False
             self.active = False
@@ -491,7 +492,7 @@ class TeachCore:
         ranges = it.drag_ranges(q, drag)
         k = it.outside_range(q, it.widen(ranges, drag["margin"]))
         over = [abs(v) - m for v, m in zip(dq, drag["max_speed"])]
-        f = max(range(5), key=lambda i: over[i])
+        f = max(range(N), key=lambda i: over[i])
         if k >= 0 or over[f] > 0:
             why = (f"{JOINTS[k]} past its range" if k >= 0 else f"{JOINTS[f]} faster than {drag['max_speed'][f]} rad/s")
             self._catch_from = q
@@ -518,7 +519,7 @@ class TeachCore:
             # (3 Dec, 16:31: J3 lifted to 0.238 above its 0.200 target) has followed.
             miss = [max(0.0, (b - a) * math.copysign(1.0, b - c)) if p > 1e-6 else 0.0
                     for a, b, c, p in zip(q, self._catch_to, self._catch_from, pull)]
-            k = max(range(5), key=lambda i: miss[i])
+            k = max(range(N), key=lambda i: miss[i])
             if miss[k] > max(CATCH_MISS, 0.6 * pull[k]):
                 # The stiff spring could not bring the joint back: its drive is not
                 # producing torque (3 Dec: J3 went limp after reaching its firmware
@@ -583,7 +584,7 @@ class TeachCore:
             self._go("IDLE", now, self.detail if failed else "teaching ended; POSITION_PID at home")
             self._emit("exited")
             return Output(target=gh.HOME, gains=self._hold_gains(limits))
-        return self._watch(now, q, gh.HOME, (0.0,) * 5, done, "POSITION_PID")
+        return self._watch(now, q, gh.HOME, (0.0,) * N, done, "POSITION_PID")
 
 
 # --- ROS node ---------------------------------------------------------------------
@@ -610,10 +611,10 @@ def main() -> None:
         def __init__(self):
             super().__init__("teach_controller")
             self.core = TeachCore(cfg, model, motors=motors)
-            self.q = [math.nan] * 5
-            self.dq = [0.0] * 5
-            self.tau = [math.nan] * 5
-            self.seen = [0.0] * 5
+            self.q = [math.nan] * N
+            self.dq = [0.0] * N
+            self.tau = [math.nan] * N
+            self.seen = [0.0] * N
             self.flip = 1.0
             self.motion_pub = self.create_publisher(MotionCmd, "/md/motion_command", 10)
             self.gains_pub = self.create_publisher(ImpedanceCmd, "/md/impedance_command", 10)
@@ -725,7 +726,7 @@ def main() -> None:
             if not self.mode_client.service_is_ready():
                 self.core.mode_result(False)
                 return
-            future = self.mode_client.call_async(SetMode.Request(device_ids=list(ids), mode=[name] * 5))
+            future = self.mode_client.call_async(SetMode.Request(device_ids=list(ids), mode=[name] * N))
 
             def done(fut):
                 try:

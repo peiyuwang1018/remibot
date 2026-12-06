@@ -48,6 +48,7 @@ import gravity_model as gm  # noqa: E402
 
 CONFIG_FILE = SCRIPTS / "friction_sweep.yaml"
 JOINTS = gh.JOINTS
+N = gh.N  # number of arm joints (5 or 6)
 BIN_WIDTH = 0.05
 STEADY_MARGIN = 0.15  # s trimmed at both ends of the constant-speed phase
 RATE_HZ = 100.0
@@ -284,7 +285,7 @@ def analyze_joint(passes: list, model: gm.GravityModel, joint: int) -> JointResu
         for key in sorted(set(bins_up) & set(bins_down)):
             tu = _mean(s.tau for s in bins_up[key])
             td = _mean(s.tau for s in bins_down[key])
-            q_mean = tuple(_mean(s.q[k] for s in bins_up[key] + bins_down[key]) for k in range(5))
+            q_mean = tuple(_mean(s.q[k] for s in bins_up[key] + bins_down[key]) for k in range(N))
             g_hat = model_tau(q_mean)
             f_sym.append(0.5 * (tu - td))
             f_up.append(tu - g_hat)
@@ -345,10 +346,10 @@ def run_on_hardware(args, cfg: dict, joints: list, csv_path: Path) -> tuple:
     class Bench(Node):
         def __init__(self):
             super().__init__("friction_sweep_test")
-            self.q = [math.nan] * 5
-            self.dq = [math.nan] * 5
-            self.tau = [math.nan] * 5
-            self.seen = [0.0] * 5
+            self.q = [math.nan] * N
+            self.dq = [math.nan] * N
+            self.tau = [math.nan] * N
+            self.seen = [0.0] * N
             self.create_subscription(JointState, "/md/joint_states", self.on_state, 50)
             self.pub = self.create_publisher(MotionCmd, "/md/motion_command", 10)
             self.clients_ = {
@@ -408,8 +409,8 @@ def run_on_hardware(args, cfg: dict, joints: list, csv_path: Path) -> tuple:
             cmd = MotionCmd()
             cmd.device_ids = list(ids)
             cmd.target_position = [float(m["d"] * q / m["g"]) for m, q in zip(motors, q_joint)]
-            cmd.target_velocity = [0.0] * 5
-            cmd.target_torque = [0.0] * 5
+            cmd.target_velocity = [0.0] * N
+            cmd.target_torque = [0.0] * N
             self.pub.publish(cmd)
 
         def spin_for(self, seconds, hold=None):
@@ -506,7 +507,7 @@ def run_on_hardware(args, cfg: dict, joints: list, csv_path: Path) -> tuple:
         input("\n  The arm must rest on the HOME markers. Path clear, hand on the supply?\n"
               "  Press Enter to zero at home and enable (Ctrl-C to cancel) ")
         node.call("zero", Generic.Request(device_ids=ids), "zero at home")
-        node.call("mode", SetMode.Request(device_ids=ids, mode=["POSITION_PID"] * 5), "set_mode POSITION_PID")
+        node.call("mode", SetMode.Request(device_ids=ids, mode=["POSITION_PID"] * N), "set_mode POSITION_PID")
         for _ in range(30):
             node.send(gh.HOME)
             node.spin_for(0.01)

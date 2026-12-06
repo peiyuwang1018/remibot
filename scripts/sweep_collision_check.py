@@ -32,7 +32,8 @@ import friction_sweep_test as fs  # noqa: E402
 import gravity_model as gm  # noqa: E402
 
 URDF = gm.DEFAULT_URDF
-SRDF = REPO / "src" / "kitchen_arm_moveit_config" / "config" / "kitchen_arm.srdf"
+SRDF = (REPO / "src" / "kitchen_arm_moveit_config" / "config" / "kitchen_arm.srdf" if fs.N == 5
+        else REPO / "src" / "remibot6_moveit_config" / "config" / "remibot6.srdf")
 MESH_DIR = URDF.parent.parent / "meshes"
 STEP = 0.01
 

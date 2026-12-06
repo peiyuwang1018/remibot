@@ -29,10 +29,11 @@ REPO = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(REPO / "src" / "remibot_console"))
 
+import arm_config  # noqa: E402
 import gravity_model as gm  # noqa: E402
 from sweep_collision_check import checked_pairs, collision_meshes  # noqa: E402
 
-JOINTS = ("joint1", "joint2", "joint3", "joint4", "joint5")
+JOINTS = arm_config.load().joints  # REMIBOT_ARM=5dof|6dof
 NOT_COVERED = "cables, gripper, table and kitchen scene are not in the URDF"
 
 

@@ -28,13 +28,14 @@ from sensor_msgs.msg import JointState
 from control_msgs.action import FollowJointTrajectory
 from control_msgs.msg import JointTolerance
 
-JOINT_LIMITS = {
-    'joint1': (-math.pi,   math.pi),
-    'joint2': (0.0,        2.618),
-    'joint3': (0.0,        2.182),
-    'joint4': (-1.833,     1.222),
-    'joint5': (-2 * math.pi, 2 * math.pi),
-}
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arm_config  # noqa: E402
+
+# 关节侧限位来自 motor_config*.yaml（REMIBOT_ARM=5dof|6dof），与 mapper、GUI 共用
+JOINT_LIMITS = arm_config.load().limits
 
 PUBLISH_RATE = 50.0  # Hz，等待轨迹时间轴时的检查频率
 JOINT_LIMIT_TOLERANCE = 1e-2
@@ -180,6 +181,7 @@ if __name__ == '__main__':
 #       - joint3
 #       - joint4
 #       - joint5
+#       - joint6   （六轴）
 #
 # 这样MoveIt里点"Plan & Execute"时，会把轨迹发到
 # /arm_controller/follow_joint_trajectory 这个action，正好是本节点监听的名字。

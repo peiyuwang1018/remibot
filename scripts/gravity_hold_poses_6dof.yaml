@@ -1,0 +1,21 @@
+# Six-axis poses for scripts/gravity_hold_test.sh (REMIBOT_ARM=6dof; joint side, rad,
+# URDF order joint1..joint6). Same route as the five-axis file with J5 and J6 at 0.
+#
+# The test starts and ends at home with the arm on the home markers. It moves in
+# joint space with a smooth profile, so every straight joint-space path between
+# consecutive poses must be free. The default route follows the arm's normal work
+# path: home -> prep -> rotate J1 at prep -> reach out step by step to over_pot,
+# then back the same way.
+#
+# Gravity does not depend on joint1 (vertical axis), so all hold poses share one
+# joint1 angle. joint5 and joint6 stay at 0.
+
+route_joint1: 1.867            # J1 angle used while holding; turned at the prep pose
+
+hold_poses:                    # held in this order, each approached from both sides
+  prep_turned: [1.867, 0.471, 0.436, 0.035, 0.0, 0.0]
+  reach_33:    [1.867, 0.832, 0.768, -0.448, 0.0, 0.0]
+  reach_67:    [1.867, 1.192, 1.099, -0.932, 0.0, 0.0]
+  over_pot:    [1.867, 1.553, 1.431, -1.414, 0.0, 0.0]
+
+approach_offset: 0.08          # rad added to / subtracted from joint2..joint4 before each hold

@@ -40,7 +40,10 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[1]
-MOTOR_CONFIG = REPO / "scripts" / "motor_config.yaml"
+sys.path.insert(0, str(REPO / "scripts"))
+import arm_config  # noqa: E402
+
+MOTOR_CONFIG = arm_config.config_path()  # REMIBOT_ARM=5dof|6dof
 OUT_DIR = Path("~/joint_tests").expanduser()
 MD_NODE_CMD = ["ros2", "launch", "candle_ros2", "md_node_launch.py"]
 PID_REGISTERS = (

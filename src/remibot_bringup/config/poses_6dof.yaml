@@ -1,0 +1,16 @@
+# Named poses of the six-axis arm (REMIBOT_ARM=6dof), joint side, rad, joint1..joint6.
+# joint1-joint4 are the five-axis values; joint5 (new wrist joint) and joint6 (tool roll,
+# the former joint5) stay at 0. Check prep and over_pot in simulation (sim/ on sim/il)
+# before the first powered move: the six-axis wrist is longer than the five-axis one.
+poses:
+  home:
+    joints: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    description: "Manual init pose - all joints zeroed. The J5 zero comes from its hard stop in compliant mode (homing software still to be written)."
+
+  prep:
+    joints: [0.0, 0.471, 0.436, 0.035, 0.0, 0.0]
+    description: "Prep pose - ready for work. Five-axis prep with the wrist joints at 0."
+
+  over_pot:
+    joints: [1.867, 1.553, 1.431, -1.414, 0.0, 0.0]
+    description: "Over pot pose - five-axis over_pot with the wrist joints at 0."
