@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<title>{{ page.title }}</title>
+<link rel="canonical" href="{{ page.redirect | relative_url }}">
+<meta http-equiv="refresh" content="0; url={{ page.redirect | relative_url }}">
+<meta name="robots" content="noindex">
+</head>
+<body><p><a href="{{ page.redirect | relative_url }}">{{ page.title }}</a></p></body>
+</html>

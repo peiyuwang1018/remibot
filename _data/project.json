@@ -1153,11 +1153,11 @@
       ],
       "depends": [],
       "dates": [
-        "2026-12-07",
+        "2026-12-06",
         "2026-12-13"
       ],
-      "branch": null,
-      "status": "planned",
+      "branch": "sim/il",
+      "status": "active",
       "detail": [
         "MJCF from the URDF (meshes, inertias, limits), position actuators tuned to behave like the drives in POSITION_PID, a simplified gripper, a table and a camera where the D435i will sit. Done when the model loads in the console's MuJoCo viewport, joint directions and limits match the arm, and the static gravity torques agree with gravity_model.py.",
         "由 URDF 生成 MJCF（网格、惯量、限位），位置执行器调到与驱动的 POSITION_PID 表现相近，加入简化夹爪、桌面，以及放在 D435i 计划位置的相机。完成标准：模型能在上位机的 MuJoCo 视口中加载，关节方向和限位与实机一致，静态重力矩与 gravity_model.py 吻合。"
@@ -1317,6 +1317,28 @@
       "detail": [
         "Task B with camera observations: train ACT and Diffusion Policy with LeRobot on the Legion's GPU and compare them with the BC baseline on the same evaluation set.",
         "任务 B（相机观测）：在 Legion 的 GPU 上用 LeRobot 训练 ACT 和 Diffusion Policy，在同一评估集合上与 BC 基线比较。"
+      ],
+      "parent": "sim-il"
+    },
+    {
+      "id": "wrist-cam",
+      "lane": 3,
+      "phase": 1,
+      "title": [
+        "Wrist camera: focus and fisheye calibration",
+        "手腕相机：对焦与鱼眼标定"
+      ],
+      "owners": [],
+      "depends": [],
+      "dates": [
+        "2026-12-07",
+        "2026-12-18"
+      ],
+      "branch": "feat/wrist-camera",
+      "status": "planned",
+      "detail": [
+        "A small USB board camera with an M12 wide-angle lens goes on the gripper for close-up views; the D435i stays fixed at the table edge. The first picture (6 Dec) shows clear barrel distortion and far focus. Refocus to 10–20 cm and lock the lens, write sim/tools/calibrate_camera.py (OpenCV fisheye model, live or from saved images), store K, D and a suggested pinhole view in sim/remibot_sim/model/cameras/wrist_cam.yaml, and measure the board for the gripper adapter. Brief: sim/tasks/2026-12-07-wrist-camera.md on branch sim/il.",
+        "一个带 M12 广角镜头的小 USB 板载相机装在夹爪上看近处；D435i 固定在桌边。12 月 6 日的第一张画面桶形畸变明显，焦点在远处。任务：重新对焦到 10–20 cm 并锁死镜头；写 sim/tools/calibrate_camera.py（OpenCV 鱼眼模型，可实时也可读已存图片）；把 K、D 和建议的针孔视角存到 sim/remibot_sim/model/cameras/wrist_cam.yaml；量好板子尺寸给夹爪转接件用。任务说明：sim/il 分支上的 sim/tasks/2026-12-07-wrist-camera.md。"
       ],
       "parent": "sim-il"
     },
@@ -1518,6 +1540,19 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-06",
+      "title": [
+        "Simulation: six-axis MuJoCo model from the Fusion CAD; recording guides merged",
+        "仿真：由 Fusion 模型生成六轴 MuJoCo 模型；记录类指南合并"
+      ],
+      "note": [
+        "New sim/ folder on branch sim/il (pure Python, uv, no ROS; COLCON_IGNORE). The model is built from Peiyu's simplified Fusion STEP of the six-axis arm with the gripper: tools/cad_to_parts.py splits it into link and finger meshes with volumes and inertias, tools/build_urdf.py adds the kinematics (J1–J4 from the SolidWorks URDF, J5 and J6 from the motor axes in the STEP) and the masses (MAB catalogue: MA-p-45-36 for J2/J3, MA-p-45-10 for J4/J5, MA-p-40-10 for J6; printed parts by volume), and tools/urdf_to_mjcf.py adds position actuators, the 0–80 mm gripper and the 55 mm adapter under the base. Total 2.51 kg against 1.53 kg in the old URDF; tools/check_model.py matches gravity_model.py on 22 poses. The arm in the lab is still five-axis; J2 needs a new motor. A wrist-camera calibration task (wrist-cam) is on the board. In the handbook, Record a run, Diagnose joint tracking and Six-axis recorder test became one page, Record and check a run; the old addresses redirect.",
+        "新建 sim/ 文件夹，分支 sim/il（纯 Python、uv、不依赖 ROS，带 COLCON_IGNORE）。模型由 Peiyu 简化的六轴 Fusion STEP（含夹爪）生成：tools/cad_to_parts.py 按连杆和手指拆出网格、体积和惯量；tools/build_urdf.py 加入运动学（J1–J4 沿用 SolidWorks URDF，J5、J6 取自 STEP 里的电机轴线）和质量（MAB 目录：J2/J3 MA-p-45-36，J4/J5 MA-p-45-10，J6 MA-p-40-10；打印件按体积估算）；tools/urdf_to_mjcf.py 加入位置执行器、0–80 mm 夹爪和底座下 55 mm 转接座。整机 2.51 kg（旧 URDF 为 1.53 kg）；tools/check_model.py 在 22 个姿态上与 gravity_model.py 一致。实验室的机械臂仍是五轴，J2 需要采购新电机。看板新增手腕相机标定任务（wrist-cam）。手册里「记录一次实验」「关节跟踪排错」「六轴记录器测试」合并为一页「记录与检查一次实验」，旧地址自动跳转。"
+      ],
+      "branch": "sim/il",
+      "url": null
+    },
     {
       "date": "2026-12-05",
       "title": [

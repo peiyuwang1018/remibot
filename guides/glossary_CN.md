@@ -84,4 +84,4 @@ summary: 手册、上位机和代码里用到的词，附英文原词，以及�
 | 轨迹库 | Trajectory library | 上位机 Trajectories 标签页里的录制列表 | [上位机](../operator-console_CN/#trajectories) |
 | 版本 | Version | 录制的编辑副本（`_v1`、`_v2`……）；原录制从不改动 | [上位机](../operator-console_CN/#editor) |
 | 回放 | Replay | 从 PREP_POSE 在机械臂上播放一段录制，速度按限制放慢 | [拖动示教](../drag-teaching_CN/) |
-| 数据段 | Segment | 数据记录器 MCAP 文件中的一段，手动切分或围绕某个事件切分 | [记录一次运行](../record-a-run_CN/) |
+| 数据段 | Segment | 数据记录器 MCAP 文件中的一段，手动切分或围绕某个事件切分 | [记录与检查一次实验](../record-a-run_CN/) |

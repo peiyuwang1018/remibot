@@ -84,4 +84,4 @@ State and topic names are written as the code writes them, so you can search for
 | Trajectory library | 轨迹库 | The list of recordings in the console's Trajectories tab | [Console](../operator-console/#trajectories) |
 | Version | 版本 | An edited copy of a recording (`_v1`, `_v2`, …); the original is never changed | [Console](../operator-console/#editor) |
 | Replay | 回放 | Playing a recording on the arm from PREP_POSE, slowed to the speed limits | [Drag teaching](../drag-teaching/) |
-| Segment | 数据段 | A slice of the data recorder's MCAP files, cut by hand or around an event | [Record a run](../record-a-run/) |
+| Segment | 数据段 | A slice of the data recorder's MCAP files, cut by hand or around an event | [Record and check a run](../record-a-run/) |

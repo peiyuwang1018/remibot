@@ -12,7 +12,7 @@ summary: Move a change from the Mac to the Ubuntu test bench and record the exac
 
 ## Hand off an Ubuntu work session
 
-Start each session with a dated task brief. Include the base commit, code entry points, test commands, expected results and rollback. On the Ubuntu PC, verify the source on GitHub, implement on a task branch, test and commit. Return the commit, segment IDs and outstanding checks. Document reusable diagnostics in a guide and link each dated result from the work log. [Diagnose joint tracking](../tracking-diagnostics/)
+Start each session with a dated task brief. Include the base commit, code entry points, test commands, expected results and rollback. On the Ubuntu PC, verify the source on GitHub, implement on a task branch, test and commit. Return the commit, segment IDs and outstanding checks. Document reusable diagnostics in a guide and link each dated result from the work log. [Diagnose joint tracking](../record-a-run/#diagnose-tracking)
 
 <span id="which-branch-should-i-use"></span>
 

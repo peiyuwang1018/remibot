@@ -64,7 +64,7 @@ Remibot 是一台由 MAB 执行器驱动的五轴机械臂，软件基于 ROS 2 
 2. [系统图](../system-atlas_CN/)和[硬件与文档索引](../hardware-resources_CN/)
 3. [执行器控制模式](../mab-control-modes_CN/)：驱动收到命令后做什么
 4. [MoveIt 运动规划](../motion-planning_CN/)
-5. [记录一次运行](../record-a-run_CN/)：留下之后能分析的数据
+5. [记录与检查一次实验](../record-a-run_CN/)：留下之后能分析的数据
 6. [Git 工作流](../git-workflow_CN/)：从 Mac 到实验室电脑再回来
 
 **检查点。**在一个分支上做一个小改动（比如新增一个命名姿态），运行离线测试（source ROS 后执行 `python3 -m pytest src/remibot_console/test`），在 mock 中试一遍，并记下你测试的 commit。如果你能讲清楚从点击 **Replay** 到发出第一条 `/md/motion_command` 之间发生了什么，整个系统就在你脑子里了。
@@ -89,7 +89,7 @@ Remibot 是一台由 MAB 执行器驱动的五轴机械臂，软件基于 ROS 2 
 2. [重力与摩擦补偿](../gravity-friction_CN/)
 3. [MAB 驱动上的阻抗控制](../impedance-control_CN/)
 4. [重力补偿方法](../gravity-compensation_CN/)和[重力实验报告](../gravity-report_CN/)
-5. [示教报告](../teach-report_CN/)和[跟踪诊断](../tracking-diagnostics_CN/)
+5. [示教报告](../teach-report_CN/)和[跟踪诊断](../record-a-run_CN/#diagnose-tracking)
 6. [实验路线图](../experiment-roadmap_CN/)
 
 **检查点。**从某份报告里选一项测量，按同样的步骤在机械臂上重做一遍，把你的数字和报告里的对比。一个对不上但解释清楚了的结果，比碰巧对上的结果更有价值。

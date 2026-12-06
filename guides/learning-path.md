@@ -64,7 +64,7 @@ The path has three levels. Each one ends with a checkpoint you can do on your ow
 2. [System diagrams](../system-atlas/) and [hardware and document index](../hardware-resources/)
 3. [Actuator control modes](../mab-control-modes/): what the drives do with a command
 4. [Motion planning in MoveIt](../motion-planning/)
-5. [Record a run](../record-a-run/): data you can analyse later
+5. [Record and check a run](../record-a-run/): data you can analyse later
 6. [Git workflow](../git-workflow/): Mac to lab PC and back
 
 **Checkpoint.** Make a small change on a branch (for example a new named pose), run the offline tests (`python3 -m pytest src/remibot_console/test` with ROS sourced), try it in mock, and write down the commit you tested. If you can explain what happens between a click on **Replay** and the first `/md/motion_command`, you have the system in your head.
@@ -89,7 +89,7 @@ The path has three levels. Each one ends with a checkpoint you can do on your ow
 2. [Gravity and friction compensation](../gravity-friction/)
 3. [Impedance control on MAB drives](../impedance-control/)
 4. [Gravity compensation method](../gravity-compensation/) and [gravity report](../gravity-report/)
-5. [Teach report](../teach-report/) and [tracking diagnostics](../tracking-diagnostics/)
+5. [Teach report](../teach-report/) and [tracking diagnostics](../record-a-run/#diagnose-tracking)
 6. [Experiment roadmap](../experiment-roadmap/)
 
 **Checkpoint.** Pick one measurement from a report, repeat it on the arm with the same procedure, and compare your numbers with the published ones. A result that differs, explained, is worth more than one that matches by luck.
