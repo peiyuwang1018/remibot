@@ -360,11 +360,18 @@ Pressing `Ctrl+C` triggers a `trap cleanup` that shuts down all launched backgro
 
 ## 7. Branches and Releases
 
-- `main` is the only long-lived code branch. It holds the 5-DOF arm and must pass the offline tests (`python3 -m pytest src/remibot_console/test`, one file at a time with ROS sourced).
-- Work happens on short-lived `feat/<topic>` or `fix/<topic>` branches off `main`. They are merged back with a fast-forward or a pull request and then deleted.
-- `gh-pages` publishes the [lab handbook](https://peiyuwang1018.github.io/remibot/), including the dated work log.
-- Tags mark fixed points: `v0.x-…` for milestones, `hw-YYYY-MM-DD-…` for a commit verified on hardware, and `archive/…` for abandoned work that is kept but not developed further.
-- Roadmap: finish gravity compensation and impedance control on the 5-DOF arm and tag `v1.0-5dof`. The 6-DOF arm then continues on `main` in this repository (renamed from `kitchen_arm_ws` to `remibot` on 2026-11-30); later 5-DOF fixes go on `maint/5dof`. The local folder `~/kitchen_arm_ws` keeps its name.
+| Branch | What it holds | Rules |
+| --- | --- | --- |
+| `main` | The arm as it runs in the lab, currently the 5-DOF arm: ROS 2 workspace, operator console, drive scripts and tests. | The only long-lived code branch. Must pass the offline tests (`python3 -m pytest src/remibot_console/test`, one file at a time with ROS sourced). The lab PC runs `main` unless a task brief names another branch. |
+| `sim/il` | Simulation and imitation learning in `sim/`: MuJoCo model of the six-axis arm with gripper, tasks, demonstrations, dataset conversion and evaluation. Pure Python with `uv`, no ROS; `sim/COLCON_IGNORE` keeps it out of `colcon build`. | Branched from `main`; merge `main` into it when `main` moves. Merged into `main` once the pipeline is stable. Task briefs live in `sim/tasks/`. |
+| `feat/<topic>`, `fix/<topic>` | One change at a time, branched from `main`, or from `sim/il` for simulation work (for example `feat/wrist-camera`). | Merged back by fast-forward or pull request, then deleted. Record the commit ID of every experiment, because the branch name goes away. |
+| `gh-pages` | The [lab handbook](https://peiyuwang1018.github.io/remibot/) and the dated work log; its own history, no code. | Edited in a separate worktree. |
+
+Tags mark fixed points: `v0.x-…` for milestones (`v0.3-5dof-lift` is the course demo with the lift column), `hw-YYYY-MM-DD-…` for a commit verified on hardware, `archive/…` for work that is kept but not developed further, and `course-report-ss2026` for the first-semester report release.
+
+Roadmap: the 5-DOF arm stays on `main` until the J2 actuator is replaced; then the 6-DOF upgrade continues on `main` in this repository (renamed from `kitchen_arm_ws` to `remibot` on 2026-11-30), with `v1.0-5dof` tagged before it and later 5-DOF fixes on `maint/5dof`. The local folder `~/kitchen_arm_ws` keeps its name.
+
+History: on 2026-12-06 `main` was fast-forwarded to `feat/impedance-control` (which already contained `feat/gravity-compensation`) and both branches were deleted. Older handbook pages name them together with commit IDs; all those commits are on `main`.
 
 See the handbook's [Git workflow](https://peiyuwang1018.github.io/remibot/guides/git-workflow/) page for the commands.
 
