@@ -99,7 +99,7 @@ ros2 launch realsense2_camera rs_launch.py enable_gyro:=true enable_accel:=true
 | [ROS 2 Humble](https://docs.ros.org/en/humble/) · [MoveIt 2 Humble](https://moveit.picknik.ai/humble/index.html) · [pick_ik](https://github.com/PickNikRobotics/pick_ik) | 查实验室软件环境、规划场景、轨迹动作接口和逆运动学求解器。 |
 | [Robotics Toolbox for MATLAB](https://petercorke.com/toolboxes/robotics-toolbox/) | 复查报告 §4.1.2 的工作空间和逆动力学计算。 |
 | [RealSense D435i 文档](https://github.com/realsenseai/librealsense/blob/master/doc/d435i.md) | 查感知章节 §6.1 使用的 RGB-D 相机。电子系统章节 §5.1 也使用了 D435 系列名称。 |
-| [FlexiTac 项目和硬件教程](https://flexitac.github.io/) | 新夹爪的备选触觉方案；五轴课设演示使用的是厨房工具。 |
+| [FlexiTac 项目和硬件教程](https://flexitac.github.io/) | 曾作为夹爪触觉方案评估，2026 年 12 月 6 日因制造成本放弃；夹爪改用薄膜压力传感器做触碰检测。五轴课设演示使用的是厨房工具。 |
 
 ## 怎样回查原报告？
 

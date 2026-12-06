@@ -143,8 +143,8 @@
       "branch": "main",
       "status": "active",
       "detail": [
-        "One command: scripts/impedance_test.sh on feat/impedance-control (settings in scripts/impedance_test.yaml). Stage A holds the turned prep pose in IMPEDANCE with a stiff spring and a slow ±0.05 rad dither, gravity feedforward on, off, on; the mean spring torque gives the true gravity and the remaining model error with friction averaged out. Stage B is drag teaching: K = 0, feedforward = model gravity (URDF + 0.4 kg on link3) + 50 % of the Coulomb friction, damping 1–2 N·m·s/rad; leaving a box around the pose or exceeding 0.8 rad/s catches the arm. Ends with an hw-… tag. J5 stays held; its identification moves to the six-axis arm. Console integration (3 Dec, ebaf2d1): teach_controller node, TEACHING states, recording to ~/remibot_teach and replay from PREP_POSE; see Drag teaching in the console. First runs through the console on 3 Dec: J3 stopped obeying at its drive position limit (ranges now kept inside the firmware limits) and drive 12 (J2) reset twice at J2 ≈ 1.1 rad (task drive12); lost-drive handling and two false stops fixed offline. Open: on-arm test of the lost-drive handling, ESTOP while teaching, replay and Shut Down; J2's lower drag limit depending on J1 (values for the angle band and the margin still to be chosen).",
-        "一键：feat/impedance-control 上的 scripts/impedance_test.sh（设置在 scripts/impedance_test.yaml）。阶段 A：在转过 J1 的 prep 处以 IMPEDANCE 模式加硬弹簧和 ±0.05 rad 的慢速往复，重力前馈依次开、关、开；弹簧力矩的平均值给出真实重力和剩余模型误差，摩擦被平均掉。阶段 B 为拖动示教：K = 0，前馈 = 模型重力（URDF + link3 上 0.4 kg）+ 50% 库仑摩擦，阻尼 1–2 N·m·s/rad；离开姿态附近的范围或速度超过 0.8 rad/s 时机械臂被接住。以 hw-… 标签结束。J5 保持固定，其辨识移到六轴阶段。控制台集成（12 月 3 日，ebaf2d1）：teach_controller 节点、TEACHING 状态、录制到 ~/remibot_teach、从 PREP_POSE 回放；见“控制台中的拖动示教”。 12 月 3 日首次通过上位机运行：J3 到达驱动器位置限位后不再执行指令（拖动范围现已限制在固件限位以内）；驱动 12（J2）两次在 J2 ≈ 1.1 rad 处复位（见任务 drive12）；掉线处理和两处误停已离线修复。待办：上机测试掉线处理、示教中急停、回放和关机；J2 拖动下限随 J1 变化的规则（角度范围和余量的具体数值待定）。"
+        "Paused since 4 Dec: needs the arm, and J2 is out until its actuator is replaced. One command: scripts/impedance_test.sh on feat/impedance-control (settings in scripts/impedance_test.yaml). Stage A holds the turned prep pose in IMPEDANCE with a stiff spring and a slow ±0.05 rad dither, gravity feedforward on, off, on; the mean spring torque gives the true gravity and the remaining model error with friction averaged out. Stage B is drag teaching: K = 0, feedforward = model gravity (URDF + 0.4 kg on link3) + 50 % of the Coulomb friction, damping 1–2 N·m·s/rad; leaving a box around the pose or exceeding 0.8 rad/s catches the arm. Ends with an hw-… tag. J5 stays held; its identification moves to the six-axis arm. Console integration (3 Dec, ebaf2d1): teach_controller node, TEACHING states, recording to ~/remibot_teach and replay from PREP_POSE; see Drag teaching in the console. First runs through the console on 3 Dec: J3 stopped obeying at its drive position limit (ranges now kept inside the firmware limits) and drive 12 (J2) reset twice at J2 ≈ 1.1 rad (task drive12); lost-drive handling and two false stops fixed offline. Open: on-arm test of the lost-drive handling, ESTOP while teaching, replay and Shut Down; J2's lower drag limit depending on J1 (values for the angle band and the margin still to be chosen).",
+        "12 月 4 日起暂停：需要实机，而 J2 要等执行器更换。 一键：feat/impedance-control 上的 scripts/impedance_test.sh（设置在 scripts/impedance_test.yaml）。阶段 A：在转过 J1 的 prep 处以 IMPEDANCE 模式加硬弹簧和 ±0.05 rad 的慢速往复，重力前馈依次开、关、开；弹簧力矩的平均值给出真实重力和剩余模型误差，摩擦被平均掉。阶段 B 为拖动示教：K = 0，前馈 = 模型重力（URDF + link3 上 0.4 kg）+ 50% 库仑摩擦，阻尼 1–2 N·m·s/rad；离开姿态附近的范围或速度超过 0.8 rad/s 时机械臂被接住。以 hw-… 标签结束。J5 保持固定，其辨识移到六轴阶段。控制台集成（12 月 3 日，ebaf2d1）：teach_controller 节点、TEACHING 状态、录制到 ~/remibot_teach、从 PREP_POSE 回放；见“控制台中的拖动示教”。 12 月 3 日首次通过上位机运行：J3 到达驱动器位置限位后不再执行指令（拖动范围现已限制在固件限位以内）；驱动 12（J2）两次在 J2 ≈ 1.1 rad 处复位（见任务 drive12）；掉线处理和两处误停已离线修复。待办：上机测试掉线处理、示教中急停、回放和关机；J2 拖动下限随 J1 变化的规则（角度范围和余量的具体数值待定）。"
       ],
       "parent": "control5"
     },
@@ -160,12 +160,38 @@
         "P"
       ],
       "depends": [],
+      "dates": [
+        "2026-12-03",
+        "2026-12-05"
+      ],
+      "branch": null,
+      "status": "done",
+      "detail": [
+        "Done 5 Dec: the 3.3 V rail of drive 12 is shorted to ground (Experiment reports › Drive 12); the J2 actuator has to be replaced. On 3 Dec drive 12 stopped answering twice while J2 was dragged forward through about 1.1 rad and came back with its position counter restarted (J2's zero lost; re-initialise at the home markers). Only drive 12 reset, so shared CAN and supply are unlikely. Next: turn J2 by hand through 0.9–1.3 rad while watching candletool md -i 12 info, check the phase wires and connectors at that angle, ask MAB. The console now holds the other joints when a drive is lost (teach report). 4 Dec evening: drive 12 went silent again and is now missing from the bus even after a power cycle (11, 13, 14, 15 answer); idle supply current up from 0.16 A to 0.20 A. Five-axis tests paused until it is found. 5 Dec: J2's phase-to-phase resistance is 2.0–2.2 Ω on all three pairs (windings symmetric, no open phase), and drive 12's status LED no longer lights. On the drive board 12 V and 5 V are present but the microcontroller's 3.3 V rail is shorted to ground (drive 12 diagnosis report). Board-level fault: repair or replacement by MAB.",
+        "12 月 5 日查明：驱动 12 的 3.3 V 电源轨对地短路（见实验报告 › 驱动 12 排查），J2 执行器需要更换。 12 月 3 日拖动 J2 向前经过约 1.1 rad 时，驱动 12 两次停止应答，恢复后位置计数从零开始（J2 零点丢失，需在 home 标记处重新初始化）。只有驱动 12 复位，因此共用的 CAN 和电源不太可能是原因。下一步：用手把 J2 转过 0.9–1.3 rad，同时观察 candletool md -i 12 info；检查该角度下的三相线和接头；询问 MAB。上位机现在会在某个驱动掉线时锁住其余关节（见示教报告）。 12 月 4 日晚：驱动 12 再次停止应答，断电重启后仍不在总线上（11、13、14、15 正常应答）；整机静态电流从 0.16 A 升到 0.20 A。查明原因前五轴测试暂停。 12 月 5 日：J2 三组相间电阻均为 2.0–2.2 Ω（绕组对称，无断相）；驱动 12 的状态灯已不亮。驱动板上 12 V 和 5 V 正常，但单片机的 3.3 V 对地短路（见驱动 12 排查报告）。属于板级故障，需 MAB 维修或更换。"
+      ],
+      "parent": "control5"
+    },
+    {
+      "id": "j2-replace",
+      "lane": 2,
+      "phase": 0,
+      "title": [
+        "Replace the J2 actuator (MA-p-45-36)",
+        "更换 J2 执行器（MA-p-45-36）"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "drive12"
+      ],
       "dates": null,
       "branch": null,
       "status": "active",
       "detail": [
-        "On 3 Dec drive 12 stopped answering twice while J2 was dragged forward through about 1.1 rad and came back with its position counter restarted (J2's zero lost; re-initialise at the home markers). Only drive 12 reset, so shared CAN and supply are unlikely. Next: turn J2 by hand through 0.9–1.3 rad while watching candletool md -i 12 info, check the phase wires and connectors at that angle, ask MAB. The console now holds the other joints when a drive is lost (teach report). 4 Dec evening: drive 12 went silent again and is now missing from the bus even after a power cycle (11, 13, 14, 15 answer); idle supply current up from 0.16 A to 0.20 A. Five-axis tests paused until it is found. 5 Dec: J2's phase-to-phase resistance is 2.0–2.2 Ω on all three pairs (windings symmetric, no open phase), and drive 12's status LED no longer lights. On the drive board 12 V and 5 V are present but the microcontroller's 3.3 V rail is shorted to ground (drive 12 diagnosis report). Board-level fault: repair or replacement by MAB.",
-        "12 月 3 日拖动 J2 向前经过约 1.1 rad 时，驱动 12 两次停止应答，恢复后位置计数从零开始（J2 零点丢失，需在 home 标记处重新初始化）。只有驱动 12 复位，因此共用的 CAN 和电源不太可能是原因。下一步：用手把 J2 转过 0.9–1.3 rad，同时观察 candletool md -i 12 info；检查该角度下的三相线和接头；询问 MAB。上位机现在会在某个驱动掉线时锁住其余关节（见示教报告）。 12 月 4 日晚：驱动 12 再次停止应答，断电重启后仍不在总线上（11、13、14、15 正常应答）；整机静态电流从 0.16 A 升到 0.20 A。查明原因前五轴测试暂停。 12 月 5 日：J2 三组相间电阻均为 2.0–2.2 Ω（绕组对称，无断相）；驱动 12 的状态灯已不亮。驱动板上 12 V 和 5 V 正常，但单片机的 3.3 V 对地短路（见驱动 12 排查报告）。属于板级故障，需 MAB 维修或更换。"
+        "Order a new MA-p-45-36 (purchase via Sonja with the supervisor's approval), mount it with redone J2 leads (connectors and strain relief), write the drive configuration (CAN ID 12, limits −0.001 / 2.55 rad) and restore the zero at the home markers. Until then all hardware tests are paused. Decide whether the six-axis upgrade is done in the same rebuild.",
+        "采购新的 MA-p-45-36（经 Sonja、需导师批准），重做 J2 走线（接插件和应力释放）后装上，写入驱动配置（CAN ID 12，限位 −0.001 / 2.55 rad），在 home 标记处恢复零点。在此之前所有实机测试暂停。决定六轴升级是否在同一次拆装中完成。"
       ],
       "parent": "control5"
     },
@@ -203,7 +229,7 @@
       ],
       "depends": [
         "impedance5",
-        "drive12"
+        "j2-replace"
       ],
       "dates": null,
       "branch": "main",
@@ -246,15 +272,12 @@
         "P"
       ],
       "depends": [],
-      "dates": [
-        "2026-11-28",
-        "2026-12-05"
-      ],
+      "dates": null,
       "branch": "main",
       "status": "active",
       "detail": [
-        "Lift-free flow ran on hardware on 29–30 Nov. Remaining: manual-mode jog, ESTOP reset home, and re-initialisation after a power cut (launch profiles guide).",
-        "无升降台流程已于 11 月 29–30 日在实机上运行。剩余：手动模式点动、急停后复位回 home、断电后重新初始化（见启动模式指南）。"
+        "Paused since 4 Dec: needs the arm, and J2 is out until its actuator is replaced. Lift-free flow ran on hardware on 29–30 Nov. Remaining: manual-mode jog, ESTOP reset home, and re-initialisation after a power cut (launch profiles guide).",
+        "12 月 4 日起暂停：需要实机，而 J2 要等执行器更换。 无升降台流程已于 11 月 29–30 日在实机上运行。剩余：手动模式点动、急停后复位回 home、断电后重新初始化（见启动模式指南）。"
       ],
       "parent": "console-wp"
     },
@@ -528,7 +551,7 @@
       "depends": [],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
         "Replace J4–J5 by a three-axis wrist, fix what the five-axis arm left open, and release one CAD revision that printing, purchase and the URDF are made from.",
         "用三轴腕部替换 J4–J5，解决五轴遗留的问题，发布一个 CAD 版本，打印、采购和 URDF 都以它为准。"
@@ -548,10 +571,10 @@
       "depends": [],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "done",
       "detail": [
-        "Joint order, actuators, transmissions and ranges of the new wrist; keep the stowed pose inside the slot.",
-        "新腕部的关节顺序、执行器、传动和行程；收纳姿态仍要放进槽里。"
+        "In the Fusion CAD by 6 Dec: J4 on a 1.5:1 belt (MA-p-45-10), J5 (MA-p-45-10) and J6 (MA-p-40-10). Joint order, actuators, transmissions and ranges of the new wrist; keep the stowed pose inside the slot.",
+        "12 月 6 日已在 Fusion CAD 中完成：J4 经 1.5:1 同步带（MA-p-45-10），J5（MA-p-45-10），J6（MA-p-40-10）。 新腕部的关节顺序、执行器、传动和行程；收纳姿态仍要放进槽里。"
       ],
       "parent": "arm6"
     },
@@ -567,12 +590,15 @@
         "P"
       ],
       "depends": [],
-      "dates": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-06"
+      ],
       "branch": null,
-      "status": "planned",
+      "status": "done",
       "detail": [
-        "Open from the SS 2026 build: J4's end stop is too short, and J5's zero is set by procedure. Design a longer stop and a physical zero reference for the new homing logic.",
-        "SS 2026 遗留：J4 限位块太短，J5 零点靠操作步骤确定。设计更长的限位块，并为新的回零逻辑做一个实体零点基准。"
+        "Design done in the final six-axis CAD (6 Dec 2026): the J4 limit is solved in the new revision, and the J5 zero reference is a mechanical stop. Finding J5's zero by touching that stop in a compliant mode is software work, tracked in j5home.",
+        "设计已在六轴定稿 CAD 中完成（2026-12-06）：新版本解决了 J4 限位；J5 的零点基准是一个机械限位。在柔顺模式下碰触该限位来找 J5 零点属于软件工作，见 j5home。"
       ],
       "parent": "arm6"
     },
@@ -613,14 +639,38 @@
         "j4stop",
         "grip-cad"
       ],
+      "dates": [
+        "2026-12-06",
+        "2026-12-06"
+      ],
+      "branch": null,
+      "status": "done",
+      "detail": [
+        "Final on 6 Dec 2026 except the camera adapter (separate task cam-mount): six axes with J4 on a 1.5:1 belt (MA-p-45-10), J5 (MA-p-45-10) and J6 (MA-p-40-10), J2 and J3 MA-p-45-36, the servo gripper with 0–80 mm opening, and the 55 mm adapter under the base. A simplified STEP of this revision is in sim/cad/ on branch sim/il.",
+        "2026 年 12 月 6 日定稿（相机转接件除外，见单独任务 cam-mount）：六轴，J4 经 1.5:1 同步带（MA-p-45-10），J5（MA-p-45-10），J6（MA-p-40-10），J2、J3 为 MA-p-45-36；舵机夹爪开口 0–80 mm；底座下 55 mm 转接座。该版本的简化 STEP 在 sim/il 分支的 sim/cad/。"
+      ],
+      "parent": "arm6"
+    },
+    {
+      "id": "cam-mount",
+      "lane": 1,
+      "phase": 0,
+      "title": [
+        "Camera adapter on the gripper",
+        "夹爪上的相机转接件"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [],
       "dates": null,
       "branch": null,
       "status": "planned",
+      "parent": "arm6",
       "detail": [
-        "Capture the joint sequence, interfaces and CAD revision before printing.",
-        "打印前记录关节顺序、机械接口与 CAD 版本。"
-      ],
-      "parent": "arm6"
+        "Adapter that carries the small USB wrist camera (M12 wide-angle lens) on the gripper base, behind and above the fingertips and tilted about 20–30° down, so both pads and the 80 mm opening are in view; leave a cable path and decide the J6 range it allows. Board dimensions come from the wrist-camera task (wrist-cam). Export a simplified STEP of the gripper with the camera so the simulation gets the camera mass and pose. The D435i stays fixed at the table edge.",
+        "把小 USB 手腕相机（M12 广角镜头）装到夹爪底座上的转接件：位于指尖后上方、向下倾斜约 20–30°，让两个指垫和 80 mm 的开口都在画面里；预留走线路径，并确定它允许的 J6 转动范围。相机板尺寸来自手腕相机任务（wrist-cam）。完成后导出带相机的夹爪简化 STEP，仿真据此加入相机质量和位置。D435i 仍固定在桌边。"
+      ]
     },
     {
       "id": "gripper",
@@ -733,8 +783,8 @@
       "lane": 2,
       "phase": 1,
       "title": [
-        "Evaluate FlexiTac integration",
-        "评估 FlexiTac 触觉集成"
+        "Fingertip contact detection with film force sensors",
+        "用薄膜压力传感器做指尖触碰检测"
       ],
       "owners": [
         "J"
@@ -746,8 +796,8 @@
       "branch": null,
       "status": "planned",
       "detail": [
-        "Check fingertip geometry and the observations available to a learning policy.",
-        "检查指尖空间，明确策略可以采集哪些触觉观测。"
+        "6 Dec 2026: FlexiTac was dropped because its manufacturing cost is too high for what we need; tactile sensing is downgraded to detecting whether a finger touches. Evaluate the thin-film force sensors from last semester (RunesKee RP-C18.3-LT 20 g–6 kg, RP-C10-LT 20 g–3 kg, RP-C10-ST 20 g–2 kg, with the voltage-divider module): fit one per finger pad behind a thin compliant layer with a small pressure puck, read them on the gripper's Arduino Uno analog inputs next to the servo, and add the readings to the gripper's serial protocol. Measure threshold, response time and drift with the finger closing on 30–40 mm cubes; output a per-finger contact flag. The simulation gets matching touch sensors on the pads.",
+        "2026 年 12 月 6 日：FlexiTac 评估后认为制造成本过高，对我们的需求来说不划算；触觉降级为只判断手指是否碰到物体。评估上学期的薄膜压力传感器（RunesKee RP-C18.3-LT 20 g–6 kg、RP-C10-LT 20 g–3 kg、RP-C10-ST 20 g–2 kg，配分压转换模块）：每个指垫装一片，前面加一层薄的柔性层和一个小压块；接到夹爪 Arduino Uno 的模拟输入（和舵机共用一块板），读数加进夹爪的串口协议。用手指夹 30–40 mm 方块测阈值、响应时间和漂移，输出每根手指的接触标志。仿真里在指垫上加对应的触碰传感器。"
       ],
       "parent": "gripper"
     },
@@ -783,7 +833,7 @@
       "depends": [],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
         "Everything from URDF to console for six axes, on main after v1.0-5dof. J5 (and the six-axis wrist): friction sweep and drag teaching wait until something is mounted on the output.",
         "六轴从 URDF 到上位机的全部软件，在 v1.0-5dof 之后于 main 上进行。J5（以及六轴腕部）的摩擦扫描和拖动示教，要等输出端装上东西之后再做。"
@@ -803,10 +853,10 @@
       ],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
-        "Export from the released CAD; check frames, zero pose, axis signs, limits, masses and inertias against the parts; collision meshes. The console's 3D view and the collision check use it as is.",
-        "从发布的 CAD 导出；对照实物检查坐标系、零位、轴方向、限位、质量和惯量；碰撞网格。上位机的 3D 视图和碰撞检查直接使用它。"
+        "6 Dec: a first six-axis URDF is generated from the STEP for simulation (sim/remibot_sim/model/remibot.urdf; J5 and J6 direction and range are placeholders). Still open: zero pose and signs against the built arm, and the MoveIt/console version. Export from the released CAD; check frames, zero pose, axis signs, limits, masses and inertias against the parts; collision meshes. The console's 3D view and the collision check use it as is.",
+        "12 月 6 日：已从 STEP 生成第一版六轴 URDF 供仿真使用（sim/remibot_sim/model/remibot.urdf；J5、J6 的方向和行程为占位值）。仍待：对照装好的实物核对零位和方向，以及 MoveIt / 上位机用的版本。 从发布的 CAD 导出；对照实物检查坐标系、零位、轴方向、限位、质量和惯量；碰撞网格。上位机的 3D 视图和碰撞检查直接使用它。"
       ],
       "parent": "six-sw"
     },
@@ -870,8 +920,8 @@
       "branch": null,
       "status": "planned",
       "detail": [
-        "Replace J5's zero-by-procedure with the new homing logic against the physical reference; debug on the bench first (direction, speed, torque limit, timeouts), then in the CALIBRATING state. Also covers why J5 stopped at 5.97 rad on 29–30 Nov (the firmware limit).",
-        "用基于实体基准的新回零逻辑替代 J5 靠操作步骤定零点的做法；先在台架上调试（方向、速度、力矩限制、超时），再放进 CALIBRATING 状态。也包括 11 月 29–30 日 J5 停在 5.97 rad 的问题（固件限位）。"
+        "Home J5 against its mechanical stop: move slowly in a compliant mode (impedance with low stiffness and a torque limit), detect the contact from the position error and torque, back off and set the zero. Needs the six-axis drives and mapping (drives6); the stop itself is in the final CAD (j4stop).",
+        "让 J5 靠机械限位回零：在柔顺模式（低刚度阻抗加力矩上限）下慢速移动，用位置误差和力矩判断碰到限位，退回一点后设为零点。依赖六轴驱动与映射（drives6）；限位本身已在定稿 CAD 中（j4stop）。"
       ],
       "parent": "six-sw"
     },
@@ -1130,14 +1180,14 @@
       ],
       "depends": [],
       "dates": [
-        "2026-12-07",
+        "2026-12-06",
         "2027-01-08"
       ],
       "branch": null,
       "status": "active",
       "detail": [
-        "Main route while drive 12 is repaired (until early January): build the whole learning pipeline in MuJoCo, from model and tasks through demonstrations, converter, training and evaluation, so that after the repair only the data source changes from simulation to the arm. Plan and done criteria in the handbook upgrade plan; principles in Theory › Learning-based control.",
-        "驱动 12 送修期间（到 1 月初）的主路线：在 MuJoCo 里搭起完整的学习流程，从模型、任务、示范、转换器到训练和评估。修好之后只需把数据来源从仿真换成实机。计划和完成标准见手册升级计划；原理见理论教程 › 学习式控制。"
+        "Main route while J2 waits for a new actuator (until early January): build the whole learning pipeline in MuJoCo, from model and tasks through demonstrations, converter, training and evaluation, so that afterwards only the data source changes from simulation to the arm. Plan and done criteria in the handbook upgrade plan; principles in Theory › Learning-based control.",
+        "J2 等待新执行器期间（到 1 月初）的主线：在 MuJoCo 里把完整的学习流程搭起来，从模型、任务到示范、转换器、训练和评估；之后只需把数据来源从仿真换成实机。计划和完成标准见手册升级计划；原理见理论教程 › 学习式控制。"
       ]
     },
     {
@@ -1145,8 +1195,8 @@
       "lane": 3,
       "phase": 1,
       "title": [
-        "MuJoCo model of the five-axis arm",
-        "五轴机械臂的 MuJoCo 模型"
+        "MuJoCo model of the six-axis arm with gripper",
+        "六轴机械臂（含夹爪）的 MuJoCo 模型"
       ],
       "owners": [
         "P"
@@ -1159,8 +1209,8 @@
       "branch": "sim/il",
       "status": "active",
       "detail": [
-        "MJCF from the URDF (meshes, inertias, limits), position actuators tuned to behave like the drives in POSITION_PID, a simplified gripper, a table and a camera where the D435i will sit. Done when the model loads in the console's MuJoCo viewport, joint directions and limits match the arm, and the static gravity torques agree with gravity_model.py.",
-        "由 URDF 生成 MJCF（网格、惯量、限位），位置执行器调到与驱动的 POSITION_PID 表现相近，加入简化夹爪、桌面，以及放在 D435i 计划位置的相机。完成标准：模型能在上位机的 MuJoCo 视口中加载，关节方向和限位与实机一致，静态重力矩与 gravity_model.py 吻合。"
+        "6 Dec: pipeline in sim/ (STEP → cad_to_parts → build_urdf → urdf_to_mjcf) builds the six-axis arm with the 0–80 mm gripper and the 55 mm adapter; masses from the MAB catalogue and part volumes (2.51 kg); check_model.py matches gravity_model.py. Still open: tune the position actuators against measured step responses, confirm J5/J6 conventions, place the D435i camera, load the model in the console's MuJoCo viewport.",
+        "12 月 6 日：sim/ 中的流程（STEP → cad_to_parts → build_urdf → urdf_to_mjcf）生成了带 0–80 mm 夹爪和 55 mm 转接座的六轴模型；质量按 MAB 目录和零件体积估算（2.51 kg）；check_model.py 与 gravity_model.py 一致。仍待：按实测阶跃响应调位置执行器，确认 J5/J6 约定，放置 D435i 相机，在上位机 MuJoCo 视口中加载。"
       ],
       "parent": "sim-il"
     },
@@ -1358,8 +1408,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "Staging, progress tracking, mistake reports and tidy-up for one designed kit; milestones M1–M4 in the design page.",
-        "针对一套专门设计的装配件，完成备料、进度跟踪、错误提示和收拾；里程碑 M1–M4 见设计页面。"
+        "Direction under review (6 Dec): desk tidying. Staging, progress tracking, mistake reports and tidy-up for one designed kit; milestones M1–M4 in the design page.",
+        "方向待定（12 月 6 日）：倾向桌面整理。 针对一套专门设计的装配件，完成备料、进度跟踪、错误提示和收拾；里程碑 M1–M4 见设计页面。"
       ]
     },
     {
@@ -1376,13 +1426,13 @@
       "depends": [],
       "dates": [
         "2026-12-02",
-        "2026-12-12"
+        "2026-12-20"
       ],
       "branch": null,
       "status": "active",
       "detail": [
-        "Review the design page with Björn and Prof. Rönnau; fix the kit, the products, the deadline and the stream owners.",
-        "与 Björn 和 Rönnau 教授讨论设计页面；确定装配件、成品、截止时间和各工作线负责人。"
+        "6 Dec: Peiyu leans towards desk tidying as the demo (the robot tidies while the person works), in stages: v0 sort 30–40 mm cubes into boxes in simulation, v1 desk objects with an LLM deciding where each goes from a few user examples, v2 on the arm. The design page and the tasks below are to be revised once this is agreed. Review the design page with Björn and Prof. Rönnau; fix the kit, the products, the deadline and the stream owners.",
+        "12 月 6 日：Peiyu 倾向把演示定为桌面整理（人工作时机器人收拾），分级：v0 仿真中把 30–40 mm 方块按颜色收进盒子，v1 换成桌面物品、LLM 根据用户的几个例子决定放哪，v2 上实机。确定后再修改设计页和下面的任务。 与 Björn 和 Rönnau 教授讨论设计页面；确定装配件、成品、截止时间和各工作线负责人。"
       ],
       "parent": "asm"
     },
@@ -1547,8 +1597,8 @@
         "仿真：由 Fusion 模型生成六轴 MuJoCo 模型；记录类指南合并"
       ],
       "note": [
-        "New sim/ folder on branch sim/il (pure Python, uv, no ROS; COLCON_IGNORE). The model is built from Peiyu's simplified Fusion STEP of the six-axis arm with the gripper: tools/cad_to_parts.py splits it into link and finger meshes with volumes and inertias, tools/build_urdf.py adds the kinematics (J1–J4 from the SolidWorks URDF, J5 and J6 from the motor axes in the STEP) and the masses (MAB catalogue: MA-p-45-36 for J2/J3, MA-p-45-10 for J4/J5, MA-p-40-10 for J6; printed parts by volume), and tools/urdf_to_mjcf.py adds position actuators, the 0–80 mm gripper and the 55 mm adapter under the base. Total 2.51 kg against 1.53 kg in the old URDF; tools/check_model.py matches gravity_model.py on 22 poses. The arm in the lab is still five-axis; J2 needs a new motor. A wrist-camera calibration task (wrist-cam) is on the board. In the handbook, Record a run, Diagnose joint tracking and Six-axis recorder test became one page, Record and check a run; the old addresses redirect.",
-        "新建 sim/ 文件夹，分支 sim/il（纯 Python、uv、不依赖 ROS，带 COLCON_IGNORE）。模型由 Peiyu 简化的六轴 Fusion STEP（含夹爪）生成：tools/cad_to_parts.py 按连杆和手指拆出网格、体积和惯量；tools/build_urdf.py 加入运动学（J1–J4 沿用 SolidWorks URDF，J5、J6 取自 STEP 里的电机轴线）和质量（MAB 目录：J2/J3 MA-p-45-36，J4/J5 MA-p-45-10，J6 MA-p-40-10；打印件按体积估算）；tools/urdf_to_mjcf.py 加入位置执行器、0–80 mm 夹爪和底座下 55 mm 转接座。整机 2.51 kg（旧 URDF 为 1.53 kg）；tools/check_model.py 在 22 个姿态上与 gravity_model.py 一致。实验室的机械臂仍是五轴，J2 需要采购新电机。看板新增手腕相机标定任务（wrist-cam）。手册里「记录一次实验」「关节跟踪排错」「六轴记录器测试」合并为一页「记录与检查一次实验」，旧地址自动跳转。"
+        "New sim/ folder on branch sim/il (pure Python, uv, no ROS; COLCON_IGNORE). The model is built from Peiyu's simplified Fusion STEP of the six-axis arm with the gripper: tools/cad_to_parts.py splits it into link and finger meshes with volumes and inertias, tools/build_urdf.py adds the kinematics (J1–J4 from the SolidWorks URDF, J5 and J6 from the motor axes in the STEP) and the masses (MAB catalogue: MA-p-45-36 for J2/J3, MA-p-45-10 for J4/J5, MA-p-40-10 for J6; printed parts by volume), and tools/urdf_to_mjcf.py adds position actuators, the 0–80 mm gripper and the 55 mm adapter under the base. Total 2.51 kg against 1.53 kg in the old URDF; tools/check_model.py matches gravity_model.py on 22 poses. The arm in the lab is still five-axis; J2 needs a new motor. A wrist-camera calibration task (wrist-cam) is on the board. In the handbook, Record a run, Diagnose joint tracking and Six-axis recorder test became one page, Record and check a run; the old addresses redirect. Tactile sensing: FlexiTac was dropped for its manufacturing cost; the gripper only needs to detect contact, so last semester's thin-film force sensors are evaluated instead (task tactile).",
+        "新建 sim/ 文件夹，分支 sim/il（纯 Python、uv、不依赖 ROS，带 COLCON_IGNORE）。模型由 Peiyu 简化的六轴 Fusion STEP（含夹爪）生成：tools/cad_to_parts.py 按连杆和手指拆出网格、体积和惯量；tools/build_urdf.py 加入运动学（J1–J4 沿用 SolidWorks URDF，J5、J6 取自 STEP 里的电机轴线）和质量（MAB 目录：J2/J3 MA-p-45-36，J4/J5 MA-p-45-10，J6 MA-p-40-10；打印件按体积估算）；tools/urdf_to_mjcf.py 加入位置执行器、0–80 mm 夹爪和底座下 55 mm 转接座。整机 2.51 kg（旧 URDF 为 1.53 kg）；tools/check_model.py 在 22 个姿态上与 gravity_model.py 一致。实验室的机械臂仍是五轴，J2 需要采购新电机。看板新增手腕相机标定任务（wrist-cam）。手册里「记录一次实验」「关节跟踪排错」「六轴记录器测试」合并为一页「记录与检查一次实验」，旧地址自动跳转。 触觉：FlexiTac 因制造成本放弃；夹爪只需判断是否碰到，改为评估上学期的薄膜压力传感器（任务 tactile）。"
       ],
       "branch": "sim/il",
       "url": null

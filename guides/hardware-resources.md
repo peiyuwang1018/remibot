@@ -100,7 +100,7 @@ In a second terminal with Humble sourced, run `ros2 topic list -t`. Open `ros2 r
 | [ROS 2 Humble](https://docs.ros.org/en/humble/) · [MoveIt 2 Humble](https://moveit.picknik.ai/humble/index.html) · [pick_ik](https://github.com/PickNikRobotics/pick_ik) | The lab PC environment, planning scene, trajectory action and inverse kinematics solver. |
 | [Robotics Toolbox for MATLAB](https://petercorke.com/toolboxes/robotics-toolbox/) | The workspace and inverse-dynamics studies in report §4.1.2. |
 | [RealSense D435i reference](https://github.com/realsenseai/librealsense/blob/master/doc/d435i.md) | The RGB-D camera named in the perception chapter (§6.1). The electronics chapter (§5.1) also uses the D435 family name. |
-| [FlexiTac project and hardware guides](https://flexitac.github.io/) | A candidate tactile sensor for the future gripper. The five-axis course demonstration used a kitchen tool. |
+| [FlexiTac project and hardware guides](https://flexitac.github.io/) | Evaluated for the gripper and dropped on 6 Dec 2026 because of its manufacturing cost; the gripper uses thin-film force sensors for contact detection instead. The five-axis course demonstration used a kitchen tool. |
 
 ## Where to look in the report
 

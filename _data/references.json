@@ -193,8 +193,8 @@
     "id": "flexitac",
     "title": "FlexiTac",
     "credit": "Binghao Huang · Yunzhu Li",
-    "en": "This open-source tactile sensor is a candidate for the parallel gripper. We plan to check fingertip fit and cable routing, then align tactile samples with joint measurements.",
-    "cn": "团队正评估这项开源触觉传感方案能否用于平行夹爪。计划先检查指尖的安装空间和走线，再验证触觉采样与关节测量的时间对齐。",
+    "en": "Open-source high-resolution tactile sensor, evaluated for the parallel gripper. Dropped on 6 Dec 2026: its manufacturing cost is too high for our need, which is only to detect whether a finger touches. Thin-film force sensors are evaluated instead (board task tactile).",
+    "cn": "开源的高分辨率触觉传感器，曾作为平行夹爪的方案评估。2026 年 12 月 6 日放弃：制造成本过高，而我们只需要判断手指是否碰到物体。改为评估薄膜压力传感器（看板任务 tactile）。",
     "links": [
       [
         "Project",
@@ -219,7 +219,11 @@
     ],
     "category": "research",
     "logo": "/assets/references/flexitac.svg",
-    "artwork_source": "https://github.com/FlexiTac/FlexiTac.github.io/blob/main/static/images/favicon.svg"
+    "artwork_source": "https://github.com/FlexiTac/FlexiTac.github.io/blob/main/static/images/favicon.svg",
+    "status": [
+      "Not pursued (cost)",
+      "因成本不采用"
+    ]
   },
   {
     "id": "policyik",
