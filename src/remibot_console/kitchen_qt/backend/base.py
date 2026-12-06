@@ -104,6 +104,7 @@ class SystemStateSnapshot:
     replay_name: str = ""          # recording being replayed (READY.REPLAYING)
     replay_lead_in: float = 0.0    # s from REPLAY_RUN to the first trajectory point
     simulated: bool = False        # no drives: mock profile (MoveIt fake hardware) or --backend mock
+    manual_jog: str = "JOINT"      # MANUAL jog frame: JOINT (per joint) or TOOL (the gripper in 6 DOF)
 
 
 StateCallback = Callable[[SystemStateSnapshot], None]

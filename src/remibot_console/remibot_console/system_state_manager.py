@@ -60,6 +60,8 @@ from builtin_interfaces.msg import Duration as DurationMsg
 
 from remibot_console import teach_recording
 from remibot_console.arm import ARM
+from remibot_console.cartesian_jog import CartesianJog
+from remibot_console.kinematics import Chain
 
 
 LAYER2_STABLE_STATES = {"WAITING_MANUAL_INIT", "STOWED", "READY", "TEACHING"}
@@ -1230,6 +1232,12 @@ class SystemStateManager(Node):
         self._md_clients: Optional[dict[str, Any]] = None
         self._md_motion_pub = None
         self._manual_jog = ManualJog()
+        # MANUAL jog frame: "JOINT" (one stick axis per joint) or "TOOL" (the tool centre
+        # point in six degrees of freedom), switched with the PS button.
+        self._jog_frame = "JOINT"
+        self._jog_frame_button_was_down = False
+        self._jog_status_logged = ""
+        self._cartesian_jog = self._make_cartesian_jog()
         self._latest_joy_axes: Sequence[float] = ()
         self._latest_joy_buttons: Sequence[int] = ()
         self._latest_joy_at: Optional[float] = None
@@ -1316,6 +1324,7 @@ class SystemStateManager(Node):
         # Preserve the exact public field requested by the design prompt.
         payload["estop"] = payload.pop("estop_latched")
         payload["simulated_drives"] = self._simulated_drives
+        payload["manual_jog"] = self._jog_frame
         message = String()
         message.data = json.dumps(payload, separators=(",", ":"), sort_keys=True)
         self.state_pub.publish(message)
@@ -1435,6 +1444,8 @@ class SystemStateManager(Node):
             return
         self._drive_loss_reported = True
         self._manual_jog.reset()
+        if self._cartesian_jog is not None:
+            self._cartesian_jog.reset()
         detail = (
             f"drive IDs {list(lost)} silent for more than "
             f"{DRIVE_FEEDBACK_TIMEOUT_SEC:.1f}s (power cut, CAN dropout or drive reboot)"
@@ -1454,6 +1465,34 @@ class SystemStateManager(Node):
             and not self._drive_monitor.lost(time.monotonic())
         )
 
+    def _make_cartesian_jog(self) -> Optional[CartesianJog]:
+        try:
+            from kitchen_qt.config import find_urdf
+
+            urdf = ARM.urdf if ARM.urdf and Path(ARM.urdf).exists() else find_urdf()
+            if not urdf:
+                raise FileNotFoundError("no URDF found for the arm")
+            chain = Chain.from_urdf(urdf, JOINT_NAMES, ARM.tip_link)
+        except Exception as exc:  # noqa: BLE001 - the joint jog works without it
+            self.get_logger().warning(f"Tool jog unavailable: {exc}")
+            return None
+        self.get_logger().info(f"Tool jog ready: {Path(urdf).name}, tip {ARM.tip_link}")
+        return CartesianJog(chain, MANUAL_JOG_LIMITS, MANUAL_JOG_SPEED, MANUAL_JOG_MAX_LEAD)
+
+    def _toggle_jog_frame(self) -> None:
+        if self.machine.snapshot()["mode"] != "MANUAL":
+            return
+        if self._cartesian_jog is None:
+            self.get_logger().warning("Tool jog unavailable (no URDF); staying with the joint jog")
+            return
+        self._jog_frame = "TOOL" if self._jog_frame == "JOINT" else "JOINT"
+        self._manual_jog.reset()
+        self._cartesian_jog.reset()
+        self.get_logger().info(
+            "Manual jog: tool (sticks move the gripper)" if self._jog_frame == "TOOL"
+            else "Manual jog: joints (one stick axis per joint)")
+        self._publish_state()
+
     def _manual_jog_tick(self) -> None:
         now = time.monotonic()
         joy_fresh = (
@@ -1468,13 +1507,20 @@ class SystemStateManager(Node):
             )
         ):
             self._manual_jog.reset()
+            if self._cartesian_jog is not None:
+                self._cartesian_jog.reset()
             self._manual_jog_was_active = False
             return
         measured = ordered_planning_joint_state(self._joint_state).position
-        target = self._manual_jog.step(
+        jog = self._cartesian_jog if self._jog_frame == "TOOL" and self._cartesian_jog else self._manual_jog
+        target = jog.step(
             self._latest_joy_axes, measured, now, self._last_joint_target,
             self._latest_joy_buttons,
         )
+        status = getattr(jog, "status", "")
+        if status and status != self._jog_status_logged:
+            self.get_logger().info(f"Tool jog: {status}")
+        self._jog_status_logged = status
         if target is None:
             if self._manual_jog_was_active:
                 self.get_logger().info("Manual jog stopped; drives hold the last target")
@@ -1493,6 +1539,12 @@ class SystemStateManager(Node):
         self._joy_heartbeat.observe(time.monotonic())
         self._latest_joy_axes = tuple(float(value) for value in message.axes)
         self._latest_joy_buttons = tuple(int(value) for value in message.buttons)
+        from kitchen_qt.joy_mapping import BTN_JOG_FRAME
+
+        frame_down = BTN_JOG_FRAME < len(message.buttons) and bool(message.buttons[BTN_JOG_FRAME])
+        if frame_down and not self._jog_frame_button_was_down:
+            self._toggle_jog_frame()
+        self._jog_frame_button_was_down = frame_down
         self._latest_joy_at = time.monotonic()
         command, dpad = self._joy_mapper.map(
             message.axes,
@@ -1575,6 +1627,8 @@ class SystemStateManager(Node):
             self._clear_inter_rotation_wait()
             self._cartesian_request_in_flight = False
             self._manual_jog.reset()
+            if self._cartesian_jog is not None:
+                self._cartesian_jog.reset()
             self._abort_drive_reinit()
             self._request_active_move_cancel("ESTOP")
             # A stirring FollowJointTrajectory rotation is intentionally not

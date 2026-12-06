@@ -8,9 +8,10 @@ BTN_L1 = 4  # Stir clockwise in OVER_POT; start/stop recording while TEACHING
 BTN_R1 = 5  # Stir counterclockwise, only in OVER_POT
 BTN_SHARE = 8  # STOWED <-> TEACHING; in PREP_POSE (AUTO): replay the latest recording
 BTN_OPTIONS = 9  # EMERGENCY STOP
-BTN_PS = 10  # Reserved; the system may capture it
-BTN_BACK_L = 11  # Reserved; third-party controller back paddle
-BTN_BACK_R = 12  # Reserved; third-party controller back paddle
+BTN_PS = 10  # MANUAL: switch the jog between joints and the tool (Cartesian); the system may capture it
+BTN_JOG_FRAME = BTN_PS
+BTN_BACK_L = 11  # Third-party controller back paddle. MANUAL, six axes: joint5 - (joint jog), roll - (tool jog)
+BTN_BACK_R = 12  # Third-party controller back paddle. MANUAL, six axes: joint5 + (joint jog), roll + (tool jog)
 
 AXIS_DPAD_H = 6  # -1 LEFT: SPOON; +1 RIGHT: SPATULA
 AXIS_DPAD_V = 7  # -1 UP: GRIPPER; +1 DOWN: undock current tool

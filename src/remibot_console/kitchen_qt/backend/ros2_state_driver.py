@@ -347,6 +347,9 @@ class Ros2StateDriver(StateBackend):
             replay_name = payload.get("replay_name", "")
             replay_lead_in = float(payload.get("replay_lead_in", 0.0) or 0.0)
             simulated = bool(payload.get("simulated_drives", False))
+            manual_jog = payload.get("manual_jog", "JOINT")
+            if manual_jog not in {"JOINT", "TOOL"}:
+                raise ValueError("manual_jog must be JOINT or TOOL")
             if not isinstance(replay_name, str):
                 raise ValueError("replay_name must be a string")
             if not isinstance(layer2, str) or not layer2:
@@ -382,6 +385,7 @@ class Ros2StateDriver(StateBackend):
                 replay_name=replay_name,
                 replay_lead_in=replay_lead_in,
                 simulated=simulated,
+                manual_jog=manual_jog,
             )
         except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
             if self.node is not None:

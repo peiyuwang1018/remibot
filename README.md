@@ -361,6 +361,13 @@ Pressing `Ctrl+C` triggers a `trap cleanup` that shuts down all launched backgro
 | MANUAL | Right stick up/down, left/right | joint3 / joint5 |
 | MANUAL | L2 / R2 triggers | joint4 (differential control) |
 | MANUAL, 6-DOF | Back paddles left / right | joint5 − / + (the right stick's left/right turns joint6, the tool roll) |
+| MANUAL | PS | Switch the jog between joints and the tool (the console shows `Operation: MANUAL · TOOL JOG`) |
+| MANUAL, tool jog | Left stick up/down, left/right | Tool forward/back, left/right (base frame, up to 5 cm/s) |
+| MANUAL, tool jog | R2 / L2 | Tool up / down (not below 2 cm under base_link) |
+| MANUAL, tool jog | Right stick up/down, left/right | Pitch / yaw about the tool's own axes (up to 0.5 rad/s) |
+| MANUAL, tool jog | Back paddles left / right | Roll about the gripper's pointing axis |
+
+The tool jog (`remibot_console/cartesian_jog.py`) solves the inverse kinematics every 50 ms with damped least squares on the arm's URDF: it slows down near singular poses, locks joints at their limits, keeps the joint speeds of the joint jog and never runs more than 0.15 rad ahead of the measured joints. On the five-axis arm it follows the commanded position first; rotations it cannot make are dropped.
 | POT_ABOVE | L1 / R1 | Stir clockwise / counter-clockwise (enters STIRRING) |
 | STIRRING | □ | Stop immediately, **returns to POT_ABOVE (not IDLE)** — take further action from POT_ABOVE before navigating to other preset positions |
 

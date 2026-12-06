@@ -331,6 +331,13 @@ chmod +x start_kitchen_arm.sh
 | MANUAL | 右摇杆上下 / 左右 | joint3 / joint5 |
 | MANUAL | L2 / R2 扳机 | joint4（差分控制） |
 | MANUAL，六轴 | 背键 左 / 右 | joint5 − / +（右摇杆左右控制 joint6，即工具滚转） |
+| MANUAL | PS | 在关节点动和末端点动之间切换（上位机显示 `Operation: MANUAL · TOOL JOG`） |
+| MANUAL，末端点动 | 左摇杆 上下 / 左右 | 末端前后 / 左右（底座坐标，最快 5 cm/s） |
+| MANUAL，末端点动 | R2 / L2 | 末端上升 / 下降（不低于 base_link 以下 2 cm） |
+| MANUAL，末端点动 | 右摇杆 上下 / 左右 | 绕末端自身坐标轴俯仰 / 偏航（最快 0.5 rad/s） |
+| MANUAL，末端点动 | 背键 左 / 右 | 绕夹爪指向轴滚转 |
+
+末端点动（`remibot_console/cartesian_jog.py`）每 50 ms 用机械臂的 URDF 做一次阻尼最小二乘逆解：靠近奇异位形时减速，关节到限位时锁住该关节，关节速度上限与关节点动相同，目标不超前实测关节 0.15 rad。五轴上优先保证位置，做不到的转动会被舍弃。
 | POT_ABOVE | L1 / R1 | 顺 / 逆时针搅拌（进入 STIRRING） |
 | STIRRING | □ | 立即停止，**回到 POT_ABOVE（不是直接回 IDLE）**——需要从 POT_ABOVE 再进行下一步操作，才能前往其他预设位置 |
 

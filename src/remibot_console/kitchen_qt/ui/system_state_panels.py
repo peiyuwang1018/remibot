@@ -260,7 +260,8 @@ class SystemStateHeader(QFrame):
         phase = snapshot.operation_phase.replace("_", " ")
         self.operation_phase_label.setText(f"Phase: {phase}")
         self.operation_phase_label.setVisible(bool(phase))
-        self.mode_label.setText(f"Operation: {snapshot.mode}")
+        jog = " · TOOL JOG" if snapshot.mode == "MANUAL" and snapshot.manual_jog == "TOOL" else ""
+        self.mode_label.setText(f"Operation: {snapshot.mode}{jog}")
         self.tool_label.setText(
             f"TOOL ◇ {TOOL_NAMES.get(snapshot.current_tool, 'UNKNOWN')}"
         )
