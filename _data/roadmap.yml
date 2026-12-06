@@ -1,0 +1,201 @@
+# Milestones of the experiment roadmap (guides/experiment-roadmap*.md).
+# Status comes from the board (_data/project.json): list the goals in `goals`
+# and single subtasks in `tasks`. Set `status` only for a milestone that has no
+# board entry. `col` and `row` place the node on the route map
+# (row 0 simulation, 1 arm, 2 arm branch). _tools/check_board.py checks the ids.
+
+lanes:
+  - id: sim
+    row: 0
+    name: ["Simulation", "仿真"]
+  - id: hw
+    row: 1
+    name: ["Arm", "实机"]
+  - id: demo
+    name: ["Demo", "演示"]
+
+milestones:
+  - id: baseline
+    lane: hw
+    col: 0
+    row: 1
+    next: [fixed-base]
+    short: ["5-axis baseline", "五轴基线"]
+    title: ["Before the five-axis teardown", "五轴拆机前"]
+    image: five-axis-arm.png
+    image_alt: ["Five-axis arm, CAD rendering", "五轴机械臂 CAD 渲染图"]
+    goals: [freeze-wp]
+    purpose:
+      - "Leave a five-axis reference that the six-axis arm can be compared with, and settle the safety questions before the arm is opened."
+      - "拆机改六轴之前，留下一份可以对照的五轴基线，并先把安全问题弄清楚。"
+    evidence:
+      - ["Locate the physical emergency stop and verify with the lab supervisor which drive supply it interrupts.", "找到实体急停，与实验室负责人确认它切断哪一路驱动电源。"]
+      - ["Write down how the supported arm stops and how it is restarted by hand.", "写明机械臂受支撑时如何停止、怎样手动恢复。"]
+      - ["Record connector state, reference pose and configuration revision.", "记录接头状态、参考姿态和配置版本。"]
+      - ["Record a short five-axis tracking trace and tag the release v1.0-5dof.", "录一段五轴跟踪数据，并打 v1.0-5dof 标签。"]
+
+  - id: fixed-base
+    lane: hw
+    col: 1
+    row: 1
+    next: [tracking]
+    short: ["Fixed base", "固定底座启动"]
+    title: ["Fixed-base bringup", "固定底座启动"]
+    image: console-operator-2026-12-04.png
+    image_alt: ["Operator console on 4 Dec 2026", "2026 年 12 月 4 日的操作员上位机"]
+    status: done
+    date: "2026-11-30"
+    purpose:
+      - "Run the arm on a fixed base without the lift column."
+      - "去掉升降台，让机械臂在固定底座上单独运行。"
+    evidence:
+      - ["A separate arm-only profile reaches ready with fresh feedback and a verified zero.", "独立的机械臂模式能在零位已核对、反馈新鲜时进入就绪状态。"]
+      - ["Transitions and GUI no longer depend on the lift.", "状态机和 GUI 不再依赖升降台。"]
+      - ["Missing feedback, cancel and stop are exercised in simulation before the hardware is energized.", "上电之前，先在仿真中验证反馈中断、取消和停止。"]
+    note:
+      - "Lift removal is in `main` (merged 30 Nov 2026); the lift-free state flow ran on hardware on 29–30 Nov. See [launch profiles](../launch-profiles/)."
+      - "去升降已合入 `main`（2026 年 11 月 30 日），无升降台的状态流程已于 11 月 29–30 日在实机上运行，见[启动模式](../launch-profiles_CN/)。"
+
+  - id: tracking
+    lane: hw
+    col: 2
+    row: 1
+    next: [six-axis]
+    short: ["Trajectory check", "轨迹完成判断"]
+    title: ["Measured trajectory completion", "根据实测判断轨迹完成"]
+    image: trajectory-editor-2026-12-04.png
+    image_alt: ["Trajectory editor in the console", "上位机中的轨迹编辑器"]
+    purpose:
+      - "A motion counts as finished only when the measured joints say so, not when the command has been sent."
+      - "动作是否完成，以实测关节为准，而不是以指令发出为准。"
+    evidence:
+      - ["Reject invalid joint sets and stale feedback.", "拒绝非法关节集合和过期反馈。"]
+      - ["On a low-speed repeatable trajectory, plot desired against measured position.", "用可重复的低速轨迹画出目标与实测位置。"]
+      - ["Compute settling time and final error.", "计算稳定时间和终点误差。"]
+      - ["Inject delayed or missing feedback offline and check the action result.", "离线引入反馈延迟或丢失，检查动作结果。"]
+    note:
+      - "How to record and plot a run: [Record and check a run](../record-a-run/#diagnose-tracking)."
+      - "录制和画图的方法见[记录与检查一次实验](../record-a-run_CN/#diagnose-tracking)。"
+
+  - id: six-axis
+    lane: hw
+    col: 3
+    row: 1
+    next: [episode, contact]
+    short: ["6 axes + gripper", "六轴与夹爪"]
+    title: ["Six axes and gripper", "六轴与夹爪"]
+    image: gripper-on-arm-2026-12-05.jpg
+    image_alt: ["Six-axis arm with the gripper, CAD on 5 Dec 2026", "装上夹爪的六轴机械臂，2026 年 12 月 5 日的 CAD"]
+    goals: [arm6, gripper, rebuild, six-sw]
+    tasks: [j2-replace]
+    purpose:
+      - "Add the wrist axes and the gripper, and know every joint as well as the five-axis arm."
+      - "加上腕部关节和夹爪，并且对每个关节的了解不少于五轴时。"
+    evidence:
+      - ["Verify direction, transmission, limits and zero on each joint.", "逐轴确认方向、传动比、限位和零位。"]
+      - ["Update model, SRDF, controllers, mapper, recorder and GUI.", "更新模型、SRDF、控制器、映射、记录器和 GUI。"]
+      - ["Define a fixed tool-center point and measure the gripper opening independently (stroke 0–80 mm).", "定义固定工具中心点，独立测量夹爪开度（行程 0–80 mm）。"]
+      - ["Measure tip repeatability against an external reference.", "用外部基准测量末端重复性。"]
+    note:
+      - "On 6 Dec 2026 the six-axis CAD is final; the gripper camera adapter is a separate part. The new version resolves the J4 stop. The J5 zero reference is built; only the homing software is missing, which finds the hard stop in compliant mode. The gripper CAD was finished on 5 Dec and its parts are being printed. The J2 actuator is in poor condition and will be replaced with a new MA-p-45-36."
+      - "2026 年 12 月 6 日：六轴 CAD 已定稿，夹爪上的相机转接件单独设计。新版已解决 J4 限位。J5 零点基准已做好，只剩在柔顺模式下碰机械限位回零的软件。夹爪 CAD 12 月 5 日完成，零件在打印。J2 执行器状态不佳，需更换为新的 MA-p-45-36。"
+
+  - id: sim
+    lane: sim
+    col: 3
+    row: 0
+    next: [policy]
+    short: ["Sim learning", "仿真模仿学习"]
+    title: ["Imitation learning in simulation", "仿真中的模仿学习"]
+    image: sim-model-2026-12-06.jpg
+    image_alt: ["MuJoCo model of the six-axis arm with gripper, 6 Dec 2026", "六轴机械臂加夹爪的 MuJoCo 模型，2026 年 12 月 6 日"]
+    goals: [sim-il]
+    purpose:
+      - "Build the whole learning pipeline in MuJoCo while J2 waits for its new actuator; afterwards only the data source changes."
+      - "J2 等新执行器期间，先在 MuJoCo 里把完整的学习流程搭起来；之后只需把数据来源换成实机。"
+    evidence:
+      - ["Joints, mass, gravity torques and step responses of the model match the arm's parameters.", "模型的关节、质量、重力力矩和阶跃响应与实机参数一致。"]
+      - ["Simulated tasks with a fixed success criterion.", "定义仿真任务，以及固定的成功判据。"]
+      - ["Scripted demonstrations, exported with the episode converter shared with the arm.", "生成脚本化示范，用与实机共用的片段转换器导出。"]
+      - ["Behavior cloning, ACT and Diffusion Policy compared on held-out starting poses.", "在留出的初始姿态上比较行为克隆、ACT 和 Diffusion Policy。"]
+    note:
+      - "The model was built on 6 Dec from the Fusion export: six axes and gripper, 2.51 kg in total, with the 55 mm base adapter. Code: `sim/` on the `sim/il` branch."
+      - "模型于 12 月 6 日由 Fusion 导出的模型生成：六轴加夹爪，总质量 2.51 kg，含 55 mm 底座转接。代码在 `sim/il` 分支的 `sim/` 目录。"
+
+  - id: episode
+    lane: hw
+    col: 4
+    row: 1
+    next: [policy]
+    short: ["Learning episode", "可学习的示教"]
+    title: ["One learning episode", "一条可学习的示教"]
+    image: drag-teaching-2026-12-04-replay.jpg
+    image_alt: ["Replay of a drag-taught trajectory, 4 Dec 2026", "回放一条拖动示教的轨迹，2026 年 12 月 4 日"]
+    goals: [teach-replay]
+    tasks: [wrist-cam]
+    purpose:
+      - "One recorded demonstration that a policy can be trained on, with nothing missing and every stream on one clock."
+      - "录下一条可以直接用来训练策略的示教：内容齐全，所有数据流用同一个时钟。"
+    evidence:
+      - ["Cameras: a D435i fixed at the table edge (minimum depth about 28 cm, so not on the wrist) and a wide-angle USB camera on the wrist, calibrated with the fisheye model.", "相机：固定在桌边的 D435i（最小深度约 28 cm，所以不装在手腕上），以及手腕上的广角 USB 相机（按鱼眼模型标定）。"]
+      - ["Record RGB, measured joints, gripper state and the command accepted for execution.", "记录 RGB、实测关节、夹爪状态和被接收执行的指令。"]
+      - ["Record source and receipt timestamps, task, outcome and calibration version.", "记录源及接收时间戳、任务、结果和标定版本。"]
+      - ["Keep raw streams and export aligned episodes in the same format as the simulated ones.", "保存原始流，导出与仿真片段格式一致的对齐片段。"]
+      - ["Compare frame overlays with commanded events.", "用帧叠加对照指令事件。"]
+    note:
+      - "Drag teaching, the trajectory library and replay first ran together on the arm on 4 Dec; recording with cameras has not started."
+      - "拖动示教、轨迹库和回放已于 12 月 4 日首次在实机上跑通；带相机的录制尚未开始。"
+
+  - id: contact
+    lane: hw
+    col: 4
+    row: 2
+    next: []
+    short: ["Contact sensing", "触碰检测"]
+    title: ["Contact detection", "触碰检测"]
+    tasks: [tactile]
+    purpose:
+      - "Know whether each fingertip touches the object. A tactile array is not needed for that."
+      - "知道每个指尖有没有碰到物体。做到这一点不需要触觉阵列。"
+    evidence:
+      - ["Evaluate whether last semester's thin-film force sensors can be integrated into the fingertips.", "评估上学期的薄膜压力传感器能否集成到指尖。"]
+      - ["Once the gripper repeats reliably, log the left and right fingertip readings during grasp and lift.", "夹爪能够重复抓取后，记录抓取和提起时左右指尖的读数。"]
+      - ["Set a contact threshold and count missed and false detections.", "确定触碰阈值，统计漏检和误检。"]
+    note:
+      - "FlexiTac is not pursued because of its manufacturing cost; touch sensing is reduced to contact detection (decided 6 Dec 2026)."
+      - "FlexiTac 因制造成本过高不再采用，触觉降级为触碰检测（2026 年 12 月 6 日决定）。"
+
+  - id: policy
+    lane: hw
+    col: 5
+    row: 1
+    next: [demo]
+    short: ["First policy", "第一个学习策略"]
+    title: ["First learned policy", "第一个学习策略"]
+    goals: [reproduce]
+    purpose:
+      - "A learned policy that beats a scripted baseline on the same objects, measured honestly."
+      - "在同一批物体上，学习策略要和脚本基线比一比，结果如实报告。"
+    evidence:
+      - ["Get training and evaluation working in simulation first, then move to the arm.", "先在仿真中跑通训练和评估流程，再上实机。"]
+      - ["Build a scripted pick-and-place baseline and collect joystick demonstrations on the same objects.", "对同一批物体建立脚本抓放基线，并采集手柄示教。"]
+      - ["Evaluate an ACT policy on held-out starting poses.", "在训练中留出的初始姿态上评估 ACT 策略。"]
+      - ["Report interventions and failed runs alongside successes.", "同时报告成功、失败和人工干预。"]
+
+  - id: demo
+    lane: demo
+    col: 6
+    row: 1
+    next: []
+    short: ["Semester demo", "学期演示"]
+    title: ["Semester demo", "学期演示"]
+    goals: [demo-design, asm]
+    purpose:
+      - "One scenario that the simulated tasks, the language and vision explorations and the arm all work towards."
+      - "一个具体的场景，让仿真任务、语言与视觉方向的探索和实机都朝同一个目标做。"
+    evidence:
+      - ["Agree on the direction with Björn and Prof. Rönnau.", "与 Björn 和 Rönnau 教授商定方向。"]
+      - ["Write a scenario specification with acceptance measures such as success rate, latency and operator interventions.", "写出场景规格，以及验收指标，例如成功率、延迟和操作员干预次数。"]
+    note:
+      - "Still open. The option discussed with Prof. Rönnau on 1 Dec is the [collaborative assembly demo](../assembly-demo/) at a distance. Desk tidying is also under consideration: blocks into boxes in simulation, then desk objects, then the arm."
+      - "方向尚未确定。12 月 1 日与 Rönnau 教授讨论的方案是保持距离的[协作装配演示](../assembly-demo_CN/)；目前也在考虑桌面整理：先在仿真中把物块放进盒子，再处理桌面物品，最后上机械臂。"

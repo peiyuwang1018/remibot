@@ -257,4 +257,6 @@ function matchesOwner(task) {
   [branch,owner,status].forEach(select=>select.onchange=()=>{selected=null;display();});
   edges.onchange=lines;
   new ResizeObserver(()=>requestAnimationFrame(lines)).observe(swim);display();
+  // Arriving from a link with ?task= (e.g. the experiment roadmap): show that task's details.
+  if(selected&&view=="roadmap")requestAnimationFrame(()=>detail.scrollIntoView({block:"start"}));
 })();

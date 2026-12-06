@@ -1,0 +1,72 @@
+{% assign cn = false %}{% assign L = 0 %}{% if page.lang == 'zh-CN' %}{% assign cn = true %}{% assign L = 1 %}{% endif %}
+{% assign R = site.data.roadmap %}{% assign P = site.data.project.tasks %}
+{% if cn %}{% assign board_url = '/guides/project-board_CN/' | relative_url %}{% assign datefmt = "%-m 月 %-d 日" %}{% else %}{% assign board_url = '/guides/project-board/' | relative_url %}{% assign datefmt = "%-d %b %Y" %}{% endif %}
+{% comment %} Status of each milestone, read from the board: all done → done; anything started → active. {% endcomment %}
+{% capture statuses %}{% for m in R.milestones %}{% if m.status %}{{ m.status }}{% else %}{% assign n = 0 %}{% assign nd = 0 %}{% assign na = 0 %}{% for gid in m.goals %}{% assign g = P | where: "id", gid | first %}{% assign n = n | plus: 1 %}{% if g.status == 'done' %}{% assign nd = nd | plus: 1 %}{% elsif g.status == 'active' %}{% assign na = na | plus: 1 %}{% endif %}{% endfor %}{% for tid in m.tasks %}{% assign g = P | where: "id", tid | first %}{% assign n = n | plus: 1 %}{% if g.status == 'done' %}{% assign nd = nd | plus: 1 %}{% elsif g.status == 'active' %}{% assign na = na | plus: 1 %}{% endif %}{% endfor %}{% if n == 0 %}untracked{% elsif nd == n %}done{% elsif na > 0 or nd > 0 %}active{% else %}planned{% endif %}{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{% assign S = statuses | strip | split: "," %}
+{% capture label_done %}{% if cn %}已完成{% else %}Done{% endif %}{% endcapture %}
+{% capture label_active %}{% if cn %}进行中{% else %}In progress{% endif %}{% endcapture %}
+{% capture label_planned %}{% if cn %}未开始{% else %}Not started{% endif %}{% endcapture %}
+{% capture label_untracked %}{% if cn %}看板上暂无对应任务{% else %}Not on the board yet{% endif %}{% endcapture %}
+{% assign c_done = 0 %}{% assign c_active = 0 %}{% assign c_planned = 0 %}{% for s in S %}{% if s == 'done' %}{% assign c_done = c_done | plus: 1 %}{% elsif s == 'active' %}{% assign c_active = c_active | plus: 1 %}{% else %}{% assign c_planned = c_planned | plus: 1 %}{% endif %}{% endfor %}
+
+<div class="rm-summary">
+  <div class="rm-counts">
+    <span class="rm-count st-done"><b>{{ c_done }}</b> {{ label_done }}</span>
+    <span class="rm-count st-active"><b>{{ c_active }}</b> {{ label_active }}</span>
+    <span class="rm-count st-planned"><b>{{ c_planned }}</b> {{ label_planned }}</span>
+  </div>
+  <p>{% if cn %}共 {{ S.size }} 个里程碑。状态直接读取<a href="{{ board_url }}">项目看板</a>，看板更新后本页随之更新。{% else %}{{ S.size }} milestones. Their status is read from the <a href="{{ board_url }}">project board</a>, so this page follows the board.{% endif %}</p>
+</div>
+
+<h2 id="route-map">{% if cn %}路线一览{% else %}Route map{% endif %}</h2>
+{% assign X0 = 96 %}{% assign DX = 122 %}{% assign Y0 = 38 %}{% assign DY = 76 %}
+<div class="rm-map" tabindex="0">
+<svg viewBox="0 0 900 250" role="img" aria-labelledby="rm-map-title">
+  <title id="rm-map-title">{% if cn %}实验路线图：实机与仿真两条线汇合到第一个学习策略和学期演示{% else %}Experiment roadmap: the arm and simulation tracks meet at the first learned policy and the semester demo{% endif %}</title>
+  <rect class="rm-band sim" x="4" y="6" width="892" height="64" rx="10"/>
+  <rect class="rm-band hw" x="4" y="78" width="892" height="166" rx="10"/>
+  {% for lane in R.lanes %}{% if lane.row != nil %}{% assign ly = lane.row | times: DY | plus: Y0 | plus: 4 %}{% if lane.id == 'hw' %}{% assign ly = ly | plus: 38 %}{% endif %}<text class="rm-lane-label {{ lane.id }}" x="18" y="{{ ly }}">{{ lane.name[L] }}</text>{% endif %}{% endfor %}
+  {% for m in R.milestones %}{% assign i = forloop.index0 %}{% assign x1 = m.col | times: DX | plus: X0 %}{% assign y1 = m.row | times: DY | plus: Y0 %}{% if m.row == 0 %}{% assign y1 = y1 | minus: 2 %}{% endif %}
+  {% for nid in m.next %}{% for t in R.milestones %}{% if t.id == nid %}{% assign j = forloop.index0 %}{% assign x2 = t.col | times: DX | plus: X0 %}{% assign y2 = t.row | times: DY | plus: Y0 %}{% if t.row == 0 %}{% assign y2 = y2 | minus: 2 %}{% endif %}{% assign xm = x1 | plus: x2 | divided_by: 2 %}{% assign edge = 'todo' %}{% if S[i] == 'done' and S[j] == 'done' %}{% assign edge = 'done' %}{% elsif S[i] == 'done' %}{% assign edge = 'next' %}{% endif %}
+  <path class="rm-edge {{ edge }}" d="M{{ x1 }} {{ y1 }} C{{ xm }} {{ y1 }} {{ xm }} {{ y2 }} {{ x2 }} {{ y2 }}"/>{% endif %}{% endfor %}{% endfor %}{% endfor %}
+  {% for m in R.milestones %}{% assign i = forloop.index0 %}{% assign x = m.col | times: DX | plus: X0 %}{% assign y = m.row | times: DY | plus: Y0 %}{% if m.row == 0 %}{% assign y = y | minus: 2 %}{% endif %}{% assign ty = y | plus: 29 %}
+  <a class="rm-node st-{{ S[i] }} lane-{{ m.lane }}" href="#m-{{ m.id }}"><title>{{ m.title[L] }} · {% case S[i] %}{% when 'done' %}{{ label_done }}{% when 'active' %}{{ label_active }}{% when 'planned' %}{{ label_planned }}{% else %}{{ label_untracked }}{% endcase %}</title>
+    {% if S[i] == 'active' %}<circle class="rm-halo" cx="{{ x }}" cy="{{ y }}" r="16"/>{% endif %}
+    <circle class="rm-dot" cx="{{ x }}" cy="{{ y }}" r="11"/>
+    {% if S[i] == 'done' %}<path class="rm-tick" d="M{{ x | minus: 5 }} {{ y }} l3.5 3.5 l6.5 -7"/>{% elsif S[i] == 'active' %}<circle class="rm-core" cx="{{ x }}" cy="{{ y }}" r="4.5"/>{% endif %}
+    <text x="{{ x }}" y="{{ ty }}" text-anchor="middle">{{ m.short[L] }}</text>
+  </a>{% endfor %}
+</svg>
+</div>
+<div class="rm-legend" aria-hidden="true">
+  <span class="st-done"><i></i>{{ label_done }}</span><span class="st-active"><i></i>{{ label_active }}</span><span class="st-planned"><i></i>{{ label_planned }}</span><span class="st-untracked"><i></i>{{ label_untracked }}</span>
+</div>
+
+{% for m in R.milestones %}{% assign i = forloop.index0 %}{% assign s = S[i] %}{% assign lane = R.lanes | where: "id", m.lane | first %}
+<section class="rm-card st-{{ s }} lane-{{ m.lane }}{% unless m.image %} no-media{% endunless %}">
+  {% if m.image %}<figure class="rm-media"><a href="{{ '/assets/' | append: m.image | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/' | append: m.image | relative_url }}" alt="{{ m.image_alt[L] }}" loading="lazy"></a></figure>{% endif %}
+  <div class="rm-body">
+    <div class="rm-meta"><span class="rm-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="rm-lane">{{ lane.name[L] }}</span><span class="rm-status st-{{ s }}">{% case s %}{% when 'done' %}✓ {{ label_done }}{% if m.date %} · {{ m.date | date: datefmt }}{% endif %}{% when 'active' %}{{ label_active }}{% when 'planned' %}{{ label_planned }}{% else %}{{ label_untracked }}{% endcase %}</span></div>
+    <h2 id="m-{{ m.id }}">{{ m.title[L] }}</h2>
+    <p class="rm-purpose">{{ m.purpose[L] }}</p>
+    <p class="rm-label">{% if cn %}要收集的证据{% else %}Evidence to collect{% endif %}</p>
+    <ul class="rm-evidence">{% for e in m.evidence %}<li>{{ e[L] | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+    {% if m.note %}<div class="rm-note">{{ m.note[L] | markdownify }}</div>{% endif %}
+    {% if m.goals or m.tasks %}<div class="rm-board">
+      <p class="rm-label">{% if cn %}看板{% else %}On the board{% endif %}</p>
+      {% for gid in m.goals %}{% assign g = P | where: "id", gid | first %}{% assign kids = P | where: "parent", gid %}{% assign kd = kids | where: "status", "done" | size %}{% assign ka = kids | where: "status", "active" | size %}{% assign kn = kids | size %}
+      <a class="rm-goal st-{{ g.status }}" href="{{ board_url }}?task={{ gid }}">
+        <span class="rm-goal-name">{{ g.title[L] }}</span>
+        {% if kn > 0 %}<span class="rm-bar" aria-hidden="true"><i class="d" style="flex:{{ kd }}"></i><i class="a" style="flex:{{ ka }}"></i><i class="p" style="flex:{{ kn | minus: kd | minus: ka }}"></i></span><span class="rm-frac">{{ kd }}/{{ kn }}</span>{% endif %}
+        <span class="rm-when">{% if g.status == 'done' %}{% if g.dates and g.dates[1] %}{{ g.dates[1] | date: datefmt }}{% else %}{{ label_done }}{% endif %}{% elsif g.dates and g.dates[1] %}{% if cn %}目标 {% else %}target {% endif %}{{ g.dates[1] | date: datefmt }}{% else %}{% case g.status %}{% when 'active' %}{{ label_active }}{% else %}{{ label_planned }}{% endcase %}{% endif %}</span>
+      </a>{% endfor %}
+      {% for tid in m.tasks %}{% assign g = P | where: "id", tid | first %}
+      <a class="rm-goal is-task st-{{ g.status }}" href="{{ board_url }}?task={{ tid }}">
+        <span class="rm-goal-name">{{ g.title[L] }}</span>
+        <span class="rm-when">{% case g.status %}{% when 'done' %}{{ label_done }}{% when 'active' %}{{ label_active }}{% else %}{{ label_planned }}{% endcase %}{% if g.owners and g.owners.size > 0 %} · {{ g.owners | join: ', ' }}{% endif %}</span>
+      </a>{% endfor %}
+    </div>{% endif %}
+  </div>
+</section>
+{% endfor %}

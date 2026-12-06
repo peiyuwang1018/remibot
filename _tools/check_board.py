@@ -9,15 +9,18 @@ Reports, without changing anything:
   in progress when any child is in progress);
 - a task in progress or planned whose end date has passed;
 - a task marked done whose dependencies are not done, or without a completion date;
-- missing English or Chinese title or detail.
+- missing English or Chinese title or detail;
+- board ids in the experiment roadmap (_data/roadmap.yml) that do not exist.
 Exit code 1 if anything is reported.
 """
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
-data = json.loads((Path(__file__).resolve().parents[1] / "_data" / "project.json").read_text(encoding="utf-8"))
+root = Path(__file__).resolve().parents[1]
+data = json.loads((root / "_data" / "project.json").read_text(encoding="utf-8"))
 tasks = data["tasks"]
 by_id = {}
 problems = []
@@ -57,6 +60,15 @@ for t in tasks:
         open_deps = [d for d in t.get("depends") or [] if d in by_id and by_id[d]["status"] != "done"]
         if open_deps:
             problems.append(f"{t['id']}: done while dependencies are open: {open_deps}")
+
+roadmap = root / "_data" / "roadmap.yml"
+if roadmap.exists():
+    for line in roadmap.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s*(goals|tasks):\s*\[(.*)\]", line)
+        for ref in (m.group(2).split(",") if m else []):
+            ref = ref.strip()
+            if ref and ref not in by_id:
+                problems.append(f"roadmap.yml: unknown board id {ref}")
 
 for p in problems:
     print(p)
