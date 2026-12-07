@@ -65,6 +65,22 @@ so the tasks load the arm with gravity feed-forward through the actuators (`remi
 minimum-jerk profile, at most 0.5 rad/s on J1–J4 and 1 rad/s on J5–J6. Start poses are sampled so that
 this path is collision-free, so the expert succeeds from every start.
 
+## Demonstrations and the LeRobot dataset
+
+Raw episodes use the console's teach-recording format 2 (one JSON per episode, 100 Hz), so simulated
+demonstrations and recordings from the arm go through the same converter (`remibot_sim/episodes.py`):
+trim the still start and keep 0.5 s of stillness at the end, resample to 20 fps, action a_t = q_{t+1}
+(or, for simulated episodes, the recorded command).
+
+    uv run python scripts/record_demos.py --episodes 200                       # seeds 0-199 -> out/demos/task_a
+    uv run python scripts/convert_to_lerobot.py out/demos/task_a               # -> out/datasets/remibot_task_a
+    uv run python scripts/record_demos.py --episodes 200 --noise 0.02 --out out/demos/task_a_noise
+    uv run python scripts/convert_to_lerobot.py out/demos/task_a_noise --action command --name remibot_task_a_dart
+
+`--noise` perturbs the executed target while the expert moves and keeps its clean command, for DART-style
+data. The converter needs the learn extra (`lerobot[dataset,training]`); it writes `splits.json` (last 10 %
+of the episodes for validation) and reads the dataset back to check it.
+
 ## Layout
 
 | Path | Step | Content |
@@ -78,6 +94,8 @@ this path is collision-free, so the expert succeeds from every start.
 | `remibot_sim/tasks/` | S2 | task A (`reach_pose.py`); task B to follow |
 | `remibot_sim/experts.py` | S4 | scripted expert for task A |
 | `scripts/run_task_a.py`, `tests/` | S2 | run the expert on task A; unit tests |
+| `remibot_sim/episodes.py` | S3 | raw episode format (teach recording format 2), trimming, resampling, actions |
+| `scripts/record_demos.py`, `scripts/convert_to_lerobot.py` | S4, S3 | record expert demonstrations; convert episodes to a LeRobot dataset |
 
 Tasks (S2), scripted demonstrations (S4), the episode converter (S3) and evaluation (S5) get their own subpackages
 under `remibot_sim/` as they are written.

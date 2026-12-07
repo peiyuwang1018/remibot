@@ -86,6 +86,9 @@ class ReachPoseEnv(gym.Env):
         self._camera, self._size = camera, (height, width)
         self._renderer = None
         self.start: Optional[np.ndarray] = None
+        # Called after every physics step with (time s, q, qdot, target); records demonstrations
+        # at the physics rate (see scripts/record_demos.py).
+        self.on_substep = None
         self.steps = 0
         self._inside = 0
 
@@ -140,6 +143,8 @@ class ReachPoseEnv(gym.Env):
         arm.data.ctrl[arm.ctrl_index] = target
         for _ in range(self.substeps):
             mujoco.mj_step(arm.model, arm.data)
+            if self.on_substep is not None:
+                self.on_substep(arm.data.time, arm.q(), arm.qdot(), target)
         self.steps += 1
         q = arm.q()
         self._inside = self._inside + 1 if np.max(np.abs(q - self.goal)) < c.success_tolerance else 0

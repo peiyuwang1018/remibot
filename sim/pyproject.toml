@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-learn = ["lerobot"]
+learn = ["lerobot[dataset,training]"]
 cad = ["gmsh>=4.13", "trimesh>=4", "fast-simplification>=0.1", "scipy>=1.11"]
 
 [build-system]
