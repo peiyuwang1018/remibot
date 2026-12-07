@@ -44,10 +44,6 @@ def main() -> int:
           f"{env.config.success_tolerance} rad for {env.config.success_hold} s, limit {env.config.max_steps} steps\n")
     print(f"{'seed':>6}  {'start [deg]':<42} {'steps':>5} {'time':>6}  {'result':<16} {'error':>9}")
 
-    viewer = None
-    if args.viewer:
-        import mujoco.viewer
-        viewer = mujoco.viewer.launch_passive(env.arm.model, env.arm.data)
     video = None
     if args.video:
         if not shutil.which("ffmpeg"):
@@ -61,6 +57,27 @@ def main() -> int:
              "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(args.video)],
             stdin=subprocess.PIPE)
 
+    if args.viewer:
+        # The window is closed by its context manager before the interpreter exits; closing it
+        # later (at exit, or after other GL objects) crashed with "corrupted double-linked list".
+        import mujoco.viewer
+        with mujoco.viewer.launch_passive(env.arm.model, env.arm.data) as viewer:
+            successes = run(env, seeds, viewer, None)
+            print("\nClose the MuJoCo window to finish.")
+            while viewer.is_running():
+                time.sleep(0.1)
+    else:
+        successes = run(env, seeds, None, video)
+    if video is not None:
+        video.stdin.close()
+        video.wait()
+        print(f"\nVideo: {args.video}")
+    print(f"\nExpert success: {successes}/{len(seeds)}")
+    env.close()
+    return 0
+
+
+def run(env, seeds, viewer, video) -> int:
     successes = 0
     for seed in seeds:
         obs, info = env.reset(seed=seed)
@@ -74,7 +91,7 @@ def main() -> int:
                 video.stdin.write(env.render().tobytes())
             if viewer is not None:
                 if not viewer.is_running():
-                    return 0
+                    return successes
                 viewer.sync()
                 time.sleep(max(0.0, env.dt - (time.perf_counter() - started)))
             if terminated or truncated:
@@ -84,16 +101,7 @@ def main() -> int:
         result = "success" if info["success"] else info["failure"]
         print(f"{seed:>6}  {start:<42} {info['steps']:>5} {info['steps'] * env.dt:5.1f}s  {result:<16} "
               f"{1000 * info['error']:6.1f} mrad")
-
-    if video is not None:
-        video.stdin.close()
-        video.wait()
-        print(f"\nVideo: {args.video}")
-    if viewer is not None:
-        viewer.close()
-    print(f"\nExpert success: {successes}/{len(seeds)}")
-    env.close()
-    return 0
+    return successes
 
 
 if __name__ == "__main__":
