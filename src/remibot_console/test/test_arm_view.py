@@ -115,6 +115,32 @@ class ArmViewTest(unittest.TestCase):
         self.assertFalse(view.motion()[0].any() or view.motion()[1].any())
         view.deleteLater()
 
+    def test_six_axis_gripper_slides_and_mimics(self):
+        urdf = Path(__file__).resolve().parents[2] / "remibot_description" / "urdf" / "remibot6.urdf"
+        view = ArmView(urdf, JOINTS + ["joint6"], tip_link="tcp")
+        self.assertIn("finger_left", view.q)
+        self.assertNotIn("finger_right", view.q)                     # follows finger_left
+        closed = view.model.poses({"finger_left": -0.0259})
+        opened = view.model.poses({"finger_left": 0.0141})
+        left = opened["finger_left"][1] - closed["finger_left"][1]
+        right = opened["finger_right"][1] - closed["finger_right"][1]
+        self.assertAlmostEqual(float(np.linalg.norm(left)), 0.04, places=6)   # the full stroke
+        np.testing.assert_allclose(right, -left, atol=1e-9)                     # mirrored by the mimic
+        view.set_positions({"finger_left": 0.0141}, now=0.0)
+        self.assertIn("gripper 100 % open", view.readout_lines()[1])
+        view.deleteLater()
+
+    def test_operation_badge(self):
+        from types import SimpleNamespace
+
+        view = ArmView(URDF, JOINTS)
+        view.set_operation(SimpleNamespace(mode="MANUAL", manual_jog="TOOL", off_pose=False, layer3_state="IDLE"))
+        self.assertEqual([b[0] for b in view.badges], ["MANUAL · TOOL JOG"])
+        view.set_operation(SimpleNamespace(mode="AUTO", manual_jog="TOOL", off_pose=True, layer3_state="PREP_POSE"))
+        self.assertEqual([b[0] for b in view.badges], ["AUTO", "jogged off PREP_POSE"])
+        self.assertFalse(view.grab().isNull())
+        view.deleteLater()
+
     def test_unknown_tip_falls_back_to_the_last_arm_link(self):
         view = ArmView(URDF, JOINTS, tip_link="tcp_missing")
         self.assertEqual(view.tip, "link5")

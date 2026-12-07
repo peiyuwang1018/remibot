@@ -877,7 +877,7 @@ class DriveFeedbackMonitor:
 
 MANUAL_JOG_LIMITS = tuple(ARM.limits)
 # rad/s at full stick; the tool roll (last joint) turns faster.
-MANUAL_JOG_SPEED = (0.3,) * (ARM.size - 1) + (0.6,)
+MANUAL_JOG_SPEED = (0.4,) * (ARM.size - 1) + (0.8,)
 MANUAL_JOG_DEADZONE = 0.15
 MANUAL_JOG_MAX_LEAD = 0.15  # rad the target may run ahead of the measured joint
 MANUAL_JOG_MAX_DT = 0.1
@@ -1589,9 +1589,14 @@ class SystemStateManager(Node):
             index = list(self._joint_state.name).index(GRIPPER_JOINT)
             if index < len(self._joint_state.position):
                 measured = float(self._joint_state.position[index])
-        target = self._gripper_jog.step(self._latest_joy_axes, now, measured)
-        if target is not None:
-            self.gripper_target_pub.publish(Float64(data=float(target)))
+        target = self._gripper_jog.step(self._latest_joy_axes, now, measured, self._latest_joy_buttons)
+        if target is None:
+            self._gripper_was_moving = False
+            return
+        if not getattr(self, "_gripper_was_moving", False):
+            self.get_logger().info(f"Gripper jog: {GRIPPER_JOINT} from {target:+.4f} m")
+        self._gripper_was_moving = True
+        self.gripper_target_pub.publish(Float64(data=float(target)))
 
     def _on_joy(self, message: Joy) -> None:
         self._joy_heartbeat.observe(time.monotonic())

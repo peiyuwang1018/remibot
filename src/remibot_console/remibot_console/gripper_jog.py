@@ -22,8 +22,8 @@ MAX_DT = 0.1              # s, longer gaps are treated as this
 # Which trigger does what. Names are the constants in kitchen_qt/joy_mapping.py; change a
 # binding here and in the handbook's _data/joystick.yml.
 GRIPPER_INPUTS = {
-    "open": "AXIS_L2",
-    "close": "AXIS_R2",
+    "open": ("AXIS_L2", "BTN_L2"),
+    "close": ("AXIS_R2", "BTN_R2"),
 }
 
 
@@ -56,9 +56,15 @@ class GripperJog:
         """End a press; the target is kept so the gripper holds its opening."""
         self.last_step_at = None
 
-    def _trigger(self, axes: Sequence[float], name: str) -> float:
+    def _trigger(self, axes: Sequence[float], buttons: Sequence[int], names: tuple) -> float:
+        """Trigger depth 0..1 from its axis; its button (if the controller reports one)
+        counts as fully pressed, which also covers a trigger whose axis was never at rest."""
         from kitchen_qt import joy_mapping
 
+        name, button_name = names
+        button = getattr(joy_mapping, button_name, None)
+        if button is not None and button < len(buttons) and buttons[button]:
+            return 1.0
         index = getattr(joy_mapping, name)
         if index >= len(axes):
             return 0.0
@@ -72,15 +78,15 @@ class GripperJog:
         depth = max(0.0, min(1.0, (1.0 - value) / 2.0))
         return 0.0 if depth < 0.1 else depth
 
-    def velocity(self, axes: Sequence[float]) -> float:
+    def velocity(self, axes: Sequence[float], buttons: Sequence[int] = ()) -> float:
         """m/s of finger_left, positive opens."""
-        return (self._trigger(axes, GRIPPER_INPUTS["open"])
-                - self._trigger(axes, GRIPPER_INPUTS["close"])) * self.speed
+        return (self._trigger(axes, buttons, GRIPPER_INPUTS["open"])
+                - self._trigger(axes, buttons, GRIPPER_INPUTS["close"])) * self.speed
 
     def step(self, axes: Sequence[float], now: float,
-             measured: Optional[float] = None) -> Optional[float]:
+             measured: Optional[float] = None, buttons: Sequence[int] = ()) -> Optional[float]:
         """Next finger_left target, or None while neither trigger is pressed."""
-        velocity = self.velocity(axes)
+        velocity = self.velocity(axes, buttons)
         if velocity == 0.0:
             self.reset()
             return None

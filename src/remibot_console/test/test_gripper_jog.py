@@ -48,6 +48,16 @@ class GripperJogTest(unittest.TestCase):
         self.assertIsNone(jog.step(axes(0.0, 0.0), 0.0))     # joy_node's 0.0 before first touch
         self.assertIsNone(jog.step(axes(), 0.1))
 
+    def test_trigger_buttons_count_as_fully_pressed(self):
+        from kitchen_qt.joy_mapping import BTN_R2
+
+        jog = GripperJog(LOWER, UPPER)
+        buttons = [0] * 13
+        buttons[BTN_R2] = 1
+        jog.step(axes(0.0, 0.0), 0.0, UPPER, buttons)   # axes never seen at rest: the button still counts
+        target = jog.step(axes(0.0, 0.0), 0.5, None, buttons)
+        self.assertAlmostEqual(target, UPPER - GRIPPER_SPEED * 0.1, places=4)   # dt clamped to 0.1 s
+
     def test_a_press_starts_from_the_measured_opening(self):
         jog = GripperJog(LOWER, UPPER)
         hold(jog, axes(r2=-1.0), 0.5, measured=UPPER)

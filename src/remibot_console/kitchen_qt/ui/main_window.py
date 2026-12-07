@@ -480,6 +480,9 @@ class MainWindow(QMainWindow):
         view = ArmView(find_urdf(None, self.data_dir), [ROS_JOINT_NAMES[j] for j in JOINTS],
                        tip_link=getattr(ARM, "tip_link", None))
         self.arm_views.append(view)
+        state_backend = getattr(self, "state_backend", None)
+        if state_backend is not None:
+            state_backend.subscribe_state(view.set_operation)
         return view
 
     def _build_manual_operation_panel(self, layout: QVBoxLayout) -> None:
@@ -972,6 +975,7 @@ class MainWindow(QMainWindow):
             self.visualization_frame.set_joint_states(snap["joints"])
         if self.arm_views:
             positions = {ROS_JOINT_NAMES[j]: snap["joints"][j].position for j in JOINTS}
+            positions.update(snap.get("extra_joints", {}))     # the gripper fingers, if published
             status = self.feedback_label.text() if hasattr(self, "feedback_panel") else ""
             for view in self.arm_views:
                 view.set_positions(positions)

@@ -8,6 +8,7 @@ from sensor_msgs.msg import JointState
 from remibot_console.system_state_manager import (
     DRIVE_FEEDBACK_TIMEOUT_SEC,
     MANUAL_JOG_MAX_LEAD,
+    MANUAL_JOG_SPEED,
     DriveFeedbackMonitor,
     ManualJog,
     LAYER2_STABLE_STATES,
@@ -685,14 +686,14 @@ class ManualJogTest(unittest.TestCase):
         first = jog.step(self.axes(a0=1.0), self.HOME, 1.0)
         self.assertEqual(first, self.HOME)  # seeding step does not move
         second = jog.step(self.axes(a0=1.0), self.HOME, 1.05)
-        self.assertAlmostEqual(second[0], 0.3 * 0.05)
+        self.assertAlmostEqual(second[0], MANUAL_JOG_SPEED[0] * 0.05)
         self.assertEqual(second[1:], self.HOME[1:])
 
     def test_large_time_gap_is_clamped(self):
         jog = ManualJog()
         jog.step(self.axes(a0=1.0), self.HOME, 0.0)
         target = jog.step(self.axes(a0=1.0), self.HOME, 5.0)
-        self.assertAlmostEqual(target[0], 0.3 * 0.1)
+        self.assertAlmostEqual(target[0], MANUAL_JOG_SPEED[0] * 0.1)
 
     def test_target_cannot_run_ahead_of_a_blocked_joint(self):
         jog = ManualJog()

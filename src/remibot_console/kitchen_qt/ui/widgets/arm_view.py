@@ -33,6 +33,7 @@ MAX_TRIANGLES = 3000          # all links together, after thinning
 MAX_VIEW_TRIANGLES = 12000    # cap for pre-decimated <mesh>_view.stl files (about 10k on six axes)
 MAX_FPS = 15                  # enough to follow a hand-guided arm, keeps the GUI thread light
 ANGLE_EPS = math.radians(0.1)
+SLIDE_EPS = 0.0003            # m, for prismatic joints (the gripper fingers)
 REACH = 0.30                  # m, about the arm's reach: sets the default zoom
 BACKGROUND = "#ffffff"
 FLOOR = "#eceef1"
@@ -146,6 +147,9 @@ class Joint:
     xyz: np.ndarray
     rot: np.ndarray
     axis: np.ndarray | None          # None: fixed
+    prismatic: bool = False
+    limits: tuple | None = None      # (lower, upper) from <limit>
+    mimic: tuple | None = None       # (joint, multiplier, offset)
 
 
 @dataclass
@@ -186,11 +190,16 @@ class ArmModel:
             origin = j.find("origin")
             axis = j.find("axis")
             kind = j.get("type", "fixed")
+            limit, mimic = j.find("limit"), j.find("mimic")
             joint = Joint(
                 name=j.get("name"), parent=j.find("parent").get("link"), child=j.find("child").get("link"),
                 xyz=_floats(origin.get("xyz") if origin is not None else None, (0, 0, 0)),
                 rot=rpy_matrix(*_floats(origin.get("rpy") if origin is not None else None, (0, 0, 0))),
-                axis=None if kind == "fixed" else _floats(axis.get("xyz") if axis is not None else None, (1, 0, 0)))
+                axis=None if kind == "fixed" else _floats(axis.get("xyz") if axis is not None else None, (1, 0, 0)),
+                prismatic=kind == "prismatic",
+                limits=(float(limit.get("lower", 0)), float(limit.get("upper", 0))) if limit is not None else None,
+                mimic=(mimic.get("joint"), float(mimic.get("multiplier", 1)), float(mimic.get("offset", 0)))
+                if mimic is not None else None)
             self.joints.append(joint)
             children.add(joint.child)
         self.root = next(l.get("name") for l in root.findall("link") if l.get("name") not in children)
@@ -241,16 +250,28 @@ class ArmModel:
         self.reach = max(REACH, 0.5 * chain)
 
     def poses(self, q: dict) -> dict:
-        """link -> (R, p) in the base frame for joint angles q (rad, by URDF joint name)."""
+        """link -> (R, p) in the base frame for joint values q (rad or m, by URDF joint name).
+        Mimic joints follow their joint; prismatic joints slide along their axis."""
         pose = {self.root: (np.eye(3), np.zeros(3))}
         for joint in self.joints:
             r_parent, p_parent = pose[joint.parent]
             r = r_parent @ joint.rot
             p = p_parent + r_parent @ joint.xyz
             if joint.axis is not None:
-                r = r @ axis_angle(joint.axis, q.get(joint.name, 0.0))
+                if joint.mimic is not None:
+                    source, multiplier, offset = joint.mimic
+                    value = multiplier * q.get(source, 0.0) + offset
+                else:
+                    value = q.get(joint.name, 0.0)
+                if joint.prismatic:
+                    p = p + r @ (joint.axis * value)
+                else:
+                    r = r @ axis_angle(joint.axis, value)
             pose[joint.child] = (r, p)
         return pose
+
+    def joint(self, name: str) -> "Joint | None":
+        return next((j for j in self.joints if j.name == name), None)
 
 
 class ArmView(QWidget):
@@ -276,7 +297,15 @@ class ArmView(QWidget):
         except Exception as exc:  # noqa: BLE001 - the console must start anyway
             self.model = None
             self.message = f"3D view unavailable: {exc}"
+        self._sliding: set = set()
+        if self.model is not None:
+            for j in self.model.joints:
+                if j.axis is not None and j.mimic is None:
+                    self.q.setdefault(j.name, 0.0)
+                    if j.prismatic:
+                        self._sliding.add(j.name)
         self.tip = self._pick_tip(tip_link)
+        self.badges: list = []                   # [(text, text colour, background, border)], top right
         self.tip_pose: tuple | None = None       # (R, p) of the tip link in base_link
         self.linear_velocity = np.zeros(3)       # m/s in base_link, estimated
         self.angular_velocity = np.zeros(3)      # rad/s in base_link, estimated
@@ -315,7 +344,8 @@ class ArmView(QWidget):
         """positions: URDF joint name -> rad. Redraws only if something moved."""
         moved = False
         for name, value in positions.items():
-            if name in self.q and abs(self.q[name] - float(value)) > ANGLE_EPS:
+            eps = SLIDE_EPS if name in self._sliding else ANGLE_EPS
+            if name in self.q and abs(self.q[name] - float(value)) > eps:
                 self.q[name] = float(value)
                 moved = True
         if not self.has_data:
@@ -354,6 +384,18 @@ class ArmView(QWidget):
         """Shown in the corner, e.g. the feedback verdict, so a frozen view is not trusted."""
         if text != self.status:
             self.status = text
+            self._dirty = True
+
+    def set_operation(self, snapshot) -> None:
+        """Badge for how the arm is being driven (colours from mode_style), from a state snapshot."""
+        from ..mode_style import OFF_POSE_STYLE, OPERATION_STYLES, operation_key
+
+        label, text, background, border = OPERATION_STYLES[operation_key(snapshot)]
+        badges = [(label, text, background, border)]
+        if getattr(snapshot, "off_pose", False):
+            badges.append((f"jogged off {snapshot.layer3_state}", *OFF_POSE_STYLE))
+        if badges != self.badges:
+            self.badges = badges
             self._dirty = True
 
     def _tick(self) -> None:
@@ -487,6 +529,7 @@ class ArmView(QWidget):
         if self.message:
             p.drawText(QRectF(8, self.height() - 22, self.width() - 16, 18), Qt.AlignLeft, self.message)
         self._draw_readout(p)
+        self._draw_badge(p)
         p.end()
         self._dirty = False
         self.last_frame_ms = (time.perf_counter() - started) * 1000.0
@@ -572,6 +615,11 @@ class ArmView(QWidget):
                  f"rpy  {roll:+6.1f}  {pitch:+6.1f}  {yaw:+6.1f} deg"]
         v, w = self.motion()
         moving = []
+        finger = self.model.joint("finger_left") if self.model is not None else None
+        if finger is not None and finger.limits and finger.limits[1] > finger.limits[0]:
+            lower, upper = finger.limits
+            share = (self.q.get("finger_left", 0.0) - lower) / (upper - lower)
+            lines[1] += f"   gripper {100.0 * share:3.0f} % open"
         if v.any():
             k = int(np.argmax(np.abs(v)))
             along = f" (mostly {'+' if v[k] > 0 else '-'}{'xyz'[k]})" if abs(v[k]) > 0.8 * np.linalg.norm(v) else ""
@@ -604,3 +652,23 @@ class ArmView(QWidget):
         for i, line in enumerate(lines):
             p.drawText(QRectF(box.left() + 8, box.top() + 5 + i * metrics.height(), width, metrics.height()),
                        Qt.AlignLeft | Qt.AlignVCenter, line)
+
+    def _draw_badge(self, p: QPainter) -> None:
+        if not self.badges:
+            return
+        font = QFont(self.font())
+        font.setBold(True)
+        p.setFont(font)
+        metrics = p.fontMetrics()
+        p.setRenderHint(QPainter.Antialiasing, True)
+        top = 6.0
+        for label, text, background, border in self.badges:
+            width = metrics.horizontalAdvance(label) + 18
+            box = QRectF(self.width() - width - 8, top, width, metrics.height() + 8)
+            p.setPen(QPen(QColor(border), 1))
+            p.setBrush(QColor(background))
+            p.drawRoundedRect(box, 5, 5)
+            p.setPen(QColor(text))
+            p.drawText(box, Qt.AlignCenter, label)
+            top += box.height() + 4
+        p.setRenderHint(QPainter.Antialiasing, False)

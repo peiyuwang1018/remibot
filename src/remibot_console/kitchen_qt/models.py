@@ -70,6 +70,8 @@ class RobotState:
         self.teaching_active = False
         # Measured-feedback bookkeeping (monotonic seconds).
         self.last_joint_state_at: float | None = None
+        # Other joints in /joint_states (the gripper's finger_left), URDF name -> value.
+        self.extra_joints: dict[str, float] = {}
         self.feedback_health: dict[str, Any] | None = None
         self.feedback_health_at: float | None = None
         self.recording = False
@@ -103,6 +105,7 @@ class RobotState:
         with self.lock:
             return {
                 "joints": {k: JointState(**vars(v)) for k, v in self.joints.items()},
+                "extra_joints": dict(self.extra_joints),
                 "histories": {signal: {j: list(values) for j, values in by_joint.items()} for signal, by_joint in self.histories.items()},
                 "step_history": {k: list(v) for k, v in self.step_history.items()},
                 "pose": PoseState(list(self.pose.xyz), list(self.pose.rpy)),

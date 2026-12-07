@@ -395,6 +395,10 @@ class Ros2Backend(ArmBackend, StateBackend):
                     ),
                 )
                 updated = True
+            arm_names = set(ROS_JOINT_NAMES.values())
+            for idx, name in enumerate(msg.name):
+                if name not in arm_names and idx < len(msg.position):
+                    self.state.extra_joints[name] = float(msg.position[idx])
             if updated:
                 self.state.data_source = "real_teaching" if self.state.teaching_active else "ros_joint_state"
                 if self.state.teaching_active and self.state.recording:

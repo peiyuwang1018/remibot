@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..backend.base import StateBackend, SystemStateSnapshot
+from .mode_style import OFF_POSE_STYLE, OPERATION_STYLES, operation_key, pill_css
 
 
 LAYER2_STATES = (
@@ -185,8 +186,16 @@ class SystemStateHeader(QFrame):
         self.mode_label = QLabel("Operation: AUTO")
         self.mode_label.setObjectName("Pill")
         self.mode_label.setToolTip(
-            "AUTO = preset button triggers / MANUAL = continuous joystick control"
+            "AUTO (blue): buttons start preset moves · MANUAL joint jog (amber): the sticks drive "
+            "single joints · MANUAL tool jog (teal): the sticks drive the gripper · PS switches the jog"
         )
+        self.off_pose_label = QLabel("")
+        self.off_pose_label.setStyleSheet(pill_css(*OFF_POSE_STYLE))
+        self.off_pose_label.setToolTip(
+            "Jogged away from the pose the state names. Request that state again "
+            "(Back to Prep Pose, Triangle, Cross, Square) to move back; stirring and replay wait until then."
+        )
+        self.off_pose_label.setVisible(False)
         self.tool_label = QLabel("TOOL ◇ NONE")
         self.tool_label.setObjectName("Pill")
         self.sim_label = QLabel("SIMULATION · no drives")
@@ -206,6 +215,7 @@ class SystemStateHeader(QFrame):
         title_row.addWidget(self.rec)
         title_row.addStretch(1)
         title_row.addWidget(self.sim_label)
+        title_row.addWidget(self.off_pose_label)
         title_row.addWidget(self.mode_label)
         title_row.addWidget(self.tool_label)
         layout.addLayout(title_row)
@@ -260,9 +270,14 @@ class SystemStateHeader(QFrame):
         phase = snapshot.operation_phase.replace("_", " ")
         self.operation_phase_label.setText(f"Phase: {phase}")
         self.operation_phase_label.setVisible(bool(phase))
-        jog = " · TOOL JOG" if snapshot.mode == "MANUAL" and snapshot.manual_jog == "TOOL" else ""
-        off = f" · jogged off {snapshot.layer3_state}" if snapshot.off_pose else ""
-        self.mode_label.setText(f"Operation: {snapshot.mode}{jog}{off}")
+        key = operation_key(snapshot)
+        label, text, background, border = OPERATION_STYLES[key]
+        if key != getattr(self, "_operation_key", None):
+            self._operation_key = key
+            self.mode_label.setStyleSheet(pill_css(text, background, border))
+        self.mode_label.setText(f"Operation: {label}")
+        self.off_pose_label.setVisible(bool(snapshot.off_pose))
+        self.off_pose_label.setText(f"Jogged off {snapshot.layer3_state}" if snapshot.off_pose else "")
         self.tool_label.setText(
             f"TOOL ◇ {TOOL_NAMES.get(snapshot.current_tool, 'UNKNOWN')}"
         )
