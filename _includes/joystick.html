@@ -1,6 +1,7 @@
 {% comment %}
-Joystick layout from _data/joystick.yml: a drawing with one callout per control, tabs per
-mode, and a table of every binding. Bindings are edited in the data file, not here.
+Joystick layout from _data/joystick.yml: a line drawing of the controller with one callout
+per control, tabs per mode, and a table of every binding. Bindings are edited in the data
+file, not here; this file only holds the drawing.
 
   {% include joystick.html %}                 opens on the first mode
   {% include joystick.html mode="tool" %}     opens on another mode
@@ -8,53 +9,68 @@ mode, and a table of every binding. Bindings are edited in the data file, not he
 {% assign cn = false %}{% assign L = 0 %}{% if page.lang == 'zh-CN' %}{% assign cn = true %}{% assign L = 1 %}{% endif %}
 {% assign J = site.data.joystick %}{% assign start = include.mode | default: J.modes[0].id %}
 {% assign left = J.controls | where: "side", "left" %}{% assign right = J.controls | where: "side", "right" %}
-{% assign DX = 150 %}{% assign BOXW = 330 %}{% assign TOP = 14 %}{% assign BOTTOM = 630 %}
+{% assign DX = 150 %}{% assign BOXW = 328 %}{% assign TOP = 14 %}{% assign BOTTOM = 630 %}
 <div class="joypad" data-mode="{{ start }}">
 <style>
 {% for m in J.modes %}.joypad[data-mode="{{ m.id }}"] .jp-text:not([data-m="{{ m.id }}"]) { display: none; }
-.joypad[data-mode="{{ m.id }}"] .jp-c:not(.m-{{ m.id }}) { --jp-on: 0; }
 {% endfor %}</style>
 <div class="jp-tabs" role="tablist" aria-label="{% if cn %}模式{% else %}Mode{% endif %}">
 {% for m in J.modes %}<button type="button" role="tab" data-jp-mode="{{ m.id }}" aria-selected="{% if m.id == start %}true{% else %}false{% endif %}">{{ m.name[L] }}</button>{% endfor %}
 </div>
 <div class="jp-figure">
 <svg viewBox="0 0 1300 640" role="img" aria-label="{% if cn %}手柄键位示意{% else %}Joystick layout{% endif %}">
+{% capture keys %}
+{% for c in J.controls %}{% assign ax = c.at[0] | plus: DX %}{% assign ay = c.at[1] %}
+{% capture modes %}{% for m in J.modes %}{% if c.do[m.id] or c.do.all %} {{ m.id }}{% endif %}{% endfor %}{% endcapture %}
+{% assign on = false %}{% if modes contains start %}{% assign on = true %}{% endif %}
+{% capture shape %}{% case c.id %}
+{% when 'l2', 'r2' %}<path class="jp-key" d="M{{ ax | minus: 46 }} 128 V108 Q{{ ax | minus: 46 }} 97 {{ ax | minus: 34 }} 97 H{{ ax | plus: 34 }} Q{{ ax | plus: 46 }} 97 {{ ax | plus: 46 }} 108 V128 Z"/><text class="jp-key-label" x="{{ ax }}" y="{{ ay | plus: 6 }}">{{ c.name }}</text>
+{% when 'l1', 'r1' %}<rect class="jp-key" x="{{ ax | minus: 56 }}" y="{{ ay | minus: 9 }}" width="112" height="19" rx="8"/><text class="jp-key-label small" x="{{ ax }}" y="{{ ay | plus: 5 }}">{{ c.name }}</text>
+{% when 'share', 'options' %}<rect class="jp-key" x="{{ ax | minus: 6 }}" y="{{ ay | minus: 14 }}" width="12" height="28" rx="6"/>
+{% when 'dpad' %}<path class="jp-key" d="M{{ ax | minus: 15 }} {{ ay | minus: 47 }} h30 v32 h32 v30 h-32 v32 h-30 v-32 h-32 v-30 h32 Z"/><path class="jp-glyph fill" d="M{{ ax }} {{ ay | minus: 38 }} l6 9 h-12 Z M{{ ax }} {{ ay | plus: 38 }} l6 -9 h-12 Z M{{ ax | minus: 38 }} {{ ay }} l9 6 v-12 Z M{{ ax | plus: 38 }} {{ ay }} l-9 6 v-12 Z"/>
+{% when 'triangle' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="19"/><path class="jp-glyph" d="M{{ ax }} {{ ay | minus: 9 }} l9 15 h-18 Z"/>
+{% when 'circle' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="19"/><circle class="jp-glyph" cx="{{ ax }}" cy="{{ ay }}" r="8"/>
+{% when 'square' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="19"/><rect class="jp-glyph" x="{{ ax | minus: 7 }}" y="{{ ay | minus: 7 }}" width="14" height="14"/>
+{% when 'cross' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="19"/><path class="jp-glyph" d="M{{ ax | minus: 7 }} {{ ay | minus: 7 }} l14 14 m0 -14 l-14 14"/>
+{% when 'lstick', 'rstick' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="29"/><circle class="jp-glyph" cx="{{ ax }}" cy="{{ ay }}" r="20"/>
+{% when 'ps' %}<path class="jp-key" d="M{{ ax }} {{ ay | minus: 14 }} L{{ ax | plus: 14 }} {{ ay | minus: 2 }} V{{ ay | plus: 12 }} H{{ ax | minus: 14 }} V{{ ay | minus: 2 }} Z"/>
+{% when 'back_l', 'back_r' %}<rect class="jp-key back" x="{{ ax | minus: 24 }}" y="{{ ay | minus: 15 }}" width="48" height="30" rx="11"/><text class="jp-back-text" x="{{ ax }}" y="{{ ay | plus: 32 }}">{% if cn %}背面{% else %}back{% endif %}</text>
+{% else %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="10"/>
+{% endcase %}{% endcapture %}
+<g class="jp-k{% if on %} on{% endif %}" data-control="{{ c.id }}" data-modes="{{ modes | strip }}">{{ shape | strip }}</g>
+{% endfor %}
+{% endcapture %}
   <g class="jp-pad" transform="translate({{ DX }} 0)">
-    <rect class="jp-shoulder" x="300" y="80" width="80" height="24" rx="10"/>
-    <rect class="jp-shoulder" x="620" y="80" width="80" height="24" rx="10"/>
-    <rect class="jp-shoulder" x="290" y="128" width="100" height="20" rx="9"/>
-    <rect class="jp-shoulder" x="610" y="128" width="100" height="20" rx="9"/>
-    <path class="jp-body" d="M330 160 C360 140 640 140 670 160 C740 175 770 230 790 330 C810 430 800 520 740 525 C690 528 660 470 630 430 C600 410 400 410 370 430 C340 470 310 528 260 525 C200 520 190 430 210 330 C230 230 260 175 330 160 Z"/>
-    <rect class="jp-touch" x="440" y="168" width="120" height="78" rx="10"/>
-    <path class="jp-dpad" d="M313 226 h18 v27 h27 v18 h-27 v27 h-18 v-27 h-27 v-18 h27 Z"/>
-    <circle class="jp-well" cx="404" cy="342" r="34"/><circle class="jp-well" cx="596" cy="342" r="34"/>
-    <circle class="jp-well" cx="690" cy="262" r="62"/>
-    <rect class="jp-back" x="352" y="452" width="80" height="36" rx="12"/>
-    <rect class="jp-back" x="568" y="452" width="80" height="36" rx="12"/>
-    <text class="jp-back-text" x="392" y="506">{% if cn %}背面{% else %}back{% endif %}</text>
-    <text class="jp-back-text" x="608" y="506">{% if cn %}背面{% else %}back{% endif %}</text>
+    <path class="jp-body" d="M500 148 C430 146 360 146 330 150 C282 154 248 176 240 214 C230 262 218 322 206 386 C192 458 196 532 252 546 C300 558 336 528 352 492 C366 460 388 438 424 434 L576 434 C612 438 634 460 648 492 C664 528 700 558 748 546 C804 532 808 458 794 386 C782 322 770 262 760 214 C752 176 718 154 670 150 C640 146 570 146 500 148 Z"/>
+    <rect class="jp-touch" x="392" y="158" width="216" height="106" rx="11"/>
+    <rect class="jp-touch-in" x="400" y="166" width="200" height="90" rx="7"/>
+    <text class="jp-print" x="372" y="166">SHARE</text><text class="jp-print" x="628" y="166">OPTIONS</text>
+    <circle class="jp-well" cx="405" cy="368" r="40"/><circle class="jp-well" cx="595" cy="368" r="40"/>
+    {% for row in (0..2) %}{% assign gy = row | times: 8 | plus: 290 %}{% for col in (0..4) %}{% assign gx = col | times: 9 | plus: 482 %}<circle class="jp-grille" cx="{{ gx }}" cy="{{ gy }}" r="2.2"/>{% endfor %}{% endfor %}
+    <rect class="jp-turbo" x="484" y="364" width="32" height="9" rx="4.5"/><text class="jp-print" x="500" y="388">TURBO</text>
   </g>
 {% for side in (1..2) %}{% if side == 1 %}{% assign group = left %}{% else %}{% assign group = right %}{% endif %}
 {% assign n = group | size %}{% assign span = BOTTOM | minus: TOP %}{% assign gap = span | divided_by: n %}
 {% for c in group %}{% assign i = forloop.index0 %}
 {% assign ax = c.at[0] | plus: DX %}{% assign ay = c.at[1] %}
 {% assign y = gap | times: i | plus: TOP %}{% assign half = gap | minus: 4 | divided_by: 2 %}{% assign ly = y | plus: half %}
-{% if side == 1 %}{% assign bx = 4 %}{% assign lx = 4 | plus: BOXW %}{% else %}{% assign bx = 1296 | minus: BOXW %}{% assign lx = bx %}{% endif %}
-{% capture classes %}{% for m in J.modes %}{% if c.do[m.id] or c.do.all %} m-{{ m.id }}{% endif %}{% endfor %}{% endcapture %}
-  <g class="jp-c{{ classes }}" data-control="{{ c.id }}">
-    <path class="jp-lead" d="M{{ lx }} {{ ly }} L{{ ax }} {{ ay }}"/>
-    {% case c.id %}
-    {% when 'l2' or 'r2' or 'l1' or 'r1' %}<circle class="jp-dot" cx="{{ ax }}" cy="{{ ay }}" r="7"/>
-    {% when 'triangle' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="16"/><path class="jp-glyph" d="M{{ ax }} {{ ay | minus: 8 }} l8 14 h-16 Z"/>
-    {% when 'circle' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="16"/><circle class="jp-glyph" cx="{{ ax }}" cy="{{ ay }}" r="7"/>
-    {% when 'square' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="16"/><rect class="jp-glyph" x="{{ ax | minus: 6 }}" y="{{ ay | minus: 6 }}" width="12" height="12"/>
-    {% when 'cross' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="16"/><path class="jp-glyph" d="M{{ ax | minus: 6 }} {{ ay | minus: 6 }} l12 12 m0 -12 l-12 12"/>
-    {% when 'lstick' or 'rstick' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="22"/>
-    {% when 'share' or 'options' %}<rect class="jp-key" x="{{ ax | minus: 7 }}" y="{{ ay | minus: 13 }}" width="14" height="26" rx="7"/>
-    {% when 'ps' %}<circle class="jp-key" cx="{{ ax }}" cy="{{ ay }}" r="11"/>
-    {% when 'dpad' %}<circle class="jp-dot" cx="{{ ax }}" cy="{{ ay }}" r="7"/>
-    {% else %}<circle class="jp-dot" cx="{{ ax }}" cy="{{ ay }}" r="7"/>
-    {% endcase %}
+{% if side == 1 %}{% assign bx = 4 %}{% assign lx = 4 | plus: BOXW %}{% assign kx = lx | plus: 14 %}{% else %}{% assign bx = 1296 | minus: BOXW %}{% assign lx = bx %}{% assign kx = lx | minus: 14 %}{% endif %}
+{% capture modes %}{% for m in J.modes %}{% if c.do[m.id] or c.do.all %} {{ m.id }}{% endif %}{% endfor %}{% endcapture %}
+{% assign on = false %}{% if modes contains start %}{% assign on = true %}{% endif %}
+  <g class="jp-c jp-l{% if on %} on{% endif %}" data-control="{{ c.id }}" data-modes="{{ modes | strip }}">
+    <path class="jp-lead" d="M{{ lx }} {{ ly }} H{{ kx }} L{{ ax }} {{ ay }}"/>
+  </g>
+{% endfor %}{% endfor %}
+  {{ keys }}
+{% for side in (1..2) %}{% if side == 1 %}{% assign group = left %}{% else %}{% assign group = right %}{% endif %}
+{% assign n = group | size %}{% assign span = BOTTOM | minus: TOP %}{% assign gap = span | divided_by: n %}
+{% for c in group %}{% assign i = forloop.index0 %}
+{% assign ax = c.at[0] | plus: DX %}{% assign ay = c.at[1] %}
+{% assign y = gap | times: i | plus: TOP %}{% assign half = gap | minus: 4 | divided_by: 2 %}{% assign ly = y | plus: half %}
+{% if side == 1 %}{% assign bx = 4 %}{% assign lx = 4 | plus: BOXW %}{% assign kx = lx | plus: 14 %}{% else %}{% assign bx = 1296 | minus: BOXW %}{% assign lx = bx %}{% assign kx = lx | minus: 14 %}{% endif %}
+{% capture modes %}{% for m in J.modes %}{% if c.do[m.id] or c.do.all %} {{ m.id }}{% endif %}{% endfor %}{% endcapture %}
+{% assign on = false %}{% if modes contains start %}{% assign on = true %}{% endif %}
+  <g class="jp-c{% if on %} on{% endif %}" data-control="{{ c.id }}" data-modes="{{ modes | strip }}">
     <foreignObject x="{{ bx }}" y="{{ y }}" width="{{ BOXW }}" height="{{ gap | minus: 4 }}">
       <div xmlns="http://www.w3.org/1999/xhtml" class="jp-box jp-{% if side == 1 %}left{% else %}right{% endif %}">
         <p><strong>{{ c.name }}</strong> {% for m in J.modes %}{% assign t = c.do[m.id] | default: c.do.all %}<span class="jp-text" data-m="{{ m.id }}">{% if t %}{{ t[L] }}{% else %}—{% endif %}</span>{% endfor %}</p>
@@ -77,13 +93,17 @@ mode, and a table of every binding. Bindings are edited in the data file, not he
 (() => {
   document.querySelectorAll(".joypad").forEach(root => {
     const tabs = root.querySelectorAll("[data-jp-mode]");
-    tabs.forEach(tab => tab.addEventListener("click", () => {
-      root.dataset.mode = tab.dataset.jpMode;
-      tabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
-    }));
-    root.querySelectorAll(".jp-c").forEach(c => {
-      c.addEventListener("mouseenter", () => c.classList.add("hover"));
-      c.addEventListener("mouseleave", () => c.classList.remove("hover"));
+    const parts = root.querySelectorAll("[data-modes]");
+    const show = mode => {
+      root.dataset.mode = mode;
+      tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.jpMode === mode)));
+      parts.forEach(p => p.classList.toggle("on", p.dataset.modes.split(" ").includes(mode)));
+    };
+    tabs.forEach(tab => tab.addEventListener("click", () => show(tab.dataset.jpMode)));
+    const hover = (id, on) => root.querySelectorAll(`[data-control="${id}"]`).forEach(p => p.classList.toggle("hover", on));
+    parts.forEach(p => {
+      p.addEventListener("mouseenter", () => hover(p.dataset.control, true));
+      p.addEventListener("mouseleave", () => hover(p.dataset.control, false));
     });
   });
 })();

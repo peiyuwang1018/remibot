@@ -975,8 +975,8 @@
       "branch": "feat/six-axis",
       "status": "active",
       "detail": [
-        "Move the gripper instead of single joints: in MANUAL mode the PS button switches to the tool jog; left stick forward/back and left/right, R2/L2 up/down, right stick pitch and yaw, back paddles roll. Damped least-squares IK on the URDF every 50 ms with joint speed and limit checks, a lead limit and a lowest tool height. 6 Dec: written and checked in tests and in MuJoCo (cross-talk up to 5 mm and 1.2 deg there). Still open: a run in mock mode with the real joystick, then on the arm (five axes first: position only).",
-        "操作夹爪而不是单个关节：MANUAL 模式下按 PS 键切到末端点动；左摇杆前后、左右，R2/L2 升降，右摇杆俯仰和偏航，背键滚转。每 50 ms 在 URDF 上做一次阻尼最小二乘逆解，带关节速度和限位检查、超前量限制和末端最低高度。12 月 6 日：已写好，并在测试和 MuJoCo 中检查（MuJoCo 中串扰最多 5 mm、1.2°）。仍待：用真手柄在 mock 模式下试，再上实机（先在五轴上试，只控制位置）。"
+        "Move the gripper instead of single joints: in MANUAL mode the PS button switches to the tool jog; left stick forward/back and yaw, D-pad up/down and left/right, right stick pitch and roll (layout changed on 6 Dec at the operator's suggestion). Damped least-squares IK on the URDF every 50 ms with joint speed and limit checks, a lead limit and a lowest tool height. 6 Dec: written and checked in tests and in MuJoCo (cross-talk up to 5 mm and 1.2 deg there). Still open: a run in mock mode with the real joystick, then on the arm (five axes first: position only).",
+        "操作夹爪而不是单个关节：MANUAL 模式下按 PS 键切到末端点动；左摇杆前后和偏航，方向键升降和左右，右摇杆俯仰和滚转（12 月 6 日按操作者的建议调整了键位）。每 50 ms 在 URDF 上做一次阻尼最小二乘逆解，带关节速度和限位检查、超前量限制和末端最低高度。12 月 6 日：已写好，并在测试和 MuJoCo 中检查（MuJoCo 中串扰最多 5 mm、1.2°）。仍待：用真手柄在 mock 模式下试，再上实机（先在五轴上试，只控制位置）。"
       ],
       "parent": "six-sw"
     },

@@ -347,3 +347,46 @@ document.querySelectorAll("[data-carousel]").forEach(box => {
   track.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(index + 1); if (e.key === "ArrowLeft") go(index - 1); });
   show();
 });
+
+// Lightbox: a link from a picture to its own file opens the file over the page instead of
+// leaving it. Click anywhere, press Esc or the close button to come back.
+(() => {
+  const IMAGE = /\.(jpe?g|png|webp|gif|svg)(\?.*)?$/i;
+  let box = null, lastFocus = null;
+  function close() {
+    if (!box) return;
+    box.remove(); box = null;
+    document.documentElement.classList.remove("lightbox-open");
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  function open(href, alt) {
+    close();
+    lastFocus = document.activeElement;
+    box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", alt || local("Picture", "图片"));
+    const img = document.createElement("img");
+    img.src = href; img.alt = alt || "";
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "lightbox-close"; btn.setAttribute("aria-label", local("Close", "关闭")); btn.textContent = "×";
+    const hint = document.createElement("p");
+    hint.className = "lightbox-hint";
+    hint.textContent = (alt ? alt + " · " : "") + local("click anywhere or press Esc to close", "点击任意处或按 Esc 关闭");
+    box.append(img, btn, hint);
+    box.addEventListener("click", close);
+    document.body.append(box);
+    document.documentElement.classList.add("lightbox-open");
+    btn.focus({ preventScroll: true });
+  }
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest("a[href]");
+    if (!link || !link.querySelector("img") || !IMAGE.test(link.getAttribute("href"))) return;
+    if (!link.closest(".prose, article, main")) return;
+    e.preventDefault();
+    open(link.href, link.querySelector("img").getAttribute("alt"));
+  });
+  document.addEventListener("keydown", e => { if (box && e.key === "Escape") close(); });
+})();

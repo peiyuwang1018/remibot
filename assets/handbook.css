@@ -509,3 +509,19 @@ html[lang="zh-CN"] .prose blockquote.tip::before { content: "提示"; letter-spa
 .nav-sub[data-theme="principles"] > .sub-label, .nav-sub[data-theme="lbc"] > .sub-label { color: var(--tc); }
 
 .prose .wrap pre, .prose .wrap pre code { white-space: pre-wrap; word-break: break-word; }
+
+/* Lightbox (handbook.js): a picture opened over the page */
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: clamp(12px, 3vw, 40px); background: rgba(16, 20, 26, .88); cursor: zoom-out; animation: lightbox-in .15s ease-out; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 90px); object-fit: contain; border-radius: 6px; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+.lightbox-close { position: absolute; top: 14px; right: 18px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.lightbox-close:hover, .lightbox-close:focus-visible { background: rgba(255,255,255,.28); }
+.lightbox-hint { margin: 0; max-width: 900px; color: #d5dbe2; font-size: 13px; text-align: center; }
+html.lightbox-open { overflow: hidden; }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
+
+/* Single figures and plates in the reports: not wider than they need to be */
+.prose .tfig.ss26-single { max-width: 700px; margin-inline: auto; }
+.prose .tfig.ss26-single.narrow { max-width: 520px; }
+.prose .tfig.ss26-single.narrow > a, .prose .tfig.ss26-single.narrow img { max-width: none; }
+.prose .tfig.ss26-plate { max-width: 780px; margin-inline: auto; }

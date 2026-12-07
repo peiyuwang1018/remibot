@@ -3,7 +3,8 @@
 # To change a binding:
 #   1. change the code: the button and axis numbers are in
 #      src/remibot_console/kitchen_qt/joy_mapping.py; what a button does is in
-#      system_state_manager.py (JoystickEdgeMapper, ManualJog) and cartesian_jog.py;
+#      system_state_manager.py (JoystickEdgeMapper, ManualJog) and, for the tool jog, the
+#      table TOOL_JOG_INPUTS at the top of cartesian_jog.py;
 #   2. change the matching `do` entry below (and `code` if the constant changed).
 # Nothing else needs editing: the drawing, the leader lines and the table follow.
 #
@@ -11,8 +12,8 @@
 # controls:  one entry per physical control.
 #   name     label in the diagram
 #   code     constant in joy_mapping.py and its index (shown in the table)
-#   at       [x, y] of the control on the drawing (viewBox 1000 x 600); only change it
-#            when the drawing changes
+#   at       [x, y] of the control on the drawing (the controller in _includes/joystick.html,
+#            1000 x 600 units); only change it when the drawing changes
 #   side     left or right: which column its callout goes to
 #   do       per mode [English, 中文]; `all` applies to every mode; a mode left out
 #            means the control does nothing there
@@ -32,16 +33,15 @@ controls:
   - id: l2
     name: L2
     code: AXIS_L2 (2)
-    at: [338, 92]
+    at: [330, 112]
     side: left
     do:
       joint: ["J4 −", "J4 −"]
-      tool: ["Tool down", "末端下降"]
 
   - id: l1
     name: L1
     code: BTN_L1 (4)
-    at: [338, 138]
+    at: [330, 139]
     side: left
     do:
       states: ["Over the pot: stir clockwise", "锅上方：顺时针搅拌"]
@@ -50,7 +50,7 @@ controls:
   - id: share
     name: Share
     code: BTN_SHARE (8)
-    at: [398, 196]
+    at: [372, 186]
     side: left
     do:
       states: ["STOWED: enter teaching · PREP_POSE: replay the latest recording", "STOWED：进入示教 · PREP_POSE：回放最新录制"]
@@ -59,41 +59,41 @@ controls:
   - id: dpad
     name: D-pad
     code: AXIS_DPAD_H (6), AXIS_DPAD_V (7)
-    at: [322, 262]
+    at: [318, 262]
     side: left
-    note: ["Read but ignored: tool docking (spoon, spatula, gripper) is planned", "会读取但不起作用：计划用于换工具（勺、铲、夹爪）"]
+    do:
+      tool: ["Up/down: up/down · left/right: sideways", "上下：上升/下降 · 左右：左移/右移"]
+    note: ["AUTO: read but ignored, tool docking (spoon, spatula, gripper) is planned", "AUTO：会读取但不起作用，计划用于换工具（勺、铲、夹爪）"]
 
   - id: lstick
     name: Left stick
     code: AXIS_LEFT_LR (0), AXIS_LEFT_UD (1)
-    at: [404, 342]
+    at: [405, 368]
     side: left
     do:
       joint: ["Left/right: J1 · up/down: J2", "左右：J1 · 上下：J2"]
-      tool: ["Up/down: forward/back · left/right: sideways", "上下：前进/后退 · 左右：左移/右移"]
+      tool: ["Up/down: forward/back · left/right: yaw", "上下：前进/后退 · 左右：偏航"]
 
   - id: back_l
     name: Back paddle L
     code: BTN_BACK_L (11)
-    at: [392, 470]
+    at: [292, 492]
     side: left
     do:
       joint: ["Six axes: J5 −", "六轴：J5 −"]
-      tool: ["Roll −", "滚转 −"]
 
   - id: r2
     name: R2
     code: AXIS_R2 (5)
-    at: [662, 92]
+    at: [670, 112]
     side: right
     do:
       joint: ["J4 +", "J4 +"]
-      tool: ["Tool up", "末端上升"]
 
   - id: r1
     name: R1
     code: BTN_R1 (5)
-    at: [662, 138]
+    at: [670, 139]
     side: right
     do:
       states: ["Over the pot: stir counter-clockwise", "锅上方：逆时针搅拌"]
@@ -101,7 +101,7 @@ controls:
   - id: options
     name: Options
     code: BTN_OPTIONS (9)
-    at: [602, 196]
+    at: [628, 186]
     side: right
     do:
       all: ["Emergency stop", "急停"]
@@ -109,7 +109,7 @@ controls:
   - id: triangle
     name: Triangle
     code: BTN_TRIANGLE (2)
-    at: [690, 222]
+    at: [682, 220]
     side: right
     do:
       states: ["Prep pose", "去 prep"]
@@ -120,7 +120,7 @@ controls:
   - id: square
     name: Square
     code: BTN_SQUARE (3)
-    at: [652, 262]
+    at: [640, 262]
     side: right
     do:
       states: ["PREP_POSE: over the pot · STIRRING: stop stirring", "PREP_POSE：去锅上方 · STIRRING：停止搅拌"]
@@ -128,7 +128,7 @@ controls:
   - id: circle
     name: Circle
     code: BTN_CIRCLE (1)
-    at: [728, 262]
+    at: [724, 262]
     side: right
     do:
       states: ["Switch AUTO / MANUAL", "切换 AUTO / MANUAL"]
@@ -139,7 +139,7 @@ controls:
   - id: cross
     name: Cross
     code: BTN_CROSS (0)
-    at: [690, 302]
+    at: [682, 304]
     side: right
     do:
       states: ["Back to IDLE", "回 IDLE"]
@@ -148,9 +148,9 @@ controls:
     note: ["From PREP_POSE or OVER_POT, in READY", "READY 下从 PREP_POSE 或 OVER_POT"]
 
   - id: ps
-    name: PS
+    name: Home (PS)
     code: BTN_PS (10) = BTN_JOG_FRAME
-    at: [500, 312]
+    at: [500, 336]
     side: right
     do:
       joint: ["Switch to the tool jog", "切到末端点动"]
@@ -160,18 +160,17 @@ controls:
   - id: rstick
     name: Right stick
     code: AXIS_RIGHT_LR (3), AXIS_RIGHT_UD (4)
-    at: [596, 342]
+    at: [595, 368]
     side: right
     do:
       joint: ["Up/down: J3 · left/right: tool roll", "上下：J3 · 左右：工具滚转"]
-      tool: ["Up/down: pitch · left/right: yaw", "上下：俯仰 · 左右：偏航"]
+      tool: ["Up/down: pitch · left/right: roll", "上下：俯仰 · 左右：滚转"]
     note: ["Tool roll is J5 on five axes and J6 on six", "工具滚转在五轴上是 J5，在六轴上是 J6"]
 
   - id: back_r
     name: Back paddle R
     code: BTN_BACK_R (12)
-    at: [608, 470]
+    at: [708, 492]
     side: right
     do:
       joint: ["Six axes: J5 +", "六轴：J5 +"]
-      tool: ["Roll +", "滚转 +"]

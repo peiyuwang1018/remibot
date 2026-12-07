@@ -49,11 +49,13 @@ Switching clears both jogs, so nothing continues from an old target.
 | Input | Motion | Frame |
 | --- | --- | --- |
 | Left stick up/down | Forward / back | x axis of `base_link` |
-| Left stick left/right | Left / right | y axis of the base (left is positive) |
-| R2 / L2 | Up / down | z axis of the base |
+| Left stick left/right | Yaw: left turns left | the gripper's own z axis |
+| D-pad up/down | Up / down | z axis of the base |
+| D-pad left/right | Left / right | y axis of the base (left is positive) |
 | Right stick up/down | Pitch: up lifts the gripper's tip | the gripper's own y axis |
-| Right stick left/right | Yaw: left turns left | the gripper's own z axis |
-| Right / left back paddle | Roll | the gripper's own x axis (where it points) |
+| Right stick left/right | Roll: right turns clockwise seen from behind the gripper | the gripper's own x axis (where it points) |
+
+The D-pad is either pressed or not, with nothing in between, so up/down and left/right run at a fixed 3 cm/s; forward/back and the three rotations are on the sticks, where the speed follows the deflection. L2/R2 and the back paddles are free in the tool jog, kept for opening and closing the gripper later.
 
 Translations use the base frame: for an operator standing next to the arm, forward is always the same direction, wherever J1 has turned. Rotations use the gripper's own axes, so pitch always lifts or lowers its tip. Rotations turn about the tool centre point between the finger pads (six axes; the `link5` origin on five axes), so the TCP stays where it is and the other joints compensate.
 
@@ -64,7 +66,7 @@ Without a rotation input the gripper keeps its orientation; without a translatio
 
 | Limit | Value | Note |
 | --- | --- | --- |
-| Translation | up to 5 cm/s | stick fully deflected; 15 % dead zone |
+| Translation | forward/back up to 5 cm/s; up/down and left/right 3 cm/s | stick fully deflected; 15 % stick dead zone |
 | Rotation | up to 0.5 rad/s (about 29°/s) | often slower about the TCP: the whole arm moves and reaches the joint speed limit first |
 | Joint speed | as in the joint jog: 0.3 rad/s, 0.6 rad/s for the last joint | a faster step is scaled down as a whole, keeping its direction |
 | Joint limits | software limits from `motor_config*.yaml`, 0.001 rad margin | a joint at its limit is locked and the others re-solved |
@@ -79,7 +81,7 @@ Like the joint jog, **the tool jog checks no collisions**: it does not know obje
 
 The state manager calls `CartesianJog.step` every 50 ms:
 
-1. **Move the desired pose.** The sticks give a tool velocity: translation $$\mathbf v$$ in the base frame and rotation $$\boldsymbol\omega$$ in the gripper frame (turned into the base frame with the current desired orientation). Integrating it moves the desired TCP position and orientation.
+1. **Move the desired pose.** The sticks and the D-pad give a tool velocity: translation $$\mathbf v$$ in the base frame and rotation $$\boldsymbol\omega$$ in the gripper frame (turned into the base frame with the current desired orientation). Integrating it moves the desired TCP position and orientation.
 2. **One damped least-squares IK step.** At the current joint target $$\mathbf q$$ the URDF gives the TCP Jacobian $$\mathbf J$$ (6 × joints) and the pose error $$\mathbf e$$ (position difference and the rotation vector of the orientation difference). Rotation errors weigh 0.1 m/rad, $$\mathbf W = \mathrm{diag}(1,1,1,0.1,0.1,0.1)$$, and with the SVD $$\mathbf W\mathbf J = \mathbf U\boldsymbol\Sigma\mathbf V\T$$:
 
    $$
@@ -108,7 +110,7 @@ With six joints, all six quantities of the tool pose can be commanded independen
 Five joints cannot make every six-dimensional motion. Position errors weigh ten times more than rotation errors, so **on five axes the position comes first**:
 
 - Forward/back and up/down: the gripper keeps its orientation.
-- Sideways: J1 has to turn and the gripper yaws with it (67 mm sideways and about 25° of yaw in 2 s).
+- Sideways: J1 has to turn and the gripper yaws with it (holding the D-pad for 2 s: 38 mm sideways and about 16° of yaw).
 - Rotations the arm cannot make while holding the position are dropped; the gripper stays where it is.
 
 ## 7. What was checked
@@ -128,7 +130,7 @@ The unit tests are in `src/remibot_console/test/test_cartesian_jog.py`.
 ## 8. Changing controls and settings
 {: #change}
 
-- **Controls**: button and axis numbers are in `kitchen_qt/joy_mapping.py` (the PS button is `BTN_JOG_FRAME`); which input moves the tool how is in `CartesianJog.twist` in `cartesian_jog.py`. After changing the code, change [`_data/joystick.yml`]({{ site.repo_url }}/blob/gh-pages/_data/joystick.yml) in this handbook; the drawing and the table above follow.
+- **Controls**: the tool jog's bindings are the table `TOOL_JOG_INPUTS` at the top of `cartesian_jog.py`, one line per motion: which axis, its sign and a speed fraction. A reversed direction is a `+1` changed to `-1`. Button and axis numbers are in `kitchen_qt/joy_mapping.py` (the PS button is `BTN_JOG_FRAME`). After changing the code, change [`_data/joystick.yml`]({{ site.repo_url }}/blob/gh-pages/_data/joystick.yml) in this handbook; the drawing and the table above follow.
 - **Speeds and limits**: the constants at the top of `cartesian_jog.py`, for example `LINEAR_SPEED`, `ANGULAR_SPEED`, `FLOOR_Z` and `ROTATION_WEIGHT`.
 - **Forward along the gripper instead of the base x axis**: turn the translation into the gripper frame in `twist` as well (multiply by the current orientation), a one-line change.
 
