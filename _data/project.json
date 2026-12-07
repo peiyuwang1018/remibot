@@ -1703,8 +1703,8 @@
         "mock 中的末端点动：夹爪、TCP 读数、回到姿态"
       ],
       "note": [
-        "First joystick run in the six-axis mock on the Legion. Two fixes: the jog was blocked in mock because the drive-feedback check saw no drives, and after a jog the arm could not be sent back to the pose its state still named (from a jogged prep only home was offered). New: L2/R2 open and close the gripper in the tool jog (mock only, no gripper drive on the arm yet), and the console's 3D view shows the TCP position and orientation with arrows for the tool's translation and rotation.",
-        "第一次在 Legion 上用手柄跑六轴 mock。修了两个问题：mock 下点动被驱动反馈检查挡住（没有驱动）；点动后无法回到状态仍指向的那个姿态（从点动过的 prep 只能回 home）。新增：末端点动中 L2/R2 张开和闭合夹爪（只在 mock 中，实机还没有夹爪驱动）；上位机 3D 视图显示 TCP 的位置和朝向，并用箭头表示末端的平移和转动。"
+        "First joystick run in the six-axis mock on the Legion. Two fixes: the jog was blocked in mock because the drive-feedback check saw no drives, and after a jog the arm could not be sent back to the pose its state still named (from a jogged prep only home was offered). New: L2/R2 open and close the gripper in the tool jog (mock only, no gripper drive on the arm yet), and the console's 3D view shows the TCP position and orientation with arrows for the tool's translation and rotation, and the gripper fingers. Joint jog a little faster (0.4 rad/s, last joint 0.8). One colour per mode in the console and on the joystick drawing: AUTO blue, joint jog amber, tool jog teal, off pose orange.",
+        "第一次在 Legion 上用手柄跑六轴 mock。修了两个问题：mock 下点动被驱动反馈检查挡住（没有驱动）；点动后无法回到状态仍指向的那个姿态（从点动过的 prep 只能回 home）。新增：末端点动中 L2/R2 张开和闭合夹爪（只在 mock 中，实机还没有夹爪驱动）；上位机 3D 视图显示 TCP 的位置和朝向，并用箭头表示末端的平移和转动，也画出夹爪手指。关节点动稍微加快（0.4 rad/s，最后一个关节 0.8）。上位机和手柄图里每种模式一个颜色：AUTO 蓝、关节点动琥珀、末端点动青绿、离开姿态橙色。"
       ],
       "branch": "feat/six-axis",
       "url": "/tree/feat/six-axis"

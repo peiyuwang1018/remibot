@@ -297,7 +297,12 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 .jp-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
 .jp-tabs button { font:inherit; font-size:13.5px; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--body); cursor:pointer; }
 .jp-tabs button:hover { border-color:#9fb3c8; }
-.jp-tabs button[aria-selected="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+/* One colour per mode, as in the console: AUTO blue, joint jog amber, tool jog teal, teaching rose. */
+.joypad { --jp-on:#1e40af; --jp-fill:#dbeafe; --jp-hover:#bfdbfe; }
+.joypad[data-mode="joint"] { --jp-on:#92400e; --jp-fill:#fef3c7; --jp-hover:#fde68a; }
+.joypad[data-mode="tool"] { --jp-on:#115e59; --jp-fill:#ccfbf1; --jp-hover:#99f6e4; }
+.joypad[data-mode="teach"] { --jp-on:#9f1239; --jp-fill:#ffe4e6; --jp-hover:#fecdd3; }
+.jp-tabs button[aria-selected="true"] { background:var(--jp-on); border-color:var(--jp-on); color:#fff; }
 .jp-figure { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
 .jp-figure svg { display:block; width:100%; min-width:760px; height:auto; font-family:var(--sans); }
 /* Line drawing of the controller: dark outlines on white, like a printed manual. */
@@ -316,22 +321,22 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 .jp-key-label.small { font-size:14px; }
 .jp-back-text { font-size:13px; fill:#6b7684; text-anchor:middle; }
 /* Controls that do something in the selected mode */
-.jp-k.on .jp-key { fill:#dbe8f7; stroke:#1d4f8a; stroke-width:2.6; }
-.jp-k.on .jp-glyph { stroke:#1d4f8a; }
-.jp-k.on .jp-glyph.fill { fill:#1d4f8a; }
-.jp-k.on .jp-key-label { fill:#1d4f8a; }
-.jp-k.hover .jp-key { fill:#bfd6f0; }
+.jp-k.on .jp-key { fill:var(--jp-fill); stroke:var(--jp-on); stroke-width:2.6; }
+.jp-k.on .jp-glyph { stroke:var(--jp-on); }
+.jp-k.on .jp-glyph.fill { fill:var(--jp-on); }
+.jp-k.on .jp-key-label { fill:var(--jp-on); }
+.jp-k.hover .jp-key { fill:var(--jp-hover); }
 .jp-lead { fill:none; stroke:#b9c1ca; stroke-width:1.3; stroke-dasharray:3 4; }
-.jp-c.on .jp-lead { stroke:#1d4f8a; stroke-dasharray:none; stroke-width:1.5; }
+.jp-c.on .jp-lead { stroke:var(--jp-on); stroke-dasharray:none; stroke-width:1.5; }
 .jp-c.hover .jp-lead { stroke-width:2.6; }
 .jp-box { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:center; padding:2px 12px; border-radius:8px; font-size:19px; line-height:1.28; color:#8a96a3; background:#fff; }
 .jp-box p { margin:0; }
 .jp-box strong { color:#8a96a3; margin-right:4px; }
 .jp-box.jp-left { text-align:right; border-right:3px solid #d5dbe2; }
 .jp-box.jp-right { text-align:left; border-left:3px solid #d5dbe2; }
-.jp-c.on .jp-box { color:var(--body); border-color:#1d4f8a; }
+.jp-c.on .jp-box { color:var(--body); border-color:var(--jp-on); }
 .jp-c.on .jp-box strong { color:var(--ink); }
-.jp-c.hover .jp-box { background:var(--blue-wash); }
+.jp-c.hover .jp-box { background:var(--jp-fill); }
 .jp-table { margin-top:10px; }
 .jp-table summary { cursor:pointer; font-size:14px; color:var(--blue); }
 .jp-table table { font-size:13.5px; }

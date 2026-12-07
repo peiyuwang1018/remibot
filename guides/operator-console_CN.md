@@ -43,7 +43,7 @@ summary: 通过状态管理器操作机械臂的 Qt 控制台：每个界面的�
 | 状态标签（左上） | **Feedback**（反馈桥给出的驱动反馈判断）、ROS 连接、**Motors Ready**、手柄 | 实机上 Initialize 之前这四项都应正常。*Feedback N/A* 表示没有运行反馈桥（mock 中正常） |
 | **SIMULATION · no drives**（紫色，右上） | 控制台背后没有驱动时出现：mock 配置或 `ui-dev` | 如果没有这个标签，按钮会让真实机械臂运动 |
 | **● REC m:ss** | 示教录制进行中时闪烁，显示已录时长 | 在任何标签页都能看到 |
-| Operation / TOOL | AUTO（按钮和预设动作）或 MANUAL（手柄点动）；当前工具 | 在 State Controls 中切换，只在稳定状态下可切 |
+| Operation / TOOL | 每种模式一个颜色：**AUTO** 蓝（按钮和预设动作），**MANUAL · JOINT JOG** 琥珀（摇杆控制单个关节），**MANUAL · TOOL JOG** 青绿（摇杆控制夹爪，见[末端点动](../tool-jog_CN/)）；点动后多一个橙色的 **Jogged off …**；当前工具 | 在 State Controls 中切换，只在稳定状态下可切；PS 切换点动方式。3D 机械臂视图右上角用同样的颜色 |
 | 状态条 | 第 2 层（BOOT … ESTOP），在 READY 下还有第 3 层（IDLE、PREP_POSE、…、REPLAYING）和正在执行的阶段 | 高亮的格子就是状态机当前所在；鼠标悬停有说明 |
 | **Next:** | 当前可执行的动作（最多四个），常用的那个是蓝色 | 点它等于点 State Controls 里对应的按钮，对话框也一样，所以正常操作不用切标签页 |
 | 急停栏（底部） | ESTOP CLEAR，或 EMERGENCY STOP ACTIVE 及原因 | **Emergency Stop** 在任何状态都有效；见 [3.6 节](#estop) |

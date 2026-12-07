@@ -32,7 +32,7 @@ The joint jog gives each stick axis one joint. The tool jog moves the gripper it
 The tool jog works where the joint jog works: MANUAL mode, READY at IDLE, PREP_POSE or OVER_POT, fresh feedback, no move in progress.
 
 1. Press **Circle** for MANUAL.
-2. Press **PS** for the tool jog. The console's title bar shows `Operation: MANUAL · TOOL JOG` and the state manager logs `Manual jog: tool`.
+2. Press **PS** for the tool jog. The console's title bar shows `Operation: MANUAL · TOOL JOG` in teal (the joint jog is amber, AUTO blue; the same badge is in the 3D view) and the state manager logs `Manual jog: tool`.
 3. Push the sticks to move the gripper; when you let go, the drives hold the last target.
 4. Press **PS** again for the joint jog.
 
@@ -57,7 +57,7 @@ Switching clears both jogs, so nothing continues from an old target.
 | Right stick up/down | Pitch: up lifts the gripper's tip | the gripper's own y axis |
 | Right stick left/right | Roll: right turns clockwise seen from behind the gripper | the gripper's own x axis (where it points) |
 
-The D-pad is either pressed or not, with nothing in between, so up/down and left/right run at a fixed 3 cm/s; forward/back and the three rotations are on the sticks, where the speed follows the deflection. Hold **L2** to open and **R2** to close the gripper; the speed follows how far the trigger is pressed, up to 2 cm/s per finger. So far only the mock profile moves the fingers (MoveIt's `gripper_controller`); the arm has no gripper drive yet. The back paddles are free in the tool jog. On this controller the back paddles send the same buttons as pressing the sticks (11 and 12), so pressing a stick in the joint jog of the six-axis arm also turns J5.
+The D-pad is either pressed or not, with nothing in between, so up/down and left/right run at a fixed 3 cm/s; forward/back and the three rotations are on the sticks, where the speed follows the deflection. Hold **L2** to open and **R2** to close the gripper; the speed follows how far the trigger is pressed, up to 2 cm/s per finger. So far only the mock profile moves the fingers (MoveIt's `gripper_controller`); the arm has no gripper drive yet. The triggers' buttons (6, 7) count as fully pressed, and the 3D view and its readout (`gripper … % open`) show the fingers. The back paddles are free in the tool jog. On this controller the back paddles send the same buttons as pressing the sticks (11 and 12), so pressing a stick in the joint jog of the six-axis arm also turns J5.
 
 Translations use the base frame: for an operator standing next to the arm, forward is always the same direction, wherever J1 has turned. Rotations use the gripper's own axes, so pitch always lifts or lowers its tip. Rotations turn about the tool centre point between the finger pads (six axes; the `link5` origin on five axes), so the TCP stays where it is and the other joints compensate.
 
@@ -77,7 +77,7 @@ Without a rotation input the gripper keeps its orientation; without a translatio
 | --- | --- | --- |
 | Translation | forward/back up to 5 cm/s; up/down and left/right 3 cm/s | stick fully deflected; 15 % stick dead zone |
 | Rotation | up to 0.5 rad/s (about 29°/s) | often slower about the TCP: the whole arm moves and reaches the joint speed limit first |
-| Joint speed | as in the joint jog: 0.3 rad/s, 0.6 rad/s for the last joint | a faster step is scaled down as a whole, keeping its direction |
+| Joint speed | as in the joint jog: 0.4 rad/s, 0.8 rad/s for the last joint (0.3 and 0.6 until 2026-12-07) | a faster step is scaled down as a whole, keeping its direction |
 | Joint limits | software limits from `motor_config*.yaml`, 0.001 rad margin | a joint at its limit is locked and the others re-solved |
 | Lead | target at most 0.15 rad ahead of the measured joints | as in the joint jog: a blocked joint does not build up a jump |
 | Lowest height | TCP not below 2 cm under `base_link` (about 3.5 cm above the table) | limits going down only; a TCP already lower is not pushed up |

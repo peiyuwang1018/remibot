@@ -43,7 +43,7 @@ The console opens about 18 s after the start (it waits for the state manager). `
 | Status pills (top left) | **Feedback** (drive feedback verdict from the feedback bridge), ROS link, **Motors Ready**, joystick | All four should be green-ish before Initialize on the arm. *Feedback N/A* means no bridge is running (normal in mock) |
 | **SIMULATION · no drives** (purple, top right) | Appears when no drives are behind the console: the mock profile or `ui-dev` | If it is missing, the buttons move the real arm |
 | **● REC m:ss** | Blinks while a teach recording runs, with the elapsed time | Visible from every tab |
-| Operation / TOOL | AUTO (buttons and presets) or MANUAL (joystick jog); current tool | Toggle in State Controls, only in stable states |
+| Operation / TOOL | One colour per mode: **AUTO** blue (buttons and presets), **MANUAL · JOINT JOG** amber (sticks drive single joints), **MANUAL · TOOL JOG** teal (sticks drive the gripper, [tool jog](../tool-jog/)); an orange **Jogged off …** pill after a jog; current tool | Toggle in State Controls, only in stable states; PS switches the jog. The 3D arm view shows the same colours top right |
 | State strip | Layer 2 (BOOT … ESTOP) and, in READY, layer 3 (IDLE, PREP_POSE, …, REPLAYING) with the running phase | The highlighted box is where the state machine is; hover for a description |
 | **Next:** | The (at most four) actions valid right now, the usual one in blue | Clicking one is the same as clicking that button in State Controls, with the same dialogs, so a normal session needs no tab switching |
 | ESTOP bar (bottom) | ESTOP CLEAR or EMERGENCY STOP ACTIVE with the reason | **Emergency Stop** works in every state; see [section 3.6](#estop) |
