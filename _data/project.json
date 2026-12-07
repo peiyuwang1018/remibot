@@ -1300,14 +1300,14 @@
         "sim-mjcf"
       ],
       "dates": [
-        "2026-12-10",
+        "2026-12-07",
         "2026-12-16"
       ],
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
-        "A Python environment around the model with two tasks: A, reach a fixed working pose from varied starting poses (joint angles only, the camera-free experiment of the behaviour cloning chapter); B, reach or push an object placed at random, observed by the simulated camera. Reset with seeded initial conditions so that evaluation sets are fixed.",
-        "围绕模型的 Python 环境，两个任务：A，从不同起始姿态到达固定工作姿态（只用关节角，即行为克隆章中不需要相机的实验）；B，到达或推动随机摆放的物体，由仿真相机观测。用带种子的初始条件复位，保证评估集合固定。"
+        "7 Dec: started; setting up the sim/il environment on the Legion step by step (worktree, uv, check_env, check_model), to be written up as a reproducible experiment guide. A Python environment around the model with two tasks: A, reach a fixed working pose from varied starting poses (joint angles only, the camera-free experiment of the behaviour cloning chapter); B, reach or push an object placed at random, observed by the simulated camera. Reset with seeded initial conditions so that evaluation sets are fixed.",
+        "12 月 7 日：开始；在 Legion 上一步步搭 sim/il 环境（worktree、uv、check_env、check_model），之后整理成可复现的实验文档。围绕模型的 Python 环境，两个任务：A，从不同起始姿态到达固定工作姿态（只用关节角，即行为克隆章中不需要相机的实验）；B，到达或推动随机摆放的物体，由仿真相机观测。用带种子的初始条件复位，保证评估集合固定。"
       ],
       "parent": "sim-il"
     },
@@ -1731,12 +1731,36 @@
     {
       "date": "2026-12-07",
       "title": [
+        "Board: semantic tags in the to-do list, weekly brief",
+        "看板：待办清单语义标签，周报导出"
+      ],
+      "note": [
+        "The to-do list shows status as coloured pills, the workstream as a chip and tags for overdue, due within 3 days, ready to start, waiting on prerequisites and open to claim. A new Weekly brief view lists one week (Monday to Sunday, last week by default) of log entries and finished subtasks as a two-level list by goal, for the group or one person, to copy or download as Markdown. Log entries now carry tasks and owners (filled in back to 28 Nov); check_board.py checks them.",
+        "待办清单用彩色标签显示状态和泳道，并标出已逾期、3 天内到期、可开始、等待前置和待认领。新增“周报”视图：按目标把某一周（周一到周日，默认上周）的日志和完成的子任务列成两级列表，可选小组或某个人，复制或下载为 Markdown。日志条目新增 tasks 和 owners 字段（已补到 11 月 28 日），check_board.py 会检查它们。"
+      ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
+      "branch": "gh-pages",
+      "url": "/tree/gh-pages"
+    },
+    {
+      "date": "2026-12-07",
+      "title": [
         "Six-axis URDF confirmed, MoveIt limits set",
         "六轴 URDF 确认，MoveIt 速度限制写好"
       ],
       "note": [
         "Peiyu confirmed the six-axis URDF after the RViz check and the mock run; the zero pose and axis signs on the built arm move to the joint-by-joint checks. The six-axis MoveIt config now has velocity and acceleration limits for every joint (before, all fell back to 1 rad/s), so the MoveIt task is done too. A 4× video of the first joystick run is on the tool-jog page.",
         "Peiyu 在 RViz 检查和 mock 测试之后确认了六轴 URDF；装好实物后的零位和轴方向改到逐轴检查中核对。六轴 MoveIt 配置给每个关节写了速度和加速度限制（此前都退回 1 rad/s），MoveIt 任务也随之完成。第一次手柄测试的 4 倍速视频放在末端点动页。"
+      ],
+      "tasks": [
+        "urdf6",
+        "moveit6"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/six-axis",
       "url": "/tree/feat/six-axis"
@@ -1751,6 +1775,13 @@
         "First joystick run in the six-axis mock on the Legion. Two fixes: the jog was blocked in mock because the drive-feedback check saw no drives, and after a jog the arm could not be sent back to the pose its state still named (from a jogged prep only home was offered). New: L2/R2 open and close the gripper in the tool jog (mock only, no gripper drive on the arm yet), and the console's 3D view shows the TCP position and orientation with arrows for the tool's translation and rotation, and the gripper fingers. Joint jog a little faster (0.4 rad/s, last joint 0.8). One colour per mode in the console and on the joystick drawing: AUTO blue, joint jog amber, tool jog teal, off pose orange.",
         "第一次在 Legion 上用手柄跑六轴 mock。修了两个问题：mock 下点动被驱动反馈检查挡住（没有驱动）；点动后无法回到状态仍指向的那个姿态（从点动过的 prep 只能回 home）。新增：末端点动中 L2/R2 张开和闭合夹爪（只在 mock 中，实机还没有夹爪驱动）；上位机 3D 视图显示 TCP 的位置和朝向，并用箭头表示末端的平移和转动，也画出夹爪手指。关节点动稍微加快（0.4 rad/s，最后一个关节 0.8）。上位机和手柄图里每种模式一个颜色：AUTO 蓝、关节点动琥珀、末端点动青绿、离开姿态橙色。"
       ],
+      "tasks": [
+        "tool-jog",
+        "state6"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": "feat/six-axis",
       "url": "/tree/feat/six-axis"
     },
@@ -1763,6 +1794,13 @@
       "note": [
         "J5 turns ±52.5° between its mechanical stops; J6 is limited to ±180° for now; J4 keeps its five-axis range. Entered in motor_config_6dof.yaml, the sim model and remibot6.urdf; the J5 drag range in impedance_test_6dof.yaml shrank to ±0.7 rad to stay inside the firmware limits. The wrist singularity at J5 = 90° is now out of reach. The joystick check on the Legion showed the D-pad reads +1 for up and left, so the tool jog's up/down and left/right signs were flipped; the back paddles send the same buttons as pressing the sticks.",
         "J5 在两侧机械限位之间转 ±52.5°；J6 暂定 ±180°；J4 沿用五轴的范围。已写入 motor_config_6dof.yaml、仿真模型和 remibot6.urdf；impedance_test_6dof.yaml 里 J5 的拖动范围缩到 ±0.7 rad，以留在固件限位以内。J5 = 90° 处的腕部奇异因此到不了。在 Legion 上检查手柄时发现方向键上、左读数为 +1，于是把末端点动里升降和左右平移的符号翻了过来；背键和按下摇杆发的是同一个按键。"
+      ],
+      "tasks": [
+        "drives6",
+        "sim-mjcf"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/six-axis",
       "url": "/tree/feat/six-axis"
@@ -1777,6 +1815,12 @@
         "Besides jogging one joint per stick axis, MANUAL mode now has a tool jog (PS button): three translations in the base frame and pitch, yaw and roll about the tool's own axes. The state manager solves the inverse kinematics every tick (damped least squares on the URDF), slows down near singular poses, locks joints at their limits and keeps the joint jog's speed and lead limits. On five axes the position comes first. Checked with an ideal arm in tests and in MuJoCo with the six-axis model; not yet tried with a joystick.",
         "除了每个摇杆轴控制一个关节，MANUAL 模式现在多了末端点动（PS 键切换）：在底座坐标中平移三个方向，并绕末端自身坐标轴俯仰、偏航和滚转。状态管理器每个周期做一次逆解（基于 URDF 的阻尼最小二乘），靠近奇异位形时减速，关节到限位时锁住，并沿用关节点动的速度和超前量限制。五轴上优先保证位置。已在测试中用理想机械臂、在 MuJoCo 中用六轴模型检查；尚未用真手柄试过。"
       ],
+      "tasks": [
+        "tool-jog"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": "feat/six-axis",
       "url": "/tree/feat/six-axis"
     },
@@ -1789,6 +1833,15 @@
       "note": [
         "The joint lists and limits that each script kept for itself now come from one file per arm, selected with REMIBOT_ARM=5dof|6dof (scripts/arm_config.py; launch argument arm:=6dof). The five-axis values are unchanged, including the firmware limits. Added: motor_config_6dof.yaml, the ROS description remibot_description (from the sim model, 2.51 kg), remibot6_moveit_config, six-axis poses and drag settings. The console, state manager, recordings and manual jog follow the selected arm; the console runs with six joints in mock mode. 315 offline tests pass. Still to check on the arm: J5/J6 drive ids and directions, J5 limits; the J5 homing software is not written yet.",
         "每个脚本各自维护的关节列表和限位，现在改为每台机械臂一个文件，用 REMIBOT_ARM=5dof|6dof 选择（scripts/arm_config.py；launch 参数 arm:=6dof）。五轴的数值不变，固件限位也不变。新增：motor_config_6dof.yaml、ROS 描述包 remibot_description（来自仿真模型，2.51 kg）、remibot6_moveit_config、六轴姿态和拖动参数。上位机、状态管理器、录制和手动点动都跟随所选机械臂；上位机在 mock 模式下以六个关节运行。315 项离线测试通过。仍待实机确认：J5/J6 的驱动 ID 和方向、J5 限位；J5 回零软件尚未编写。"
+      ],
+      "tasks": [
+        "drives6",
+        "state6",
+        "urdf6",
+        "moveit6"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/six-axis",
       "url": "/tree/feat/six-axis"
@@ -1803,6 +1856,12 @@
         "New sim/ folder on branch sim/il (pure Python, uv, no ROS; COLCON_IGNORE). The model is built from Peiyu's simplified Fusion STEP of the six-axis arm with the gripper: tools/cad_to_parts.py splits it into link and finger meshes with volumes and inertias, tools/build_urdf.py adds the kinematics (J1–J4 from the SolidWorks URDF, J5 and J6 from the motor axes in the STEP) and the masses (MAB catalogue: MA-p-45-36 for J2/J3, MA-p-45-10 for J4/J5, MA-p-40-10 for J6; printed parts by volume), and tools/urdf_to_mjcf.py adds position actuators, the 0–80 mm gripper and the 55 mm adapter under the base. Total 2.51 kg against 1.53 kg in the old URDF; tools/check_model.py matches gravity_model.py on 22 poses. The arm in the lab is still five-axis; J2 needs a new motor. A wrist-camera calibration task (wrist-cam) is on the board. In the handbook, Record a run, Diagnose joint tracking and Six-axis recorder test became one page, Record and check a run; the old addresses redirect. Tactile sensing: FlexiTac was dropped for its manufacturing cost; the gripper only needs to detect contact, so last semester's thin-film force sensors are evaluated instead (task tactile).",
         "新建 sim/ 文件夹，分支 sim/il（纯 Python、uv、不依赖 ROS，带 COLCON_IGNORE）。模型由 Peiyu 简化的六轴 Fusion STEP（含夹爪）生成：tools/cad_to_parts.py 按连杆和手指拆出网格、体积和惯量；tools/build_urdf.py 加入运动学（J1–J4 沿用 SolidWorks URDF，J5、J6 取自 STEP 里的电机轴线）和质量（MAB 目录：J2/J3 MA-p-45-36，J4/J5 MA-p-45-10，J6 MA-p-40-10；打印件按体积估算）；tools/urdf_to_mjcf.py 加入位置执行器、0–80 mm 夹爪和底座下 55 mm 转接座。整机 2.51 kg（旧 URDF 为 1.53 kg）；tools/check_model.py 在 22 个姿态上与 gravity_model.py 一致。实验室的机械臂仍是五轴，J2 需要采购新电机。看板新增手腕相机标定任务（wrist-cam）。手册里「记录一次实验」「关节跟踪排错」「六轴记录器测试」合并为一页「记录与检查一次实验」，旧地址自动跳转。 触觉：FlexiTac 因制造成本放弃；夹爪只需判断是否碰到，改为评估上学期的薄膜压力传感器（任务 tactile）。"
       ],
+      "tasks": [
+        "sim-mjcf"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": "sim/il",
       "url": null
     },
@@ -1816,6 +1875,10 @@
         "Overview: robot learning (observations, actions and data on Remibot; imitation versus reinforcement learning) and Behaviour cloning (fitting a policy to demonstrations, compounding error, averaging of multimodal demonstrations, the first experiment) are now under Theory › Learning-based control. The home page shows Theory as two blocks, robotics principles and learning-based control, with two featured chapters each, and the reference, practice and report sections as three compact cards.",
         "「总览：机器人学习」（Remibot 上的观测、动作和数据；模仿学习与强化学习）和「行为克隆」（策略如何拟合示范、误差累积、多模态示范被平均、第一个实验）已发布在 理论教程 › 学习式控制 下。首页的理论部分分成机器人学原理和学习式控制两块，各展示两篇代表章节；机器人参考、实践教程和实验报告以三张紧凑卡片列出。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null
     },
@@ -1828,6 +1891,12 @@
       "note": [
         "The repair of drive 12 may take until early January. Until then the main line of work moves to simulation: a MuJoCo model of the five-axis arm, two tasks (reach a working pose from varied starts; reach or push an object seen by a simulated camera), scripted demonstrations, one episode converter for simulation and arm, an evaluation harness, a behaviour cloning baseline, then ACT and Diffusion Policy with LeRobot. After the repair only the data source changes. Seven tasks on the board under Imitation learning in simulation.",
         "驱动 12 的维修可能要到 1 月初。在此之前，主要工作转到仿真：五轴机械臂的 MuJoCo 模型；两个任务（从不同起点到达工作姿态；到达或推动由仿真相机看到的物体）；脚本化示范；仿真与实机共用的片段转换器；评估工具；行为克隆基线；然后用 LeRobot 训练 ACT 和 Diffusion Policy。修好之后只需换数据来源。看板上「仿真中的模仿学习」下新增七项任务。"
+      ],
+      "tasks": [
+        "sim-il"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": null,
       "url": null,
@@ -1852,6 +1921,13 @@
         "Supply off, J2's phase-to-phase resistance measured 2.0–2.2 Ω on all three pairs: the windings are symmetric. Drive 12's status LED is dark and the board shows no burn marks. With the supply on, measured across capacitors on the drive board: 12 V (C2) and 4.9 V (C1) present, 0 V at the capacitor next to the microcontroller (C4) and at all four test pads. The supply reaches the board and the step-down converter works, but the microcontroller (STM32G474) has no 3.3 V, which explains the dark LED and the silent drive. With the supply off the 3.3 V rail reads a few tenths of an ohm to ground: a dead short on that rail (microcontroller, CAN transceiver or a ceramic capacitor). An intermittent short there would also explain the resets of 3 Dec; not shown yet. Report with annotated board photos on the handbook; next: MAB, and re-solder and strain-relieve the leads under the hot glue before a replacement goes in.",
         "断电测得 J2 三组相间电阻均为 2.0–2.2 Ω，绕组对称。驱动 12 状态灯不亮，板上没有烧黑痕迹。通电后在驱动板电容两端测得：12 V（C2）和 4.9 V（C1）正常，单片机旁的电容（C4）和四个测试焊盘均为 0 V。电已送到板上，降压电路工作，但单片机（STM32G474）没有 3.3 V，这解释了指示灯不亮和驱动无应答。断电后 3.3 V 对地只有零点几欧：这条线上有器件完全短路（单片机、CAN 收发器或某个陶瓷电容）。如果这处短路起初是间歇性的，也能解释 12 月 3 日的复位；尚无证据。带标注电路板照片的排查报告已放到手册；下一步：联系 MAB，换装前重焊热熔胶下的引线并加应力释放。"
       ],
+      "tasks": [
+        "drive12",
+        "j2-replace"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null,
       "reports": [
@@ -1874,6 +1950,10 @@
       "note": [
         "The gripper moved out of the servo tutorial onto its own page under Robot reference (video, 3D model, a carousel of the new CAD views, parts). The servo tutorial keeps the bench test and has a wiring figure with the Uno R3 drawn to scale. The handbook sections are now tabs in the top bar; in the sidebar only the current section is open, the others fold away.",
         "夹爪从舵机教程中移出，在“机器人参考”下单独成页（视频、3D 模型、新 CAD 视图轮播、零件表）。舵机教程只保留台架测试，接线图换成按比例绘制的 Uno R3。手册各分区改为顶栏标签；侧栏只展开当前分区，其余折叠。"
+      ],
+      "tasks": [],
+      "owners": [
+        "P"
       ],
       "branch": null,
       "url": null,
@@ -1906,6 +1986,12 @@
         "From the STEP export (110 parts, 77 of them screws and nuts) the gripper video gained an exploded view in assembly order, and the gripper page an interactive model: turn it, explode it with a slider, hover a part or a row of the parts list to see its name and where it sits.",
         "根据导出的 STEP（110 个零件，其中 77 个螺钉和螺母），夹爪视频加入了按装配顺序炸开的爆炸图，夹爪页面加了可交互的 3D 模型：可以旋转、用滑条炸开，悬停零件或零件清单中的一行即可看到名称和安装位置。"
       ],
+      "tasks": [
+        "grip-cad"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null,
       "reports": [
@@ -1929,6 +2015,12 @@
         "Peiyu finished the gripper design, including the pin joints of the short connecting rods that were still open on 4 Dec. A short video cut from Fusion screenshots (top and angled views in edges, hidden lines and shaded, the fingers on their guides, the gripper on the arm) is on the gripper page. Next: confirm which parts to print, print them, then bench-test on the Uno.",
         "Peiyu 完成了夹爪设计，包括 12 月 4 日还没画的短连杆铰接轴系。夹爪页面加了一段由 Fusion 截图剪辑的短视频（俯视和轴测的边线、隐藏线、着色显示，手指与导轨，装在机械臂上的夹爪）。下一步：确认要打印的零件、打印，然后在 Uno 台架上测试。"
       ],
+      "tasks": [
+        "grip-cad"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null,
       "reports": [
@@ -1951,6 +2043,10 @@
       "note": [
         "Decided: code under MIT (the MoveIt config package keeps its generated BSD licence), handbook under CC BY 4.0; LICENSE files added to both branches and a licence line to the sidebar footer. Remibot is a student project. The handbook stays self-contained and is an engineering handbook, not revision material: no intuition callouts or quizzes; understanding is helped by styling, interaction, colour semantics and hover explanations. New pages under Start here: Learning path (three levels with checkpoints and a key to the handbook's marks), Safety and lab rules, Troubleshooting (only problems that happened on this arm) and Glossary; Quick start rewritten around the mock profile. One colour code for every page: joints as in the console, an environment mark for hardware, mock, simulation or no robot, and danger, caution and tip callouts. Next in the plan: a system overview with node graphs for hardware and mock, and a reworked reference list.",
         "已决定：代码采用 MIT（MoveIt 配置包保留生成时的 BSD），手册采用 CC BY 4.0；两个分支都加了 LICENSE 文件，侧栏底部加了许可证说明。Remibot 是学生项目。手册保持自成一体，定位为工程手册而不是复习资料：不加“一句话直觉”和自测题，靠版式、交互、颜色语义和悬停讲解帮助理解。“从这里开始”新增学习路线（三级路径、检查点和手册标记说明）、安全与实验室规则、排障（只收这台机械臂上真实发生过的问题）和术语表；快速开始改为以 mock 配置为主线重写。全站统一一套颜色：关节颜色与上位机一致，运行环境标记分实机、mock、仿真和不需要机器人，提示框分危险、注意和提示三级。计划的下一步：带硬件和 mock 两张节点图的系统全景，以及重做参考文献。"
+      ],
+      "tasks": [],
+      "owners": [
+        "P"
       ]
     },
     {
@@ -1962,6 +2058,12 @@
       "note": [
         "`./start_kitchen_arm.sh mock` runs the console and the real state manager on MoveIt's fake hardware: scripts/mock_drives.py stands in for motor_init, the joint mapper and the teach controller (same services; teaching is moved with RViz Plan & Execute, recordings go to ~/remibot_teach_mock). The console shows SIMULATION · no drives when nothing real is behind it. Offline tests only (300 passed); not yet run with ROS. New handbook page: The operator console, with the screens, their buttons and a first mock session. The home page shows an animation of the arm, a MoveIt plan, the console and the scope instead of the still CAD picture.",
         "`./start_kitchen_arm.sh mock` 让上位机和真实的状态管理器运行在 MoveIt 虚拟硬件上：scripts/mock_drives.py 代替 motor_init、关节映射器和示教控制器（服务接口相同；示教时用 RViz 的 Plan & Execute 移动机械臂，录制保存在 ~/remibot_teach_mock）。背后没有真实驱动时，上位机显示 SIMULATION · no drives。只通过了离线测试（300 项通过），还没有在 ROS 下运行。手册新增页面“上位机控制台”，介绍各个界面、按钮和第一次 mock 操作。首页用机械臂、MoveIt 规划、上位机和示波器的动画代替了静态 CAD 图。"
+      ],
+      "tasks": [
+        "console-ui"
+      ],
+      "owners": [
+        "P"
       ]
     },
     {
@@ -1973,6 +2075,12 @@
       "note": [
         "Evening session: drive 12 went silent again (the lost-drive check fired after 0.3 s). After restarting the stack, encoder calibration failed with \"drives [12] are not answering\". After a full power cycle a bus scan lists only 11, 13, 14 and 15; drive 13 still answers info requests, so the CAN chain through drive 12 works. The idle supply current rose from 0.16 A to 0.20 A while drive 12 is missing, which suggests drive 12 is still powered but not running (possibly damaged). Five-axis tests are paused. Next: power off, compare drive 12's temperature with drive 13, measure the phase-to-phase resistance and each phase against the housing, inspect the power connector and the phase wires where J2 bends near 1.1 rad, try drive 12's power unplugged (does the current fall back?), then contact MAB.",
         "晚间测试：驱动 12 再次停止应答（掉线检测在 0.3 秒后触发）。重启系统后，编码器标定失败，提示 \"drives [12] are not answering\"。完全断电重启后，总线扫描只列出 11、13、14、15；驱动 13 仍能正常查询信息，说明经过驱动 12 的 CAN 链路是通的。驱动 12 消失的同时，整机静态电流从 0.16 A 升到 0.20 A，说明驱动 12 可能仍然通电但没有正常运行（可能已损坏）。五轴测试暂停。下一步：断电，对比驱动 12 和驱动 13 的温度；测三相线的相间电阻和每一相对外壳是否导通；检查电源接头，以及 J2 在 1.1 rad 附近弯折处的三相线；拔掉驱动 12 的电源试一次（电流是否回落）；然后联系 MAB。"
+      ],
+      "tasks": [
+        "drive12"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": null,
       "url": null,
@@ -1997,6 +2105,12 @@
         "On the arm through the console: Initialize, Enter Teaching, drag with the live 3D view following the arm (faster than RViz), recording test1 (18.7 s, 100 Hz, velocities and torques), Exit Teaching, then Preview in RViz and Replay from PREP_POSE, which matched. Found and fixed: the exit watch faulted when POSITION_PID pulled J2 from +0.039 to +0.009 (closing the gap to home is now allowed, a jump still faults); Shut Down was unavailable in ESTOP and MANUAL INIT (now allowed, with a warning in ESTOP). Teaching now starts at prep instead of the bench test's turned pose (J1 1.867), which saved a 107° J1 swing on every entry and a J1 step on every replay. Also added: colours for Shut Down, Stop Recording and the ESTOP reset, compact state controls, replay phases and a sweeping cursor on the plot. A 2× clip of this replay (console with the RViz preview, then the arm) is now in the drag-teaching guide; the guide's clips loop silently by default, and a double-click switches to normal playback with pause and seek.",
         "通过上位机在实机上完成：Initialize、Enter Teaching、拖动（实时 3D 视图跟手，比 RViz 还快）、录制 test1（18.7 秒，100 Hz，含速度和力矩）、Exit Teaching，然后在 PREP_POSE 预演并回放，与预演一致。发现并修复：退出时 POSITION_PID 把 J2 从 +0.039 拉到 +0.009，被切换检查误判为跳变（现在允许向 home 收拢，真正的跳变仍会急停）；急停和 MANUAL INIT 下无法 Shut Down（现在允许，急停时会先提醒）。示教改为从 prep 开始，不再走台架测试用的 J1 转到 1.867 的姿态，每次进入少转 107° 的 J1，每次回放也少一步转 J1。另外新增：Shut Down、Stop Recording 和急停复位的颜色区分，更紧凑的状态控制，回放阶段显示和曲线图上的扫描线。 这次回放的 2 倍速视频（上位机 RViz 预演，然后是机械臂）已放进拖动示教指南；指南中的视频默认静音循环播放，双击切换为可暂停、可拖动进度的正常播放。"
       ],
+      "tasks": [
+        "tr-library"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": "feat/impedance-control",
       "url": null,
       "reports": [
@@ -2019,6 +2133,10 @@
       "note": [
         "The roadmap now shows 13 goals; each card lists its subtasks (46) with a progress bar, and the to-do list shows the subtasks with their goal. Existing tasks kept their ids and became subtasks. New subtasks fill gaps that were missing: the J2 drag limit depending on J1, drag teaching through the console on the arm, the operator layout, the iPad web console, the four teach-and-replay phases, the three-axis wrist, J4 end stop and J5 zero reference, the drive for the added axis, the gripper CAD, bench test and ROS node, and for six axes the URDF export, MoveIt configuration, drives and limits, the new J5 homing logic, state manager and console, assembly and joint checks, demonstrations and baseline policy. Dependencies were checked for loops between goals; most later subtasks are unscheduled and unassigned.",
         "泳道图现在显示 13 个目标；每张卡片列出它的子任务（共 46 项）并带进度条，待办清单显示子任务及其所属目标。原有任务保留编号，改为子任务。新增子任务补上了之前缺的部分：J2 拖动下限随 J1 变化、通过上位机在实机上拖动示教、操作员布局、iPad 网页操作台、示教–回放的四个阶段、三轴腕部、J4 限位块与 J5 零点基准、新增轴的驱动、夹爪 CAD、台架测试和 ROS 节点；六轴方面有 URDF 导出、MoveIt 配置、驱动与限位、新的 J5 回零逻辑、状态管理与上位机、装配和逐轴检查、示范数据和基线策略。已检查目标之间的依赖没有循环；后续大部分子任务还没有排期和负责人。"
+      ],
+      "tasks": [],
+      "owners": [
+        "P"
       ],
       "branch": null,
       "url": null,
@@ -2043,6 +2161,10 @@
         "New tasks: drive 12 resets (electrical, in progress, now a prerequisite of impedance control) and the teach-and-replay pipeline (phases 1–2 written, feeds reproduce). Updated: impedance control (3 Dec findings and open on-arm tests), operator console (what was added 3–4 Dec), gravity compensation marked done on 2 Dec. Dates removed from the E-stop check, the baseline capture and the six-axis rebuild, which are overdue or waiting for the arm design; they get new dates when they are rescheduled.",
         "新增任务：驱动 12 复位（电气，进行中，现为阻抗控制的前置任务）和示教–回放流程（第 1–2 阶段已写好，供 reproduce 使用）。更新：阻抗控制（12 月 3 日的发现和待做的上机测试）、操作员上位机（12 月 3–4 日新增内容）、重力补偿标记为 12 月 2 日完成。急停确认、五轴基线和六轴装配已过期或在等机械臂设计，已移除日期，重新安排时再填。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null,
       "reports": [
@@ -2065,6 +2187,12 @@
       "note": [
         "The window could not get shorter than 1140 px, so on 1080 px screens the bottom (Emergency Stop included) was cut off; it now fits in 658 px. A Next: row beside the state strip offers the actions valid in the current state (Initialize, Enter Teaching, Start Recording, Replay Latest, ...), so no tab switch is needed. On the hardware and mock backends the console opens on System State with one header. The Workbench sliders, Send Target and waypoint Preview (Sim) / Plan/Execute sent FollowJointTrajectory goals straight to the trajectory bridge, moving the real arm within 1–2.5 s in any state and past the state manager; they, the homing/tool/authority/teaching duplicates and the TODO-only Motors and Tuning tab are left out there (--legacy-workbench restores them). A live 3D arm (URDF meshes thinned to about 3 400 triangles, posed from the measured angles, drawn with QPainter in about 15 ms, at most 15 frames a second, no RViz/MuJoCo/OpenGL) sits above the state graph and in Joints and Scope, replacing the MuJoCo View box; RViz screenshots over ROS were too slow. State Controls are grouped; History is renamed Data Recorder. Offline tests only.",
         "窗口最矮只能到 1140 像素，在 1080 像素的屏幕上底部（包括 Emergency Stop）显示不全；现在最矮 658 像素。状态条旁边的 Next: 一行列出当前状态下可用的操作（Initialize、Enter Teaching、Start Recording、Replay Latest 等），不用再切标签页。实机和 mock 后端下上位机默认打开 System State，只有一条标题栏。Workbench 的滑块、Send Target 和路点的 Preview (Sim) / Plan/Execute 直接向轨迹桥发 FollowJointTrajectory 目标，在任何状态下都会让真机在 1–2.5 秒内动过去，绕过状态管理器；这些控件、与状态机重复的回零/工具/控制权/示教控件，以及在 ROS 下只记 TODO 的 Motors and Tuning 标签页，在实机下都不再显示（--legacy-workbench 可恢复）。状态图上方和 Joints and Scope 里新增实时 3D 机械臂（URDF 网格精简到约 3400 个三角形，按实测角度摆姿态，QPainter 绘制约 15 ms，最多每秒 15 帧，不需要 RViz/MuJoCo/OpenGL），替换了 MuJoCo 的 View 框；通过 ROS 传 RViz 截图太卡。State Controls 已分组；History 改名为 Data Recorder。只通过了离线测试。"
+      ],
+      "tasks": [
+        "console-ui"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/impedance-control",
       "url": null,
@@ -2089,6 +2217,10 @@
         "Two phone clips from 3 Dec 16:33 (push J2 and let go; guide the end through several poses) are on the drag-teaching page. Converted from iPhone HDR (HLG, Dolby Vision) to SDR with tone mapping, played at 2× with the factor burned into the corner, H.264 1080 × 1512, no sound, location metadata removed: 20 MB and 30 MB became 3.1 MB and 4.2 MB with no visible loss at full size.",
         "12 月 3 日 16:33 的两段手机视频（推 J2 后松手；握住末端引导经过几个姿态）放在拖动示教页面。从 iPhone HDR（HLG，杜比视界）经色调映射转成 SDR，以 2 倍速播放并在角上标注倍率，H.264 1080 × 1512，无声音，去掉了定位信息：20 MB 和 30 MB 变成 3.1 MB 和 4.2 MB，原尺寸下看不出损失。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null,
       "reports": [
@@ -2111,6 +2243,12 @@
       "note": [
         "New console tab Trajectory Editor: five joint lanes on one time axis, select by dragging; operations trim, cut with a smooth join, shorten pauses, smooth, set speed and freeze a joint. An edit is a list of operations on the raw recording; saving writes <recording>_vN with the source id and the list, so versions reopen on their raw data and the recording is never changed. Every version is resampled at 100 Hz, given a 30 ms smoothing (the 70 Hz drive feedback recorded at 100 Hz carries timing jitter that made the replay slow the 3 Dec recordings by up to 2.5 ×) and slowed uniformly to the replay speed limit as the replay measures it; errors for the drive limits (95 % rule) and jumps block saving, warnings for high accelerations and moving ends; a self-collision check runs on the URDF meshes. On the 3 Dec run-4 recording, Shorten Pauses and Smooth turn 88 s into a 63 s replay. The console starts without the editor with REMIBOT_EDITOR=0 or --no-editor, so recording can be tested on its own. Preview in RViz (editor and library) sends exactly the replay points to MoveIt's Planned Path display, so a version plays at real time in RViz without moving the arm. Offline tests only.",
         "上位机新增 Trajectory Editor 标签页：五条关节轨道共用一条时间轴，拖动选择；操作包括裁剪、删除并平滑衔接、缩短停顿、平滑、调整速度和冻结关节。一次编辑就是作用在原始录制上的操作列表；保存时写出 <录制编号>_vN，记录来源编号和操作列表，因此版本总是基于原始数据重新打开，录制本身从不改动。每个版本以 100 Hz 重采样，做 30 ms 平滑（以 100 Hz 记录 70 Hz 的驱动反馈会带来时间抖动，曾让回放把 12 月 3 日的录制放慢到 2.5 倍），再按回放的测速方式整体放慢到回放限速；超出驱动限位（95% 规则）和跳变是错误，不能保存；加速度过大和首尾仍在运动是警告；还可以用 URDF 网格做自碰撞检查。12 月 3 日第四轮的录制经过缩短停顿和平滑后，88 秒变成 63 秒的回放。用 REMIBOT_EDITOR=0 或 --no-editor 可以不带编辑器启动上位机，从而单独测试录制。Preview in RViz（编辑器和轨迹库里都有）把回放要发送的点原样发给 MoveIt 的 Planned Path 显示，版本在 RViz 里按实际时间播放，机械臂不动。只通过了离线测试。"
+      ],
+      "tasks": [
+        "tr-editor"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/impedance-control",
       "url": null,
@@ -2135,6 +2273,12 @@
         "Peiyu finished about 95 % of the gripper design: one positional servo in the central housing drives both fingers through a crank and two short connecting rods, the fingers run on two parallel linear guides, and the printed fingers carry pads on the gripping faces. Remaining: the pin joints of the short rods (shoulder screws, washers or thrust needle bearings). Renders of the gripper alone and on the arm are on the gripper page. Next: finish the pin joints, freeze the design, then print and bench-test. Completed on 5 Dec, pin joints included.",
         "Peiyu 完成了夹爪设计的约 95%：中间壳体里的一个位置舵机通过曲柄和两根短连杆同时驱动两个手指，手指在两条平行直线导轨上滑动，打印的手指在夹持面上装有垫片。剩余：短连杆铰接处的轴系（塞打螺丝、垫片或推力滚针轴承）。夹爪单独和装在机械臂上的渲染图放在夹爪页面。下一步：完成铰接轴系、定型，然后打印并做台架测试。12 月 5 日已完成，包括铰接轴系。"
       ],
+      "tasks": [
+        "grip-cad"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null,
       "reports": [
@@ -2157,6 +2301,12 @@
       "note": [
         "Recordings (format 2) now keep joint angles, velocities and measured torques at 100 Hz plus the teach controller's phase changes, with a fixed id, an editable title and description, and set-up facts; the data are never changed after saving and deleting moves a file to .trash/. New console tab Trajectories: list, details, joint-angle plot in degrees with catch and hold markers, replay check, title prompt after each recording, and replay of the selected recording from PREP_POSE (the transition request now carries the recording id). Decided: per-joint cutting is limited to freezing a joint and merging sequential moves, each re-checked; tidied trajectories serve the skill library, while policy training needs varied demonstrations. Also in this change: the two false stops of 3 Dec fixed. Offline tests pass (242); not yet on the arm.",
         "录制（格式 2）现在以 100 Hz 保存关节角度、速度和实测力矩，以及示教控制器的状态变化，并带有固定编号、可修改的标题和说明及设置信息；保存后数据不再改动，删除只是移到 .trash/。上位机新增 Trajectories 标签页：列表、详细信息、以度为单位的关节角度曲线（带接住和保持标记）、回放检查、每次录制后提示起标题，以及从 PREP_POSE 回放选中的录制（状态切换请求现在带上录制编号）。确定：单关节裁剪只限于冻结关节和合并依次的动作，每次都重新检查；整理后的轨迹用于技能库，策略训练需要有变化的示范。同时修复 12 月 3 日的两次误停。离线测试通过（242 个），尚未上机。"
+      ],
+      "tasks": [
+        "tr-library"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/impedance-control",
       "url": null,
@@ -2181,6 +2331,13 @@
         "Session 16:26: drive 12 reset a second time at 16:35, again during a forward drag of J2 (1.16 rad, +0.50 rad/s; run 3: 1.10 rad, +0.58 rad/s), with a steady bus before the drop. The angle alone does not trigger it (40 forward passes through 1.10 rad in three recordings), but the match points to a cable or connector strained in that part of J2's range; to check by hand with the stack stopped. Teach controller: a drive silent for 0.3 s, or one whose torque has not followed its command for 0.4 s, now ends teaching with the other joints held (LOST); commands leave the lost drive out (c49425e). Two false stops of the same session fixed: a joint carried past its catch target counted as not following, and the exit watch compared J2 with home although friction had left it 0.04 rad short. Offline tests pass (231); not yet on the arm.",
         "16:26 的会话中，12 号驱动在 16:35 第二次复位，同样发生在 J2 往前拖动时（1.16 rad，+0.50 rad/s；第三轮为 1.10 rad，+0.58 rad/s），掉线前总线平稳。单靠角度不会触发（三段录制中往前经过 1.10 rad 共 40 次），但两次吻合说明 J2 在这段行程中有线或接插件被拉扯；需要停掉程序后用手检查。示教控制器：驱动沉默 0.3 秒，或力矩 0.4 秒内不符合指令，就结束示教并锁住其余关节（LOST），指令不再包含丢失的驱动（c49425e）。修复同一会话中的两次误停：关节被带过接住目标被当成没跟上；退出时观察拿 J2 和 home 比较，而摩擦让它停在离 home 0.04 rad 处。离线测试通过（231 个），尚未上机。"
       ],
+      "tasks": [
+        "drive12",
+        "impedance5"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": "feat/impedance-control",
       "url": null,
       "reports": [
@@ -2203,6 +2360,13 @@
       "note": [
         "Three runs through the console. The launcher did not start teach_controller.py; fixed (01160b2). Run 1 (14:30): entry, drag, recording and exit worked; the drag box was too tight, so the ranges were widened from a URDF self-collision scan (6ede610). Run 2 (15:13): J3 touched the position limit stored in its drive (+2.127 rad); from then on the drive answered but ignored every command and only braked (torque −11.6 N·m per rad/s of speed), so J3 crept down and could hardly be pulled back, and the repeated catches locked J2 and Exit Teaching ended in ESTOP. Fix: ranges plus catch margin stay 0.03 rad inside the drive limits, and a catch that fails holds instead of looping (e0d3214). Run 3 (15:32): J2's drive (ID 12) stopped answering mid-drag and came back reset after 5.7 s (zero lost); J2 sank forward under the same braking (−11.9 N·m per rad/s) and the supply was cut. The other drives stayed up; the cause of the reset is still open (phase-wire short, the drive's own connectors or the drive itself). Gaps found: a drive that answers but does not obey goes unnoticed (planned: check that the measured torque follows the control law), and a lost drive makes the teach controller stop publishing, so the other joints are not held. Also added: Shut Down button, light console theme, angles in degrees (55a2581).",
         "通过控制台做了三轮测试。启动脚本没有启动 teach_controller.py，已修复（01160b2）。第一轮（14:30）：进入、拖动、录制、退出都正常；拖动范围太窄，按 URDF 自碰撞扫描放宽（6ede610）。第二轮（15:13）：J3 碰到驱动里存的位置限位（+2.127 rad），此后驱动仍应答但不执行任何指令、只剩制动（力矩 −11.6 N·m/(rad/s) × 速度），J3 慢慢下沉且用手很难拉回，反复接住锁住了 J2，Exit Teaching 以急停结束。修复：拖动范围加接住余量离驱动限位至少 0.03 rad，接住失败时保持而不是循环（e0d3214）。第三轮（15:32）：J2 的驱动（ID 12）在拖动中失联，5.7 秒后复位回来（零点丢失），J2 在同样的制动下（−11.9 N·m/(rad/s)）往前沉，手动断电。其余驱动都正常；复位原因待查（三相线短路、驱动自身接插件或驱动本身）。发现缺口：驱动应答但不执行指令时软件察觉不到（计划：检查实测力矩是否符合控制律）；丢失一个驱动时示教控制器停止发送，其余关节没有被锁住。另外新增：Shut Down 按钮、浅色界面、角度制显示（55a2581）。"
+      ],
+      "tasks": [
+        "impedance5",
+        "drive12"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/impedance-control",
       "url": null,
@@ -2235,6 +2399,10 @@
         "Two pages under Project → SS 2026 condense the course report (sections 4.1, 6.2, 7.1), the mid-term and the final presentation: the arm's layout, sizing, actuators, belt drives, printed structure, homing and MATLAB verification; and the control stack, execution chain, state machine, safety and commissioning lessons. 24 figures were extracted from the report PDF. Each page ends with a then-and-now table. The report had already listed the missing MoveIt velocity and acceleration limits as a known limitation; it is still open. The sidebar groups are now labelled by semester only (WS 2026/27, SS 2026).",
         "在“课程项目 → SS 2026”下新增两页，整理自课程报告（4.1、6.2、7.1 节）、中期和终期汇报：机械臂的布局、定尺寸、执行器、同步带传动、打印结构、归零和 MATLAB 验证；以及控制系统、执行链、状态机、安全机制和上机调试的经验。从报告 PDF 中提取了 24 张图。每页最后有一张“当时与现在”对照表。报告当时已把 MoveIt 缺少速度和加速度限制列为已知局限，至今仍未解决。侧栏分组现在只用学期编号（WS 2026/27、SS 2026）。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "ss26-arm-design",
@@ -2263,6 +2431,10 @@
       "note": [
         "Four textbook-style chapters under Tutorials → Robotics principles, each from derivation to Remibot's code, with figures computed from the URDF. Findings while writing them: (1) gravity_model.py agrees with Pinocchio's computeGeneralizedGravity to 9e-16 N·m over 500 random poses; Pinocchio is only used by the console's optional MuJoCo SIL controller, the hardware path does not need it. (2) MoveIt loads pick_ik (global mode) from kinematics.yaml; the README's TRAC-IK is out of date. (3) The five-axis arm can only reach tool directions inside the vertical plane through J1 and the target; a closed-form IK in the IK chapter returns all solutions and matched URDF forward kinematics on 3000 random poses (residual 2e-13). (4) The URDF has velocity=\"0\" and joint_limits.yaml disables velocity and acceleration limits, so MoveIt's time parameterisation falls back to 1 rad/s and 1 rad/s² and ignores the console's 0.3/0.5 scaling factors. To confirm on the lab PC (move_group warns 'Joint velocity limits are not defined'), then set real limits. (5) The stirring circle's Cartesian path runs with jump_threshold 0 and accepts fraction ≥ 0.9; harmless for that circle (one IK branch within the limits), but not a safe default for new paths.",
         "在“教程 → 机器人学原理”下新增四章教科书式教程，每章从推导一直讲到 Remibot 的代码，配图由 URDF 计算生成。写作中得到的结论：(1) gravity_model.py 与 Pinocchio 的 computeGeneralizedGravity 在 500 个随机姿态上相差 9e-16 N·m；Pinocchio 只用于控制台可选的 MuJoCo 软件在环控制器，硬件链路不需要它。(2) MoveIt 从 kinematics.yaml 加载的是 pick_ik（global 模式），README 中写的 TRAC-IK 已过时。(3) 五轴臂只能到达位于“过 J1 轴和目标点的竖直平面”内的工具方向；IK 一章给出的封闭解返回全部解，在 3000 个随机姿态上与 URDF 正运动学一致（残差 2e-13）。(4) URDF 中 velocity=\"0\"，joint_limits.yaml 关闭了速度和加速度限制，所以 MoveIt 的时间参数化退回 1 rad/s、1 rad/s²，控制台的 0.3/0.5 缩放系数不起作用。需在实验室电脑上确认（move_group 会警告 'Joint velocity limits are not defined'），再设置真实限制。(5) 搅拌圆的笛卡尔路径用 jump_threshold 0、接受 fraction ≥ 0.9；对这个圆无害（限位内只有一个 IK 分支），但不宜作为新路径的默认设置。"
+      ],
+      "tasks": [],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2309,6 +2481,12 @@
         "Peiyu chose to integrate drag teaching before freezing the five-axis version, with replay in POSITION_PID through MoveIt, GUI and joystick controls, on feat/impedance-control. ebaf2d1 adds scripts/teach_controller.py (impedance drag, catch-and-resume, 50 Hz recording, entry and exit with set_mode at home only), mapper gating on /arm/teach_active, the states TEACH_ENTERING/TEACHING/TEACH_EXITING and layer-3 REPLAYING in the state manager, GUI buttons, and joystick Share/L1. 200+ offline tests pass, including a full enter-drag-record-exit cycle and a fake-ROS run of the node against a simulated arm. Next: the first console run on the arm, following the guide's test steps.",
         "Peiyu 决定在冻结五轴版本之前先把拖动示教接入控制台：回放用 POSITION_PID 经 MoveIt，GUI 和手柄都能操作，仍在 feat/impedance-control 上。ebaf2d1 新增 scripts/teach_controller.py（阻抗拖动、接住后恢复、50 Hz 录制、只在 home 调用 set_mode 的进入和退出），映射器按 /arm/teach_active 暂停转发，状态管理器新增 TEACH_ENTERING/TEACHING/TEACH_EXITING 和第 3 层 REPLAYING，GUI 按钮以及手柄 Share/L1。200 多个离线测试通过，包括完整的进入—拖动—录制—退出流程，以及节点在模拟机械臂上的假 ROS 运行。下一步：按指南中的测试步骤，第一次通过控制台上机。"
       ],
+      "tasks": [
+        "console"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "drag-teaching",
@@ -2329,6 +2507,12 @@
       "note": [
         "Run 2026-12-02T19-19-00 with a 0.2 N·m, 25 Hz torque dither on J2: stage A 96 % on J2 and J3. The operator found J2 strange and preferred the version without dither. At rest the dither did not move J2 at all (position spread 0.3 mrad, as without it), because 0.2 N·m is well below J2's breakaway friction, and at a 100 Hz command rate a 25 Hz sine is only four steps per period, so it was felt rather than useful. Dither stays in the script, off by default. Settings kept: gravity model URDF + 0.4 kg on link3, scale J2 1.10 and J3 1.05; friction compensation 70 % with eps 0.03 and a 0.02 rad/s deadband; damping 1.0/1.5/1.2/0.3; J1–J4 free, J5 held. Breakaway on J2 remains the main shortcoming; without a joint torque sensor it cannot be anticipated.",
         "运行 2026-12-02T19-19-00，在 J2 上加 0.2 N·m、25 Hz 的力矩抖动：阶段 A J2、J3 补偿率均为 96%。操作员觉得 J2 手感变怪，倾向不加抖动的版本。静止时抖动完全没让 J2 动起来（位置波动 0.3 mrad，与不加时相同），因为 0.2 N·m 远低于 J2 的起步摩擦；而且在 100 Hz 的指令频率下，25 Hz 正弦每个周期只有四个点，结果只是能被感觉到，却没有作用。抖动保留在脚本中，默认关闭。保留的设置：重力模型为 URDF + link3 上 0.4 kg，系数 J2 1.10、J3 1.05；摩擦补偿 70%，eps 0.03，死区 0.02 rad/s；阻尼 1.0/1.5/1.2/0.3；J1–J4 放开，J5 固定。J2 的起步摩擦仍是主要不足；没有关节力矩传感器就无法提前补偿。"
+      ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2351,6 +2535,12 @@
         "Run 2026-12-02T19-11-48 with J3 scale 1.05 and J4 range −0.50..0.90: stage A 95 % (J2) and 97 % (J3). In 19.5 s the operator turned J1 between 1.28 and 1.83 rad, moved J2 (0.41–0.72), J3 (0.39–0.61) and J4 (−0.43..0.15); he found J1 and J4 smooth. The run ended when J4 reached 0.83 rad/s while being turned back. The wrist is light (0.08 N·m friction, damping 0.3) and its measured speed is noisy, so the speed catch is now per joint with 1.5 rad/s for J4 and J5 (another commit on feat/impedance-control). Next: the same run with a 0.2 N·m torque dither on J2 against breakaway friction.",
         "运行 2026-12-02T19-11-48，J3 系数 1.05、J4 范围 −0.50..0.90：阶段 A 补偿率 J2 95%、J3 97%。在 19.5 秒内操作员把 J1 在 1.28–1.83 rad 之间转动，同时动了 J2（0.41–0.72）、J3（0.39–0.61）和 J4（−0.43..0.15）；他觉得 J1 和 J4 都很顺。往回转手腕时 J4 达到 0.83 rad/s，运行结束。手腕很轻（摩擦 0.08 N·m、阻尼 0.3），测得的速度噪声也大，因此速度保护改为按关节设置，J4、J5 为 1.5 rad/s。下一步：同样的运行，在 J2 上加 0.2 N·m 的力矩抖动对付起步摩擦。"
       ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "gravity-report",
@@ -2371,6 +2561,12 @@
       "note": [
         "Run 2026-12-02T19-02-06 with the friction deadband and J1–J4 free: stage A 99 % (J2) and 97 % (J3), no abort. The operator turned J4 and was caught at −0.36 rad, 0.06 rad past its −0.30 end. J3 has now read 0.94, 0.97 and 0.92 of the 1.11-scaled model three times in a row, matching the slightly easier lift, so J3's scale is 1.05. The URDF meshes keep the wrist 21 mm from the upper arm at J4 −0.6 with J3 at 0.20 (1 mm at −1.2), so the J4 drag range is −0.50 to 0.90.",
         "运行 2026-12-02T19-02-06，加了摩擦死区、放开 J1–J4：阶段 A 补偿率 J2 99%、J3 97%，没有中止。操作员转了 J4，在 −0.36 rad（超出 −0.30 端点 0.06 rad）处被接住。J3 连续三次为乘 1.11 后模型的 0.94、0.97、0.92，与\"往上抬稍轻\"一致，因此 J3 系数改为 1.05。按 URDF 网格，J3 在 0.20 时 J4 为 −0.6 手腕离大臂 21 mm（−1.2 时 1 mm），所以 J4 拖动范围改为 −0.50 到 0.90。"
+      ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2393,6 +2589,12 @@
         "Run 2026-12-02T18-50-30 with J1–J4 free (J5 held): stage A 99 % (J2) and 92 % (J3). The operator found J2 nearly usable and J3 still a touch easier upwards (the scaled J3 model is now about 3–6 % high, within the method's repeatability). J1 turned once, at up to 0.6 rad/s, and was caught 0.06 rad past its ±0.3 rad range. The CSV showed that at rest the velocity noise (std 0.007, peaks 0.02 rad/s) passed through tanh(v / 0.03) and flipped the friction compensation by ±0.35 N·m on J2, ±0.2 on J3 and ±0.2 on J1. Changes: a 0.02 rad/s deadband in the compensation; J1 drag range ±2.60 rad, since the operator cleared ±160° at prep; after dragging the arm retracts J2–J5 to prep at the current J1 and turns J1 only at prep. J4 not tried yet.",
         "运行 2026-12-02T18-50-30，放开 J1–J4（J5 固定）：阶段 A 补偿率 J2 99%、J3 92%。操作员觉得 J2 差不多可以用了，J3 仍然往上稍微更顺（乘系数后的 J3 模型现在约高 3–6%，在测量重复性以内）。J1 只转了一次，最快 0.6 rad/s，在超出 ±0.3 rad 范围 0.06 rad 时被接住。CSV 显示：静止时的速度噪声（标准差 0.007、峰值 0.02 rad/s）经过 tanh(v / 0.03) 后，使摩擦补偿在 J2 上跳动 ±0.35 N·m，J3 ±0.2，J1 ±0.2。改动：补偿加 0.02 rad/s 死区；操作员确认 prep 下 J1 ±160° 安全，所以 J1 拖动范围改为 ±2.60 rad；拖动结束后先在当前 J1 角度把 J2–J5 收回 prep，只在 prep 转动 J1。J4 还没试。"
       ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "gravity-report",
@@ -2413,6 +2615,12 @@
       "note": [
         "Run 2026-12-02T18-39-44 with J2 damping 1.5 and 70 % friction compensation: stage A 100 % (J2) and 95 % (J3) compensated. The operator found J3 ideal and J2 now good and smooth, slightly heavier than J3, with some sticking when starting upwards. That is breakaway (static) friction: the compensation tanh(v / eps) is zero at rest and the encoders sit before the gearbox friction, so no command can anticipate a push; the hand has to break the joint loose first. eps lowered from 0.05 to 0.03 rad/s so compensation sets in sooner once the joint creeps; a small torque dither would be the next option if it is still noticeable. J5 stays held and is deferred to the six-axis arm.",
         "运行 2026-12-02T18-39-44，J2 阻尼 1.5、摩擦补偿 70%：阶段 A 补偿率 J2 100%、J3 95%。操作员觉得 J3 很理想，J2 现在也不错、顺滑，比 J3 稍沉，往上起步时有点粘。这是起步（静）摩擦：补偿项 tanh(v / eps) 在静止时为零，而编码器位于减速器摩擦之前，任何指令都无法预知手的推力，只能靠手先把关节推动。eps 从 0.05 降到 0.03 rad/s，让关节一开始蠕动补偿就更快介入；如果仍然明显，下一步可以加小幅力矩抖动。J5 保持固定，推迟到六轴阶段。"
+      ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2435,6 +2643,12 @@
         "Run 2026-12-02T18-23-30 with the measured gravity scale: stage A gave 0.96 (J2) and 0.99 (J3) × the scaled model, 97 % and 98 % compensated. In 23 s of dragging the operator moved J3 between 0.29 and 0.72 rad and J2 between 0.21 and 0.91 rad; every time he let go the arm stayed where it was, so the gravity error stays below the 0.46 N·m of uncompensated J2 friction over that range. The drive output matched tau_ff − D·v within 0.1 N·m. J2 felt light upwards (0.40 rad/s on average) and heavier downwards (0.23 rad/s); with damping 2.0 and half of the 0.91 N·m friction left, J2 was the heaviest joint, so damping is now 1.5 and friction compensation 70 %. The CSV cannot show the hand force, so whether some of the up/down difference comes from the model shape away from the pose remains open. The run ended when J2 was lifted 0.06 rad past its upper end (0.85).",
         "使用实测重力系数的运行 2026-12-02T18-23-30：阶段 A 得到 J2 0.96、J3 0.99（相对于乘系数后的模型），补偿率 97% 和 98%。在 23 秒的拖动中，操作员让 J3 在 0.29–0.72 rad、J2 在 0.21–0.91 rad 之间运动；每次松手机械臂都停在原处，说明在这个范围内重力误差小于 J2 未补偿的 0.46 N·m 摩擦。驱动输出与 tau_ff − D·v 的偏差在 0.1 N·m 以内。J2 往上推很轻（平均 0.40 rad/s），往下推较重（0.23 rad/s）；阻尼 2.0 加上 0.91 N·m 摩擦只补偿一半，J2 是最沉的关节，所以阻尼改为 1.5、摩擦补偿改为 70%。CSV 看不到手的力，因此上下差异是否部分来自远离标定姿态时的模型形状，仍待确认。本次在 J2 被抬过上限（0.85）0.06 rad 时结束。"
       ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "gravity-report",
@@ -2455,6 +2669,12 @@
       "note": [
         "Run 2026-12-02T18-16-37: stage A gave J2 1.08 and J3 1.12 × the model (three runs now average 1.10 and 1.11). The operator again lifted only the forearm and was caught at J3's upper end (0.90). He found lifting slightly smoother than pushing down. In the previous run's CSV, with gravity at 1.12 × model, the hand supplied about 0.62 N·m lifting at 0.43 rad/s and 0.29 N·m pushing down at 0.33 rad/s, against 0.52 and 0.39 N·m of damping: the model shortfall of about 0.1 N·m resists lifting and pulls downward. Changes (a630b3b): feedforward scaled by 1.10 (J2) and 1.11 (J3); a soft wall of 10 N·m/rad past each range end, with the hard catch 0.06 rad further out. In simulation a steady 0.6 N·m push stops at the wall without a catch.",
         "运行 2026-12-02T18-16-37：阶段 A 得到 J2 为模型的 1.08 倍、J3 为 1.12 倍（三次平均 1.10 和 1.11）。操作员仍只推了小臂，在 J3 上限（0.90）处被接住。他觉得往上抬比往下推稍微顺一点。用上一次运行的 CSV、按重力为模型 1.12 倍计算：以 0.43 rad/s 抬起时手需提供约 0.62 N·m，以 0.33 rad/s 下推时约 0.29 N·m，对应的阻尼分别为 0.52 和 0.39 N·m：模型少算的约 0.1 N·m 在上抬时形成阻力，在下推时往下拉。改动（a630b3b）：前馈乘以 1.10（J2）和 1.11（J3）；每个范围端点之外加 10 N·m/rad 的软墙，硬接住再往外 0.06 rad。模拟中持续 0.6 N·m 的推力会停在软墙处，不会触发接住。"
+      ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2477,6 +2697,12 @@
         "Run 2026-12-02T18-07-10, J2 and J3 free (K = 0), gravity feedforward plus 50 % Coulomb friction, damping 2.0 / 1.2 N·m·s/rad. For the first 8 s untouched, J2 and J3 stayed within 1 mrad: no drift. The operator then lifted the forearm (J3 0.42 → 0.79 rad at about 0.45 rad/s), released it (held at 0.79), pushed it down (to 0.40, held) and lifted it again. While moving, the drive supplied 0.4–0.7 N·m against a 1.1 N·m feedforward, so the hand only had to overcome the damping (about 0.5 N·m at 0.45 rad/s) and the remaining friction. The second lift reached the J3 range limit (pose + 0.4 = 0.84 rad); the stiff spring caught the arm as designed, which the operator felt as \"suddenly cannot be pushed\". Stage A of this run gave gravity ratios 1.18 (J2) and 1.04 (J3), against 1.05 and 1.17 in the previous run: the dither method repeats to about ±0.15 N·m. The symmetric range would have let J3 fold to 0.04 rad (7 mm from the upper arm), so the ranges are now absolute with J3 ≥ 0.20 (66134f6).",
         "运行 2026-12-02T18-07-10，只放开 J2 和 J3（K = 0），前馈为重力加 50% 库仑摩擦，阻尼 2.0 / 1.2 N·m·s/rad。前 8 秒不碰，J2、J3 的变化在 1 mrad 以内，没有漂移。随后操作员抬起小臂（J3 从 0.42 到 0.79 rad，约 0.45 rad/s），松手后停在 0.79；再往下推到 0.40，同样停住；然后又抬起。运动时驱动输出 0.4–0.7 N·m，前馈为 1.1 N·m，所以手只需克服阻尼（0.45 rad/s 时约 0.5 N·m）和剩余摩擦。第二次抬起碰到了 J3 的范围上限（姿态 + 0.4 = 0.84 rad），硬弹簧按设计接住了机械臂，操作员的感觉是\"突然推不动了\"。本次阶段 A 的重力比例为 J2 1.18、J3 1.04，上一次为 1.05 和 1.17：往复测法的重复性约 ±0.15 N·m。原来的对称范围会让 J3 折到 0.04 rad（离大臂 7 mm），所以现在改为绝对范围，J3 ≥ 0.20（66134f6）。"
       ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "gravity-report",
@@ -2497,6 +2723,12 @@
       "note": [
         "Before the run, candletool showed the drives back at their defaults after a power cycle (maxTorque 24/24/24/7/4.1 N·m, impedance kp 0.75, kd 0.02) and the firmware position limits intact, so md_node writes only RAM. scripts/impedance_test.sh --hold-only (run 2026-12-02T18-03-36) then selected IMPEDANCE once at home, moved to the turned prep pose and back without any jump, and restored maxTorque. With feedforward off the spring carried J2 1.26 N·m and J3 1.06 N·m; the model (URDF + 0.4 kg on link3) predicts 1.20 and 0.90 (ratios 1.05 and 1.17). With feedforward on only −0.02 and +0.06 N·m were left for the spring. The two feedforward-on phases differ by about 0.1 N·m on J2, the remaining friction effect over one dither period. Next: stage B (drag teaching) with J2 and J3 free.",
         "运行前用 candletool 确认：驱动断电后恢复默认（maxTorque 24/24/24/7/4.1 N·m，阻抗 kp 0.75、kd 0.02），固件位置限位完好，说明 md_node 只写 RAM。随后 scripts/impedance_test.sh --hold-only（运行 2026-12-02T18-03-36）在 home 一次性选定 IMPEDANCE，移动到转过 J1 的 prep 再返回，全程没有跳变，结束时恢复了 maxTorque。前馈关闭时弹簧承担 J2 1.26 N·m、J3 1.06 N·m；模型（URDF + link3 上 0.4 kg）预测 1.20 和 0.90（比例 1.05 和 1.17）。前馈打开时弹簧只剩 −0.02 和 +0.06 N·m。两个前馈开启阶段在 J2 上相差约 0.1 N·m，是一个往复周期内残余的摩擦影响。下一步：阶段 B（拖动示教），只放开 J2 和 J3。"
+      ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2519,6 +2751,12 @@
         "The md_node log of the J1 swing had no failed writes, so the commands reached the drives and the reset target was simply not re-applied. Mode switching on a loaded, enabled arm is therefore unsafe in principle, not only in this script. scripts/impedance_test.py (e66a394) now zeroes, selects IMPEDANCE while disabled, enables under a low torque ceiling, and performs every later change (moves, stiff hold, drag, catch, abort) as a target or gain write; set_mode is called once per run. The rules are in Actuator control modes, section 3.1. In simulation the run passes with and without the target jitter.",
         "J1 甩动那次的 md_node 日志中没有写入失败，说明指令已经到达驱动，只是复位后的目标没有被重新应用。因此在带负载、已使能的机械臂上切换模式原则上就不安全，不只是这个脚本的问题。scripts/impedance_test.py（e66a394）现在先置零，在失能状态下选定 IMPEDANCE，在低力矩上限下使能，之后的所有变化（移动、硬弹簧保持、拖动、接住、中止）都只写目标或增益；每次运行只调用一次 set_mode。规则写在“执行器控制模式”第 3.1 节。在模拟中，有没有目标微小偏移都能通过。"
       ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "mab-control-modes",
@@ -2539,6 +2777,12 @@
       "note": [
         "scripts/impedance_test.sh --hold-only: right after set_mode IMPEDANCE at the turned prep pose, J1 swung from 1.85 to 0 rad in about 0.5 s and the script aborted on tracking error. The CSV shows every drive pulled towards actuator position 0 at the switch (J2 −4.4 N·m, dropping 0.08 rad); J2–J4, whose dithered targets changed every cycle, recovered within 40 ms, while J1, whose target stayed constant, kept 0. Root cause: after a mode change the drive's target resets to 0, and a target equal to the previous write is not applied again. The same would have hit the switch back to POSITION_PID. Fix (b17d20f): targets alternate by 2e-5 rad, each switch runs under a torque ceiling of |feedforward| + 0.6 N·m and is watched for 0.5 s (abort above 0.03 rad; a failed switch back disables the drives), and maxTorque, which ImpedanceCmd overwrites, is read before and restored after. Reproduced in simulation with that drive behaviour; the fix keeps J1 at 1.867. The drives keep the maxTorque written by this run until they are power-cycled.",
         "scripts/impedance_test.sh --hold-only：在转过 J1 的 prep 处执行 set_mode IMPEDANCE 后，J1 在约 0.5 秒内从 1.85 甩到 0 rad，脚本因跟踪误差中止。CSV 显示切换瞬间所有驱动都被拉向执行器位置 0（J2 −4.4 N·m，下沉 0.08 rad）；J2–J4 的目标因往复每个周期都在变，40 ms 内恢复，而 J1 的目标恒定，停在了 0。根本原因：模式切换后驱动的目标复位为 0，而与上一次写入相同的目标不会被再次应用。切回 POSITION_PID 时也会出同样的问题。修复（b17d20f）：目标交替偏移 2e-5 rad；每次切换都在 |前馈| + 0.6 N·m 的力矩上限下进行并观察 0.5 秒（超过 0.03 rad 即中止；切回失败则直接失能）；ImpedanceCmd 会覆盖 maxTorque，运行前读取、结束后恢复。在带这种驱动行为的模拟中复现了问题，修复后 J1 保持在 1.867。本次运行写入的 maxTorque 会保留到驱动断电重启。"
+      ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2569,6 +2813,12 @@
         "Friction identification is complete for J1–J4, so work moved to feat/impedance-control. scripts/impedance_test.sh (f248e73) first checks the gravity feedforward with a stiff spring and a slow dither (feedforward on/off/on), then floats the arm for drag teaching with K = 0, gravity plus 50 % Coulomb friction and damping, catching it outside a box or above 0.8 rad/s. The gravity model uses the 0.4 kg link3 point mass, which predicts the holding test within about 0.1 N·m. A simulation with a heavier true payload (0.5 kg), stiction and the drive's impedance law recovered the 1.10 gravity ratio and showed 91–96 % compensation; the first drag damping (0.6) let a gentle push reach 0.8 rad/s, so it was raised to 1–2 N·m·s/rad. Peiyu proposed one unified calibration script; it is planned for the six-axis arm.",
         "J1–J4 的摩擦辨识已完成，工作转到 feat/impedance-control。scripts/impedance_test.sh（f248e73）先用硬弹簧加慢速往复检查重力前馈（前馈开/关/开），再以 K = 0、重力加 50% 库仑摩擦前馈和阻尼让机械臂浮起进行拖动示教，离开范围或速度超过 0.8 rad/s 时接住。重力模型使用 link3 上 0.4 kg 的质点，它对保持测试的预测误差约 0.1 N·m。在真实负载更重（0.5 kg）、带静摩擦和驱动阻抗律的模拟中，恢复出 1.10 的重力比例，补偿率 91–96%；最初的拖动阻尼（0.6）让轻推就达到 0.8 rad/s，因此提高到 1–2 N·m·s/rad。Peiyu 提议做一个统一的标定脚本，计划在六轴上实现。"
       ],
+      "tasks": [
+        "impedance5"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "gravity-report",
@@ -2589,6 +2839,12 @@
       "note": [
         "After a MoveIt preview of the J3/J4 paths (no self-collision, closest 34 mm), scripts/friction_sweep_test.sh --joints joint3,joint4,joint1 ran without abort. Coulomb friction: J1 0.51, J2 0.91 (earlier run), J3 0.41, J4 0.08 N·m; no viscous term above ±0.05 N·m·s/rad between 0.05 and 0.3 rad/s. J3 gravity is 1.31 × the model, matching the holding test. J1's 0.65 N·m hold is consistent with static friction. The reversal-travel metric read zero on J1 and J3, so it does not work on real data yet; the earlier interpretation for J2 is withdrawn until the CSV has been checked.",
         "在 MoveIt 中预演 J3/J4 路径（无自碰撞，最近 34 mm）之后，scripts/friction_sweep_test.sh --joints joint3,joint4,joint1 完整运行，没有中止。库仑摩擦：J1 0.51、J2 0.91（上一次运行）、J3 0.41、J4 0.08 N·m；在 0.05–0.3 rad/s 之间黏滞项都不超过 ±0.05 N·m·s/rad。J3 的重力是模型的 1.31 倍，与保持测试一致。J1 在保持测试中的 0.65 N·m 与静摩擦相符。反向行程指标在 J1 和 J3 上读数为零，说明它在实测数据上还不起作用；之前对 J2 的解释在检查 CSV 之前撤回。"
+      ],
+      "tasks": [
+        "friction5"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2611,6 +2867,12 @@
         "scripts/friction_sweep_test.sh --joints joint2 ran without abort. Mean friction was 0.86–0.96 N·m at 0.05–0.3 rad/s with no speed trend (F_c 0.91 N·m, F_v 0.05 N·m·s/rad), so J2 friction is Coulomb-dominated. Gravity along the sweep was 1.86 × the model, matching the 1.82 predicted by the holding-test fit (1.45 × model + 0.22 N·m). Reversal travel was 0.001 rad: gravity keeps J2's gear teeth on one flank, so its backlash is not crossed. The following all-joint run stopped before enabling because add_mds missed two drives in each of three attempts; registration now requests only the missing drives, up to 10 times (c457d1a).",
         "scripts/friction_sweep_test.sh --joints joint2 完整运行，没有中止。0.05–0.3 rad/s 下平均摩擦为 0.86–0.96 N·m，不随速度变化（F_c 0.91 N·m，F_v 0.05 N·m·s/rad），所以 J2 以库仑摩擦为主。扫描范围内的重力为模型的 1.86 倍，与保持测试拟合（1.45 × 模型 + 0.22 N·m）推算的 1.82 一致。反向行程 0.001 rad：重力使 J2 的齿面始终压在一侧，不会穿过间隙。随后的全关节运行在使能前停止，因为 add_mds 三次尝试每次都漏掉两个驱动；现在注册只重新请求漏掉的驱动，最多 10 次（c457d1a）。"
       ],
+      "tasks": [
+        "friction5"
+      ],
+      "owners": [
+        "P"
+      ],
       "reports": [
         {
           "page": "gravity-report",
@@ -2631,6 +2893,13 @@
       "note": [
         "scripts/friction_sweep_test.sh (commit e4ad148 on feat/gravity-compensation) reuses the holding test's startup, route and aborts. Each joint sweeps a range around prep at four speeds in both directions; the report gives friction per speed, a Coulomb + viscous fit, the gravity scale along the sweep and the reversal travel. Thirteen offline tests and a simulated run with known friction (J2 F_c 0.9 N·m, F_v 2.0 N·m·s/rad, gravity 1.3 × model; J1 with 0.06 rad take-up) recovered the parameters within 0.03 N·m and 0.1 N·m·s/rad and flagged J1's longer reversal travel. A first version mixed the reversal swing into the fit and underestimated J1's Coulomb term (0.49 instead of 0.65); leaving out the first 0.1 rad after each reversal fixed it. Next: run it on the arm, J2 alone first. Later the same afternoon the J1 belt was re-tensioned after all; the play is much smaller, and each actuator's gearbox keeps a little backlash.",
         "scripts/friction_sweep_test.sh（feat/gravity-compensation 上的 e4ad148）沿用保持测试的启动、路线和中止逻辑。每个关节在 prep 附近以四种速度双向扫描；报告给出各速度的摩擦、库仑 + 黏滞拟合、扫描范围内的重力比例和反向行程。13 个离线测试和一次已知摩擦的模拟运行（J2 F_c 0.9 N·m、F_v 2.0 N·m·s/rad、重力为模型 1.3 倍；J1 有 0.06 rad 松弛）都能恢复参数，误差在 0.03 N·m 和 0.1 N·m·s/rad 以内，并识别出 J1 更长的反向行程。第一版把反向时的力矩摆动混进了拟合，J1 的库仑项被低估（0.49 而非 0.65）；去掉每次反向后的前 0.1 rad 后解决。下一步：上机运行，先只测 J2。当天下午 J1 皮带还是重新张紧了，间隙小了很多；每个执行器的减速器仍有少量间隙。"
+      ],
+      "tasks": [
+        "friction5",
+        "j1belt"
+      ],
+      "owners": [
+        "P"
       ],
       "reports": [
         {
@@ -2660,6 +2929,12 @@
       "note": [
         "scripts/gravity_hold_test.sh ran on the arm through four poses from prep to over_pot, each approached from above and below. Conclusions: the J2 mean follows the model through its sign change (measured ≈ 1.45 × model + 0.22 N·m, residual < 0.03 N·m); J3 is about 1.3 × model. The earlier 3.6× J2 reading at prep was static friction from a single approach direction. Friction bands are 0.6–1.35 N·m on J2 and about 0.45 N·m on J3, as large as gravity. A missing mass of about 0.4 kg on link3 would explain the scale (RMS 0.24 → 0.07 N·m); to confirm by weighing or the known-mass test. J1 held a constant 0.65 N·m (friction retained after its rotation, or cable tension). The first attempt was stopped with Ctrl-C over a cable concern; rclpy then shut down and the hold command could not be sent. Fixed in c8dd1f8 together with registration retries. Before this run, discover missed random IDs in about 16 % of queries while md_node streaming lost no frames, so discover is not used as a bus check.",
         "scripts/gravity_hold_test.sh 在实机上完成了从 prep 到 over_pot 的四个姿态，每个姿态都从上方和下方各接近一次。结论：J2 的平均值跟着模型一起过零变号（实测 ≈ 1.45 × 模型 + 0.22 N·m，残差 < 0.03 N·m）；J3 约为模型的 1.3 倍。之前在 prep 测得 J2 为模型 3.6 倍，是单方向接近带来的静摩擦。摩擦 band：J2 为 0.6–1.35 N·m，J3 约 0.45 N·m，和重力一样大。link3 上缺约 0.4 kg 质量可以解释这个比例（均方根误差 0.24 → 0.07 N·m），待称重或已知砝码测试确认。J1 一直保持 0.65 N·m（转动后保留的摩擦，或线缆拉力）。第一次尝试因担心线缆缠绕按 Ctrl-C 停止，rclpy 随即关闭，保持指令发不出去；已在 c8dd1f8 修复，同时加入注册重试。测试前，discover 每次查询约 16% 会随机漏掉某个 ID，而 md_node 数据流一帧不丢，所以不再用 discover 判断总线。"
+      ],
+      "tasks": [
+        "gravity5"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "feat/gravity-compensation",
       "url": "/commit/c8dd1f8",
@@ -2692,6 +2967,10 @@
         "Compared with a public ros2_control + Pinocchio gravity-compensation and drag-teaching demo. Conclusions: our plan already matches its core (URDF gravity torque as feedforward); added an explicit friction identification step (velocity sweeps per joint and direction, Coulomb plus viscous, smoothed sign) because the 36:1 gearboxes make friction large; drag teaching with zero stiffness becomes the first hardware check of the impedance mode; Pinocchio is used to cross-check our own gravity model. Moving to ros2_control is left for the six-axis restructure, not done now. Because the MD drives run the impedance loop internally, our PC only updates slowly varying feedforward torque, so the command-rate jitter reported for host-side loops matters less.",
         "与一个公开的 ros2_control + Pinocchio 重力补偿与拖动示教演示做了对比。结论：我们的计划已经包含它的核心（由 URDF 计算重力力矩作为前馈）；新增一步明确的摩擦辨识（每个关节按方向做匀速扫描，拟合库仑加黏滞摩擦，零速附近平滑处理），因为 36:1 减速器的摩擦很大；零刚度下的拖动示教作为阻抗模式的第一个实机检查；用 Pinocchio 交叉核对我们自己的重力模型。迁移到 ros2_control 留到六轴重构时再做，现在不做。MD 驱动在内部运行阻抗环，上位机只需更新变化缓慢的前馈力矩，所以对方提到的上位机下发频率导致的抖动，对我们影响较小。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "branch": "gh-pages",
       "url": "/blob/gh-pages/_data/project.json",
       "reports": [
@@ -2714,6 +2993,12 @@
       "note": [
         "After a discussion with Prof. Rönnau on 1 Dec, the semester application is a collaborative assembly at a distance: the arm stages the next parts, follows the person's progress with a camera, reports mistakes on a screen and tidies up; a language model turns requests into a product choice. Conclusions: use a designed kit with tags or colours instead of arbitrary objects; the language model only interprets, while task graphs and step checks stay deterministic; a browser display faces the assembler; the model sits behind an adapter (hosted for the prototype, local Qwen3-VL 8B for the demo); work is split into three streams (robot and integration, perception and kit, tasks/language/display). Kit, deadline and two stream owners are still open. Design page: guides/assembly-demo.",
         "12 月 1 日与 Rönnau 教授讨论后，本学期的应用定为有距离的协作装配：机械臂准备下一步零件，用相机跟踪人的装配进度，在屏幕上提示错误，最后收拾桌面；语言模型把人的请求转换为成品选择。结论：用专门设计、带标签或颜色的装配件，不做任意物体；语言模型只负责理解，任务图和步骤检查保持确定性；面向装配者的屏幕用网页实现；模型放在适配层后面（原型用托管模型，演示用本地 Qwen3-VL 8B）；工作分成三条线（机器人与集成、感知与装配件、任务/语言/屏幕）。装配件、截止时间和两条工作线的负责人尚待确定。设计页面：guides/assembly-demo。"
+      ],
+      "tasks": [
+        "asm-design"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "gh-pages",
       "url": "/blob/gh-pages/guides/assembly-demo.md",
@@ -2738,6 +3023,10 @@
         "The three lab branches were one linear chain on top of main, so main was fast-forwarded to c7bf672 and lab/tracking-recordings, lab/gravity-compensation and lab/console-no-lift were deleted. The old main is tagged v0.3-5dof-lift (course version with the lift); uncommitted iteration-4 work found on the lab PC is kept as archive/wip-local-2026-11-29. Merged local fix/, iter*/ and polish/ branches were removed. The handbook's open pre-merge item, missing drive effort shown as 0 N·m, was fixed first (2371679). New rule: short-lived feat/ and fix/ branches off main, hw-… tags for hardware-verified commits. Roadmap: gravity compensation and impedance control on the five-axis arm, tag v1.0-5dof, then continue in the new remibot repository. Outcome (18:05): scripts/repo_tidy.sh ran on the lab PC; origin now has only main (c7bf672) and gh-pages, plus the tags v0.3-5dof-lift and archive/wip-local-2026-11-29. Seven other old branches (iter1, iter2, iter3b-demo, polish p0/p1, two fix branches) had been squash-merged in PRs #1–#8, so their tips were not ancestors of main; they were first tagged as archive/* and then those redundant tags were removed, since the PRs keep their history. fix/stir-inter-rotation-reposition stays locally because an old worktree still has it checked out. Afterwards the repository was renamed from kitchen_arm_ws to remibot, so the six-axis arm continues in the same repository instead of a copy; the handbook moved to peiyuwang1018.github.io/remibot/.",
         "三个实验分支在 main 之上是一条线性链，因此 main 直接快进到 c7bf672，并删除 lab/tracking-recordings、lab/gravity-compensation 和 lab/console-no-lift。原来的 main 打了标签 v0.3-5dof-lift（带升降台的课程版本）；实验室电脑上发现的未提交的第 4 轮工作保存为 archive/wip-local-2026-11-29。已合并的本地 fix/、iter*/、polish/ 分支已删除。合并前先修复了手册里列出的待办项：驱动未上报力矩时显示为 0 N·m（2371679）。新规则：从 main 拉出短期的 feat/、fix/ 分支，实机验证过的提交打 hw-… 标签。路线：五轴先完成重力补偿和阻抗控制，打 v1.0-5dof 标签，再转到新仓库 remibot。结果（18:05）：scripts/repo_tidy.sh 已在实验室电脑上执行；远端只剩 main（c7bf672）和 gh-pages，以及标签 v0.3-5dof-lift 和 archive/wip-local-2026-11-29。另外 7 个旧分支（iter1、iter2、iter3b-demo、polish p0/p1、两个 fix 分支）当初通过 PR #1–#8 压缩合并，分支末端不在 main 的历史里，所以脚本先把它们打成 archive/* 标签；这些标签是多余的，随后删除，历史保留在 PR 中。fix/stir-inter-rotation-reposition 留在本地，因为一个旧工作树还检出着它。 随后仓库由 kitchen_arm_ws 改名为 remibot，六轴直接在同一仓库继续，不再复制新仓库；手册网址改为 peiyuwang1018.github.io/remibot/。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "branch": "main",
       "url": "/commit/c7bf672"
     },
@@ -2750,6 +3039,12 @@
       "note": [
         "In both the 29 and 30 Nov sessions, J5 followed the move to prep (joint5 = 6.283, one full wrist turn) up to about 5.97 rad and then stayed there for the rest of the session with almost no torque, while later goals commanded 0 and −4.5 rad. The drive appears to leave control at that point (suspected position limit or a latched drive error; not yet read out). Planners kept assuming the commanded J5, which most likely made the stir Cartesian path fail on 30 Nov. Change: prep joint5 is now 0 (same tool orientation, no full turn) in add24c8. Next: after a prep move, run candletool md -i 15 info and read its errors and position limits; clear the error before reuse. Cause (2 Dec): scripts/set_hardware_limits.py writes firmware position limits at 95 % of the software limits; for J5 that is 0.95 × 2π = 5.969 rad, exactly where J5 stopped. The old prep target 2π lay beyond the firmware limit, so the drive left control there. With prep joint5 = 0 the limit is no longer reached; still read the J5 error after the next run and clear it if it is latched.",
         "11 月 29 日和 30 日两次运行中，J5 在去 prep 的动作里（joint5 = 6.283，腕部整转一圈）只走到约 5.97 rad，之后整场停在那里，几乎没有力矩，后续目标给 0 或 −4.5 rad 都不动。看起来驱动在这个位置退出了控制（怀疑是位置限位或锁存的驱动错误，尚未读出）。规划器一直以为 J5 在指令位置，11 月 30 日搅拌的笛卡尔路径失败很可能就是因为这个。改动：add24c8 把 prep 的 joint5 改为 0（末端朝向相同，不再整转一圈）。下一步：去过 prep 之后运行 candletool md -i 15 info，读出错误和位置限位；清除错误后再使用。 原因（12 月 2 日）：scripts/set_hardware_limits.py 把固件位置限位设为软件限位的 95%，J5 的固件上限就是 0.95 × 2π = 5.969 rad，正好是 J5 停住的位置。原来 prep 的目标 2π 超出了固件限位，驱动在那里退出了控制。prep 的 joint5 改为 0 后不会再碰到这个限位；下次运行后仍要读一下 J5 的错误，若有锁存就清除。"
+      ],
+      "tasks": [
+        "console"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "lab/console-no-lift",
       "url": "/commit/add24c8"
@@ -2764,6 +3059,12 @@
         "Two console problems in the 30 Nov hardware run. (1) Switching to MANUAL changed only a flag: in the hardware profile no node read the sticks, and the recording shows stick input with no motor command. (2) A stir planning failure latched ESTOP; at 15:57:01 all five drives went silent for 8 s and came back disabled with a new encoder zero (positions near 0 at the sagged pose), which means a supply interruption rather than CAN. The software had no way to re-enable or re-zero, so only a full restart helped. Changes in add24c8: the state manager jogs joints in MANUAL; drives silent for more than 0.3 s latch ESTOP and mark the calibration invalid; reset moves home when the calibration is still valid, otherwise it returns to manual init and CALIBRATING re-zeroes and re-enables the drives; the console shows the ESTOP reason; recordings include /rosout and the state topics; scripts/stop_kitchen_arm.sh removes leftover processes. Status: committed, offline tests pass (131), hardware not verified. Check steps are in the launch profiles guide.",
         "11 月 30 日实机运行中发现两个控制台问题。(1) 切到 MANUAL 只是改了一个标志位：hardware 模式下没有节点读摇杆，录制里有摇杆输入，却没有任何电机指令。(2) 搅拌规划失败后进入 ESTOP；15:57:01 五个驱动同时静默 8 秒，恢复后都处于失能状态，编码器零点也变了（在下垂后的姿态读数接近 0），说明是电源中断，不是 CAN 问题。软件里没有重新使能、重新置零的路径，只能整套重启。add24c8 的改动：MANUAL 下由 state manager 用摇杆点动关节；驱动静默超过 0.3 s 即进入 ESTOP 并标记标定失效；复位时若标定仍有效就自动回 home，否则回到手动初始化，由 CALIBRATING 重新置零并使能；控制台显示 ESTOP 原因；录制包含 /rosout 和状态话题；scripts/stop_kitchen_arm.sh 清理残留进程。状态：代码已提交，离线测试通过（131 项），实机未验证。检查步骤见启动模式指南。"
       ],
+      "tasks": [
+        "console"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": "lab/console-no-lift",
       "url": "/commit/add24c8"
     },
@@ -2776,6 +3077,12 @@
       "note": [
         "On lab/console-no-lift (75b0345), moving from prep towards over_pot, all /md/joint_states values for J2–J5 turned to exact zeros at once (19:49:22.6, J1 ≈ 1.32 rad, J2 ≈ 1.32 rad) while J1 kept reporting for another 10 s. The feedback rate fell from about 110 Hz to about 6 Hz, consistent with md_node waiting on drives that no longer answered. Without commands the drive watchdogs (100 ms) disabled J2–J5, J2 sank through its gearbox, and supply current returned to the 0.16 A idle level. Before the drop, J2 held 2.1–2.4 N·m at prep against a model 0.61 N·m. Conclusion from the data: a CAN break between J1 and J2 that opens under motion, most likely at the re-soldered J2 port with the cable pulled as J1 turns towards 1.87 rad. Not yet confirmed physically. Next: with the drives powered and idle, rotate J1 and lift J2 by hand while looping discovery, add a service loop and strain relief, and repeat prep → over_pot only after discovery stays complete through the whole J1 range. Outcome (30 Nov): the break became permanent and discovery found only J1. With the CANdle unplugged, the CANdle side read its own 120 Ω but J1 could not see the J5 terminator, which confirmed an open between J1 and J2; it was found and repaired. In the 30 Nov session (15:51–16:01) all five drives then reported at about 117 Hz with no CAN dropout; the only gap was a supply interruption at 15:57 (see 30 Nov). The single-ID misses from the per-call candletool loop were not representative of the md_node stream.",
         "在 lab/console-no-lift（75b0345）上，从 prep 前往 over_pot 途中，J2–J5 的 /md/joint_states 读数同时变成精确的 0（19:49:22.6，J1 ≈ 1.32 rad，J2 ≈ 1.32 rad），而 J1 又继续上报了 10 秒。反馈频率从约 110 Hz 掉到约 6 Hz，符合 md_node 在等待已经不应答的驱动。收不到指令后，驱动看门狗（100 ms）让 J2–J5 失能，J2 带着减速器缓慢下落，电源电流回到 0.16 A 的静息值。掉线前，J2 在 prep 位的保持力矩为 2.1–2.4 N·m，模型值为 0.61 N·m。数据给出的结论：J1 与 J2 之间的 CAN 在运动中断开，最可能是重焊过的 J2 端口，在 J1 转向 1.87 rad 时线缆被拉扯。尚未实物确认。下一步：驱动上电但不使能，一边循环 discover，一边手动转 J1、抬 J2；加线缆余量和应力释放；只有在 J1 全行程内 discover 始终完整之后，才重新测试 prep → over_pot。 结论（11 月 30 日）：故障变成持续断开，discover 只能找到 J1。拔掉 CANdle 后，CANdle 端量得自身的 120 Ω，J1 端却量不到 J5 的终端电阻，确认 J1 与 J2 之间开路；已找到断点并修复。11 月 30 日 15:51–16:01 的运行中，五个驱动都以约 117 Hz 上报，没有任何 CAN 掉线；唯一的中断是 15:57 的一次断电（见 11 月 30 日）。逐次调用 candletool 的循环里那些单个 ID 缺失，不能代表 md_node 的实际数据流。"
+      ],
+      "tasks": [
+        "console"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "lab/console-no-lift",
       "url": "/commit/75b0345"
@@ -2790,6 +3097,12 @@
         "In POSITION_PID, J2 lifted once at a 0.4 rad target but usually stalled: q stayed at 0.007 rad with effort ≈ −0.16 N·m and a Warning Torque flag, while its PID registers matched J3 except position Kp (5.5 vs 10.5). Conclusion: one motor phase wire had come off after the driver board was removed during the repair. With two phases the torque depends on rotor angle, which explains the knocking noise, the weak torque and the occasional successful lift. Next: resolder with strain relief, check equal phase-to-phase resistance, then pass scripts/joint_step_test.sh joint2 0.4 (REACHED, hold effort about 1 N·m, no Warning Torque); recalibrate only if it is still weak. No physical E-stop installed; the bench supply OUTPUT key served as the power cut. Outcome (30 Nov): the detached phase was confirmed and resoldered. J2 then tracked every prep and over_pot move and held over_pot with about 2.5–3 N·m (recording 2026-11-30T15-51-30). The formal step test was not repeated.",
         "位置模式下，J2 曾在 0.4 rad 目标下抬起过一次，但多数情况下堵住不动：q 停在 0.007 rad，effort 约 −0.16 N·m，并报 Warning Torque；PID 寄存器除位置 Kp（5.5 对 10.5）外与 J3 一致。结论：维修时拆过驱动板，之后有一根电机相线脱落。只剩两相时，出力随转子角度变化，这解释了嘎达声、出力弱和偶尔能抬起的现象。下一步：重焊并做好应力释放，确认三相电阻相等，然后用 scripts/joint_step_test.sh joint2 0.4 验收（结论为 REACHED、保持力矩约 1 N·m、无 Warning Torque）；只有仍然无力时才重新标定。未安装实体急停，以学生电源 OUTPUT 键断电。 结论（11 月 30 日）：确认是相线脱落，已重新焊接。之后 J2 跟上了所有 prep 和 over_pot 动作，在 over_pot 以约 2.5–3 N·m 保持（录制 2026-11-30T15-51-30）。正式的单关节阶跃测试尚未重做。"
       ],
+      "tasks": [
+        "console"
+      ],
+      "owners": [
+        "P"
+      ],
       "branch": "lab/console-no-lift",
       "url": "/commit/62f74a4"
     },
@@ -2802,6 +3115,10 @@
       "note": [
         "After the H/L short was fixed, discovery alternated between all five drives, J1–J2 and J1 alone. The CANdle side measured 118 Ω, but the arm side read open despite the J5 terminator, which placed the break before J3. The CAN_H pin of J3's connector towards J2 had a hairline crack; the pin was removed and the wire soldered to the pad. J1–J5 are now discovered, with an occasional single dropout of J4 or J5. Acceptance (20/20 discovery or a 5-minute still run without loss) is pending.",
         "H/L 短路修复后，discover 结果在五个全有、只剩 J1–J2、只剩 J1 之间来回变化。CANdle 端量得 118 Ω，机械臂侧在 J5 已接终端电阻的情况下仍为开路，断点因此锁定在 J3 之前。J3 连接 J2 的接插件上，CAN_H 引脚有一条细微裂缝；已拆除该引脚，把线直接焊在焊盘上。现在 J1–J5 都能发现，偶尔单独缺 J4 或 J5。验收（discover 20 次全中，或静置 5 分钟零缺失）尚未完成。"
+      ],
+      "tasks": [],
+      "owners": [
+        "P"
       ],
       "branch": null,
       "url": null
@@ -2816,6 +3133,10 @@
         "The H and L signal lines at the connector repaired on 27 November were shorted together, preventing device detection. Outcome (29 Nov): the bridge was removed by resoldering and all drives became discoverable again; the remaining intermittent bus was a separate fault, traced to a cracked J3 pin (see 29 Nov).",
         "排查发现，11 月 27 日维修过的电机驱动板端口上，H、L 两根信号线短路，导致设备无法识别。结论（11 月 29 日）：重新焊接消除了短路，驱动重新可被发现；之后剩下的时断时续是另一处故障，定位到 J3 引脚裂缝（见 11 月 29 日）。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "branch": null,
       "url": null
     },
@@ -2829,6 +3150,10 @@
         "Published the original 96-page PDF as a versioned release.",
         "已通过 GitHub Release 发布 96 页原版 PDF。"
       ],
+      "tasks": [],
+      "owners": [
+        "P"
+      ],
       "branch": "gh-pages",
       "url": "/releases/tag/course-report-ss2026"
     },
@@ -2841,6 +3166,12 @@
       "note": [
         "Added logging of dispatched joint references for five- and six-axis analysis. Physical validation remains on the board.",
         "已加入五轴与六轴的下发目标记录功能，实机验证仍列在任务板中。"
+      ],
+      "tasks": [
+        "recorder"
+      ],
+      "owners": [
+        "P"
       ],
       "branch": "lab/tracking-recordings",
       "url": "/commit/9231eb9"

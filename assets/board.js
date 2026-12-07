@@ -16,6 +16,30 @@
   const labels={planned:t("Planned","计划中"),active:t("In progress","进行中"),done:t("Done","已完成")};
   const all=t("All","全部"), unassigned=t("Unassigned","待分工"), unscheduled=t("Unscheduled","待排期");
   let view="roadmap", selected=null;
+  // Dates as local YYYY-MM-DD strings; day arithmetic in whole days.
+  const pad=n=>String(n).padStart(2,"0");
+  const isoDay=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const parseDay=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+  const addDays=(s,n)=>{const d=parseDay(s);d.setDate(d.getDate()+n);return isoDay(d);};
+  const daysBetween=(a,b)=>Math.round((parseDay(b)-parseDay(a))/864e5);
+  const today=isoDay(new Date());
+  // Semantic tags in the to-do list: timing, readiness and who may pick the task up.
+  function tags(task){
+    const out=[];
+    if(task.status!=="done"&&task.dates){
+      const left=daysBetween(today,task.dates[1]);
+      if(left<0)out.push(["overdue",t("Overdue","已逾期"),t("The target end date has passed","暂定结束日期已过")]);
+      else if(left<=3)out.push(["due",left===0?t("Due today","今天到期"):t("Due in "+left+" d",left+" 天内到期"),t("Target end ","暂定结束 ")+task.dates[1]]);
+    }
+    if(task.status==="planned"){
+      const open=task.depends.filter(id=>byId.has(id)&&byId.get(id).status!=="done");
+      if(open.length)out.push(["waiting",t("Waiting on "+open.length,"等待前置 "+open.length+" 项"),open.map(id=>local(byId.get(id).title)).join(" · ")]);
+      else out.push(["ready",t("Ready to start","可开始"),t("Every prerequisite is done","前置任务都已完成")]);
+    }
+    if(task.status!=="done"&&!task.owners.length)out.push(["claim",t("Open to claim","待认领"),t("No owner yet: add your initials to claim it","还没有负责人：填上你的缩写即可认领")]);
+    return out;
+  }
+  function tagNodes(task){return tags(task).map(([kind,label,tip])=>{const n=node("span","tag tag-"+kind,label);n.title=tip;return n;});}
   function options(select,choices){choices.forEach(([value,name])=>select.add(new Option(name,value)));}
   options(branch,[["",all],...Array.from(new Set([...data.tasks,...data.log].map(x=>x.branch).filter(Boolean))).sort().map(b=>[b,b]),["none",t("No branch assigned","未关联分支")]]);
   options(owner,[["",all],...Array.from(new Set(data.tasks.flatMap(x=>x.owners))).sort().map(v=>[v,v]),["none",unassigned]]);
@@ -200,10 +224,11 @@ function matchesOwner(task) {
       button.id="todo-toggle-"+task.id;content.id="todo-detail-"+task.id;
       button.setAttribute("aria-controls",content.id);content.setAttribute("aria-labelledby",button.id);
       content.setAttribute("role","region");content.append(...taskContent(task));
-      const meta=node("span","task-meta");meta.append(dates(task),avatars(task));
+      const meta=node("span","task-meta");meta.append(dates(task),avatars(task),...tagNodes(task));
       if(task.parent&&byId.has(task.parent))name.append(node("small","todo-parent",local(byId.get(task.parent).title)));
       name.append(node("strong","",local(task.title)),meta);
-      button.append(node("span","chevron"),name,node("span","todo-lane",local(data.lanes[task.lane])),node("span","todo-state",labels[task.status]));
+      const state=node("span","todo-state");state.append(node("span","state-pill sp-"+task.status,labels[task.status]));
+      button.append(node("span","chevron"),name,node("span","todo-lane",local(data.lanes[task.lane])),state);
       button.onclick=()=>{selected=selected===task.id?null:task.id;inlineSelection();syncUrl();};
       row.append(button,content);list.append(row);
     }
@@ -228,33 +253,104 @@ function matchesOwner(task) {
     if(!entries.length)target.append(node("p","muted",t("No dated events for this branch.","该分支尚无带日期的日志。")));
     return entries.length;
   }
+  // Weekly brief: the work log of one week (Monday to Sunday), grouped by goal, for the
+  // group or one person; copied or downloaded as a two-level Markdown list.
+  const week=root.querySelector("#brief-week"), who=root.querySelector("#brief-who");
+  const mondayOf=day=>addDays(day,-((parseDay(day).getDay()+6)%7));
+  const thisMonday=mondayOf(today), lastMonday=addDays(thisMonday,-7);
+  const firstLog=data.log.map(x=>x.date).sort()[0]||lastMonday;
+  const weeks=[];for(let m=thisMonday;m>=mondayOf(firstLog)&&weeks.length<26;m=addDays(m,-7))weeks.push(m);
+  const span=m=>m+" – "+addDays(m,6).slice(5);
+  weeks.forEach(m=>week.add(new Option((m===thisMonday?t("This week ","本周 "):m===lastMonday?t("Last week ","上周 "):"")+span(m),m)));
+  week.value=lastMonday;
+  const people=Array.from(new Set([...data.tasks.flatMap(x=>x.owners),...data.log.flatMap(x=>x.owners||[])])).sort();
+  options(who,[["",t("Group","小组")],...people.map(p=>[p,p])]);
+  function logOwners(entry){
+    if(entry.owners&&entry.owners.length)return entry.owners;
+    return Array.from(new Set((entry.tasks||[]).filter(id=>byId.has(id)).flatMap(id=>byId.get(id).owners)));
+  }
+  function isoWeek(day){const d=parseDay(day);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const jan4=new Date(d.getFullYear(),0,4);
+    return d.getFullYear()+"-W"+pad(1+Math.round(((d-jan4)/864e5-3+(jan4.getDay()+6)%7)/7));}
+  function briefGroups(){
+    const from=week.value,to=addDays(from,6),person=who.value,groups=new Map();
+    const other=t("Other work","其他工作");let seq=0;
+    const add=(goalId,date,text,owners)=>{
+      const key=goalId&&byId.has(goalId)?local(byId.get(goalId).title):other;
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push({date,seq:seq++,text:text+(!person&&owners.length?" — "+owners.join(", "):"")});
+    };
+    for(const entry of [...data.log].reverse()){            // the log is newest first; within a day keep the written order
+      if(entry.date<from||entry.date>to||!matches(entry))continue;
+      const owners=logOwners(entry);if(person&&!owners.includes(person))continue;
+      const first=(entry.tasks||[]).find(id=>byId.has(id));
+      add(first?goalOf(first):null,entry.date,entry.date.slice(5)+" "+local(entry.title),owners);
+    }
+    for(const task of data.tasks){
+      if(task.status!=="done"||!task.dates||task.dates[1]<from||task.dates[1]>to||!isLeaf(task)||!matches(task))continue;
+      if(person&&!task.owners.includes(person))continue;
+      add(goalOf(task.id),task.dates[1],"✓ "+t("Done: ","完成：")+local(task.title),task.owners);
+    }
+    const list=[...groups.entries()].map(([name,items])=>[name,items.sort((a,b)=>a.date.localeCompare(b.date)||a.seq-b.seq)]);
+    list.sort((a,b)=>(a[0]===other)-(b[0]===other)||b[1].length-a[1].length);
+    return list;
+  }
+  function briefTitle(){return t("Remibot weekly brief","Remibot 周报")+" · "+week.value+" – "+addDays(week.value,6)+" · "+(who.value||t("Group","小组"));}
+  function briefMarkdown(groups){
+    const lines=["**"+briefTitle()+"**",""];
+    if(!groups.length)lines.push("- "+t("No work logged this week.","本周没有记录的工作。"));
+    groups.forEach(([name,items])=>{lines.push("- "+name);items.forEach(i=>lines.push("  - "+i.text));});
+    return lines.join("\n")+"\n";
+  }
+  function drawBrief(){
+    const groups=briefGroups(), preview=root.querySelector("#brief-preview");preview.replaceChildren();
+    preview.append(node("strong","brief-title",briefTitle()));
+    const top=node("ul","brief-list");
+    groups.forEach(([name,items])=>{const li=node("li","",name),sub=node("ul");items.forEach(i=>sub.append(node("li",i.text.startsWith("✓")?"brief-done":"",i.text)));li.append(sub);top.append(li);});
+    if(!groups.length)top.append(node("li","muted",t("No work logged this week.","本周没有记录的工作。")));
+    preview.append(top);
+    root.querySelector("#brief-copy").onclick=async e=>{
+      const text=briefMarkdown(briefGroups()),button=e.currentTarget;
+      try{await navigator.clipboard.writeText(text);}catch(_){const area=node("textarea");area.value=text;document.body.append(area);area.select();document.execCommand("copy");area.remove();}
+      button.textContent=t("Copied","已复制");setTimeout(()=>button.textContent=t("Copy Markdown","复制 Markdown"),1500);
+    };
+    root.querySelector("#brief-download").onclick=()=>{
+      const blob=new Blob([briefMarkdown(briefGroups())],{type:"text/markdown"}),a=node("a");
+      a.href=URL.createObjectURL(blob);a.download="remibot-brief-"+isoWeek(week.value)+"-"+(who.value||"group")+".md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    };
+    return groups.reduce((n,g)=>n+g[1].length,0);
+  }
   function syncUrl(){
     const u=new URL(location.href);u.searchParams.set("view",view);
     if(selected)u.searchParams.set("task",selected);else u.searchParams.delete("task");
     if(branch.value)u.searchParams.set("branch",branch.value);else u.searchParams.delete("branch");
+    if(view==="brief"){u.searchParams.set("week",week.value);if(who.value)u.searchParams.set("who",who.value);else u.searchParams.delete("who");}
+    else{u.searchParams.delete("week");u.searchParams.delete("who");}
     history.replaceState(null,"",u);document.querySelectorAll(".languages a").forEach(a=>{const target=new URL(a.href);target.search=u.search;a.href=target;});
   }
   function display(){
     root.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
-    ["roadmap","todo","log"].forEach(id=>root.querySelector("#"+id).hidden=id!==view);
+    ["roadmap","todo","log","brief"].forEach(id=>root.querySelector("#"+id).hidden=id!==view);
     edges.closest("label").hidden=view!=="roadmap";
     let count;
     if(view==="roadmap"){drawBoard();count=data.tasks.filter(isGoal).filter(x=>family(x).some(matches)).length;}
     if(view==="todo")count=drawTodo();
     if(view==="log")count=drawLog();
-    root.querySelector("#board-summary").textContent=view==="log"?(count+t(" dated events"," 条工作记录")):
+    if(view==="brief")count=drawBrief();
+    root.querySelector("#board-summary").textContent=view==="brief"?(count+t(" items"," 条")):view==="log"?(count+t(" dated events"," 条工作记录")):
       view==="roadmap"?(count+t(" goals · "," 个目标 · ")+data.tasks.filter(x=>!isGoal(x)).length+t(" subtasks"," 项子任务")+" · "+t("3 phases · 5 workstreams","3 个阶段 · 5 条泳道")):
       (count+t(" tasks"," 项任务")+" · "+t("subtasks and goals without subtasks","子任务及无子任务的目标"));
     detail.hidden=view!=="roadmap"||!selected;
-    if(selected && view!=="log")selectTask(selected,false);
+    if(selected && (view==="roadmap"||view==="todo"))selectTask(selected,false);
     syncUrl();
   }
   const query=new URLSearchParams(location.search);
-  if(["roadmap","todo","log"].includes(query.get("view")))view=query.get("view");
+  if(["roadmap","todo","log","brief"].includes(query.get("view")))view=query.get("view");
+  if([...week.options].some(o=>o.value===query.get("week")))week.value=query.get("week");
+  if([...who.options].some(o=>o.value===query.get("who")))who.value=query.get("who");
   if([...branch.options].some(o=>o.value===query.get("branch")))branch.value=query.get("branch");
   if(byId.has(query.get("task")))selected=query.get("task");
   root.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;display();});
-  [branch,owner,status].forEach(select=>select.onchange=()=>{selected=null;display();});
+  [branch,owner,status,week,who].forEach(select=>select.onchange=()=>{selected=null;display();});
   edges.onchange=lines;
   new ResizeObserver(()=>requestAnimationFrame(lines)).observe(swim);display();
   // Arriving from a link with ?task= (e.g. the experiment roadmap): show that task's details.

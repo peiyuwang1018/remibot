@@ -10,7 +10,12 @@ Reports, without changing anything:
 - a task in progress or planned whose end date has passed;
 - a task marked done whose dependencies are not done, or without a completion date;
 - missing English or Chinese title or detail;
-- board ids in the experiment roadmap (_data/roadmap.yml) that do not exist.
+- board ids in the experiment roadmap (_data/roadmap.yml) that do not exist;
+- log entries: unknown ids in `tasks`, `owners` that are not initials.
+
+Log entries may name the tasks they report on (`tasks`, board ids) and who did the work
+(`owners`, initials as in tasks). The weekly brief groups entries by the goal of their first
+task and filters them by owner (an entry without `owners` takes its tasks' owners).
 Exit code 1 if anything is reported.
 """
 import datetime as dt
@@ -60,6 +65,14 @@ for t in tasks:
         open_deps = [d for d in t.get("depends") or [] if d in by_id and by_id[d]["status"] != "done"]
         if open_deps:
             problems.append(f"{t['id']}: done while dependencies are open: {open_deps}")
+
+for entry in data["log"]:
+    for ref in entry.get("tasks") or []:
+        if ref not in by_id:
+            problems.append(f"log {entry['date']} {entry['title'][0]!r}: unknown task {ref}")
+    for who in entry.get("owners") or []:
+        if not re.fullmatch(r"[A-Z]{1,3}", str(who)):
+            problems.append(f"log {entry['date']} {entry['title'][0]!r}: owner {who!r} is not initials")
 
 roadmap = root / "_data" / "roadmap.yml"
 if roadmap.exists():

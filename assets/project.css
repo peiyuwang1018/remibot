@@ -95,6 +95,29 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 .chevron { width:7px; height:7px; border:solid #526477; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
 .todo-toggle[aria-expanded=true] .chevron { transform:rotate(135deg); }
 .todo-content { margin:0 0 10px 32px; border:1px solid var(--line); border-radius:5px; }
+/* Semantic tags in the to-do list: status pill, timing, readiness, open to claim. */
+.state-pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid; white-space:nowrap; }
+.sp-planned { color:#4b5563; background:#f3f4f6; border-color:#d1d5db; }
+.sp-active { color:#1e40af; background:#dbeafe; border-color:#93c5fd; }
+.sp-done { color:#166534; background:#dcfce7; border-color:#86efac; }
+.tag { display:inline-block; padding:0 7px; border-radius:4px; font-size:11px; line-height:18px; font-weight:600; border:1px solid; white-space:nowrap; }
+.tag-overdue { color:#991b1b; background:#fee2e2; border-color:#fca5a5; }
+.tag-due { color:#92400e; background:#fef3c7; border-color:#fcd34d; }
+.tag-ready { color:#115e59; background:#ccfbf1; border-color:#5eead4; }
+.tag-waiting { color:#5b5f6b; background:#f1f2f6; border-color:#cfd3dc; border-style:dashed; }
+.tag-claim { color:#6b21a8; background:#f3e8ff; border-color:#d8b4fe; }
+.todo-title .task-meta { flex-wrap:wrap; gap:6px; }
+.tag-legend { display:inline-flex; flex-wrap:wrap; gap:6px; margin-left:auto; }
+.todo-lane { justify-self:start; padding:2px 9px; border-radius:999px; font-size:12px; color:#374151; background:var(--tone); border:1px solid var(--accent); white-space:nowrap; }
+/* Weekly brief */
+.brief-preview { border:1px solid var(--line); border-radius:8px; padding:14px 18px; background:#fff; font-size:14px; }
+.brief-title { display:block; margin-bottom:8px; }
+.prose .brief-list { margin:0; padding-left:20px; }
+.prose .brief-list > li { margin:6px 0 2px; font-weight:600; }
+.prose .brief-list ul { margin:2px 0 6px; padding-left:20px; font-weight:400; }
+.prose .brief-list ul li { margin:1px 0; }
+.brief-done { color:#166534; }
+.prose p.brief-note { font-size:13px; margin-top:8px; }
 .todo-content .task-attrs { margin-bottom:0; }
 .inspector .text-link { display:inline; font:inherit; padding:0; border:0; background:transparent; text-decoration:underline; color:var(--blue); }
 #drawing .assembly-frame { fill:#f4f7f9; stroke:#8999a8; stroke-width:1.15; }
