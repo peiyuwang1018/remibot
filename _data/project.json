@@ -910,8 +910,8 @@
       "branch": "feat/six-axis",
       "status": "active",
       "detail": [
-        "6 Dec, software side on feat/six-axis: every script reads the arm from scripts/motor_config_6dof.yaml when REMIBOT_ARM=6dof (ids 11–16, joint6 = the former joint5). Still open on the arm: the ids and directions of J5/J6 and the J5 limits, then set_hardware_limits.py. motor_init, mapper, feedback bridge and trajectory bridge for IDs 11–16; firmware limits from set_hardware_limits.py; all six drives found at start-up.",
-        "12 月 6 日，软件部分在 feat/six-axis：REMIBOT_ARM=6dof 时所有脚本从 scripts/motor_config_6dof.yaml 读取机械臂（ID 11–16，joint6 即原来的 joint5）。仍待实机：J5/J6 的 ID 和方向、J5 限位，然后运行 set_hardware_limits.py。 ID 11–16 的 motor_init、映射节点、反馈桥和轨迹桥；用 set_hardware_limits.py 写固件限位；启动时六个驱动都能找到。"
+        "6 Dec, software side on feat/six-axis: every script reads the arm from scripts/motor_config_6dof.yaml when REMIBOT_ARM=6dof (ids 11–16, joint6 = the former joint5). 7 Dec: limits set, J5 ±52.5° (mechanical stops), J6 ±180° for now. Still open on the arm: the ids and directions of J5/J6, then set_hardware_limits.py. motor_init, mapper, feedback bridge and trajectory bridge for IDs 11–16; firmware limits from set_hardware_limits.py; all six drives found at start-up.",
+        "12 月 6 日，软件部分在 feat/six-axis：REMIBOT_ARM=6dof 时所有脚本从 scripts/motor_config_6dof.yaml 读取机械臂（ID 11–16，joint6 即原来的 joint5）。12 月 7 日：限位已定，J5 ±52.5°（机械限位），J6 暂定 ±180°。仍待实机：J5/J6 的 ID 和方向，然后运行 set_hardware_limits.py。 ID 11–16 的 motor_init、映射节点、反馈桥和轨迹桥；用 set_hardware_limits.py 写固件限位；启动时六个驱动都能找到。"
       ],
       "parent": "six-sw"
     },
@@ -1696,6 +1696,19 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-07",
+      "title": [
+        "Six-axis joint limits: J5 ±52.5°, J6 ±180°",
+        "六轴关节限位：J5 ±52.5°，J6 ±180°"
+      ],
+      "note": [
+        "J5 turns ±52.5° between its mechanical stops; J6 is limited to ±180° for now; J4 keeps its five-axis range. Entered in motor_config_6dof.yaml, the sim model and remibot6.urdf; the J5 drag range in impedance_test_6dof.yaml shrank to ±0.7 rad to stay inside the firmware limits. The wrist singularity at J5 = 90° is now out of reach.",
+        "J5 在两侧机械限位之间转 ±52.5°；J6 暂定 ±180°；J4 沿用五轴的范围。已写入 motor_config_6dof.yaml、仿真模型和 remibot6.urdf；impedance_test_6dof.yaml 里 J5 的拖动范围缩到 ±0.7 rad，以留在固件限位以内。J5 = 90° 处的腕部奇异因此到不了。"
+      ],
+      "branch": "feat/six-axis",
+      "url": "/tree/feat/six-axis"
+    },
     {
       "date": "2026-12-06",
       "title": [

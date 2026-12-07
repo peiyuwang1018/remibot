@@ -100,7 +100,7 @@ The state manager calls `CartesianJog.step` every 50 ms:
 
 The first push starts from the last joint target sent, if it is within 0.2 rad of the measured joints, otherwise from the measured joints, as in the joint jog, so gravity sag does not become a step down.
 
-**Where the singular poses are.** On six axes, J4 and J6 line up at J5 = ±90° (wrist singularity), right at the edge of the placeholder J5 limits; with the arm stretched out the position directions degenerate as well. In working poses the smallest singular value of $$\mathbf W\mathbf J$$ is about 0.03–0.05 and about 0.01 at J5 = 80°, so the damping only acts close to those poses.
+**Where the singular poses are.** On six axes, J4 and J6 line up at J5 = ±90° (wrist singularity), outside J5's ±52.5° mechanical stops, so the arm cannot reach it. What remains is the arm stretched out, where the position directions degenerate. In working poses the smallest singular value of $$\mathbf W\mathbf J$$ is about 0.03–0.05, and still about 0.028 with J5 at its stop, so the damping only acts near a stretched arm.
 
 ## 6. Five and six axes
 {: #five-six}
