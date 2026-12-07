@@ -95,9 +95,9 @@ class SixAxisJogTest(unittest.TestCase):
         return (p1 - p0), r0.T @ rotation_log(r1 @ r0.T)
 
     def test_each_translation_moves_the_tool_along_its_axis_only(self):
-        # left stick up: forward at 5 cm/s; D-pad left (-1) and up (-1): left and up at 3 cm/s
-        for index, value, direction, least in ((AXIS_LEFT_UD, 1.0, 0, 0.08), (AXIS_DPAD_H, -1.0, 1, 0.05),
-                                               (AXIS_DPAD_V, -1.0, 2, 0.05)):
+        # left stick up: forward at 5 cm/s; D-pad left (+1) and up (+1): left and up at 3 cm/s
+        for index, value, direction, least in ((AXIS_LEFT_UD, 1.0, 0, 0.08), (AXIS_DPAD_H, 1.0, 1, 0.05),
+                                               (AXIS_DPAD_V, 1.0, 2, 0.05)):
             with self.subTest(index=index):
                 axes = rest()
                 axes[index] = value
@@ -145,7 +145,7 @@ class SixAxisJogTest(unittest.TestCase):
     def test_floor(self):
         jog = CartesianJog(self.chain, self.arm.limit_list, self.speed, 0.15, floor_z=0.15)
         axes = rest()
-        axes[AXIS_DPAD_V] = 1.0                        # D-pad down
+        axes[AXIS_DPAD_V] = -1.0                       # D-pad down
         q = drive(jog, work_pose(self.arm), axes, seconds=4.0)
         self.assertGreater(self.chain.forward(q)[0][2], 0.15 - 0.003)
 
@@ -159,7 +159,7 @@ class FiveAxisJogTest(unittest.TestCase):
         arm, chain = load("5dof")
         jog = CartesianJog(chain, arm.limit_list, (0.3,) * 4 + (0.6,), 0.15)
         axes = rest()
-        axes[AXIS_DPAD_H] = -1.0          # sideways: the five-axis arm has to turn the tool to get there
+        axes[AXIS_DPAD_H] = 1.0           # D-pad left, sideways: the five-axis arm has to turn the tool to get there
         q0 = work_pose(arm)
         q1 = drive(jog, q0, axes)
         dp = chain.forward(q1)[0] - chain.forward(q0)[0]

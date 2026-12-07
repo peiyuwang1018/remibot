@@ -60,8 +60,8 @@ def _deadzone(value: float) -> float:
 # constants in kitchen_qt/joy_mapping.py.
 TOOL_JOG_INPUTS = {
     "x":     ("axis", "AXIS_LEFT_UD", +1, 1.0),    # left stick up: forward (+x of base_link)
-    "y":     ("axis", "AXIS_DPAD_H", -1, 0.6),     # D-pad left (-1): left (+y), 3 cm/s
-    "z":     ("axis", "AXIS_DPAD_V", -1, 0.6),     # D-pad up (-1): up (+z), 3 cm/s
+    "y":     ("axis", "AXIS_DPAD_H", +1, 0.6),     # D-pad left (+1): left (+y), 3 cm/s
+    "z":     ("axis", "AXIS_DPAD_V", +1, 0.6),     # D-pad up (+1): up (+z), 3 cm/s
     "roll":  ("axis", "AXIS_RIGHT_LR", -1, 1.0),   # right stick right: clockwise seen from behind the gripper
     "pitch": ("axis", "AXIS_RIGHT_UD", -1, 1.0),   # right stick up: lift the tip (negative about the tool's y)
     "yaw":   ("axis", "AXIS_LEFT_LR", +1, 1.0),    # left stick left: turn left (about the tool's z)

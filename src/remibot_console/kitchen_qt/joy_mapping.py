@@ -10,11 +10,11 @@ BTN_SHARE = 8  # STOWED <-> TEACHING; in PREP_POSE (AUTO): replay the latest rec
 BTN_OPTIONS = 9  # EMERGENCY STOP
 BTN_PS = 10  # MANUAL: switch the jog between joints and the tool (Cartesian); the system may capture it
 BTN_JOG_FRAME = BTN_PS
-BTN_BACK_L = 11  # Third-party controller back paddle. MANUAL, six axes: joint5 - (joint jog), roll - (tool jog)
-BTN_BACK_R = 12  # Third-party controller back paddle. MANUAL, six axes: joint5 + (joint jog), roll + (tool jog)
+BTN_BACK_L = 11  # Back paddle L, same button as pressing the left stick (L3). MANUAL, six axes: joint5 - (joint jog)
+BTN_BACK_R = 12  # Back paddle R, same button as pressing the right stick (R3). MANUAL, six axes: joint5 + (joint jog)
 
-AXIS_DPAD_H = 6  # -1 LEFT: SPOON; +1 RIGHT: SPATULA
-AXIS_DPAD_V = 7  # -1 UP: GRIPPER; +1 DOWN: undock current tool
+AXIS_DPAD_H = 6  # +1 LEFT, -1 RIGHT (checked 2026-12-07). Tool jog: left/right
+AXIS_DPAD_V = 7  # +1 UP, -1 DOWN (checked 2026-12-07). Tool jog: up/down
 
 AXIS_LEFT_LR = 0  # Manual mode only
 AXIS_LEFT_UD = 1  # Manual mode only
