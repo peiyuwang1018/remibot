@@ -44,6 +44,27 @@ View the scene:
 On macOS, scripts that use `mujoco.viewer.launch_passive` must run with `uv run mjpython` instead of `python`.
 On a Linux machine without a display, set `MUJOCO_GL=egl` for offscreen rendering.
 
+## Task A: back to the prep pose
+
+`remibot_sim/tasks/reach_pose.py`, registered as `Remibot/ReachPose-v0` when `remibot_sim.tasks` is imported.
+Random start pose → prep pose `(0, 0.471, 0.436, 0.035, 0, 0)`; observation the six joint angles
+(optionally plus velocities), action the next joint target, 20 Hz, gripper open. Success: every joint
+within 0.02 rad for 0.5 s. Failures: `collision_table`, `collision_mount`, `collision_self`, `timeout`.
+`reset(seed=k)` gives the same start every time; `EVAL_SEEDS` (10000–10049) is the evaluation set.
+
+The drives hold position with integral action; the model's PD actuators would sag (J3 about 0.02 rad at prep),
+so the tasks load the arm with gravity feed-forward through the actuators (`remibot_sim/arm.py`).
+
+    uv run python scripts/run_task_a.py                 # scripted expert, seeds 0-4
+    uv run python scripts/run_task_a.py --eval          # the 50 evaluation seeds
+    uv run python scripts/run_task_a.py --viewer        # watch (macOS: uv run mjpython ...)
+    uv run python scripts/run_task_a.py --video out/task_a.mp4   # Linux without display: MUJOCO_GL=egl
+    uv run python -m unittest discover -s tests
+
+`remibot_sim/experts.py` has the scripted expert: a straight joint-space line to the goal with a
+minimum-jerk profile, at most 0.5 rad/s on J1–J4 and 1 rad/s on J5–J6. Start poses are sampled so that
+this path is collision-free, so the expert succeeds from every start.
+
 ## Layout
 
 | Path | Step | Content |
@@ -53,6 +74,10 @@ On a Linux machine without a display, set `MUJOCO_GL=egl` for offscreen renderin
 | `remibot_sim/model/parts/` | S1 | per-link meshes from the STEP: `<link>.stl` visual (12k faces), `<link>_collision.stl` (3k), `<link>_view.stl` for the console |
 | `tools/` | S1 | cad_to_parts.py, build_urdf.py, urdf_to_mjcf.py, check_model.py |
 | `scripts/check_env.py` | | environment check |
+| `remibot_sim/arm.py` | S2 | the arm as the tasks use it: gravity feed-forward, joint indices, collision kinds |
+| `remibot_sim/tasks/` | S2 | task A (`reach_pose.py`); task B to follow |
+| `remibot_sim/experts.py` | S4 | scripted expert for task A |
+| `scripts/run_task_a.py`, `tests/` | S2 | run the expert on task A; unit tests |
 
 Tasks (S2), scripted demonstrations (S4), the episode converter (S3) and evaluation (S5) get their own subpackages
 under `remibot_sim/` as they are written.
