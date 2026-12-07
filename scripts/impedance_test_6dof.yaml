@@ -83,7 +83,7 @@ drag:                          # stage B: no spring, gravity + part of the frict
     - [0.25, 1.70]             # J2: over_pot needs 1.55
     - [0.20, 2.00]             # J3: catch at 2.06, firmware 2.127
     - [-1.65, 1.00]            # J4: catch at -1.71 / 1.06, firmware -1.757 / 1.146; lower end also follows J3
-    - [-1.0, 1.0]              # J5: inside the +-90 deg placeholder limits
+    - [-0.7, 0.7]              # J5: firmware limits +-0.870 (95 % of its +-52.5 deg stops) minus margins
     - [-1.0, 1.0]              # J6
   # [J3, lowest J4] pairs, linear in between, constant outside. From a scan in
   # 0.02-0.05 rad steps over J2 0.2..1.7: every point keeps 15 mm between links at

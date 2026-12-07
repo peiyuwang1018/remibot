@@ -98,8 +98,15 @@ class SixAxisTest(unittest.TestCase):
 
     def test_tool_roll_moves_to_joint6(self):
         old, new = self.five.motor("joint5"), self.arm.motor("joint6")
-        self.assertEqual((new.gear_ratio, new.direction, new.limits), (old.gear_ratio, old.direction, old.limits))
+        self.assertEqual((new.gear_ratio, new.direction), (old.gear_ratio, old.direction))
         self.assertEqual(len(set(self.arm.ids)), 6)
+
+    def test_measured_wrist_limits(self):
+        # 7 Dec 2026: J5 +-52.5 deg (mechanical stops), J6 +-180 deg for now
+        lo5, hi5 = self.arm.limits["joint5"]
+        self.assertAlmostEqual(hi5, math.radians(52.5), places=3)
+        self.assertAlmostEqual(lo5, -math.radians(52.5), places=3)
+        self.assertAlmostEqual(self.arm.limits["joint6"][1], math.pi, places=6)
 
     def test_urdf_has_the_same_joints_and_limits(self):
         joints = urdf_joints(self.arm.urdf)

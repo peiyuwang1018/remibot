@@ -37,7 +37,7 @@ DEADZONE = 0.15
 ROTATION_WEIGHT = 0.1      # m per rad: position errors count ten times more than rotation errors
 DAMPING_MAX = 0.01         # weighted (m): damping of the least-squares step at a singular pose
 SINGULAR_BELOW = 0.015     # smallest weighted singular value where the damping starts (about 0.03-0.05 in
-                           # the working poses, 0.01 at J5 = 80 deg, 0 at J5 = 90 deg on six axes)
+                           # the working poses; on six axes 0 at J5 = 90 deg, outside its +-52.5 deg stops)
 FOLLOW_POSITION = 0.005    # m: farther than this from the desired pose, the desired pose is pulled back
 FOLLOW_ROTATION = 0.05     # rad
 LIMIT_MARGIN = 1e-3        # rad kept from a joint limit

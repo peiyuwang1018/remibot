@@ -238,7 +238,7 @@ sudo apt install ros-humble-rosbag2-storage-mcap
 | 文件 | 作用 |
 |---|---|
 | `motor_config.yaml` | 五轴：每个关节的电机 ID、减速比（`gear_ratio`）、方向（`direction`）和关节限位，以及这台机械臂的 URDF、MoveIt 包和姿态文件。所有控制脚本和操作台的数据来源 |
-| `motor_config_6dof.yaml` | 六轴（含夹爪）的同一份表。joint5、joint6 的 ID 和方向以及 joint5 限位标注为待实机确认 |
+| `motor_config_6dof.yaml` | 六轴（含夹爪）的同一份表。joint5、joint6 的 ID 和方向标注为待实机确认；joint5 范围 ±52.5°（机械限位），joint6 暂定 ±180° |
 | `arm_config.py` | 读取所选的文件。`python3 scripts/arm_config.py` 打印当前机械臂 |
 | `impedance_test_6dof.yaml`、`gravity_hold_poses_6dof.yaml` | 拖动示教参数和保持力矩测试姿态的六轴版本，自动选用 |
 

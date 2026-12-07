@@ -8,8 +8,8 @@ URDF and meshes of the six-axis Remibot arm with the servo gripper (`urdf/remibo
   of editing the URDF.
 - Joints: `joint1`–`joint6` (revolute), `finger_left` and `finger_right` (prismatic, 0–80 mm
   opening; the right finger mimics the left). `tcp` is a fixed frame between the finger pads.
-- Joint limits match `scripts/motor_config_6dof.yaml` except `joint5`, which is a ±90°
-  placeholder in both until the hard stop is measured.
+- Joint limits match `scripts/motor_config_6dof.yaml`: `joint5` ±52.5° (its mechanical stops),
+  `joint6` ±180° for now, the others as on the five-axis arm.
 - The five-axis description stays in `src/kitchen_arm.SLDASM`.
 
 ```bash

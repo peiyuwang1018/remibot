@@ -268,7 +268,7 @@ record while idle and does not delete old runs.
 | File | Purpose |
 |---|---|
 | `motor_config.yaml` | 5-DOF arm: CAN ID, gear ratio (`gear_ratio`), direction (`direction`) and joint limits per joint, plus the URDF, MoveIt package and poses file of that arm. Source of truth for all control scripts and the console. |
-| `motor_config_6dof.yaml` | The same for the 6-DOF arm with the gripper. The ids and directions of joint5 and joint6 and the joint5 limits are marked as unchecked. |
+| `motor_config_6dof.yaml` | The same for the 6-DOF arm with the gripper. The ids and directions of joint5 and joint6 are marked as unchecked; joint5 turns ±52.5° (its mechanical stops), joint6 ±180° for now. |
 | `arm_config.py` | Loads the selected file. `python3 scripts/arm_config.py` prints the arm in use. |
 | `impedance_test_6dof.yaml`, `gravity_hold_poses_6dof.yaml` | 6-DOF versions of the drag-teaching settings and the holding-test poses, chosen automatically. |
 

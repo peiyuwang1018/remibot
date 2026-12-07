@@ -7,11 +7,12 @@
 # with the same id). joint5 is the new wrist joint; joint6 is the tool roll that was joint5 on
 # the five-axis arm.
 #
+# Limits (7 Dec 2026): joint5 +-52.5 deg, its mechanical stops; joint6 +-180 deg for now.
+#
 # TO CHECK ON THE ARM before the first powered move (passive_direction_check.py, then
 # set_hardware_limits.py):
 #   - joint5, joint6: drive ids 15 and 16 are assumptions; set them to the ids on the bus.
 #   - joint5, joint6: direction.
-#   - joint5: limits are a placeholder of +-90 deg until the hard stop is measured.
 arm: 6dof
 urdf: src/remibot_description/urdf/remibot6.urdf
 moveit_package: remibot6_moveit_config
@@ -42,9 +43,9 @@ motors:
     id: 15
     gear_ratio: 1.0
     direction: 1
-    limits: [-1.5708, 1.5708]
+    limits: [-0.9163, 0.9163]
   joint6:
     id: 16
     gear_ratio: 1.0
     direction: 1
-    limits: [-6.283185307179586, 6.283185307179586]
+    limits: [-3.141592653589793, 3.141592653589793]
