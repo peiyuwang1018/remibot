@@ -14,14 +14,15 @@ model_name: remibot
 # joint1-joint4: SolidWorks URDF of the five-axis arm (src/kitchen_arm.SLDASM), unchanged;
 #   the J4 axis is also where the Fusion link3 tip is centred (to 0.6 mm).
 # joint5, joint6: axes of the MA-p-45-10 and MA-p-40-10 motors in the Fusion STEP (6 Dec 2026).
-#   Direction and range are placeholders until the six-axis drive mapping exists.
+#   Directions are placeholders until the six-axis drive mapping exists. Ranges (7 Dec 2026):
+#   joint5 +-52.5 deg (mechanical stops), joint6 +-180 deg for now.
 kinematics:
   - {name: joint1, parent: base_link, child: link1, pos: [0.0, 0.0, 0.0], axis: [0, 0, -1], range: [-3.1416, 3.1416]}
   - {name: joint2, parent: link1, child: link2, pos: [0.0, 0.0, 0.065], axis: [0, 1, 0], range: [0.0, 2.618]}
   - {name: joint3, parent: link2, child: link3, pos: [-0.21751, 0.0, 0.16643], axis: [0, -1, 0], range: [0.0, 2.1817]}
   - {name: joint4, parent: link3, child: link4, pos: [-0.04234, 0.0, 0.125], axis: [0, -1, 0], range: [-1.8326, 1.2217]}
-  - {name: joint5, parent: link4, child: link5, pos: [0.0072, 0.0, 0.1798], axis: [0, 0, 1], range: [-1.5708, 1.5708]}
-  - {name: joint6, parent: link5, child: gripper_base, pos: [0.0181, 0.0, 0.119], axis: [-1, 0, 0], range: [-6.2832, 6.2832]}
+  - {name: joint5, parent: link4, child: link5, pos: [0.0072, 0.0, 0.1798], axis: [0, 0, 1], range: [-0.9163, 0.9163]}
+  - {name: joint6, parent: link5, child: gripper_base, pos: [0.0181, 0.0, 0.119], axis: [-1, 0, 0], range: [-3.1416, 3.1416]}
 
 # The arm stands on an adapter; the table surface is `height` below the base_link origin.
 # The adapter is drawn as a box under the base footprint and collides with objects.
