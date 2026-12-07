@@ -24,7 +24,17 @@ The joint jog gives each stick axis one joint. The tool jog moves the gripper it
 | --- | --- |
 | Code | On branch `feat/six-axis`, not yet in `main` |
 | Checked | Unit tests (ideal arm) and closed loop on the six-axis MuJoCo model, results in [§7](#checks); joystick axis signs read on the Legion (D-pad up and left give +1) |
-| Not yet | The full checklist with the real joystick in mock mode (started 2026-12-07); the arm (five axes first, position only) |
+| Not yet | The rest of the checklist in mock (first joystick run on 2026-12-07, video below); the arm (five axes first, position only) |
+
+<figure class="tfig ss26-plate">
+  <div class="ss26-clip landscape clip-single">
+    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="The tool jog in the six-axis mock: the console with the teal MANUAL · TOOL JOG badge and the orange jogged off PREP_POSE pill, the 3D arm view with its TCP readout and motion arrow, and RViz with the arm next to the pot" poster="{{ '/assets/tool-jog-mock-2026-12-07.jpg' | relative_url }}">
+      <source src="{{ '/assets/tool-jog-mock-2026-12-07.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/tool-jog-mock-2026-12-07.mp4' | relative_url }}">Tool jog in the six-axis mock, 7 Dec</a>
+    </video>
+  </div>
+  <figcaption><b>First run with the joystick, six-axis mock on the Legion, 7 Dec.</b> The console (left) shows the tool jog in teal and the orange <i>jogged off PREP_POSE</i>; its 3D view draws the TCP readout and the motion arrow, RViz (right) the arm on MoveIt's fake hardware. Played at 4× (recorded at 2×, sped up once more), 7.5 s, no sound.</figcaption>
+</figure>
 
 ## 1. Entering and leaving
 {: #enter}

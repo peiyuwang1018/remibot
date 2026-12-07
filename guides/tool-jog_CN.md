@@ -24,7 +24,17 @@ summary: 用手柄直接移动和转动夹爪，而不是一个一个关节地�
 | --- | --- |
 | 代码 | 在 `feat/six-axis` 分支上，尚未合入 `main` |
 | 检查 | 单元测试（理想机械臂）和 MuJoCo 六轴模型闭环，结果见 [§7](#checks)；在 Legion 上读过手柄各轴的符号（方向键上、左为 +1） |
-| 未做 | 用真手柄在 mock 模式下把清单测完（2026-12-07 开始）；上实机（可先在五轴上试，只控制位置） |
+| 未做 | 在 mock 中把清单剩下的项测完（2026-12-07 第一次用手柄试，视频见下）；上实机（可先在五轴上试，只控制位置） |
+
+<figure class="tfig ss26-plate">
+  <div class="ss26-clip landscape clip-single">
+    <video controls="controls" muted="muted" playsinline="playsinline" preload="metadata" data-loop width="1920" height="1080" aria-label="六轴 mock 中的末端点动：上位机顶栏有青绿色的 MANUAL · TOOL JOG 和橙色的 jogged off PREP_POSE，3D 视图里有 TCP 读数和运动箭头，右边 RViz 中机械臂在锅旁" poster="{{ '/assets/tool-jog-mock-2026-12-07.jpg' | relative_url }}">
+      <source src="{{ '/assets/tool-jog-mock-2026-12-07.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/tool-jog-mock-2026-12-07.mp4' | relative_url }}">六轴 mock 中的末端点动，12 月 7 日</a>
+    </video>
+  </div>
+  <figcaption><b>第一次用手柄测试，Legion 上的六轴 mock，12 月 7 日。</b>左边上位机顶栏显示青绿色的末端点动和橙色的 <i>jogged off PREP_POSE</i>，3D 视图里有 TCP 读数和运动箭头；右边 RViz 显示 MoveIt fake hardware 上的机械臂。4 倍速播放（录制时已是 2 倍速，又加速一次），7.5 s，无声音。</figcaption>
+</figure>
 
 ## 1. 进入和退出
 {: #enter}

@@ -841,10 +841,15 @@
         "Six-axis software",
         "六轴软件"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [],
-      "dates": null,
-      "branch": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-20"
+      ],
+      "branch": "feat/six-axis",
       "status": "active",
       "detail": [
         "Everything from URDF to console for six axes, on main after v1.0-5dof. J5 (and the six-axis wrist): friction sweep and drag teaching wait until something is mounted on the output.",
@@ -859,16 +864,21 @@
         "Export and check the six-axis URDF",
         "导出并检查六轴 URDF"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [
         "arm-design"
       ],
-      "dates": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-07"
+      ],
       "branch": "feat/six-axis",
-      "status": "active",
+      "status": "done",
       "detail": [
-        "6 Dec, ROS version: src/remibot_description/urdf/remibot6.urdf on feat/six-axis, copied from the sim model by tools/import_sim_urdf.py, with a tcp frame between the pads. 6 Dec: a first six-axis URDF is generated from the STEP for simulation (sim/remibot_sim/model/remibot.urdf; J5 and J6 direction and range are placeholders). Still open: zero pose and signs against the built arm, and the MoveIt/console version. Export from the released CAD; check frames, zero pose, axis signs, limits, masses and inertias against the parts; collision meshes. The console's 3D view and the collision check use it as is.",
-        "12 月 6 日，ROS 版本：feat/six-axis 上的 src/remibot_description/urdf/remibot6.urdf，由 tools/import_sim_urdf.py 从仿真模型复制，加了两指垫中间的 tcp 坐标系。 12 月 6 日：已从 STEP 生成第一版六轴 URDF 供仿真使用（sim/remibot_sim/model/remibot.urdf；J5、J6 的方向和行程为占位值）。仍待：对照装好的实物核对零位和方向，以及 MoveIt / 上位机用的版本。 从发布的 CAD 导出；对照实物检查坐标系、零位、轴方向、限位、质量和惯量；碰撞网格。上位机的 3D 视图和碰撞检查直接使用它。"
+        "6 Dec, ROS version: src/remibot_description/urdf/remibot6.urdf on feat/six-axis, copied from the sim model by tools/import_sim_urdf.py, with a tcp frame between the pads. 6 Dec: a first six-axis URDF is generated from the STEP for simulation (sim/remibot_sim/model/remibot.urdf; J5 and J6 direction and range are placeholders). 7 Dec: J5 ±52.5° and J6 ±180° from the mechanical stops, re-imported; checked on the Legion in RViz (display.launch.py): meshes complete, every slider within its range. Confirmed by Peiyu on 7 Dec: done. The zero pose and axis signs on the built arm are checked with the joint-by-joint checks (check6). Export from the released CAD; check frames, zero pose, axis signs, limits, masses and inertias against the parts; collision meshes. The console's 3D view and the collision check use it as is.",
+        "12 月 6 日，ROS 版本：feat/six-axis 上的 src/remibot_description/urdf/remibot6.urdf，由 tools/import_sim_urdf.py 从仿真模型复制，加了两指垫中间的 tcp 坐标系。 12 月 6 日：已从 STEP 生成第一版六轴 URDF 供仿真使用（sim/remibot_sim/model/remibot.urdf；J5、J6 的方向和行程为占位值）。12 月 7 日：按机械限位改为 J5 ±52.5°、J6 ±180°，重新导入；在 Legion 上用 RViz（display.launch.py）检查：网格完整，各滑条都在范围内。12 月 7 日 Peiyu 确认：完成。装好实物后的零位和轴方向在逐轴检查（check6）中核对。 从发布的 CAD 导出；对照实物检查坐标系、零位、轴方向、限位、质量和惯量；碰撞网格。上位机的 3D 视图和碰撞检查直接使用它。"
       ],
       "parent": "six-sw"
     },
@@ -880,16 +890,21 @@
         "MoveIt configuration for six axes",
         "六轴 MoveIt 配置"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [
         "urdf6"
       ],
-      "dates": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-07"
+      ],
       "branch": "feat/six-axis",
-      "status": "active",
+      "status": "done",
       "detail": [
-        "6 Dec, first version on feat/six-axis: src/remibot6_moveit_config with groups arm (base_link to tcp) and gripper, fake hardware for both, disabled pairs from a mesh collision scan. Still open: velocity and acceleration limits, and a check with move_group on Ubuntu. SRDF, groups, disabled collisions, kinematics solver, controllers; velocity and acceleration limits in joint_limits.yaml (without them TOTG falls back to 1 rad/s).",
-        "12 月 6 日，第一版在 feat/six-axis：src/remibot6_moveit_config，规划组 arm（base_link 到 tcp）和 gripper，两者都有 fake hardware，禁用碰撞对来自网格碰撞扫描。仍待：速度和加速度限制，以及在 Ubuntu 上用 move_group 检查。 SRDF、规划组、禁用碰撞对、运动学求解器、控制器；在 joint_limits.yaml 里写速度和加速度限制（没有它们 TOTG 会退回 1 rad/s）。"
+        "6 Dec, first version on feat/six-axis: src/remibot6_moveit_config with groups arm (base_link to tcp) and gripper, fake hardware for both, disabled pairs from a mesh collision scan. 7 Dec: builds on the Legion; in the six-axis mock profile move_group plans and executes on the fake hardware (dragging the RViz marker works). Velocity and acceleration limits set the same day: J1–J4 1.0 rad/s and 2.0 rad/s², J5/J6 2.0 and 4.0, fingers 0.05 m/s and 0.2 m/s² (before, every joint fell back to 1 rad/s); at the console's 0.5 scaling J1–J4 move at 0.5 rad/s as on the five-axis arm. Done; the limits are revisited with step responses on the arm (check6). SRDF, groups, disabled collisions, kinematics solver, controllers; velocity and acceleration limits in joint_limits.yaml (without them TOTG falls back to 1 rad/s).",
+        "12 月 6 日，第一版在 feat/six-axis：src/remibot6_moveit_config，规划组 arm（base_link 到 tcp）和 gripper，两者都有 fake hardware，禁用碰撞对来自网格碰撞扫描。12 月 7 日：在 Legion 上编译通过；六轴 mock 中 move_group 能在 fake hardware 上规划并执行（RViz 里拖动末端标记可用）。同日补上速度和加速度限制：J1–J4 为 1.0 rad/s、2.0 rad/s²，J5/J6 为 2.0、4.0，手指 0.05 m/s、0.2 m/s²（此前所有关节都退回 1 rad/s）；上位机按 0.5 缩放时 J1–J4 以 0.5 rad/s 运动，与五轴一致。完成；上实机后用阶跃响应再核对这些限制（check6）。 SRDF、规划组、禁用碰撞对、运动学求解器、控制器；在 joint_limits.yaml 里写速度和加速度限制（没有它们 TOTG 会退回 1 rad/s）。"
       ],
       "parent": "six-sw"
     },
@@ -901,17 +916,22 @@
         "Drives, mapper and limits for six axes",
         "六轴驱动、映射与限位"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [
         "drive6",
         "freeze5"
       ],
-      "dates": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-20"
+      ],
       "branch": "feat/six-axis",
       "status": "active",
       "detail": [
-        "6 Dec, software side on feat/six-axis: every script reads the arm from scripts/motor_config_6dof.yaml when REMIBOT_ARM=6dof (ids 11–16, joint6 = the former joint5). 7 Dec: limits set, J5 ±52.5° (mechanical stops), J6 ±180° for now. Still open on the arm: the ids and directions of J5/J6, then set_hardware_limits.py. motor_init, mapper, feedback bridge and trajectory bridge for IDs 11–16; firmware limits from set_hardware_limits.py; all six drives found at start-up.",
-        "12 月 6 日，软件部分在 feat/six-axis：REMIBOT_ARM=6dof 时所有脚本从 scripts/motor_config_6dof.yaml 读取机械臂（ID 11–16，joint6 即原来的 joint5）。12 月 7 日：限位已定，J5 ±52.5°（机械限位），J6 暂定 ±180°。仍待实机：J5/J6 的 ID 和方向，然后运行 set_hardware_limits.py。 ID 11–16 的 motor_init、映射节点、反馈桥和轨迹桥；用 set_hardware_limits.py 写固件限位；启动时六个驱动都能找到。"
+        "6 Dec, software side on feat/six-axis: every script reads the arm from scripts/motor_config_6dof.yaml when REMIBOT_ARM=6dof (ids 11–16, joint6 = the former joint5). 7 Dec: limits set, J5 ±52.5° (mechanical stops), J6 ±180° for now; joystick axis signs read on the Legion (D-pad up/left +1, back paddles = buttons 11/12, the same as pressing the sticks). Still open on the arm: the ids and directions of J5/J6, then set_hardware_limits.py. motor_init, mapper, feedback bridge and trajectory bridge for IDs 11–16; firmware limits from set_hardware_limits.py; all six drives found at start-up.",
+        "12 月 6 日，软件部分在 feat/six-axis：REMIBOT_ARM=6dof 时所有脚本从 scripts/motor_config_6dof.yaml 读取机械臂（ID 11–16，joint6 即原来的 joint5）。12 月 7 日：限位已定，J5 ±52.5°（机械限位），J6 暂定 ±180°；在 Legion 上读过手柄各轴符号（方向键上、左为 +1，背键即按键 11/12，与按下摇杆相同）。仍待实机：J5/J6 的 ID 和方向，然后运行 set_hardware_limits.py。 ID 11–16 的 motor_init、映射节点、反馈桥和轨迹桥；用 set_hardware_limits.py 写固件限位；启动时六个驱动都能找到。"
       ],
       "parent": "six-sw"
     },
@@ -923,7 +943,9 @@
         "New J5 homing logic",
         "新的 J5 回零逻辑"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [
         "drives6",
         "j4stop"
@@ -945,17 +967,22 @@
         "State manager, teaching and console for six axes",
         "六轴状态管理、示教与上位机"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [
         "moveit6",
         "j5home"
       ],
-      "dates": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-20"
+      ],
       "branch": "feat/six-axis",
       "status": "active",
       "detail": [
-        "6 Dec, first version on feat/six-axis: state manager, teach controller, recordings, replay and console size themselves by the selected arm; poses_6dof.yaml and impedance_test_6dof.yaml (J5/J6 held) added; back paddles jog J5. Still open: the six-axis poses checked in simulation, gravity and friction measured on six axes. home, prep and work poses, calibration flow, teach controller ranges and gravity model, console tables and trajectory files for six joints.",
-        "12 月 6 日，第一版在 feat/six-axis：状态管理器、示教控制器、录制、回放和上位机按所选机械臂确定关节数；新增 poses_6dof.yaml 和 impedance_test_6dof.yaml（J5/J6 由弹簧保持）；背键点动 J5。仍待：在仿真中核对六轴姿态，在六轴上测量重力和摩擦。 home、prep 和工作位姿，标定流程，示教控制器的范围和重力模型，上位机表格和轨迹文件改为六个关节。"
+        "6 Dec, first version on feat/six-axis: state manager, teach controller, recordings, replay and console size themselves by the selected arm; poses_6dof.yaml and impedance_test_6dof.yaml (J5/J6 held) added; back paddles jog J5. 7 Dec: the six-axis mock profile runs on the Legion (Initialize → Enter Working → MANUAL jog). Fixed: the jog was blocked in mock by the drive-feedback check; after a jog the pose the state names can be requested again to move back (off_pose). Joint jog 0.4 rad/s (last joint 0.8); mode colours in the console (AUTO blue, joint jog amber, tool jog teal, off pose orange). Still open: the six-axis poses checked against the CAD, gravity and friction measured on six axes. home, prep and work poses, calibration flow, teach controller ranges and gravity model, console tables and trajectory files for six joints.",
+        "12 月 6 日，第一版在 feat/six-axis：状态管理器、示教控制器、录制、回放和上位机按所选机械臂确定关节数；新增 poses_6dof.yaml 和 impedance_test_6dof.yaml（J5/J6 由弹簧保持）；背键点动 J5。12 月 7 日：六轴 mock 在 Legion 上跑通（Initialize → Enter Working → MANUAL 点动）。修复：mock 下点动被驱动反馈检查挡住；点动后可再次请求状态所指的姿态以回到原位（off_pose）。关节点动 0.4 rad/s（最后一个关节 0.8）；上位机模式配色（AUTO 蓝、关节点动琥珀、末端点动青绿、离开姿态橙）。仍待：对照 CAD 核对六轴姿态，在六轴上测量重力和摩擦。 home、prep 和工作位姿，标定流程，示教控制器的范围和重力模型，上位机表格和轨迹文件改为六个关节。"
       ],
       "parent": "six-sw"
     },
@@ -967,16 +994,21 @@
         "Six-DOF tool jog with the joystick",
         "手柄末端六自由度点动"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [
         "urdf6"
       ],
-      "dates": null,
+      "dates": [
+        "2026-12-06",
+        "2026-12-13"
+      ],
       "branch": "feat/six-axis",
       "status": "active",
       "detail": [
-        "Move the gripper instead of single joints: in MANUAL mode the PS button switches to the tool jog; left stick forward/back and yaw, D-pad up/down and left/right, right stick pitch and roll (layout changed on 6 Dec at the operator's suggestion). Damped least-squares IK on the URDF every 50 ms with joint speed and limit checks, a lead limit and a lowest tool height. 6 Dec: written and checked in tests and in MuJoCo (cross-talk up to 5 mm and 1.2 deg there). Still open: a run in mock mode with the real joystick, then on the arm (five axes first: position only).",
-        "操作夹爪而不是单个关节：MANUAL 模式下按 PS 键切到末端点动；左摇杆前后和偏航，方向键升降和左右，右摇杆俯仰和滚转（12 月 6 日按操作者的建议调整了键位）。每 50 ms 在 URDF 上做一次阻尼最小二乘逆解，带关节速度和限位检查、超前量限制和末端最低高度。12 月 6 日：已写好，并在测试和 MuJoCo 中检查（MuJoCo 中串扰最多 5 mm、1.2°）。仍待：用真手柄在 mock 模式下试，再上实机（先在五轴上试，只控制位置）。"
+        "Move the gripper instead of single joints: in MANUAL mode the PS button switches to the tool jog; left stick forward/back and yaw, D-pad up/down and left/right, right stick pitch and roll (layout changed on 6 Dec at the operator's suggestion). Damped least-squares IK on the URDF every 50 ms with joint speed and limit checks, a lead limit and a lowest tool height. 6 Dec: written and checked in tests and in MuJoCo (cross-talk up to 5 mm and 1.2 deg there). 7 Dec: first run with the real joystick in the six-axis mock on the Legion: D-pad signs corrected; L2/R2 open and close the gripper (mock only); the console's 3D view shows the TCP pose, the fingers and arrows for translation and rotation. Video of the run (4×) on the tool-jog page. Still open: the full checklist in mock (the gripper did not respond on the first try), then on the arm (five axes first: position only).",
+        "操作夹爪而不是单个关节：MANUAL 模式下按 PS 键切到末端点动；左摇杆前后和偏航，方向键升降和左右，右摇杆俯仰和滚转（12 月 6 日按操作者的建议调整了键位）。每 50 ms 在 URDF 上做一次阻尼最小二乘逆解，带关节速度和限位检查、超前量限制和末端最低高度。12 月 6 日：已写好，并在测试和 MuJoCo 中检查（MuJoCo 中串扰最多 5 mm、1.2°）。12 月 7 日：在 Legion 的六轴 mock 中第一次用真手柄试：改正了方向键符号；L2/R2 开合夹爪（只在 mock 中）；上位机 3D 视图显示 TCP 位姿、手指，以及平移和转动的箭头。视频（4 倍速）在末端点动页。仍待：在 mock 中把清单测完（夹爪第一次试没有反应），再上实机（先在五轴上试，只控制位置）。"
       ],
       "parent": "six-sw"
     },
@@ -1114,8 +1146,8 @@
       "branch": null,
       "status": "planned",
       "detail": [
-        "Direction, transmission, limits and zero of every joint; tool-centre point; tip repeatability against an external reference.",
-        "逐轴检查方向、传动、限位和零点；工具中心点；用外部参照测量末端重复精度。"
+        "Direction, transmission, limits and zero of every joint; tool-centre point; tip repeatability against an external reference. Also: compare the zero pose and axis signs with remibot6.urdf, and the MoveIt velocity and acceleration limits with step responses (both set in software on 7 Dec).",
+        "逐轴检查方向、传动、限位和零点；工具中心点；用外部参照测量末端重复精度。另外：对照 remibot6.urdf 核对零位和轴方向，用阶跃响应核对 MoveIt 的速度和加速度限制（两者都已于 12 月 7 日在软件中设定）。"
       ],
       "parent": "rebuild"
     },
@@ -1248,8 +1280,8 @@
       "branch": "sim/il",
       "status": "active",
       "detail": [
-        "6 Dec: pipeline in sim/ (STEP → cad_to_parts → build_urdf → urdf_to_mjcf) builds the six-axis arm with the 0–80 mm gripper and the 55 mm adapter; masses from the MAB catalogue and part volumes (2.51 kg); check_model.py matches gravity_model.py. Still open: tune the position actuators against measured step responses, confirm J5/J6 conventions, place the D435i camera, load the model in the console's MuJoCo viewport.",
-        "12 月 6 日：sim/ 中的流程（STEP → cad_to_parts → build_urdf → urdf_to_mjcf）生成了带 0–80 mm 夹爪和 55 mm 转接座的六轴模型；质量按 MAB 目录和零件体积估算（2.51 kg）；check_model.py 与 gravity_model.py 一致。仍待：按实测阶跃响应调位置执行器，确认 J5/J6 约定，放置 D435i 相机，在上位机 MuJoCo 视口中加载。"
+        "6 Dec: pipeline in sim/ (STEP → cad_to_parts → build_urdf → urdf_to_mjcf) builds the six-axis arm with the 0–80 mm gripper and the 55 mm adapter; masses from the MAB catalogue and part volumes (2.51 kg); check_model.py matches gravity_model.py. 6 Dec: finer meshes (12k faces visual, 3k collision per link). 7 Dec: J5 ±52.5° and J6 ±180° from the mechanical stops. Still open: tune the position actuators against measured step responses, confirm the J5/J6 directions, place the D435i camera, load the model in the console's MuJoCo viewport.",
+        "12 月 6 日：sim/ 中的流程（STEP → cad_to_parts → build_urdf → urdf_to_mjcf）生成了带 0–80 mm 夹爪和 55 mm 转接座的六轴模型；质量按 MAB 目录和零件体积估算（2.51 kg）；check_model.py 与 gravity_model.py 一致。12 月 6 日：网格加细（每个连杆可视 12k 面、碰撞 3k 面）。12 月 7 日：按机械限位改为 J5 ±52.5°、J6 ±180°。仍待：按实测阶跃响应调位置执行器，确认 J5/J6 方向，放置 D435i 相机，在上位机 MuJoCo 视口中加载。"
       ],
       "parent": "sim-il"
     },
@@ -1696,6 +1728,19 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-07",
+      "title": [
+        "Six-axis URDF confirmed, MoveIt limits set",
+        "六轴 URDF 确认，MoveIt 速度限制写好"
+      ],
+      "note": [
+        "Peiyu confirmed the six-axis URDF after the RViz check and the mock run; the zero pose and axis signs on the built arm move to the joint-by-joint checks. The six-axis MoveIt config now has velocity and acceleration limits for every joint (before, all fell back to 1 rad/s), so the MoveIt task is done too. A 4× video of the first joystick run is on the tool-jog page.",
+        "Peiyu 在 RViz 检查和 mock 测试之后确认了六轴 URDF；装好实物后的零位和轴方向改到逐轴检查中核对。六轴 MoveIt 配置给每个关节写了速度和加速度限制（此前都退回 1 rad/s），MoveIt 任务也随之完成。第一次手柄测试的 4 倍速视频放在末端点动页。"
+      ],
+      "branch": "feat/six-axis",
+      "url": "/tree/feat/six-axis"
+    },
     {
       "date": "2026-12-07",
       "title": [
