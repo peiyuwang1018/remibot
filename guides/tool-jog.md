@@ -24,7 +24,7 @@ The joint jog gives each stick axis one joint. The tool jog moves the gripper it
 | --- | --- |
 | Code | On branch `feat/six-axis`, not yet in `main` |
 | Checked | Unit tests (ideal arm) and closed loop on the six-axis MuJoCo model, results in [§7](#checks); joystick axis signs read on the Legion (D-pad up and left give +1) |
-| Not yet | A run with the real joystick in mock mode; the arm (five axes first, position only) |
+| Not yet | The full checklist with the real joystick in mock mode (started 2026-12-07); the arm (five axes first, position only) |
 
 ## 1. Entering and leaving
 {: #enter}
@@ -37,6 +37,8 @@ The tool jog works where the joint jog works: MANUAL mode, READY at IDLE, PREP_P
 4. Press **PS** again for the joint jog.
 
 Switching clears both jogs, so nothing continues from an old target.
+
+**Going back to a pose.** After a jog the arm is no longer at the pose its state names; the title bar then adds `jogged off PREP_POSE` (or IDLE, OVER_POT). Requesting that same state moves the arm back with MoveIt: **Back to Prep Pose** in the console or Triangle at PREP_POSE, Cross at IDLE (home), Square at OVER_POT (AUTO only). The other poses can be requested as usual, planned from where the arm is. Stirring and replay wait until the arm is back at their pose.
 
 ## 2. Controls
 {: #keys}
@@ -55,11 +57,18 @@ Switching clears both jogs, so nothing continues from an old target.
 | Right stick up/down | Pitch: up lifts the gripper's tip | the gripper's own y axis |
 | Right stick left/right | Roll: right turns clockwise seen from behind the gripper | the gripper's own x axis (where it points) |
 
-The D-pad is either pressed or not, with nothing in between, so up/down and left/right run at a fixed 3 cm/s; forward/back and the three rotations are on the sticks, where the speed follows the deflection. L2/R2 and the back paddles are free in the tool jog, kept for opening and closing the gripper later. On this controller the back paddles send the same buttons as pressing the sticks (11 and 12), so pressing a stick in the joint jog of the six-axis arm also turns J5.
+The D-pad is either pressed or not, with nothing in between, so up/down and left/right run at a fixed 3 cm/s; forward/back and the three rotations are on the sticks, where the speed follows the deflection. Hold **L2** to open and **R2** to close the gripper; the speed follows how far the trigger is pressed, up to 2 cm/s per finger. So far only the mock profile moves the fingers (MoveIt's `gripper_controller`); the arm has no gripper drive yet. The back paddles are free in the tool jog. On this controller the back paddles send the same buttons as pressing the sticks (11 and 12), so pressing a stick in the joint jog of the six-axis arm also turns J5.
 
 Translations use the base frame: for an operator standing next to the arm, forward is always the same direction, wherever J1 has turned. Rotations use the gripper's own axes, so pitch always lifts or lowers its tip. Rotations turn about the tool centre point between the finger pads (six axes; the `link5` origin on five axes), so the TCP stays where it is and the other joints compensate.
 
 Without a rotation input the gripper keeps its orientation; without a translation input the TCP keeps its position.
+
+**In the console.** The 3D arm view draws the tool frame at the TCP and, bottom right, its position (mm) and roll/pitch/yaw (deg) in `base_link`. While the tool moves, a translucent violet arrow points along the translation; a rotation draws its axis through the tool (dashed) with an orange curved arrow around it, right-hand rule. The readout names the main direction, for example `moving 52 mm/s (mostly +x)` or `turning 29 deg/s (roll +)`. The motion is estimated from the measured joint angles, so it also shows MoveIt moves and replays, and what the arm actually does rather than what the stick asks for.
+
+<figure class="tfig ss26-single">
+<a href="{{ '/assets/arm-view-tool-2026-12-07.png' | relative_url }}"><img src="{{ '/assets/arm-view-tool-2026-12-07.png' | relative_url }}" width="950" height="400" style="height:auto" alt="Two views of the six-axis arm in the console: left, the gripper moving forward with a violet arrow along +x and the readout moving 52 mm/s (mostly +x); right, the gripper rolling with a dashed orange axis along the gripper and a curved orange arrow, readout turning 29 deg/s (roll +)."></a>
+<figcaption>Six axes, tool jog in the console's arm view: forward (left stick up) and roll (right stick right).</figcaption>
+</figure>
 
 ## 4. Speeds and limits
 {: #limits}
@@ -131,6 +140,7 @@ The unit tests are in `src/remibot_console/test/test_cartesian_jog.py`.
 {: #change}
 
 - **Controls**: the tool jog's bindings are the table `TOOL_JOG_INPUTS` at the top of `cartesian_jog.py`, one line per motion: which axis, its sign and a speed fraction. A reversed direction is a `+1` changed to `-1`. Button and axis numbers are in `kitchen_qt/joy_mapping.py` (the PS button is `BTN_JOG_FRAME`). After changing the code, change [`_data/joystick.yml`]({{ site.repo_url }}/blob/gh-pages/_data/joystick.yml) in this handbook; the drawing and the table above follow.
+- **Gripper**: `GRIPPER_INPUTS` and `GRIPPER_SPEED` at the top of `gripper_jog.py`.
 - **Speeds and limits**: the constants at the top of `cartesian_jog.py`, for example `LINEAR_SPEED`, `ANGULAR_SPEED`, `FLOOR_Z` and `ROTATION_WEIGHT`.
 - **Forward along the gripper instead of the base x axis**: turn the translation into the gripper frame in `twist` as well (multiply by the current orientation), a one-line change.
 
@@ -142,5 +152,7 @@ The unit tests are in `src/remibot_console/test/test_cartesian_jog.py`.
 | `src/remibot_console/remibot_console/kinematics.py` | forward kinematics and geometric Jacobian of a URDF chain (numpy only) |
 | `src/remibot_console/remibot_console/cartesian_jog.py` | sticks to tool velocity, the IK step, the limits |
 | `src/remibot_console/remibot_console/system_state_manager.py` | switching the jog (`_toggle_jog_frame`), the 50 ms call (`_manual_jog_tick`), `manual_jog` in the published state |
+| `src/remibot_console/remibot_console/gripper_jog.py` | L2/R2 to a `finger_left` target, published on `/arm/gripper_target`; `scripts/mock_drives.py` forwards it in mock |
 | `src/remibot_console/kitchen_qt/joy_mapping.py` | button numbers |
+| `src/remibot_console/kitchen_qt/ui/widgets/arm_view.py` | tool frame, readout and motion arrows in the 3D view |
 | `src/remibot_console/kitchen_qt/ui/system_state_panels.py` | `TOOL JOG` in the title bar |

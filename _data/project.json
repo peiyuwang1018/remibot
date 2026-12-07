@@ -1699,6 +1699,19 @@
     {
       "date": "2026-12-07",
       "title": [
+        "Tool jog in mock: gripper, TCP readout, back to a pose",
+        "mock 中的末端点动：夹爪、TCP 读数、回到姿态"
+      ],
+      "note": [
+        "First joystick run in the six-axis mock on the Legion. Two fixes: the jog was blocked in mock because the drive-feedback check saw no drives, and after a jog the arm could not be sent back to the pose its state still named (from a jogged prep only home was offered). New: L2/R2 open and close the gripper in the tool jog (mock only, no gripper drive on the arm yet), and the console's 3D view shows the TCP position and orientation with arrows for the tool's translation and rotation.",
+        "第一次在 Legion 上用手柄跑六轴 mock。修了两个问题：mock 下点动被驱动反馈检查挡住（没有驱动）；点动后无法回到状态仍指向的那个姿态（从点动过的 prep 只能回 home）。新增：末端点动中 L2/R2 张开和闭合夹爪（只在 mock 中，实机还没有夹爪驱动）；上位机 3D 视图显示 TCP 的位置和朝向，并用箭头表示末端的平移和转动。"
+      ],
+      "branch": "feat/six-axis",
+      "url": "/tree/feat/six-axis"
+    },
+    {
+      "date": "2026-12-07",
+      "title": [
         "Six-axis joint limits: J5 ±52.5°, J6 ±180°",
         "六轴关节限位：J5 ±52.5°，J6 ±180°"
       ],

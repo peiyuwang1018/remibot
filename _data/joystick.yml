@@ -36,7 +36,9 @@ controls:
     at: [330, 112]
     side: left
     do:
-      joint: ["J4 −", "J4 −"]
+      joint: ["J4 +", "J4 +"]
+      tool: ["Hold: open the gripper", "按住：张开夹爪"]
+    note: ["Gripper: mock profile only so far, the arm has no gripper drive yet", "夹爪：目前只在 mock 中有效，实机还没有夹爪驱动"]
 
   - id: l1
     name: L1
@@ -89,7 +91,8 @@ controls:
     at: [670, 112]
     side: right
     do:
-      joint: ["J4 +", "J4 +"]
+      joint: ["J4 −", "J4 −"]
+      tool: ["Hold: close the gripper", "按住：闭合夹爪"]
 
   - id: r1
     name: R1

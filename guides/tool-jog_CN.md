@@ -24,7 +24,7 @@ summary: 用手柄直接移动和转动夹爪，而不是一个一个关节地�
 | --- | --- |
 | 代码 | 在 `feat/six-axis` 分支上，尚未合入 `main` |
 | 检查 | 单元测试（理想机械臂）和 MuJoCo 六轴模型闭环，结果见 [§7](#checks)；在 Legion 上读过手柄各轴的符号（方向键上、左为 +1） |
-| 未做 | 用真手柄在 mock 模式下试；上实机（可先在五轴上试，只控制位置） |
+| 未做 | 用真手柄在 mock 模式下把清单测完（2026-12-07 开始）；上实机（可先在五轴上试，只控制位置） |
 
 ## 1. 进入和退出
 {: #enter}
@@ -37,6 +37,8 @@ summary: 用手柄直接移动和转动夹爪，而不是一个一个关节地�
 4. 再按 **PS** 回到关节点动。
 
 切换时两种点动都会清空，所以不会从上一次的目标突然接着走。
+
+**回到姿态**：点动之后，机械臂已经不在状态名所指的姿态上，顶栏会多出 `jogged off PREP_POSE`（或 IDLE、OVER_POT）。再请求同一个状态，MoveIt 就把机械臂移回去：PREP_POSE 下用上位机的 **Back to Prep Pose** 或 △，IDLE 下用 ×（回 home），OVER_POT 下用 □（只在 AUTO）。其他姿态照常可以请求，从机械臂当前位置规划。搅拌和轨迹回放要等机械臂回到它们的起始姿态后才能开始。
 
 ## 2. 键位
 {: #keys}
@@ -55,11 +57,18 @@ summary: 用手柄直接移动和转动夹爪，而不是一个一个关节地�
 | 右摇杆 上下 | 俯仰：上推抬起夹爪前端 | 夹爪自身的 y 轴 |
 | 右摇杆 左右 | 滚转：向右推时，从夹爪后面看顺时针转 | 夹爪自身的 x 轴（夹爪指向） |
 
-方向键只有按下和松开两种状态，没有推多少的区别，所以升降和左右平移用固定的 3 cm/s；前进后退和三个转动在摇杆上，可以细调速度。L2/R2 和背键在末端点动里空着，留给以后的夹爪开合。这个手柄的背键和按下摇杆发的是同一个按键（11 和 12），所以六轴关节点动时按下摇杆也会转 J5。
+方向键只有按下和松开两种状态，没有推多少的区别，所以升降和左右平移用固定的 3 cm/s；前进后退和三个转动在摇杆上，可以细调速度。按住 **L2** 张开夹爪，按住 **R2** 闭合，速度随扳机按下的深度变化，每个手指最快 2 cm/s。目前只有 mock 模式会真的动手指（MoveIt 的 `gripper_controller`），实机还没有夹爪驱动。背键在末端点动里空着。这个手柄的背键和按下摇杆发的是同一个按键（11 和 12），所以六轴关节点动时按下摇杆也会转 J5。
 
 平移用底座坐标：操作员站在机械臂旁边，“前进”总是同一个方向，与 J1 转到哪里无关。转动用夹爪自身的轴，所以“俯仰”始终是抬起或压低夹爪前端。转动的中心是 TCP，也就是两指垫中间（六轴；五轴是 `link5` 原点），所以转动时 TCP 位置不变，其余关节一起补偿。
 
 没有转动输入时夹爪朝向保持不变；没有平移输入时 TCP 位置保持不变。
+
+**在上位机里看**：3D 机械臂视图在 TCP 处画出末端坐标系，右下角显示它在 `base_link` 下的位置（mm）和滚转/俯仰/偏航（°）。末端移动时，沿平移方向画一个半透明的紫色箭头；转动时画出穿过末端的转轴（虚线）和绕它的橙色弧形箭头，方向按右手定则。读数会写出主要方向，例如 `moving 52 mm/s (mostly +x)`、`turning 29 deg/s (roll +)`。运动是从实测关节角估算的，所以 MoveIt 移动和轨迹回放时也会显示，而且显示的是机械臂实际怎么动，而不是摇杆要它怎么动。
+
+<figure class="tfig ss26-single">
+<a href="{{ '/assets/arm-view-tool-2026-12-07.png' | relative_url }}"><img src="{{ '/assets/arm-view-tool-2026-12-07.png' | relative_url }}" width="950" height="400" style="height:auto" alt="上位机里六轴机械臂的两个视图：左边夹爪向前移动，紫色箭头沿 +x，读数 moving 52 mm/s (mostly +x)；右边夹爪滚转，橙色虚线转轴沿夹爪指向，橙色弧形箭头，读数 turning 29 deg/s (roll +)。"></a>
+<figcaption>六轴，上位机 3D 视图中的末端点动：前进（左摇杆上推）和滚转（右摇杆右推）。</figcaption>
+</figure>
 
 ## 4. 速度和限制
 {: #limits}
@@ -131,6 +140,7 @@ summary: 用手柄直接移动和转动夹爪，而不是一个一个关节地�
 {: #change}
 
 - **改键**：末端点动的键位是 `cartesian_jog.py` 开头的 `TOOL_JOG_INPUTS` 表，每个运动一行：用哪个轴、正负号、速度比例。方向反了就把那一行的 `+1` 改成 `-1`。按钮和轴的编号在 `kitchen_qt/joy_mapping.py`（PS 键是 `BTN_JOG_FRAME`）。改完代码，再改本手册的 [`_data/joystick.yml`]({{ site.repo_url }}/blob/gh-pages/_data/joystick.yml)，上面的示意图和表格会跟着更新。
+- **夹爪**：`gripper_jog.py` 开头的 `GRIPPER_INPUTS` 和 `GRIPPER_SPEED`。
 - **改速度和限制**：`cartesian_jog.py` 文件开头的常量，例如 `LINEAR_SPEED`、`ANGULAR_SPEED`、`FLOOR_Z`、`ROTATION_WEIGHT`。
 - **想让“前进”沿夹爪指向而不是底座 x 轴**：在 `twist` 里把平移也换到夹爪坐标（乘当前姿态），是一处改动。
 
@@ -142,5 +152,7 @@ summary: 用手柄直接移动和转动夹爪，而不是一个一个关节地�
 | `src/remibot_console/remibot_console/kinematics.py` | URDF 链的正运动学和几何雅可比（只用 numpy） |
 | `src/remibot_console/remibot_console/cartesian_jog.py` | 摇杆到末端速度的映射、逆解步、限制 |
 | `src/remibot_console/remibot_console/system_state_manager.py` | 切换点动方式（`_toggle_jog_frame`）、每 50 ms 调用（`_manual_jog_tick`）、在状态里发布 `manual_jog` |
+| `src/remibot_console/remibot_console/gripper_jog.py` | L2/R2 到 `finger_left` 目标，发布在 `/arm/gripper_target`；mock 下由 `scripts/mock_drives.py` 转发 |
 | `src/remibot_console/kitchen_qt/joy_mapping.py` | 按键编号 |
+| `src/remibot_console/kitchen_qt/ui/widgets/arm_view.py` | 3D 视图里的末端坐标系、读数和运动箭头 |
 | `src/remibot_console/kitchen_qt/ui/system_state_panels.py` | 顶栏显示 `TOOL JOG` |
