@@ -81,6 +81,7 @@ controls:
     side: left
     do:
       joint: ["Six axes: J5 −", "六轴：J5 −"]
+    note: ["Same button as pressing the left stick (L3)", "和按下左摇杆（L3）是同一个键"]
 
   - id: r2
     name: R2
@@ -174,3 +175,4 @@ controls:
     side: right
     do:
       joint: ["Six axes: J5 +", "六轴：J5 +"]
+    note: ["Same button as pressing the right stick (R3)", "和按下右摇杆（R3）是同一个键"]

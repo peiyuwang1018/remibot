@@ -20,10 +20,10 @@ summary: Move and turn the gripper with the joystick instead of commanding one j
 
 The joint jog gives each stick axis one joint. The tool jog moves the gripper itself: push a stick and the gripper translates along the base frame or turns about its own axes, and the state manager turns that motion into joint targets every cycle.
 
-| Item | Status (2026-12-06) |
+| Item | Status (2026-12-07) |
 | --- | --- |
 | Code | On branch `feat/six-axis`, not yet in `main` |
-| Checked | Unit tests (ideal arm) and closed loop on the six-axis MuJoCo model; results in [§7](#checks) |
+| Checked | Unit tests (ideal arm) and closed loop on the six-axis MuJoCo model, results in [§7](#checks); joystick axis signs read on the Legion (D-pad up and left give +1) |
 | Not yet | A run with the real joystick in mock mode; the arm (five axes first, position only) |
 
 ## 1. Entering and leaving
@@ -55,7 +55,7 @@ Switching clears both jogs, so nothing continues from an old target.
 | Right stick up/down | Pitch: up lifts the gripper's tip | the gripper's own y axis |
 | Right stick left/right | Roll: right turns clockwise seen from behind the gripper | the gripper's own x axis (where it points) |
 
-The D-pad is either pressed or not, with nothing in between, so up/down and left/right run at a fixed 3 cm/s; forward/back and the three rotations are on the sticks, where the speed follows the deflection. L2/R2 and the back paddles are free in the tool jog, kept for opening and closing the gripper later.
+The D-pad is either pressed or not, with nothing in between, so up/down and left/right run at a fixed 3 cm/s; forward/back and the three rotations are on the sticks, where the speed follows the deflection. L2/R2 and the back paddles are free in the tool jog, kept for opening and closing the gripper later. On this controller the back paddles send the same buttons as pressing the sticks (11 and 12), so pressing a stick in the joint jog of the six-axis arm also turns J5.
 
 Translations use the base frame: for an operator standing next to the arm, forward is always the same direction, wherever J1 has turned. Rotations use the gripper's own axes, so pitch always lifts or lowers its tip. Rotations turn about the tool centre point between the finger pads (six axes; the `link5` origin on five axes), so the TCP stays where it is and the other joints compensate.
 

@@ -1703,8 +1703,8 @@
         "六轴关节限位：J5 ±52.5°，J6 ±180°"
       ],
       "note": [
-        "J5 turns ±52.5° between its mechanical stops; J6 is limited to ±180° for now; J4 keeps its five-axis range. Entered in motor_config_6dof.yaml, the sim model and remibot6.urdf; the J5 drag range in impedance_test_6dof.yaml shrank to ±0.7 rad to stay inside the firmware limits. The wrist singularity at J5 = 90° is now out of reach.",
-        "J5 在两侧机械限位之间转 ±52.5°；J6 暂定 ±180°；J4 沿用五轴的范围。已写入 motor_config_6dof.yaml、仿真模型和 remibot6.urdf；impedance_test_6dof.yaml 里 J5 的拖动范围缩到 ±0.7 rad，以留在固件限位以内。J5 = 90° 处的腕部奇异因此到不了。"
+        "J5 turns ±52.5° between its mechanical stops; J6 is limited to ±180° for now; J4 keeps its five-axis range. Entered in motor_config_6dof.yaml, the sim model and remibot6.urdf; the J5 drag range in impedance_test_6dof.yaml shrank to ±0.7 rad to stay inside the firmware limits. The wrist singularity at J5 = 90° is now out of reach. The joystick check on the Legion showed the D-pad reads +1 for up and left, so the tool jog's up/down and left/right signs were flipped; the back paddles send the same buttons as pressing the sticks.",
+        "J5 在两侧机械限位之间转 ±52.5°；J6 暂定 ±180°；J4 沿用五轴的范围。已写入 motor_config_6dof.yaml、仿真模型和 remibot6.urdf；impedance_test_6dof.yaml 里 J5 的拖动范围缩到 ±0.7 rad，以留在固件限位以内。J5 = 90° 处的腕部奇异因此到不了。在 Legion 上检查手柄时发现方向键上、左读数为 +1，于是把末端点动里升降和左右平移的符号翻了过来；背键和按下摇杆发的是同一个按键。"
       ],
       "branch": "feat/six-axis",
       "url": "/tree/feat/six-axis"
