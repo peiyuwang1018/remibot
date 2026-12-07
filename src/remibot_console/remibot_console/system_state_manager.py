@@ -53,7 +53,7 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import JointState, Joy
-from std_msgs.msg import Bool, String
+from std_msgs.msg import Bool, Float64, String
 from std_srvs.srv import Trigger
 from trajectory_msgs.msg import JointTrajectoryPoint
 from builtin_interfaces.msg import Duration as DurationMsg
@@ -61,6 +61,7 @@ from builtin_interfaces.msg import Duration as DurationMsg
 from remibot_console import teach_recording
 from remibot_console.arm import ARM
 from remibot_console.cartesian_jog import CartesianJog
+from remibot_console.gripper_jog import GRIPPER_JOINT, GripperJog, joint_limits
 from remibot_console.kinematics import Chain
 
 
@@ -1260,6 +1261,7 @@ class SystemStateManager(Node):
         self._jog_frame = "JOINT"
         self._jog_frame_button_was_down = False
         self._jog_status_logged = ""
+        self._gripper_jog: Optional[GripperJog] = None
         self._cartesian_jog = self._make_cartesian_jog()
         self._latest_joy_axes: Sequence[float] = ()
         self._latest_joy_buttons: Sequence[int] = ()
@@ -1306,6 +1308,8 @@ class SystemStateManager(Node):
             JointState, "/arm/joint_targets", self._on_joint_target, 10
         )
         self.joint_target_pub = self.create_publisher(JointState, "/arm/joint_targets", 10)
+        # Tool jog, L2/R2: finger_left target in metres (mock_drives forwards it).
+        self.gripper_target_pub = self.create_publisher(Float64, "/arm/gripper_target", 10)
 
         self.move_client = ActionClient(self, MoveGroup, "/move_action")
         self.trajectory_client = ActionClient(
@@ -1502,6 +1506,15 @@ class SystemStateManager(Node):
             self.get_logger().warning(f"Tool jog unavailable: {exc}")
             return None
         self.get_logger().info(f"Tool jog ready: {Path(urdf).name}, tip {ARM.tip_link}")
+        try:
+            limits = joint_limits(urdf, GRIPPER_JOINT)
+        except Exception:  # noqa: BLE001
+            limits = None
+        if limits is not None:
+            self._gripper_jog = GripperJog(*limits)
+            self.get_logger().info(
+                f"Gripper on L2 (open) / R2 (close) in the tool jog: {GRIPPER_JOINT} "
+                f"{limits[0]:+.4f}..{limits[1]:+.4f} m")
         return CartesianJog(chain, MANUAL_JOG_LIMITS, MANUAL_JOG_SPEED, MANUAL_JOG_MAX_LEAD)
 
     def _toggle_jog_frame(self) -> None:
@@ -1513,6 +1526,8 @@ class SystemStateManager(Node):
         self._jog_frame = "TOOL" if self._jog_frame == "JOINT" else "JOINT"
         self._manual_jog.reset()
         self._cartesian_jog.reset()
+        if self._gripper_jog is not None:
+            self._gripper_jog.reset()
         self.get_logger().info(
             "Manual jog: tool (sticks move the gripper)" if self._jog_frame == "TOOL"
             else "Manual jog: joints (one stick axis per joint)")
@@ -1537,6 +1552,8 @@ class SystemStateManager(Node):
             self._manual_jog_was_active = False
             return
         measured = ordered_planning_joint_state(self._joint_state).position
+        if self._jog_frame == "TOOL":
+            self._gripper_tick(now)
         jog = self._cartesian_jog if self._jog_frame == "TOOL" and self._cartesian_jog else self._manual_jog
         target = jog.step(
             self._latest_joy_axes, measured, now, self._last_joint_target,
@@ -1563,6 +1580,18 @@ class SystemStateManager(Node):
         message.name = list(JOINT_NAMES)
         message.position = [float(value) for value in target]
         self.joint_target_pub.publish(message)
+
+    def _gripper_tick(self, now: float) -> None:
+        if self._gripper_jog is None:
+            return
+        measured = None
+        if self._joint_state is not None and GRIPPER_JOINT in self._joint_state.name:
+            index = list(self._joint_state.name).index(GRIPPER_JOINT)
+            if index < len(self._joint_state.position):
+                measured = float(self._joint_state.position[index])
+        target = self._gripper_jog.step(self._latest_joy_axes, now, measured)
+        if target is not None:
+            self.gripper_target_pub.publish(Float64(data=float(target)))
 
     def _on_joy(self, message: Joy) -> None:
         self._joy_heartbeat.observe(time.monotonic())

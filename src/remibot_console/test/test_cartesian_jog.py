@@ -187,6 +187,7 @@ class JogFrameSwitchTest(unittest.TestCase):
         node._manual_jog = ssm.ManualJog()
         arm, chain = load("5dof")
         node._cartesian_jog = CartesianJog(chain, arm.limit_list, (0.3,) * 4 + (0.6,), 0.15)
+        node._gripper_jog = None
         node._jog_frame = "JOINT"
         node.published = 0
 

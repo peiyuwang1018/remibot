@@ -79,6 +79,7 @@ class CartesianJog:
       D-pad left/right        left / right (base_link y)
       right stick up/down     pitch the tool's tip up / down
       right stick left/right  roll about the tool's pointing axis
+      L2 / R2                 open / close the gripper (gripper_jog.py, published separately)
     """
 
     def __init__(self, chain: Chain, limits: Sequence[tuple], joint_speed: Sequence[float],

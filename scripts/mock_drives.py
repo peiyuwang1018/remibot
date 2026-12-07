@@ -9,7 +9,9 @@ What it stands in for:
   motor_init         publishes /arm/motors_ready = true (latched) once /joint_states arrives,
                      so Initialize works as on the arm.
   joint mapper       forwards /arm/joint_targets (MANUAL-mode joystick jog from the state
-                     manager) to /arm_controller/joint_trajectory as short one-point moves.
+                     manager) to /arm_controller/joint_trajectory as short one-point moves,
+                     and /arm/gripper_target (tool jog, L2/R2) to /gripper_controller
+                     (six axes; the five-axis MoveIt config has no gripper).
   teach controller   the same services and status topic as scripts/teach_controller.py:
                      enter (from home) drives home -> prep -> teach pose on the fake
                      controller; DRAG lasts until exit; while recording, /joint_states is
@@ -49,6 +51,7 @@ RATE_HZ = tc.RATE_HZ
 FEEDBACK_TIMEOUT = 0.5      # s without /joint_states before "no fresh feedback"
 ROUTE_DT = 0.05             # s between points of a positioning trajectory
 JOG_LOOKAHEAD = 0.1         # s: time_from_start of a forwarded jog target
+GRIPPER_JOINT = "finger_left"   # the gripper controller's only joint (finger_right mimics it)
 
 
 def route_points(segments: list, dt: float = ROUTE_DT) -> list:
@@ -194,7 +197,7 @@ def main() -> None:
     from rclpy.node import Node
     from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
     from sensor_msgs.msg import JointState
-    from std_msgs.msg import Bool, String
+    from std_msgs.msg import Bool, Float64, String
     from std_srvs.srv import Trigger
     from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
@@ -225,6 +228,9 @@ def main() -> None:
             self.trajectory = ActionClient(self, FollowJointTrajectory, "/arm_controller/follow_joint_trajectory")
             self.create_subscription(JointState, "/joint_states", self.on_state, 50)
             self.create_subscription(JointState, "/arm/joint_targets", self.on_target, 10)
+            self.gripper_pub = self.create_publisher(
+                JointTrajectory, "/gripper_controller/joint_trajectory", 10)
+            self.create_subscription(Float64, "/arm/gripper_target", self.on_gripper_target, 10)
             for name, handler in (("enter", self.srv_enter), ("exit", self.srv_exit), ("hold", self.srv_hold),
                                   ("record_start", self.srv_record_start), ("record_stop", self.srv_record_stop)):
                 self.create_service(Trigger, f"/remibot/teach/{name}", handler)
@@ -271,6 +277,13 @@ def main() -> None:
                 positions=[float(msg.position[index[j]]) for j in JOINTS],
                 time_from_start=duration(JOG_LOOKAHEAD))]
             self.jog_pub.publish(traj)
+
+        def on_gripper_target(self, msg):
+            traj = JointTrajectory()
+            traj.joint_names = [GRIPPER_JOINT]
+            traj.points = [JointTrajectoryPoint(
+                positions=[float(msg.data)], time_from_start=duration(JOG_LOOKAHEAD))]
+            self.gripper_pub.publish(traj)
 
         # --- services ---------------------------------------------------------------
 
