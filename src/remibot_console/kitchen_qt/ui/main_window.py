@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..backend.base import ArmBackend, StateBackend
-from ..config import CONTROL_MODES, JOINT_LIMITS_RAD, JOINTS, ROS_JOINT_NAMES, SPEED_LEVELS, TOOLS, UI_HZ, find_urdf
+from ..config import ARM, CONTROL_MODES, JOINT_LIMITS_RAD, JOINTS, ROS_JOINT_NAMES, SPEED_LEVELS, TOOLS, UI_HZ, find_urdf
 from ..models import RobotState
 from ..storage import JsonStore
 from .history_panel import HistoryPanel
@@ -477,7 +477,8 @@ class MainWindow(QMainWindow):
         self._set_visualization_mode(self.visualization_mode.currentText())
 
     def _arm_view(self) -> ArmView:
-        view = ArmView(find_urdf(None, self.data_dir), [ROS_JOINT_NAMES[j] for j in JOINTS])
+        view = ArmView(find_urdf(None, self.data_dir), [ROS_JOINT_NAMES[j] for j in JOINTS],
+                       tip_link=getattr(ARM, "tip_link", None))
         self.arm_views.append(view)
         return view
 

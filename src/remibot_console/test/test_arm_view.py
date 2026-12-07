@@ -3,6 +3,7 @@
 import math
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -91,6 +92,32 @@ class ArmViewTest(unittest.TestCase):
         self.assertTrue(np.all(np.diff(depth) >= 0))     # far to near
         self.assertGreater(float(tris[:, :, 1].max()), 0.1)   # screen y up: the arm rises above the base
         self.assertTrue(np.all((colour >= 0) & (colour <= 255)))
+        view.deleteLater()
+
+    def test_tool_readout_and_motion(self):
+        view = ArmView(URDF, JOINTS, tip_link="link5")
+        view.resize(400, 360)
+        self.assertEqual(view.tip, "link5")
+        q = [0.0, 0.471, 0.6, 0.0, 0.0]
+        view.set_positions(dict(zip(JOINTS, q)), now=0.0)
+        self.assertEqual(len(view.readout_lines()), 2)              # at rest: position and rpy only
+        for k in range(1, 6):                                       # joint1 turns at 0.5 rad/s
+            q[0] = 0.025 * k
+            view.set_positions(dict(zip(JOINTS, q)), now=0.05 * k)
+        v, w = view.motion()
+        self.assertGreater(np.linalg.norm(v), 0.006)
+        self.assertAlmostEqual(w[2], -0.5, delta=0.1)               # J1 turns about -z
+        self.assertIn("turning", view.readout_lines()[-1])
+        view._last_motion_at = time.monotonic()
+        self.assertFalse(view.grab().isNull())
+        view._last_motion_at = time.monotonic() - 1.0
+        view._tick()                                                # no new angles: arrows go
+        self.assertFalse(view.motion()[0].any() or view.motion()[1].any())
+        view.deleteLater()
+
+    def test_unknown_tip_falls_back_to_the_last_arm_link(self):
+        view = ArmView(URDF, JOINTS, tip_link="tcp_missing")
+        self.assertEqual(view.tip, "link5")
         view.deleteLater()
 
 

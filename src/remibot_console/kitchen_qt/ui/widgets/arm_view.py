@@ -8,6 +8,11 @@ front with QPainter. It redraws only when an angle or the view changed, at most
 MAX_FPS times a second.
 
 Drag to orbit, Shift-drag or middle-drag to pan, wheel to zoom, double-click to reset.
+
+On top of the arm: the tool frame at the tip link (tcp on six axes), a readout of its
+position and orientation in base_link, and while the tool moves, its motion estimated
+from successive joint angles: a translucent arrow along the velocity, and for a rotation
+the rotation axis through the tool with a curved arrow around it (right-hand rule).
 """
 
 from __future__ import annotations
@@ -21,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 from PySide6.QtCore import QPointF, QRectF, Qt, QTimer
-from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPolygonF
+from PySide6.QtGui import QBrush, QColor, QFont, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import QWidget
 
 MAX_TRIANGLES = 3000          # all links together, after thinning
@@ -36,6 +41,19 @@ LIGHT = np.array([0.35, -0.45, 0.82])
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
 DEFAULT_YAW = math.radians(-60.0)
 DEFAULT_PITCH = math.radians(22.0)
+# Tool overlay
+MOTION_SMOOTHING = 0.15       # s, time constant of the velocity estimate
+MOTION_HOLD = 0.3             # s without a new angle before the motion arrows go away
+MIN_SPEED = 0.006             # m/s: slower translations draw no arrow (sag, noise)
+MIN_TURN = 0.03               # rad/s: slower rotations draw no arrow
+ARROW_SECONDS = 1.5           # translation arrow length: where the tool is in this long, ...
+ARROW_LENGTH = (0.08, 0.15)   # ... clamped to this range (m)
+TURN_RADIUS = 0.035           # m, radius of the rotation arrow
+TRIAD = 0.035                 # m, tool frame axes
+MOVE_COLOUR = (147, 51, 234)  # translation arrow, drawn translucent (violet: the gripper is blue)
+TURN_COLOUR = (234, 88, 12)   # rotation axis and arrow, drawn translucent
+AXIS_COLOURS = ("#e5484d", "#30a46c", "#3e63dd")
+ROTATION_NAMES = ("roll", "pitch", "yaw")   # about the tool's x, y, z, as in the tool jog
 LINK_COLOURS = {            # body grey, joints a shade lighter: reads like the real arm
     "base_link": (70, 74, 80),
     "link1": (92, 97, 104),
@@ -61,6 +79,29 @@ def axis_angle(axis: np.ndarray, angle: float) -> np.ndarray:
     return np.array([[t * x * x + c, t * x * y - s * z, t * x * z + s * y],
                      [t * x * y + s * z, t * y * y + c, t * y * z - s * x],
                      [t * x * z - s * y, t * y * z + s * x, t * z * z + c]])
+
+
+def rotation_log(r: np.ndarray) -> np.ndarray:
+    """Rotation vector (axis * angle) of a rotation matrix."""
+    cos = max(-1.0, min(1.0, (float(np.trace(r)) - 1.0) / 2.0))
+    angle = math.acos(cos)
+    vee = np.array([r[2, 1] - r[1, 2], r[0, 2] - r[2, 0], r[1, 0] - r[0, 1]])
+    if angle < 1e-6:
+        return vee / 2.0
+    if math.pi - angle < 1e-4:
+        axis = np.sqrt(np.clip((np.diag(r) + 1.0) / 2.0, 0.0, None))
+        axis = axis * np.where(vee >= 0, 1.0, -1.0)
+        return axis / (np.linalg.norm(axis) or 1.0) * angle
+    return vee * (angle / (2.0 * math.sin(angle)))
+
+
+def rpy_of(r: np.ndarray) -> tuple:
+    """Roll, pitch, yaw (fixed x-y-z, as URDF rpy) of a rotation matrix."""
+    pitch = math.asin(max(-1.0, min(1.0, -float(r[2, 0]))))
+    if abs(math.cos(pitch)) < 1e-6:
+        return 0.0, pitch, math.atan2(-float(r[0, 1]), float(r[1, 1]))
+    return (math.atan2(float(r[2, 1]), float(r[2, 2])), pitch,
+            math.atan2(float(r[1, 0]), float(r[0, 0])))
 
 
 def read_stl(path: Path) -> np.ndarray:
@@ -194,6 +235,7 @@ class ArmModel:
                 colour = LINK_COLOURS.get(name) or urdf_colours.get(name, (90, 95, 102))
             self.meshes.append(LinkMesh(name, thinned, colour, thinned.reshape(-1, 3).mean(axis=0)))
         self.triangle_count = sum(len(m.triangles) for m in self.meshes)
+        self.links = {j.child for j in self.joints} | {self.root}
         # Default zoom from the chain length; never closer than the five-axis REACH.
         chain = sum(float(np.linalg.norm(j.xyz)) for j in self.joints)
         self.reach = max(REACH, 0.5 * chain)
@@ -213,7 +255,7 @@ class ArmModel:
 
 class ArmView(QWidget):
     def __init__(self, urdf: Path | str | None, joint_names=None,
-                 parent: QWidget | None = None) -> None:
+                 parent: QWidget | None = None, tip_link: str | None = None) -> None:
         super().__init__(parent)
         self.setMinimumSize(240, 160)
         if joint_names is None:
@@ -234,6 +276,12 @@ class ArmView(QWidget):
         except Exception as exc:  # noqa: BLE001 - the console must start anyway
             self.model = None
             self.message = f"3D view unavailable: {exc}"
+        self.tip = self._pick_tip(tip_link)
+        self.tip_pose: tuple | None = None       # (R, p) of the tip link in base_link
+        self.linear_velocity = np.zeros(3)       # m/s in base_link, estimated
+        self.angular_velocity = np.zeros(3)      # rad/s in base_link, estimated
+        self._last_sample: tuple | None = None   # (time, R, p)
+        self._last_motion_at = 0.0
         self.yaw, self.pitch = DEFAULT_YAW, DEFAULT_PITCH
         self.zoom = 1.0
         self.pan = QPointF(0.0, 0.0)
@@ -251,9 +299,19 @@ class ArmView(QWidget):
         self.setMouseTracking(False)
         self.setToolTip("Drag: orbit · Shift-drag: pan · wheel: zoom · double-click: reset view")
 
+    def _pick_tip(self, tip_link: str | None) -> str | None:
+        """The link the tool overlay follows: tip_link, else tcp, else the last arm joint's child."""
+        if self.model is None:
+            return None
+        for name in (tip_link, "tcp"):
+            if name and name in self.model.links:
+                return name
+        children = [j.child for j in self.model.joints if j.name in self.joint_names]
+        return children[-1] if children else None
+
     # --- input -------------------------------------------------------------------
 
-    def set_positions(self, positions: dict) -> None:
+    def set_positions(self, positions: dict, now: float | None = None) -> None:
         """positions: URDF joint name -> rad. Redraws only if something moved."""
         moved = False
         for name, value in positions.items():
@@ -265,6 +323,32 @@ class ArmView(QWidget):
             moved = True
         if moved:
             self._dirty = True
+            self._update_tool(time.monotonic() if now is None else float(now))
+
+    def _update_tool(self, now: float) -> None:
+        """Tip pose for the readout, and its velocity from the previous sample."""
+        if self.model is None or self.tip is None:
+            return
+        r, p = self.model.poses(self.q)[self.tip]
+        self.tip_pose = (r, p)
+        if self._last_sample is not None:
+            t0, r0, p0 = self._last_sample
+            dt = now - t0
+            if 1e-3 < dt < 0.5:
+                alpha = min(1.0, dt / MOTION_SMOOTHING)
+                self.linear_velocity += alpha * ((p - p0) / dt - self.linear_velocity)
+                self.angular_velocity += alpha * (rotation_log(r @ r0.T) / dt - self.angular_velocity)
+                self._last_motion_at = now
+            elif dt >= 0.5:
+                self.linear_velocity[:] = 0.0
+                self.angular_velocity[:] = 0.0
+        self._last_sample = (now, r, p)
+
+    def motion(self) -> tuple:
+        """(linear m/s, angular rad/s) worth drawing, zeros below the thresholds."""
+        v = self.linear_velocity if np.linalg.norm(self.linear_velocity) >= MIN_SPEED else np.zeros(3)
+        w = self.angular_velocity if np.linalg.norm(self.angular_velocity) >= MIN_TURN else np.zeros(3)
+        return v, w
 
     def set_status(self, text: str) -> None:
         """Shown in the corner, e.g. the feedback verdict, so a frozen view is not trusted."""
@@ -273,6 +357,11 @@ class ArmView(QWidget):
             self._dirty = True
 
     def _tick(self) -> None:
+        now = time.monotonic()
+        if (self.linear_velocity.any() or self.angular_velocity.any()) and now - self._last_motion_at > MOTION_HOLD:
+            self.linear_velocity[:] = 0.0      # the arm stopped: no new angles arrive
+            self.angular_velocity[:] = 0.0
+            self._dirty = True
         if self._dirty and self.isVisible():
             self.update()
 
@@ -389,12 +478,129 @@ class ArmView(QWidget):
             p.setPen(QPen(QColor(col), 2))
             p.drawLine(QPointF(cx, cy), QPointF(cx + tip[0] * scale, cy - tip[1] * scale))
 
+        self._draw_tool(p, view, scale, cx, cy)
+
         p.setPen(QColor(TEXT))
         status = self.status or ("joint angles" if self.has_data else "waiting for joint angles")
         p.drawText(QRectF(8, 6, self.width() - 16, 18), Qt.AlignLeft | Qt.AlignTop,
                    f"{status} · drag to orbit, wheel to zoom")
         if self.message:
             p.drawText(QRectF(8, self.height() - 22, self.width() - 16, 18), Qt.AlignLeft, self.message)
+        self._draw_readout(p)
         p.end()
         self._dirty = False
         self.last_frame_ms = (time.perf_counter() - started) * 1000.0
+
+    # --- tool overlay ------------------------------------------------------------
+
+    def _draw_tool(self, p: QPainter, view: np.ndarray, scale: float, cx: float, cy: float) -> None:
+        if self.tip_pose is None:
+            return
+        r, origin = self.tip_pose
+
+        def screen(point) -> QPointF:
+            c = view @ np.asarray(point, dtype=float)
+            return QPointF(cx + c[0] * scale, cy - c[1] * scale)
+
+        p.setRenderHint(QPainter.Antialiasing, True)
+        tip = screen(origin)
+        for k, colour in enumerate(AXIS_COLOURS):           # tool frame
+            p.setPen(QPen(QColor(colour), 2))
+            p.drawLine(tip, screen(origin + r[:, k] * TRIAD))
+        p.setPen(QPen(QColor("#111827"), 1))
+        p.setBrush(QColor("#ffffff"))
+        p.drawEllipse(tip, 3.5, 3.5)
+
+        v, w = self.motion()
+        speed = float(np.linalg.norm(v))
+        if speed > 0.0:
+            length = min(ARROW_LENGTH[1], max(ARROW_LENGTH[0], speed * ARROW_SECONDS))
+            end = origin + v / speed * length
+            self._arrow(p, [screen(origin), screen(end)], MOVE_COLOUR, 7.0)
+        turn = float(np.linalg.norm(w))
+        if turn > 0.0:
+            axis = w / turn
+            colour = QColor(*TURN_COLOUR, 170)
+            pen = QPen(colour, 2, Qt.DashLine)
+            p.setPen(pen)
+            p.drawLine(screen(origin - axis * 0.06), screen(origin + axis * 0.07))
+            # Arc counterclockwise about +axis (right-hand rule), around the axis just past the tool.
+            u = np.cross(axis, [0.0, 0.0, 1.0])
+            if np.linalg.norm(u) < 0.2:
+                u = np.cross(axis, [1.0, 0.0, 0.0])
+            u = u / np.linalg.norm(u)
+            v2 = np.cross(axis, u)
+            centre = origin + axis * 0.02
+            points = [screen(centre + TURN_RADIUS * (math.cos(a) * u + math.sin(a) * v2))
+                      for a in np.linspace(0.0, math.radians(280), 29)]
+            self._arrow(p, points, TURN_COLOUR, 5.0)
+        p.setRenderHint(QPainter.Antialiasing, False)
+
+    @staticmethod
+    def _arrow(p: QPainter, points: list, rgb: tuple, width: float) -> None:
+        """Translucent polyline with a filled head at its last point."""
+        colour = QColor(*rgb, 140)
+        pen = QPen(colour, width, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+        p.setPen(pen)
+        p.setBrush(Qt.NoBrush)
+        head = 3.2 * width
+        a, b = points[-2], points[-1]
+        dx, dy = b.x() - a.x(), b.y() - a.y()
+        norm = math.hypot(dx, dy)
+        if norm < 1e-6:
+            return
+        ux, uy = dx / norm, dy / norm
+        base = QPointF(b.x() - ux * head, b.y() - uy * head)
+        line = QPolygonF(points[:-1] + [base])
+        p.setPen(QPen(QColor(255, 255, 255, 150), width + 4, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        p.drawPolyline(line)                      # light halo: readable over dark and blue links
+        p.setPen(pen)
+        p.drawPolyline(line)
+        p.setPen(Qt.NoPen)
+        p.setBrush(QBrush(QColor(*rgb, 170)))
+        p.drawPolygon(QPolygonF([b, QPointF(base.x() - uy * head * 0.6, base.y() + ux * head * 0.6),
+                                 QPointF(base.x() + uy * head * 0.6, base.y() - ux * head * 0.6)]))
+
+    def readout_lines(self) -> list:
+        """Text of the tool readout: position, orientation and, while moving, the motion."""
+        if self.tip_pose is None:
+            return []
+        r, origin = self.tip_pose
+        roll, pitch, yaw = (math.degrees(a) for a in rpy_of(r))
+        x, y, z = (1000.0 * c for c in origin)
+        lines = [f"{self.tip}  x {x:+6.1f}  y {y:+6.1f}  z {z:+6.1f} mm",
+                 f"rpy  {roll:+6.1f}  {pitch:+6.1f}  {yaw:+6.1f} deg"]
+        v, w = self.motion()
+        moving = []
+        if v.any():
+            k = int(np.argmax(np.abs(v)))
+            along = f" (mostly {'+' if v[k] > 0 else '-'}{'xyz'[k]})" if abs(v[k]) > 0.8 * np.linalg.norm(v) else ""
+            moving.append(f"moving {1000.0 * np.linalg.norm(v):.0f} mm/s{along}")
+        if w.any():
+            local = r.T @ w                                   # about the tool's own axes
+            k = int(np.argmax(np.abs(local)))
+            about = f" ({ROTATION_NAMES[k]} {'+' if local[k] > 0 else '-'})" if abs(local[k]) > 0.8 * np.linalg.norm(w) else ""
+            moving.append(f"turning {math.degrees(np.linalg.norm(w)):.0f} deg/s{about}")
+        if moving:
+            lines.append(" · ".join(moving))
+        return lines
+
+    def _draw_readout(self, p: QPainter) -> None:
+        lines = self.readout_lines()
+        if not lines:
+            return
+        font = QFont(p.font())
+        font.setFamily("monospace")
+        font.setStyleHint(QFont.Monospace)
+        p.setFont(font)
+        metrics = p.fontMetrics()
+        width = max(metrics.horizontalAdvance(line) for line in lines) + 16
+        height = metrics.height() * len(lines) + 10
+        box = QRectF(self.width() - width - 8, self.height() - height - 8, width, height)
+        p.setPen(QPen(QColor("#d1d5db"), 1))
+        p.setBrush(QColor(255, 255, 255, 215))
+        p.drawRoundedRect(box, 6, 6)
+        p.setPen(QColor("#374151"))
+        for i, line in enumerate(lines):
+            p.drawText(QRectF(box.left() + 8, box.top() + 5 + i * metrics.height(), width, metrics.height()),
+                       Qt.AlignLeft | Qt.AlignVCenter, line)
