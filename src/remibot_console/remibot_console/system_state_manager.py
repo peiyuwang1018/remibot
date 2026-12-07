@@ -1462,7 +1462,9 @@ class SystemStateManager(Node):
             and self.machine._pending_layer3_target is None
             and self._active_move_goal is None
             and self._active_stir_goal is None
-            and not self._drive_monitor.lost(time.monotonic())
+            # Mock profile: no drives publish /md/joint_states, so the monitor would
+            # report all of them lost and block the jog (fake hardware answers instead).
+            and (self._simulated_drives or not self._drive_monitor.lost(time.monotonic()))
         )
 
     def _make_cartesian_jog(self) -> Optional[CartesianJog]:

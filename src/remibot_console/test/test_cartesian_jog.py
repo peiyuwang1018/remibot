@@ -207,6 +207,21 @@ class JogFrameSwitchTest(unittest.TestCase):
         self.assertEqual(node._jog_frame, "JOINT")
         self.assertEqual(node.published, 2)
 
+    def test_mock_profile_jogs_without_drive_feedback(self):
+        from remibot_console import system_state_manager as ssm
+
+        node = self.make()
+        node.machine.mode = "MANUAL"
+        node.machine.layer2_state = "READY"
+        node.machine.layer3_state = "IDLE"
+        node._active_move_goal = None
+        node._active_stir_goal = None
+        node._drive_monitor = ssm.DriveFeedbackMonitor((11, 12), now=-100.0)   # never heard
+        node._simulated_drives = False
+        self.assertFalse(node._manual_jog_allowed())     # real drives silent: no jog
+        node._simulated_drives = True
+        self.assertTrue(node._manual_jog_allowed())      # mock: fake hardware, jog allowed
+
     def test_no_tool_jog_without_a_model(self):
         node = self.make()
         node._cartesian_jog = None
