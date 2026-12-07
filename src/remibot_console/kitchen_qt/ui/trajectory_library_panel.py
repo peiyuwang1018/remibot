@@ -391,6 +391,7 @@ class TrajectoryLibraryPanel(QWidget):
     def can_replay(self) -> bool:
         s = self.snapshot
         return (s is not None and s.layer2_state == "READY" and s.layer3_state == "PREP_POSE"
+                and not s.off_pose
                 and s.mode == "AUTO" and not s.emergency_stop)
 
     def _update_buttons(self) -> None:

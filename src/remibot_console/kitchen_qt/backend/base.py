@@ -105,6 +105,7 @@ class SystemStateSnapshot:
     replay_lead_in: float = 0.0    # s from REPLAY_RUN to the first trajectory point
     simulated: bool = False        # no drives: mock profile (MoveIt fake hardware) or --backend mock
     manual_jog: str = "JOINT"      # MANUAL jog frame: JOINT (per joint) or TOOL (the gripper in 6 DOF)
+    off_pose: bool = False         # jogged away from the pose layer3_state names; request it to go back
 
 
 StateCallback = Callable[[SystemStateSnapshot], None]

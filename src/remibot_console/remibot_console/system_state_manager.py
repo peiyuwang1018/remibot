@@ -175,6 +175,9 @@ class DemoStateMachine:
         ("OVER_POT", "PREP_POSE"): ("MOVE_POSE", "prep"),
         ("OVER_POT", "IDLE"): ("MOVE_POSE", "home"),
     }
+    # After a MANUAL jog the arm is no longer at the pose its Layer 3 state names;
+    # requesting that same state moves it back there.
+    LAYER3_POSE_KEYS: Mapping[str, str] = {"IDLE": "home", "PREP_POSE": "prep", "OVER_POT": "over_pot"}
 
     def __init__(self) -> None:
         self.layer2_state = "BOOT"
@@ -186,6 +189,9 @@ class DemoStateMachine:
         self._motors_ready_once = False
         self._pending_layer3_source: Optional[str] = None
         self._pending_layer3_target: Optional[str] = None
+        # True once the MANUAL jog moved the arm away from the pose layer3_state names;
+        # cleared when a pose move arrives or Layer 2 leaves READY.
+        self.off_pose = False
         self._stir_stop_requested = False
         self._stir_direction = "CW"
         self._stow_after_stir = False
@@ -216,6 +222,7 @@ class DemoStateMachine:
             "teach_active": self.teach_active,
             "teach_recording": self.teach_recording,
             "shutting_down": self.shutting_down,
+            "off_pose": self.off_pose,
             "limited_demo": True,
         }
 
@@ -227,6 +234,7 @@ class DemoStateMachine:
 
     def _set_layer2(self, state: str) -> None:
         self.layer2_state = state
+        self.off_pose = False
         if state == "READY":
             if self.layer3_state not in LAYER3_STABLE_STATES | {"STIRRING"}:
                 self.layer3_state = "IDLE"
@@ -308,6 +316,8 @@ class DemoStateMachine:
             return self._accept("stir stop queued; current rotation remains atomic")
 
         layer3_action = self.LAYER3_REQUEST_TABLE.get((self.layer3_state or "", target))
+        if layer3_action is None and self.off_pose and target == self.layer3_state:
+            layer3_action = ("MOVE_POSE", self.LAYER3_POSE_KEYS[target])
         if layer3_action is not None:
             action, pose_key = layer3_action
             if action == "MOVE_POSE":
@@ -323,6 +333,8 @@ class DemoStateMachine:
         if self.layer3_state == "OVER_POT" and target == "STIRRING":
             if self.mode != "AUTO":
                 return self._reject("stirring requires AUTO operation mode")
+            if self.off_pose:
+                return self._reject("the arm was jogged away from OVER_POT; move back to OVER_POT first")
             if self.current_tool not in {0, 1}:
                 return self._reject("stirring requires no tool or the spoon")
             direction = stir_direction.strip().upper()
@@ -380,6 +392,8 @@ class DemoStateMachine:
             return self._reject(f"arm is still moving toward {self._pending_layer3_target}")
         if self.layer3_state != "PREP_POSE":
             return self._reject("replay starts from PREP_POSE")
+        if self.off_pose:
+            return self._reject("the arm was jogged away from PREP_POSE; move back to PREP_POSE first")
         if self.mode != "AUTO":
             return self._reject("replay requires AUTO operation mode")
         self._pending_layer3_source = "PREP_POSE"
@@ -520,6 +534,7 @@ class DemoStateMachine:
             if not success:
                 return self.request_estop(f"MoveIt failed during {source} -> {target}")
             self.layer3_state = target
+            self.off_pose = False
             return self._accept(f"arrived at {target}")
 
         if self.layer2_state == "MOVING_TO_HOME":
@@ -582,6 +597,13 @@ class DemoStateMachine:
                 f"drive feedback lost ({detail}); CALIBRATING will re-initialise the drives"
             )
         return self.request_estop(f"drive feedback lost: {detail}")
+
+    def on_manual_jog(self) -> bool:
+        """The MANUAL jog sent a target: the arm leaves the named pose. True if newly off it."""
+        if self.off_pose or self.layer2_state != "READY" or self.layer3_state not in LAYER3_STABLE_STATES:
+            return False
+        self.off_pose = True
+        return True
 
     def toggle_mode(self) -> TransitionResult:
         if self._pending_layer3_target is not None:
@@ -721,13 +743,14 @@ class JoystickEdgeMapper:
                 )
         elif snapshot.get("layer2_state") == "READY":
             layer3 = snapshot.get("layer3_state")
-            if rising_edges[BTN_CROSS] and layer3 in {"PREP_POSE", "OVER_POT"}:
+            off_pose = bool(snapshot.get("off_pose"))   # jogged away: the same pose is a target again
+            if rising_edges[BTN_CROSS] and (layer3 in {"PREP_POSE", "OVER_POT"} or (off_pose and layer3 == "IDLE")):
                 command = JoystickCommand("TRANSITION", "IDLE")
-            elif rising_edges[BTN_TRIANGLE] and layer3 in {"IDLE", "OVER_POT"}:
+            elif rising_edges[BTN_TRIANGLE] and (layer3 in {"IDLE", "OVER_POT"} or (off_pose and layer3 == "PREP_POSE")):
                 command = JoystickCommand("TRANSITION", "PREP_POSE")
             elif (
                 rising_edges[BTN_SQUARE]
-                and layer3 in {"PREP_POSE", "STIRRING"}
+                and (layer3 in {"PREP_POSE", "STIRRING"} or (off_pose and layer3 == "OVER_POT"))
                 and (layer3 == "STIRRING" or snapshot.get("mode") == "AUTO")
             ):
                 command = JoystickCommand("TRANSITION", "OVER_POT")
@@ -1531,6 +1554,10 @@ class SystemStateManager(Node):
         if not self._manual_jog_was_active:
             self.get_logger().info("Manual jog started")
         self._manual_jog_was_active = True
+        if self.machine.on_manual_jog():
+            self.get_logger().info(
+                f"Jogged away from {self.machine.layer3_state}; request it again to move back")
+            self._publish_state()
         message = JointState()
         message.header.stamp = self.get_clock().now().to_msg()
         message.name = list(JOINT_NAMES)

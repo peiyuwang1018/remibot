@@ -261,7 +261,8 @@ class SystemStateHeader(QFrame):
         self.operation_phase_label.setText(f"Phase: {phase}")
         self.operation_phase_label.setVisible(bool(phase))
         jog = " · TOOL JOG" if snapshot.mode == "MANUAL" and snapshot.manual_jog == "TOOL" else ""
-        self.mode_label.setText(f"Operation: {snapshot.mode}{jog}")
+        off = f" · jogged off {snapshot.layer3_state}" if snapshot.off_pose else ""
+        self.mode_label.setText(f"Operation: {snapshot.mode}{jog}{off}")
         self.tool_label.setText(
             f"TOOL ◇ {TOOL_NAMES.get(snapshot.current_tool, 'UNKNOWN')}"
         )
@@ -414,11 +415,14 @@ class StateControlPanel(QFrame):
         ready = layer2 == "READY"
         self.initialize_button.setEnabled(layer2 == "WAITING_MANUAL_INIT" and auto)
         self.enter_working_button.setEnabled(layer2 == "STOWED" and auto)
+        off = snapshot.off_pose   # jogged away: the pose the state names is a target again
         self.prep_button.setEnabled(
-            ready and layer3 in {"IDLE", "OVER_POT"} and auto
+            ready and (layer3 in {"IDLE", "OVER_POT"} or (off and layer3 == "PREP_POSE")) and auto
         )
-        self.over_pot_button.setEnabled(ready and layer3 == "PREP_POSE" and auto)
-        can_stir = ready and layer3 == "OVER_POT" and auto and snapshot.current_tool in {0, 1}
+        self.prep_button.setText("Back to Prep Pose" if off and layer3 == "PREP_POSE" else "Enter Prep Pose")
+        self.over_pot_button.setEnabled(ready and (layer3 == "PREP_POSE" or (off and layer3 == "OVER_POT")) and auto)
+        can_stir = (ready and layer3 == "OVER_POT" and auto and snapshot.current_tool in {0, 1}
+                    and not off)
         stop_stir = ready and layer3 == "STIRRING"
         self.stir_button.setText("Stop Stirring" if stop_stir else "Start Stirring")
         self.stir_button.setEnabled(can_stir or stop_stir)
@@ -443,7 +447,7 @@ class StateControlPanel(QFrame):
         self.record_button.setText("Stop Recording" if snapshot.teach_recording else "Start Recording")
         restyle(self.record_button, "Caution" if snapshot.teach_recording else "")
         self.record_button.setEnabled(teaching)
-        self.replay_button.setEnabled(ready and layer3 == "PREP_POSE" and auto)
+        self.replay_button.setEnabled(ready and layer3 == "PREP_POSE" and auto and not off)
         self.shutdown_button.setEnabled(self.can_shut_down(snapshot))
         self.shutdown_button.setText("Shutting Down..." if snapshot.shutting_down else "Shut Down")
 

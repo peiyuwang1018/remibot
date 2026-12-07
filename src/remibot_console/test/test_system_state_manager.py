@@ -72,6 +72,45 @@ class DemoStateMachineTest(unittest.TestCase):
         self.machine.request_transition("STIRRING")
         self.assertEqual(self.machine.layer3_state, "STIRRING")
 
+    def test_jogged_off_a_pose_can_go_back_to_it(self):
+        self.reach_ready()
+        self.machine.request_transition("PREP_POSE")
+        self.machine.on_arm_motion_complete(True)
+        self.assertFalse(self.machine.request_transition("PREP_POSE").accepted)   # already there
+        self.machine.toggle_mode()
+        self.assertTrue(self.machine.on_manual_jog())
+        self.assertFalse(self.machine.on_manual_jog())                            # reported once
+        self.assertTrue(self.machine.snapshot()["off_pose"])
+        self.machine.toggle_mode()                                                 # back to AUTO
+        self.assertFalse(self.machine.request_transition("REPLAYING").accepted)
+        result = self.machine.request_transition("PREP_POSE")
+        self.assertTrue(result.accepted)
+        self.assertEqual(result.effects[0].data["pose"], "prep")
+        self.machine.on_arm_motion_complete(True)
+        self.assertEqual(self.machine.layer3_state, "PREP_POSE")
+        self.assertFalse(self.machine.off_pose)
+
+    def test_jogged_off_over_pot_must_return_before_stirring(self):
+        self.reach_ready()
+        for target in ("PREP_POSE", "OVER_POT"):
+            self.machine.request_transition(target)
+            self.machine.on_arm_motion_complete(True)
+        self.machine.on_manual_jog()
+        self.assertFalse(self.machine.request_transition("STIRRING").accepted)
+        result = self.machine.request_transition("OVER_POT")
+        self.assertEqual(result.effects[0].data["pose"], "over_pot")
+        self.machine.on_arm_motion_complete(True)
+        self.assertTrue(self.machine.request_transition("STIRRING").accepted)
+
+    def test_stow_clears_off_pose(self):
+        self.reach_ready()
+        self.machine.on_manual_jog()
+        self.machine.request_transition("STOWED")
+        self.machine.on_arm_motion_complete(True)
+        self.machine.request_transition("READY")
+        self.assertFalse(self.machine.off_pose)
+        self.assertFalse(self.machine.request_transition("IDLE").accepted)
+
     def test_layer2_has_no_lift_states(self):
         for state in LAYER2_STABLE_STATES | LAYER2_TRANSITIONAL_STATES:
             self.assertNotIn("LIFT", state)

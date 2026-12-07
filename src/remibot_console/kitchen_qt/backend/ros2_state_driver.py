@@ -350,6 +350,7 @@ class Ros2StateDriver(StateBackend):
             manual_jog = payload.get("manual_jog", "JOINT")
             if manual_jog not in {"JOINT", "TOOL"}:
                 raise ValueError("manual_jog must be JOINT or TOOL")
+            off_pose = bool(payload.get("off_pose", False))
             if not isinstance(replay_name, str):
                 raise ValueError("replay_name must be a string")
             if not isinstance(layer2, str) or not layer2:
@@ -386,6 +387,7 @@ class Ros2StateDriver(StateBackend):
                 replay_lead_in=replay_lead_in,
                 simulated=simulated,
                 manual_jog=manual_jog,
+                off_pose=off_pose,
             )
         except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
             if self.node is not None:
