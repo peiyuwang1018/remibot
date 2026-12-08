@@ -7,7 +7,7 @@ nav_title: "驱动 12 排查（12-05）"
 section: Experiments
 nav_order: 19.5
 permalink: /guides/drive12-report_CN/
-summary: J2 的驱动（MAB MD20，CAN ID 12）指示灯不亮，也不在总线上。12 月 5 日的测量表明电机正常，驱动板上 12 V 和 5 V 也正常，但单片机的 3.3 V 对地短路。本文记录测了什么、在哪里测、说明了什么，以及还没解决的问题。
+summary: J2 的驱动（MAB MD20，CAN ID 12）指示灯不亮，也不在总线上。12 月 5 日的测量表明电机正常，驱动板上 12 V 和 5 V 也正常，但单片机的 3.3 V 对地短路。MAB 的判断（12 月 8 日）：回馈制动造成直流母线过压，因为机械臂用的是不能吸收回馈能量的 24 V 实验室电源。本文记录测了什么、说明了什么，以及装新驱动之前必须改什么。
 ---
 
 ## 0. 摘要
@@ -20,8 +20,8 @@ summary: J2 的驱动（MAB MD20，CAN ID 12）指示灯不亮，也不在总线
 | 电机 | 三组相间电阻均为 2.0–2.2 Ω：绕组对称，无断相 |
 | 驱动板 | 没有烧黑痕迹。电已送到板上，12 V 和 5 V 都在 |
 | **故障** | **3.3 V 对地短路**：通电时单片机旁的电容和四个测试焊盘都是 0 V，断电后对地电阻只有零点几欧。单片机（STM32G474）没有供电，这解释了指示灯不亮和驱动无应答 |
-| 待定 | 3.3 V 线上具体是哪个器件短路（单片机、CAN 收发器或某个电容），以及短路的原因；最可能与 J2 处返修过的引线有关（[第 5 节](#causes)） |
-| 后果 | 需要 MAB 维修或更换驱动。五轴测试继续暂停；软件工作在 mock 模式下继续 |
+| **原因（MAB，12 月 8 日）** | **直流母线过压。** 损坏模式（很可能是单片机烧毁）与 MAB 做过的过压破坏性测试一致：母线电压超过了 48 V 的最大输入。驱动器采用回馈制动，把能量推回母线；机械臂用的是没有 PDS、也没有制动电阻的 24 V 实验室电源，吸收不了这部分能量，母线电压就会升高。拖动示教中带着手臂惯量快速刹住 J2，正是这种情况（[第 5 节](#causes)） |
+| 后果 | 在任何驱动再次通电运动之前，母线必须先有吸收回馈能量的手段（[第 6 节](#next)）；之后再由 MAB 维修或更换。另外四个驱动共用这条母线，面临同样的风险。五轴测试继续暂停；软件工作在 mock 模式下继续 |
 
 ## 1. 背景
 {: #background}
@@ -82,27 +82,32 @@ summary: J2 的驱动（MAB MD20，CAN ID 12）指示灯不亮，也不在总线
 ## 5. 可能的原因
 {: #causes}
 
-本节内容都是根据机械臂的调试历史做的推断，还没有任何一条经过测量验证。[第 6 节](#next)中的检查可以证实或排除前两条。
+**12 月 8 日更新。** MAB 的电子团队认出了这种损坏模式：与他们过压破坏性测试中的样品一致。这让假设 4 从“不太可能”变成了最可能的解释；我们之前排除它的估算是错的（见下文）。我们也确认了，机械臂从来没有接过 PDS，一直由 24 V 实验室电源供电，尽管实验室其实有一整套 PDS；因为上学期它似乎出过一些状况，一直没有接入。假设 1 和 2 仍可能起过作用，但已经不是解释这次故障所必需的了。
+
+本节其余内容是根据机械臂的调试历史做的推断，还没有经过测量验证。
 
 有三件事只在 J2 身上同时成立。第一，它的引线受力最大：从底座上来的线要跨过肩关节，而肩关节转动时带着整条手臂的重量；驱动 12 到驱动 13 的线也跨过 J2。第二，只有它的引线被返修过：11 月 29 日查出 CAN 在 J2 接口处被线拉断之后，引线改为直接焊在板上，再用热熔胶盖住（图 1 的标记 1），焊点直接受力，又看不见。第三，拖动示教时它动得最多：J2 被拖得最快，触发接住最多，12 月 3 日还在手动切断电源时掉落过一次。
 
 <div class="hypo-list">
-<div class="hypo"><div class="hypo-head"><span class="hypo-n">1</span><span class="hypo-title">返修过的引线在受力时间歇断开，最可能是地线</span><span class="hypo-meter" aria-label="可能性: 最高"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>最高</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>为什么只有 J2；11 月 29 日 J2 接口处 CAN 断开；12 月 3 日在同一 J2 角度复位；为什么只坏了 3.3 V 的器件（见下文）</div><div><span class="hypo-k">不能解释</span>—</div></div></div>
-<div class="hypo"><div class="hypo-head"><span class="hypo-n">2</span><span class="hypo-title">3.3 V 上的陶瓷电容开裂，或返修留下的锡珠、线头</span><span class="hypo-meter" aria-label="可能性: 中"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><em>中</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>运动中复位，之后变成永久短路</div><div><span class="hypo-k">不能解释</span>为什么复位总在同一角度</div></div></div>
+<div class="hypo"><div class="hypo-head"><span class="hypo-n">1</span><span class="hypo-title">返修过的引线在受力时间歇断开，最可能是地线</span><span class="hypo-meter" aria-label="可能性: 可能是诱因之一"><i class="on"></i><i class="on"></i><i></i><i></i><em>诱因之一？</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>为什么只有 J2；11 月 29 日 J2 接口处 CAN 断开；12 月 3 日在同一 J2 角度复位；为什么只坏了 3.3 V 的器件（见下文）</div><div><span class="hypo-k">不能解释</span>—</div></div></div>
+<div class="hypo"><div class="hypo-head"><span class="hypo-n">2</span><span class="hypo-title">3.3 V 上的陶瓷电容开裂，或返修留下的锡珠、线头</span><span class="hypo-meter" aria-label="可能性: 可能是诱因之一"><i class="on"></i><i class="on"></i><i></i><i></i><em>诱因之一？</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>运动中复位，之后变成永久短路</div><div><span class="hypo-k">不能解释</span>为什么复位总在同一角度</div></div></div>
 <div class="hypo"><div class="hypo-head"><span class="hypo-n">3</span><span class="hypo-title">拖动示教时的静电放电</span><span class="hypo-meter" aria-label="可能性: 低"><i class="on"></i><i class="on"></i><i></i><i></i><em>低</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>CAN 收发器损坏（这类损坏通常表现为电源对地短路）</div><div><span class="hypo-k">不能解释</span>为什么是 J2、为什么在那个角度</div></div></div>
-<div class="hypo"><div class="hypo-head"><span class="hypo-n">4</span><span class="hypo-title">电机回灌能量或过热</span><span class="hypo-meter" aria-label="可能性: 不太可能"><i class="on"></i><i></i><i></i><i></i><em>不太可能</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>—</div><div><span class="hypo-k">不能解释</span>坏在 3.3 V，而 12 V 和 5 V 完好；复位后 MOSFET 只有 34 °C</div></div></div>
+<div class="hypo"><div class="hypo-head"><span class="hypo-n">4</span><span class="hypo-title">回馈制动把直流母线推到 48 V 以上（实验室电源，无制动电阻）</span><span class="hypo-meter" aria-label="可能性: 最高（MAB，12 月 8 日）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>最高（MAB）</em></span></div><div class="hypo-body"><div><span class="hypo-k">能解释</span>损坏模式（与 MAB 的过压测试一致）；为什么是 J2：它制动的能量最多；为什么发生在拖动和接住时；12 月 3 日的复位可以看作更早、较小的过冲</div><div><span class="hypo-k">不能解释</span>—（母线电压从未测量过）</div></div></div>
 </div>
 
 **为什么假设 1 会打坏 3.3 V 的器件。** 如果驱动的电源线瞬间断开，单片机掉电复位，这正是 12 月 3 日看到的情况。如果断开的是**地线**，而 CAN 线仍把驱动 12 和相邻驱动连在一起，板子的地就会「浮」起来，它的供电电流只能另找路径回到电源。能走的路就是 CAN 接口：收发器，以及单片机引脚上的保护二极管，它们都在 3.3 V 这一侧；12 V 和 5 V 那一级不在这条路径上。接触每重新接通一次，都相当于一次带电插拔，还会带来电压尖峰。反复多次，最终的结果就是某个 3.3 V 器件损坏、这条电源线对地短路，与测量结果一致。
 
 **假设 2** 是陶瓷电容在受弯或受振的板子上的典型失效方式：裂纹起初只是偶尔短路，每次都让单片机复位，最后变成永久短路。返修留下的锡珠或线头随关节一起晃动，表现也一样。
 
-**假设 4** 按估算不太可能：在 36:1 的减速比和实际出现过的关节速度下，J2 电机被反拖时只能发出几伏到十来伏的电压；而且真要过压，首先坏的应是 12 V 和 5 V 那一级，而它们完好无损。
+**假设 4，以及我们当初为什么排除了它。** 当初的估算是：在 36:1 的减速比和实际的关节速度下，J2 电机被反拖时只能发出几伏到十来伏，远低于 24 V；而且真要过压，首先坏的应是 12 V 和 5 V 那一级。这两条理由都错了。第一条只考虑了电机带动一个被动驱动的情况。MD 驱动是主动制动的：逆变器像升压变换器一样工作，不管反电动势多大，都会把手臂的动能和势能推回直流母线；[MAB 的安全页面](https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/safety.html)描述了这种能量回收，并提醒在没有为此做准备的系统里它可能很危险。第二条只是猜测；MAB 的破坏性测试表明，先坏的是单片机。
+
+能量去了哪里：实验室电源只能输出电流，不能吸收（单象限），回馈的能量只能给母线电容充电，电压随之升高。把电容 *C* 从 24 V 充到 48 V 需要 ½*C*(48² − 24²) = 864 *C* J；按母线上有几百微法估算（假设值，并不知道实际多少），只需零点几焦。手臂下落 0.1 m 后被接住，光势能就回馈约 1.5 J。拖动示教中控制器接住 J2 很多次，12 月 3 日还在一次下落后接住过（[报告](../teach-report_CN/#run3)），所以一次接住就够了。MAB 的安全页面针对电源供电的系统给出三种办法：双象限电源、电压斩波器，或者带制动电阻模块的 PDS。
 
 ## 6. 下一步
 {: #next}
 
-1. **联系 MAB。** 附上本报告和 12 月 3 日的时间线：运动中两次复位，随后不在总线上且静态电流升高；绕组正常；12 V 和 5 V 正常；3.3 V 对地短路（零点几欧）。固件版本 v2.5.4。请求维修或更换，并询问 MD20 是否出现过 3.3 V 短路的情况。
+0. **先做母线保护（12 月 8 日）。** 在直流母线能吸收回馈能量之前，任何驱动都不再通电运动。实验室有一整套 PDS，计划先确认它能正常工作（上学期它似乎出过状况），再让机械臂改由它供电，并把制动电阻模块接在功率级的 BR 口上（其他办法是双象限电源或电压斩波器）。在此之前不做拖动示教、不用阻抗模式、不做急停式的快速制动。问 MAB 五个驱动、24 V 实验室电源的情况适合哪种方案，以及驱动器是否记录过压事件，以判断 11、13、14、15 号驱动是否也受过冲击。装好后在一次“接住”动作中用示波器看母线电压。
+1. **联系 MAB。**（12 月 7 日已发；12 月 8 日回复：过压，见摘要。） 附上本报告和 12 月 3 日的时间线：运动中两次复位，随后不在总线上且静态电流升高；绕组正常；12 V 和 5 V 正常；3.3 V 对地短路（零点几欧）。固件版本 v2.5.4。请求维修或更换，并询问 MD20 是否出现过 3.3 V 短路的情况。
 2. **送修前可以先做的简单检查**（断电）：
    - 用异丙醇泡开引线上的热熔胶，用放大镜逐个检查焊点有没有裂纹；再看单片机周围有没有锡珠或线头。如果发现地线焊点有裂纹，假设 1 就基本成立了。
    - 一边慢慢转动 J2 走完行程，一边量驱动 12 的地和驱动 13 的地之间的电阻。读数应一直接近 0 Ω，任何跳动都说明那里有断点。

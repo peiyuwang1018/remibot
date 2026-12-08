@@ -173,8 +173,34 @@
       "branch": null,
       "status": "done",
       "detail": [
-        "Done 5 Dec: the 3.3 V rail of drive 12 is shorted to ground (Experiment reports › Drive 12); the J2 actuator has to be replaced. On 3 Dec drive 12 stopped answering twice while J2 was dragged forward through about 1.1 rad and came back with its position counter restarted (J2's zero lost; re-initialise at the home markers). Only drive 12 reset, so shared CAN and supply are unlikely. Next: turn J2 by hand through 0.9–1.3 rad while watching candletool md -i 12 info, check the phase wires and connectors at that angle, ask MAB. The console now holds the other joints when a drive is lost (teach report). 4 Dec evening: drive 12 went silent again and is now missing from the bus even after a power cycle (11, 13, 14, 15 answer); idle supply current up from 0.16 A to 0.20 A. Five-axis tests paused until it is found. 5 Dec: J2's phase-to-phase resistance is 2.0–2.2 Ω on all three pairs (windings symmetric, no open phase), and drive 12's status LED no longer lights. On the drive board 12 V and 5 V are present but the microcontroller's 3.3 V rail is shorted to ground (drive 12 diagnosis report). Board-level fault: repair or replacement by MAB.",
-        "12 月 5 日查明：驱动 12 的 3.3 V 电源轨对地短路（见实验报告 › 驱动 12 排查），J2 执行器需要更换。 12 月 3 日拖动 J2 向前经过约 1.1 rad 时，驱动 12 两次停止应答，恢复后位置计数从零开始（J2 零点丢失，需在 home 标记处重新初始化）。只有驱动 12 复位，因此共用的 CAN 和电源不太可能是原因。下一步：用手把 J2 转过 0.9–1.3 rad，同时观察 candletool md -i 12 info；检查该角度下的三相线和接头；询问 MAB。上位机现在会在某个驱动掉线时锁住其余关节（见示教报告）。 12 月 4 日晚：驱动 12 再次停止应答，断电重启后仍不在总线上（11、13、14、15 正常应答）；整机静态电流从 0.16 A 升到 0.20 A。查明原因前五轴测试暂停。 12 月 5 日：J2 三组相间电阻均为 2.0–2.2 Ω（绕组对称，无断相）；驱动 12 的状态灯已不亮。驱动板上 12 V 和 5 V 正常，但单片机的 3.3 V 对地短路（见驱动 12 排查报告）。属于板级故障，需 MAB 维修或更换。"
+        "Cause (MAB, 8 Dec): overvoltage on the DC bus from regenerative braking; the arm has no PDS or brake resistor (see bus-protect and the report). Done 5 Dec: the 3.3 V rail of drive 12 is shorted to ground (Experiment reports › Drive 12); the J2 actuator has to be replaced. On 3 Dec drive 12 stopped answering twice while J2 was dragged forward through about 1.1 rad and came back with its position counter restarted (J2's zero lost; re-initialise at the home markers). Only drive 12 reset, so shared CAN and supply are unlikely. Next: turn J2 by hand through 0.9–1.3 rad while watching candletool md -i 12 info, check the phase wires and connectors at that angle, ask MAB. The console now holds the other joints when a drive is lost (teach report). 4 Dec evening: drive 12 went silent again and is now missing from the bus even after a power cycle (11, 13, 14, 15 answer); idle supply current up from 0.16 A to 0.20 A. Five-axis tests paused until it is found. 5 Dec: J2's phase-to-phase resistance is 2.0–2.2 Ω on all three pairs (windings symmetric, no open phase), and drive 12's status LED no longer lights. On the drive board 12 V and 5 V are present but the microcontroller's 3.3 V rail is shorted to ground (drive 12 diagnosis report). Board-level fault: repair or replacement by MAB.",
+        "原因（MAB，12 月 8 日）：回馈制动造成直流母线过压；机械臂没有 PDS，也没有制动电阻（见 bus-protect 和报告）。12 月 5 日查明：驱动 12 的 3.3 V 电源轨对地短路（见实验报告 › 驱动 12 排查），J2 执行器需要更换。 12 月 3 日拖动 J2 向前经过约 1.1 rad 时，驱动 12 两次停止应答，恢复后位置计数从零开始（J2 零点丢失，需在 home 标记处重新初始化）。只有驱动 12 复位，因此共用的 CAN 和电源不太可能是原因。下一步：用手把 J2 转过 0.9–1.3 rad，同时观察 candletool md -i 12 info；检查该角度下的三相线和接头；询问 MAB。上位机现在会在某个驱动掉线时锁住其余关节（见示教报告）。 12 月 4 日晚：驱动 12 再次停止应答，断电重启后仍不在总线上（11、13、14、15 正常应答）；整机静态电流从 0.16 A 升到 0.20 A。查明原因前五轴测试暂停。 12 月 5 日：J2 三组相间电阻均为 2.0–2.2 Ω（绕组对称，无断相）；驱动 12 的状态灯已不亮。驱动板上 12 V 和 5 V 正常，但单片机的 3.3 V 对地短路（见驱动 12 排查报告）。属于板级故障，需 MAB 维修或更换。"
+      ],
+      "parent": "control5"
+    },
+    {
+      "id": "bus-protect",
+      "lane": 2,
+      "phase": 0,
+      "title": [
+        "Connect the arm through the PDS (brake resistor)",
+        "机械臂改由 PDS 供电（制动电阻）"
+      ],
+      "owners": [
+        "P"
+      ],
+      "depends": [
+        "drive12"
+      ],
+      "dates": [
+        "2026-12-08",
+        "2026-12-19"
+      ],
+      "branch": null,
+      "status": "active",
+      "detail": [
+        "MAB (8 Dec): drive 12 died of DC bus overvoltage (> 48 V) from regenerative braking; the arm runs on a 24 V lab supply without PDS or brake resistor, which cannot take energy back. The lab owns a complete MAB PDS set that was never connected (it seemed to have problems last semester): first check that it works. Before any drive moves again: connect the arm through the PDS (control board, power stage, brake resistor on the power stage's BR port), set the brake threshold with candletool, ask MAB for the recommended wiring for five drives and whether the drives log overvoltage events, then check the bus with an oscilloscope during a catch. Until then: no drag teaching, no impedance mode, no fast stops. Purchases via Sonja with the supervisor's approval.",
+        "MAB（12 月 8 日）：驱动 12 毁于回馈制动造成的直流母线过压（> 48 V）；机械臂用的是没有 PDS 和制动电阻的 24 V 实验室电源，吸收不了回馈能量。实验室其实有一整套 MAB PDS，一直没接上（上学期它似乎出过一些状况）：先确认它能正常工作。任何驱动再次运动之前：让机械臂改由 PDS 供电（控制板、功率级，制动电阻接在功率级的 BR 口），用 candletool 设置制动阈值，向 MAB 要五个驱动的推荐接法，并问驱动器是否记录过压事件，再在一次“接住”动作中用示波器检查母线电压。在此之前：不做拖动示教、不用阻抗模式、不做快速制动。采购经 Sonja、需导师批准。"
       ],
       "parent": "control5"
     },
@@ -190,14 +216,15 @@
         "P"
       ],
       "depends": [
-        "drive12"
+        "drive12",
+        "bus-protect"
       ],
       "dates": null,
       "branch": null,
       "status": "active",
       "detail": [
-        "Order a new MA-p-45-36 (purchase via Sonja with the supervisor's approval), mount it with redone J2 leads (connectors and strain relief), write the drive configuration (CAN ID 12, limits −0.001 / 2.55 rad) and restore the zero at the home markers. Until then all hardware tests are paused. Decide whether the six-axis upgrade is done in the same rebuild.",
-        "采购新的 MA-p-45-36（经 Sonja、需导师批准），重做 J2 走线（接插件和应力释放）后装上，写入驱动配置（CAN ID 12，限位 −0.001 / 2.55 rad），在 home 标记处恢复零点。在此之前所有实机测试暂停。决定六轴升级是否在同一次拆装中完成。"
+        "Only after the bus protection (bus-protect). Order a new MA-p-45-36 or have drive 12 repaired by MAB (purchase via Sonja with the supervisor's approval), mount it with redone J2 leads (connectors and strain relief), write the drive configuration (CAN ID 12, limits −0.001 / 2.55 rad) and restore the zero at the home markers. Until then all hardware tests are paused. Decide whether the six-axis upgrade is done in the same rebuild.",
+        "在母线保护（bus-protect）完成之后进行。采购新的 MA-p-45-36 或请 MAB 修复驱动 12（经 Sonja、需导师批准），重做 J2 走线（接插件和应力释放）后装上，写入驱动配置（CAN ID 12，限位 −0.001 / 2.55 rad），在 home 标记处恢复零点。在此之前所有实机测试暂停。决定六轴升级是否在同一次拆装中完成。"
       ],
       "parent": "control5"
     },
@@ -1825,6 +1852,26 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-08",
+      "title": [
+        "Drive 12: MAB says DC bus overvoltage",
+        "驱动 12：MAB 判断为直流母线过压"
+      ],
+      "note": [
+        "MAB's electronics team recognised the damage from their overvoltage destructive tests: the DC bus went above the 48 V maximum input. The drives brake regeneratively, and the arm has never been on a PDS: it runs from a 24 V lab supply that cannot take energy back, so braking J2 with the arm's inertia during drag teaching charges the bus capacitors until the voltage exceeds the limit. Our report had ruled this out with a wrong estimate (passive back-EMF only); it is corrected. The lab owns a complete PDS set that was never connected because it seemed to have problems last semester; before any drive moves again the arm is connected through it, with the brake resistor; until then no drag teaching, impedance mode or fast stops. The other four drives were on the same bus.",
+        "MAB 的电子团队认出了这种损坏：与他们的过压破坏性测试一致，直流母线超过了 48 V 的最大输入。驱动器采用回馈制动，而机械臂从来没有接过 PDS，一直由不能吸收能量的 24 V 实验室电源供电；拖动示教中带着手臂惯量刹住 J2，会把母线电容充到超限。我们的报告曾用错误的估算（只考虑被动反电动势）排除了这一点，现已更正。实验室其实有一整套 PDS，因为上学期似乎出过状况而一直没接；任何驱动再次运动之前，先让机械臂改由它供电并接上制动电阻；在此之前不做拖动示教、不用阻抗模式、不做快速制动。另外四个驱动也在同一条母线上。"
+      ],
+      "tasks": [
+        "drive12",
+        "bus-protect"
+      ],
+      "owners": [
+        "P"
+      ],
+      "branch": null,
+      "url": "/guides/drive12-report/"
+    },
     {
       "date": "2026-12-08",
       "title": [
