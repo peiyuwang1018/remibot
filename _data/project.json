@@ -1482,8 +1482,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "Decide what the final demonstration is before building it. Set on 7 Dec: CAD-driven collaborative assembly. From the STEP file of a product the person has never seen, derive the parts and the order constraints, stage the parts for the next one or two steps, and monitor the build for mistakes. Desk tidying stays as a supporting function. Specification: design page, version of 8 Dec. Agree the details with Björn and Prof. Rönnau.",
-        "动手做之前先确定最终演示是什么。12 月 7 日确定：以 CAD 为输入的协作装配。从一个人没见过的产品的 STEP 文件推出零件和先后约束，提前备好后一两步的零件，并监测装配错误。桌面整理保留为配套功能。规格见设计页（12 月 8 日版）。细节需与 Björn 和 Rönnau 教授商定。"
+        "Decide what the final demonstration is before building it. Set on 7 Dec: CAD-driven collaborative assembly. From the STEP file of a product the person has never seen, derive the parts and the order constraints, stage the parts for the next one or two steps, and monitor the build for mistakes. Desk tidying stays as a supporting function. Specification: design page, version of 8 Dec. Details to be agreed after discussion.",
+        "动手做之前先确定最终演示是什么。12 月 7 日确定：以 CAD 为输入的协作装配。从一个人没见过的产品的 STEP 文件推出零件和先后约束，提前备好后一两步的零件，并监测装配错误。桌面整理保留为配套功能。规格见设计页（12 月 8 日版）。细节经过讨论后确定。"
       ]
     },
     {
@@ -1502,7 +1502,7 @@
       ],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
         "CAD-driven collaborative assembly (design page, 8 Dec): offline, a STEP file becomes a partial-order plan with tools, grounded explanations and a tray layout; online, perception and the task executive stage parts, check every step and report mistakes. Milestones M0–M4 in the design page.",
         "以 CAD 为输入的协作装配（设计页，12 月 8 日）：离线把 STEP 文件变成带工具、带依据讲解和料盘布局的偏序计划；在线由感知和任务调度备料、检查每一步并报告错误。里程碑 M0–M4 见设计页。"
@@ -1647,15 +1647,20 @@
         "STEP parsing and part semantics",
         "STEP 解析与零件语义"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [],
-      "dates": null,
+      "dates": [
+        "2026-12-08",
+        "2026-12-20"
+      ],
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "parent": "asm",
       "detail": [
-        "Parse STEP with OCP into parts.json (mesh, assembled pose, kind, size); group fasteners with the part they hold, merge purchased units (tree, names, geometric interlock, manual switch), name the hex key per step. First test: the gripper STEP gives 31 functional parts, 51 screws and 18 nuts (probe on 8 Dec).",
-        "用 OCP 把 STEP 解析为 parts.json（网格、装配位姿、类型、规格）；紧固件与其固定的零件归为一步，合并外购件（装配树、名称、几何互锁、人工开关），每步标出所需内六角扳手。第一个测试：夹爪 STEP 应得到 31 个功能件、51 颗螺钉、18 个螺母（12 月 8 日探针结果）。"
+        "Code lives in its own repository, cad2mise (github.com/peiyuwang1018/cad2mise), so it runs without ROS and the arm. 8 Dec, version 0.1: OCP reader with instance paths and cylinder axes, fasteners recognised from standard numbers with the hex key per screw, bought units merged by --unit patterns and contact. On the gripper STEP: 101 solids → 96 items (69 fasteners). Still open: interlocked groups detected from geometry instead of named by hand.",
+        "代码放在独立仓库 cad2mise（github.com/peiyuwang1018/cad2mise），不依赖 ROS 和机械臂即可运行。12 月 8 日 0.1 版：OCP 读取器（含实例路径和圆柱轴线）、按标准号识别紧固件并给出每颗螺钉的内六角扳手、按 --unit 模式和接触关系合并外购单元。夹爪 STEP：101 个实体 → 96 个项（69 个紧固件）。仍待：从几何上识别互锁零件组，而不是靠人工指定。"
       ]
     },
     {
@@ -1666,17 +1671,22 @@
         "Order constraints and plan from geometry",
         "从几何推出先后约束与计划"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [
         "asm-cad"
       ],
-      "dates": null,
+      "dates": [
+        "2026-12-08",
+        "2026-12-31"
+      ],
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "parent": "asm",
       "detail": [
-        "Own simplified blocking and tool-access analysis as baseline, tested on a parametric motor bracket whose answer is known; Assemble Them All / ASAP as back end for complex assemblies; output assembly_plan.json with steps, target poses, checkpoints, animation and explanations traced to check records (milestone M1).",
-        "自己写简化的阻挡与工具可达分析作为基线，用答案已知的参数化电机支架测试；复杂装配体用 Assemble Them All / ASAP 作后端；输出 assembly_plan.json，含步骤、目标位姿、检查点、动画和可追溯到检查记录的讲解（里程碑 M1）。"
+        "cad2mise 0.1 (8 Dec): ray-based directional blocking with samples pulled 0.25 mm inside each part (coincident tessellated surfaces no longer collide), rules blocking / fastener / nut / support / tool, reasons in English and Chinese, transitive reduction, steps with fasteners and tools, disassembly check. Three known-answer tests pass (housing example of Figure 2, motor bracket, tool access). The gripper plan takes about 1 min and still has a cycle in the finger stack and no straight removal for the middle links: needs disjunctive constraints or the Assemble Them All / ASAP backend.",
+        "cad2mise 0.1（12 月 8 日）：基于射线的方向阻挡判断，采样点向零件内部收进 0.25 mm（网格不同的重合曲面不再误判为干涉）；规则：阻挡、紧固件、螺母、支撑、工具；中英文理由；传递约简；带紧固件和工具的步骤；拆卸校验。三个答案已知的测试通过（图 2 箱体例子、电机支架、工具可达）。夹爪约 1 分钟算完，但手指叠层仍有循环约束，中间连杆找不到直线拆出路径：需要析取约束或 Assemble Them All / ASAP 后端。"
       ]
     },
     {
@@ -1815,6 +1825,24 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-08",
+      "title": [
+        "cad2mise 0.1: upstream planner in its own repository",
+        "cad2mise 0.1：上游规划放进独立仓库"
+      ],
+      "note": [
+        "The CAD-to-plan pipeline gets its own repository, cad2mise (MIT), because it needs no ROS, has its own dependencies (OpenCascade, trimesh) and is meant to be reused for other products; Remibot will read its assembly_plan.json (schema 0.1 in the repository). Name: mise en place, everything prepared and in its place. Version 0.1 derives the order from blocking, fastener, nut, support and tool rules, each with its reason, and passes three known-answer tests. On the gripper the result is honest but incomplete: about 1 min, a cycle in the finger stack, no straight removal for the middle links. Vendor CAD stays out of the repository (all STEP files ignored).",
+        "CAD 到计划的流程放进独立仓库 cad2mise（MIT）：它不需要 ROS，依赖不同（OpenCascade、trimesh），也打算用于其他产品；Remibot 读取它输出的 assembly_plan.json（格式 0.1 在仓库中定义）。名字取自 mise en place：一切备好、各就其位。0.1 版由阻挡、紧固件、螺母、支撑、工具五条规则推出顺序，每条带理由，三个答案已知的测试通过。夹爪上的结果如实但不完整：约 1 分钟，手指叠层有循环约束，中间连杆找不到直线拆出路径。供应商 CAD 不进仓库（忽略所有 STEP 文件）。"
+      ],
+      "tasks": [
+        "asm-cad",
+        "asm-seq"
+      ],
+      "owners": [
+        "P"
+      ]
+    },
     {
       "date": "2026-12-08",
       "title": [
@@ -3141,8 +3169,8 @@
         "方向：协作装配演示"
       ],
       "note": [
-        "After a discussion with Prof. Rönnau on 1 Dec, the semester application is a collaborative assembly at a distance: the arm stages the next parts, follows the person's progress with a camera, reports mistakes on a screen and tidies up; a language model turns requests into a product choice. Conclusions: use a designed kit with tags or colours instead of arbitrary objects; the language model only interprets, while task graphs and step checks stay deterministic; a browser display faces the assembler; the model sits behind an adapter (hosted for the prototype, local Qwen3-VL 8B for the demo); work is split into three streams (robot and integration, perception and kit, tasks/language/display). Kit, deadline and two stream owners are still open. Design page: guides/assembly-demo. Update 8 Dec: the 7 Dec meeting made the input a STEP file of an unseen product, so the hand-written task graphs are replaced by order constraints derived from the CAD and used as a partial order; tags remain only as a fallback for perception; streams are now A robot and integration, B perception and monitoring, C CAD and planning (design page, version 2).",
-        "12 月 1 日与 Rönnau 教授讨论后，本学期的应用定为有距离的协作装配：机械臂准备下一步零件，用相机跟踪人的装配进度，在屏幕上提示错误，最后收拾桌面；语言模型把人的请求转换为成品选择。结论：用专门设计、带标签或颜色的装配件，不做任意物体；语言模型只负责理解，任务图和步骤检查保持确定性；面向装配者的屏幕用网页实现；模型放在适配层后面（原型用托管模型，演示用本地 Qwen3-VL 8B）；工作分成三条线（机器人与集成、感知与装配件、任务/语言/屏幕）。装配件、截止时间和两条工作线的负责人尚待确定。设计页面：guides/assembly-demo。12 月 8 日补充：12 月 7 日会议把输入定为没见过的产品的 STEP 文件，因此手写任务图改为从 CAD 推出、以偏序使用的先后约束；标签只作为感知的备用方案；工作线改为 A 机器人与集成、B 感知与监测、C CAD 与规划（设计页第二版）。"
+        "After discussion on 1 Dec, the semester application is a collaborative assembly at a distance: the arm stages the next parts, follows the person's progress with a camera, reports mistakes on a screen and tidies up; a language model turns requests into a product choice. Conclusions: use a designed kit with tags or colours instead of arbitrary objects; the language model only interprets, while task graphs and step checks stay deterministic; a browser display faces the assembler; the model sits behind an adapter (hosted for the prototype, local Qwen3-VL 8B for the demo); work is split into three streams (robot and integration, perception and kit, tasks/language/display). Kit, deadline and two stream owners are still open. Design page: guides/assembly-demo. Update 8 Dec: the 7 Dec meeting made the input a STEP file of an unseen product, so the hand-written task graphs are replaced by order constraints derived from the CAD and used as a partial order; tags remain only as a fallback for perception; streams are now A robot and integration, B perception and monitoring, C CAD and planning (design page, version 2).",
+        "12 月 1 日经过讨论，本学期的应用定为有距离的协作装配：机械臂准备下一步零件，用相机跟踪人的装配进度，在屏幕上提示错误，最后收拾桌面；语言模型把人的请求转换为成品选择。结论：用专门设计、带标签或颜色的装配件，不做任意物体；语言模型只负责理解，任务图和步骤检查保持确定性；面向装配者的屏幕用网页实现；模型放在适配层后面（原型用托管模型，演示用本地 Qwen3-VL 8B）；工作分成三条线（机器人与集成、感知与装配件、任务/语言/屏幕）。装配件、截止时间和两条工作线的负责人尚待确定。设计页面：guides/assembly-demo。12 月 8 日补充：12 月 7 日会议把输入定为没见过的产品的 STEP 文件，因此手写任务图改为从 CAD 推出、以偏序使用的先后约束；标签只作为感知的备用方案；工作线改为 A 机器人与集成、B 感知与监测、C CAD 与规划（设计页第二版）。"
       ],
       "tasks": [
         "asm-design"

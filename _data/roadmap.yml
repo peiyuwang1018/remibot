@@ -194,7 +194,7 @@ milestones:
       - "One scenario that the simulated tasks, the language and vision explorations and the arm all work towards."
       - "一个具体的场景，让仿真任务、语言与视觉方向的探索和实机都朝同一个目标做。"
     evidence:
-      - ["Agree on the direction with Björn and Prof. Rönnau.", "与 Björn 和 Rönnau 教授商定方向。"]
+      - ["Agree on the direction after discussion.", "经过讨论确定方向。"]
       - ["Write a scenario specification with acceptance measures such as success rate, latency and operator interventions.", "写出场景规格，以及验收指标，例如成功率、延迟和操作员干预次数。"]
     note:
       - "Set on 7 Dec: a [collaborative assembly demo](../assembly-demo/) driven by CAD. From the STEP file of an unseen product the system derives the order constraints, the arm stages the next parts, and a camera checks the build for mistakes. Desk tidying stays as a supporting function. Milestones M0–M4 are in the design page; M1 (offline chain) and M2 (camera-only monitoring) do not need the arm."
