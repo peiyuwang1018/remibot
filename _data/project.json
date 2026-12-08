@@ -1306,8 +1306,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "7 Dec: started; setting up the sim/il environment on the Legion step by step (worktree, uv, check_env, check_model), to be written up as a reproducible experiment guide. A Python environment around the model with two tasks: A, reach a fixed working pose from varied starting poses (joint angles only, the camera-free experiment of the behaviour cloning chapter); B, reach or push an object placed at random, observed by the simulated camera. Reset with seeded initial conditions so that evaluation sets are fixed.",
-        "12 月 7 日：开始；在 Legion 上一步步搭 sim/il 环境（worktree、uv、check_env、check_model），之后整理成可复现的实验文档。围绕模型的 Python 环境，两个任务：A，从不同起始姿态到达固定工作姿态（只用关节角，即行为克隆章中不需要相机的实验）；B，到达或推动随机摆放的物体，由仿真相机观测。用带种子的初始条件复位，保证评估集合固定。"
+        "7 Dec: sim/il environment set up on the Legion (worktree, uv, check_env all OK; RTX 4060), written up step by step as a reproducible guide. Task A written (remibot_sim/tasks/reach_pose.py, Remibot/ReachPose-v0): seeded starts with a collision-free path to prep, 20 Hz joint targets, success within 0.02 rad for 0.5 s, failure kinds; gravity feed-forward stands in for the drives' integral action; the scripted expert succeeds on all 50 evaluation seeds. Still open: task B. A Python environment around the model with two tasks: A, reach a fixed working pose from varied starting poses (joint angles only, the camera-free experiment of the behaviour cloning chapter); B, reach or push an object placed at random, observed by the simulated camera. Reset with seeded initial conditions so that evaluation sets are fixed.",
+        "12 月 7 日：在 Legion 上搭好 sim/il 环境（worktree、uv，check_env 全部通过；RTX 4060），步骤整理成可复现的文档。任务 A 已写好（remibot_sim/tasks/reach_pose.py，Remibot/ReachPose-v0）：带种子的起始姿态，到 prep 的直线路径无碰撞；20 Hz 关节目标；在 0.02 rad 以内保持 0.5 s 算成功，失败分类；用重力前馈代替驱动的积分作用；脚本专家在 50 个评估种子上全部成功。仍待：任务 B。围绕模型的 Python 环境，两个任务：A，从不同起始姿态到达固定工作姿态（只用关节角，即行为克隆章中不需要相机的实验）；B，到达或推动随机摆放的物体，由仿真相机观测。用带种子的初始条件复位，保证评估集合固定。"
       ],
       "parent": "sim-il"
     },
@@ -1324,14 +1324,14 @@
       ],
       "depends": [],
       "dates": [
-        "2026-12-08",
+        "2026-12-07",
         "2026-12-14"
       ],
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
-        "One code path from a recording to a training episode in the LeRobot dataset format: trim idle stretches, drop catches, resample to the policy rate, action = next joint target, attach camera frames by timestamp, split by episode. Tested on the teach recordings of 3–4 Dec and on simulated episodes.",
-        "从录制到 LeRobot 数据集格式训练片段的同一条代码路径：裁掉静止段、去掉接住段、重采样到策略频率、动作取下一步关节目标、按时间戳挂相机帧、按片段划分。用 12 月 3–4 日的示教录制和仿真片段测试。"
+        "7 Dec, first version on sim/il: remibot_sim/episodes.py reads the teach recording format 2 (simulated episodes add the commands), trims, resamples to 20 fps and sets a_t = q_{t+1}; scripts/convert_to_lerobot.py writes a LeRobot 0.7 dataset (state, velocity, action; splits.json) and reads it back; replaying the converted actions solves task A. Still open: the 3–4 Dec arm recordings (five joints) and the catch segment at their end; camera frames. One code path from a recording to a training episode in the LeRobot dataset format: trim idle stretches, drop catches, resample to the policy rate, action = next joint target, attach camera frames by timestamp, split by episode. Tested on the teach recordings of 3–4 Dec and on simulated episodes.",
+        "12 月 7 日，第一版在 sim/il：remibot_sim/episodes.py 读取示教录制格式 2（仿真片段另带指令），裁剪、重采样到 20 fps、a_t = q_{t+1}；scripts/convert_to_lerobot.py 写出 LeRobot 0.7 数据集（状态、速度、动作；splits.json）并读回检查；按转换后的动作开环回放能完成任务 A。仍待：12 月 3–4 日的实机录制（五个关节）及其末尾的接住段；相机帧。从录制到 LeRobot 数据集格式训练片段的同一条代码路径：裁掉静止段、去掉接住段、重采样到策略频率、动作取下一步关节目标、按时间戳挂相机帧、按片段划分。用 12 月 3–4 日的示教录制和仿真片段测试。"
       ],
       "parent": "sim-il"
     },
@@ -1351,14 +1351,14 @@
         "ep-convert"
       ],
       "dates": [
-        "2026-12-14",
+        "2026-12-07",
         "2026-12-20"
       ],
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "detail": [
-        "Generate demonstrations for tasks A and B with a scripted planner (and optionally noise injection, as DART does), recorded in the same raw format as a teach recording and passed through the converter.",
-        "用脚本化规划器为任务 A 和 B 生成示范（可选噪声注入，类似 DART），录成与示教录制相同的原始格式，再经过转换器。"
+        "7 Dec: task A done on sim/il: scripts/record_demos.py records the minimum-jerk expert on training seeds (100 Hz, raw format), with optional DART-style noise on the executed target and the clean command kept; 200 episodes → 15 079 frames at 20 fps. Still open: task B. Generate demonstrations for tasks A and B with a scripted planner (and optionally noise injection, as DART does), recorded in the same raw format as a teach recording and passed through the converter.",
+        "12 月 7 日：任务 A 在 sim/il 上完成：scripts/record_demos.py 在训练种子上录制最小加加速度专家（100 Hz，原始格式），可在执行目标上加 DART 式噪声并保留干净指令；200 条 → 20 fps 下 15 079 帧。仍待：任务 B。用脚本化规划器为任务 A 和 B 生成示范（可选噪声注入，类似 DART），录成与示教录制相同的原始格式，再经过转换器。"
       ],
       "parent": "sim-il"
     },
@@ -1482,8 +1482,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "Decide what the final demonstration is before building it: the scenario (current lean: desk tidying, the robot tidying while a person works at a distance), related work, and a concrete specification the simulation tasks, the language and vision explorations and the arm can all build towards. Agreed with Björn and Prof. Rönnau.",
-        "动手做之前先确定最终演示是什么：场景（目前倾向桌面整理，人在旁边工作、机器人保持距离收拾）、相关工作，以及一份具体的规格，让仿真任务、语言与视觉方向的探索和实机都朝同一个目标做。需与 Björn 和 Rönnau 教授商定。"
+        "Decide what the final demonstration is before building it. Set on 7 Dec: CAD-driven collaborative assembly. From the STEP file of a product the person has never seen, derive the parts and the order constraints, stage the parts for the next one or two steps, and monitor the build for mistakes. Desk tidying stays as a supporting function. Specification: design page, version of 8 Dec. Agree the details with Björn and Prof. Rönnau.",
+        "动手做之前先确定最终演示是什么。12 月 7 日确定：以 CAD 为输入的协作装配。从一个人没见过的产品的 STEP 文件推出零件和先后约束，提前备好后一两步的零件，并监测装配错误。桌面整理保留为配套功能。规格见设计页（12 月 8 日版）。细节需与 Björn 和 Rönnau 教授商定。"
       ]
     },
     {
@@ -1504,8 +1504,8 @@
       "branch": null,
       "status": "planned",
       "detail": [
-        "Direction under review (6 Dec): desk tidying. Staging, progress tracking, mistake reports and tidy-up for one designed kit; milestones M1–M4 in the design page.",
-        "方向待定（12 月 6 日）：倾向桌面整理。 针对一套专门设计的装配件，完成备料、进度跟踪、错误提示和收拾；里程碑 M1–M4 见设计页面。"
+        "CAD-driven collaborative assembly (design page, 8 Dec): offline, a STEP file becomes a partial-order plan with tools, grounded explanations and a tray layout; online, perception and the task executive stage parts, check every step and report mistakes. Milestones M0–M4 in the design page.",
+        "以 CAD 为输入的协作装配（设计页，12 月 8 日）：离线把 STEP 文件变成带工具、带依据讲解和料盘布局的偏序计划；在线由感知和任务调度备料、检查每一步并报告错误。里程碑 M0–M4 见设计页。"
       ]
     },
     {
@@ -1527,8 +1527,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "6 Dec: Peiyu leans towards desk tidying as the demo (the robot tidies while the person works), in stages: v0 sort 30–40 mm cubes into boxes in simulation, v1 desk objects with an LLM deciding where each goes from a few user examples, v2 on the arm. The design page and the tasks below are to be revised once this is agreed. Review the design page with Björn and Prof. Rönnau; fix the kit, the products, the deadline and the stream owners.",
-        "12 月 6 日：Peiyu 倾向把演示定为桌面整理（人工作时机器人收拾），分级：v0 仿真中把 30–40 mm 方块按颜色收进盒子，v1 换成桌面物品、LLM 根据用户的几个例子决定放哪，v2 上实机。确定后再修改设计页和下面的任务。 与 Björn 和 Rönnau 教授讨论设计页面；确定装配件、成品、截止时间和各工作线负责人。"
+        "7 Dec: requirements stated at the meeting (STEP input, unseen product, parts for the next one or two steps ready, mistake monitoring). 8 Dec: design page rewritten as version 2 — order constraints derived from geometry and used as a partial order, offline/online architecture, tools and part semantics, mistake detection, practice path, milestones M0–M4, related work. Still open: review with Björn, the deadline, owners of streams B and C, the demo kit.",
+        "12 月 7 日：会议上明确要求（STEP 输入、没见过的产品、提前备好后一两步的零件、监测装配错误）。12 月 8 日：设计页改写为第二版——先后约束从几何推出并以偏序使用、离线/在线两层架构、工具与零件语义、检错、实践路径、里程碑 M0–M4、相关工作。仍待：与 Björn 讨论、截止时间、工作线 B 和 C 的负责人、演示件。"
       ],
       "parent": "demo-design"
     },
@@ -1537,18 +1537,20 @@
       "lane": 0,
       "phase": 1,
       "title": [
-        "Related work on tidying and distanced collaboration",
-        "桌面整理与保持距离协作的相关工作"
+        "Related work on CAD-driven assembly guidance and tidying",
+        "CAD 驱动装配指导与桌面整理的相关工作"
       ],
-      "owners": [],
+      "owners": [
+        "P"
+      ],
       "depends": [],
       "dates": null,
       "branch": null,
-      "status": "planned",
+      "status": "active",
       "parent": "demo-design",
       "detail": [
-        "Short survey: TidyBot (LLM summarising a user's placement preferences), tabletop rearrangement benchmarks, and human–robot collaboration where the robot works beside rather than with the person. Output: one page in References with what each work does and what Remibot takes from it.",
-        "简短调研：TidyBot（用 LLM 归纳用户的摆放偏好）、桌面重排类基准，以及机器人在人旁边而不是与人一起操作的人机协作工作。产出：参考与探索页里一页，写清每项工作做了什么、Remibot 借鉴什么。"
+        "8 Dec, first round done (web search): assembly order from CAD, instructions from CAD, human–robot collaborative assembly, assembly state monitoring, CAD-only perception, tidying and shared workspaces. Positioning and references are in §13 of the design page; the closest system is D-RMGPT (order relations given by hand). Still open: a systematic search in IEEE Xplore, Scopus and the CIRP journals, and a dedicated search on assembly mistake detection before claiming CAD-predicted error-prone spots and visibility checkpoints as new.",
+        "12 月 8 日完成第一轮（网页检索）：从 CAD 推装配顺序、从 CAD 生成说明、人机协作装配、装配状态监测、只用 CAD 的感知、桌面整理与共享工作空间。定位和参考文献见设计页 §13；最接近的系统是 D-RMGPT（先后关系人工给出）。仍待：在 IEEE Xplore、Scopus 和 CIRP 期刊中系统检索；在把“从 CAD 预测易错点”和“按可见性安排检查点”称为新做法之前，针对装配错误检测专门检索一轮。"
       ]
     },
     {
@@ -1570,8 +1572,8 @@
       "status": "planned",
       "parent": "demo-design",
       "detail": [
-        "Objects (sizes within the 0–80 mm gripper opening), receptacles, table layout within the arm's reach on its 55 mm adapter, where the person works, the camera placement, what counts as tidy, and the metrics. Staged as v0 (cubes into boxes in simulation), v1 (desk objects, LLM placement rules) and v2 (on the arm).",
-        "物品（尺寸在夹爪 0–80 mm 开口内）、收纳处、在 55 mm 转接座上的机械臂工作空间内的桌面布局、人的工作区、相机位置、「收拾好」的判定和评价指标。分级为 v0（仿真中方块进盒子）、v1（桌面物品、LLM 摆放规则）、v2（实机）。"
+        "Write the specification into the design page: the 3D-printed demo kit (10–15 parts, each at least 30–40 mm and within the 0–80 mm gripper opening, M3/M4 screws, with deliberate blocking, interchangeable branches, a flange-decides-order structure, look-alikes and a covered screw), the generic grid tray filled by following the screen, the staging area within reach of the arm on its 55 mm adapter, the two camera positions, and the offline and online measures.",
+        "把规格写进设计页：3D 打印演示件（10–15 个零件，每个至少 30–40 mm、在夹爪 0–80 mm 开口内，M3/M4 螺钉，有意包含阻挡关系、可互换的支路、法兰决定先后的结构、易混件和一颗会被盖住的螺钉）；按屏幕摆料的通用网格料盘；在 55 mm 转接座上的机械臂可达范围内的待装区；两台相机的位置；离线和在线评价指标。"
       ]
     },
     {
@@ -1579,8 +1581,8 @@
       "lane": 1,
       "phase": 2,
       "title": [
-        "Design and print the assembly kit",
-        "设计并打印装配件"
+        "Design and print the demo kit and tray",
+        "设计并打印演示件和料盘"
       ],
       "owners": [],
       "depends": [
@@ -1590,8 +1592,8 @@
       "branch": null,
       "status": "planned",
       "detail": [
-        "Six to ten large parts the servo gripper can pick from above, with colours or AprilTags, plus a tray with fixed slots and marked handover slots.",
-        "6–10 个舵机夹爪能从上方抓取的较大零件，带颜色或 AprilTag；另做一个固定槽位的托盘和标记好的交接区。"
+        "10–15 printed parts with M3/M4 screws that contain the features listed in the design page (§7), plus a generic grid tray and marked staging slots. AprilTags on the parts as a fallback for M2.",
+        "10–15 个打印零件，使用 M3/M4 螺钉，包含设计页 §7 列出的各类结构；另做通用网格料盘和标记好的待装区。零件上贴 AprilTag 作为 M2 的备用方案。"
       ],
       "parent": "asm"
     },
@@ -1600,8 +1602,8 @@
       "lane": 3,
       "phase": 2,
       "title": [
-        "Publish the assembly world state",
-        "发布装配场景状态"
+        "Perception and world state",
+        "感知与世界状态"
       ],
       "owners": [],
       "depends": [
@@ -1611,8 +1613,8 @@
       "branch": null,
       "status": "planned",
       "detail": [
-        "From the fixed D435i: each part's type, pose and zone, plus hand keypoints for pointing. Test on recorded scenes (milestone M1).",
-        "由固定的 D435i 给出每个零件的类型、位姿和所在区域，以及用于指点的手部关键点。用录制场景测试（里程碑 M1）。"
+        "CNOS segmentation from CAD templates, FoundationPose tracking, hand keypoints and the tray cell a hand enters; world_state updated when the hands withdraw from the work area. Tested on recorded scenes (milestone M2).",
+        "用 CAD 渲染模板做 CNOS 分割、FoundationPose 位姿跟踪、手部关键点和手进入的料盘格；人手撤出装配区后更新 world_state。用录制场景测试（里程碑 M2）。"
       ],
       "parent": "asm"
     },
@@ -1621,21 +1623,105 @@
       "lane": 3,
       "phase": 2,
       "title": [
-        "Task graphs, progress tracker and language adapter",
-        "任务图、进度跟踪与语言适配层"
+        "Task executive, language adapter and screen",
+        "任务调度、语言适配层与屏幕"
       ],
       "owners": [],
       "depends": [
-        "asm-design"
+        "asm-seq"
       ],
       "dates": null,
       "branch": null,
       "status": "planned",
       "detail": [
-        "Task graph files per product, deterministic step checks, task executive, language adapter with validation, and the assembler display (milestones M1–M2).",
-        "每个成品的任务图文件、确定性的步骤检查、任务执行、带校验的语言适配层，以及装配者屏幕（里程碑 M1–M2）。"
+        "Behaviour-tree executive over the partial order: stage the frontier, check at pick-up and after placement, run checkpoints and the correction flow; language adapter that only rephrases constraint records and validates every reference; assembler screen. Tested with a scripted person who builds in order, skips, takes a wrong part and fits one upside down (milestones M1–M2).",
+        "基于偏序的行为树调度：备好前沿零件，拿起时和装上后检查，执行检查点和纠错流程；语言适配层只改写约束记录并校验其中的每个引用；装配者屏幕。用脚本模拟的人测试：按序装、跳步、拿错、装反（里程碑 M1–M2）。"
       ],
       "parent": "asm"
+    },
+    {
+      "id": "asm-cad",
+      "lane": 3,
+      "phase": 2,
+      "title": [
+        "STEP parsing and part semantics",
+        "STEP 解析与零件语义"
+      ],
+      "owners": [],
+      "depends": [],
+      "dates": null,
+      "branch": null,
+      "status": "planned",
+      "parent": "asm",
+      "detail": [
+        "Parse STEP with OCP into parts.json (mesh, assembled pose, kind, size); group fasteners with the part they hold, merge purchased units (tree, names, geometric interlock, manual switch), name the hex key per step. First test: the gripper STEP gives 31 functional parts, 51 screws and 18 nuts (probe on 8 Dec).",
+        "用 OCP 把 STEP 解析为 parts.json（网格、装配位姿、类型、规格）；紧固件与其固定的零件归为一步，合并外购件（装配树、名称、几何互锁、人工开关），每步标出所需内六角扳手。第一个测试：夹爪 STEP 应得到 31 个功能件、51 颗螺钉、18 个螺母（12 月 8 日探针结果）。"
+      ]
+    },
+    {
+      "id": "asm-seq",
+      "lane": 3,
+      "phase": 2,
+      "title": [
+        "Order constraints and plan from geometry",
+        "从几何推出先后约束与计划"
+      ],
+      "owners": [],
+      "depends": [
+        "asm-cad"
+      ],
+      "dates": null,
+      "branch": null,
+      "status": "planned",
+      "parent": "asm",
+      "detail": [
+        "Own simplified blocking and tool-access analysis as baseline, tested on a parametric motor bracket whose answer is known; Assemble Them All / ASAP as back end for complex assemblies; output assembly_plan.json with steps, target poses, checkpoints, animation and explanations traced to check records (milestone M1).",
+        "自己写简化的阻挡与工具可达分析作为基线，用答案已知的参数化电机支架测试；复杂装配体用 Assemble Them All / ASAP 作后端；输出 assembly_plan.json，含步骤、目标位姿、检查点、动画和可追溯到检查记录的讲解（里程碑 M1）。"
+      ]
+    },
+    {
+      "id": "asm-monitor",
+      "lane": 3,
+      "phase": 2,
+      "title": [
+        "Assembly mistake detection",
+        "装配错误检测"
+      ],
+      "owners": [],
+      "depends": [
+        "asm-perception",
+        "asm-seq"
+      ],
+      "dates": null,
+      "branch": null,
+      "status": "planned",
+      "parent": "asm",
+      "detail": [
+        "Checks at pick-up from the tray cell, pose check with symmetries, seating along the insertion axis, visibility checkpoints before parts get covered, warning strength from the cost of correction, error-prone spots predicted from CAD. Evaluated with scripted mistake injection on recorded scenes: detection rate per type, delay, false warnings (milestone M2).",
+        "从料盘格判断的拿起时检查、考虑对称性的位姿检查、沿插入方向的到位检查、零件被遮住前的可见性检查点、按纠错代价决定提示强度、从 CAD 预测易错点。用录制场景中按脚本注入的错误评估：各类错误的检出率、延迟、误报（里程碑 M2）。"
+      ]
+    },
+    {
+      "id": "asm-tidy",
+      "lane": 3,
+      "phase": 2,
+      "title": [
+        "Return misplaced parts to the tray",
+        "把放错位置的零件送回料盘"
+      ],
+      "owners": [],
+      "depends": [
+        "asm-skills",
+        "asm-monitor"
+      ],
+      "dates": null,
+      "branch": null,
+      "status": "planned",
+      "parent": "asm",
+      "detail": [
+        "Supporting function, known parts only: a part outside tray and staging area goes to the executive first (it may be a mistake); otherwise the arm returns it while no hand is near, never entering the person's work zone. Check collision detection or force limiting on Remibot first.",
+        "配套功能，只处理已知零件：零件出现在料盘和待装区之外时先交给调度层判断（可能是错误信号）；否则在人手不在附近时由机械臂送回，路径不进入人的工作区。先确认 Remibot 的碰撞检测或力限制能力。"
+      ]
     },
     {
       "id": "asm-skills",
@@ -1674,14 +1760,15 @@
       "depends": [
         "asm-perception",
         "asm-tasks",
-        "asm-skills"
+        "asm-skills",
+        "asm-monitor"
       ],
       "dates": null,
       "branch": null,
       "status": "planned",
       "detail": [
-        "One person builds one product with staging, one mistake and tidy-up; report the metrics in the design page (milestone M4).",
-        "一个人在备料、一次错误和收拾的完整流程下装完一个成品；按设计页面报告各项指标（里程碑 M4）。"
+        "Given an unseen STEP file on the spot: plan generated, tray filled by following the screen, arm stages, a person builds, an injected mistake is caught and corrected. Report the measures in the design page (milestone M4).",
+        "现场给一个没见过的 STEP：生成计划，人按屏幕摆料，机械臂备料，人装配，注入的错误被发现并纠正。按设计页报告各项指标（里程碑 M4）。"
       ],
       "parent": "asm"
     },
@@ -1728,6 +1815,69 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-08",
+      "title": [
+        "Assembly demo, version 2: CAD-driven plan, mistake detection and related work",
+        "协作装配演示第二版：以 CAD 为输入、错误检测与相关工作"
+      ],
+      "note": [
+        "Following the requirements stated on 7 Dec, the design page was rewritten. Order constraints come from geometry (blocking, tool access, stability) and are used as a partial order: any order that respects them is correct, and the staging area holds the frontier. Sequence planning reuses Assemble Them All / ASAP; our own blocking analysis is a baseline with a known-answer test (parametric motor bracket). Closed-loop mistake detection is central and starts now without the arm: checks at pick-up, pose checks with symmetry, visibility checkpoints, warning strength from the cost of correction. A probe on the gripper STEP found 31 functional parts and 69 fasteners (51 screws in 8 sizes, 18 nuts), so fastener grouping and merging of purchased units are required before any plan is usable; the tree alone is not enough (MGN7 rail and carriages are separate parts but bought as a set). The gripper is used for algorithms only (M2 screw heads cover about 4 px at 0.6 m); the physical demo uses a 3D-printed kit and a generic grid tray filled by following the screen. Literature: closest system D-RMGPT, which gets its order relations by hand and checks presence only. Figures from papers are reproduced only under a licence that allows it: the D-RMGPT architecture figure (journal version, CC BY 4.0) with credit; ASAP and the others are linked, since arXiv's default licence does not permit reproduction.",
+        "按 12 月 7 日的要求改写了设计页。先后约束由几何（阻挡、工具可达、稳定性）推出，以偏序使用：只要不违反约束，任何顺序都算对，待装区放的是偏序前沿。顺序规划复用 Assemble Them All / ASAP；自己写的阻挡分析作为基线，用答案已知的参数化电机支架测试。闭环检错是核心，现在就开始，不依赖机械臂：拿起时检查、考虑对称性的位姿检查、可见性检查点、按纠错代价决定提示强度。用探针读取夹爪 STEP：31 个功能件、69 个紧固件（8 种规格共 51 颗螺钉、18 个螺母），所以必须先做紧固件归组和外购件合并，计划才可用；只靠装配树不够（MGN7 导轨和滑块是两个零件，但成套购买）。夹爪只用于算法（M2 螺钉头在 0.6 m 外约 4 个像素）；实物演示用 3D 打印件和按屏幕摆料的通用网格料盘。文献：最接近的系统是 D-RMGPT，其先后关系人工给出，只判断零件装没装。论文插图只在许可允许时转载：D-RMGPT 结构图（期刊版，CC BY 4.0）署名后放入；ASAP 等其他论文只给链接，因为 arXiv 的默认许可不允许转载。"
+      ],
+      "tasks": [
+        "asm-design",
+        "demo-lit",
+        "asm",
+        "asm-cad",
+        "asm-seq",
+        "asm-monitor"
+      ],
+      "owners": [
+        "P"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": [
+        "Simulation: task A demonstrations and the LeRobot converter",
+        "仿真：任务 A 示范与 LeRobot 转换器"
+      ],
+      "note": [
+        "Simulated demonstrations are saved in the console's teach-recording format, so the arm's recordings will go through the same converter later. The converter trims, resamples to 20 fps, uses a_t = q_{t+1} and writes a LeRobot 0.7 dataset; 200 expert episodes gave 15 079 frames, and replaying the converted actions solves the task. Plain lerobot lacks the packages that write datasets, so the learn extra is now lerobot[dataset,training]. On the Legion, task A ran 50/50 with the expert on the evaluation seeds, with starts identical to the cloud run; closing the viewer crashed at exit (corrupted double-linked list), fixed by closing it through its context manager.",
+        "仿真示范按上位机示教录制的格式保存，以后实机录制可以走同一个转换器。转换器裁剪、重采样到 20 fps、a_t = q_{t+1}，写成 LeRobot 0.7 数据集；200 条专家示范得到 15 079 帧，按转换后的动作回放能完成任务。lerobot 本身不含写数据集用的包，learn extra 改为 lerobot[dataset,training]。Legion 上专家在 50 个评估种子上 50/50，起始姿态与云端完全一致；关闭 viewer 时退出崩溃（corrupted double-linked list），改为用上下文管理器关闭后解决。"
+      ],
+      "tasks": [
+        "ep-convert",
+        "sim-demos",
+        "sim-env"
+      ],
+      "owners": [
+        "P"
+      ],
+      "branch": "sim/il",
+      "url": "/commit/c568d99"
+    },
+    {
+      "date": "2026-12-07",
+      "title": [
+        "Simulation: environment on the Legion, task A written",
+        "仿真：Legion 环境搭好，任务 A 写完"
+      ],
+      "note": [
+        "On the Legion the sim/il worktree, uv and the environment check pass (Python 3.12, MuJoCo 4.1, RTX 4060; only ffmpeg was missing). Task A, random start pose back to prep with joint angles only, is a gymnasium environment with seeded starts, a fixed set of 50 evaluation seeds and named failures. The PD actuators let J3 sag about 0.02 rad at prep, as much as the success tolerance, so the task model adds gravity feed-forward through the actuators in place of the drives' integral action. The scripted minimum-jerk expert succeeds 50/50.",
+        "Legion 上 sim/il 工作目录、uv 和环境检查都通过（Python 3.12、MuJoCo 4.1、RTX 4060；只缺 ffmpeg）。任务 A（从随机起始姿态回到 prep，只用关节角）写成 gymnasium 环境：起始姿态带种子，固定 50 个评估种子，失败有分类。模型里的 PD 执行器在 prep 处让 J3 下垂约 0.02 rad，正好等于成功容差，所以任务模型通过执行器加了重力前馈，代替驱动的积分作用。脚本化最小加加速度专家 50/50 成功。"
+      ],
+      "tasks": [
+        "sim-env",
+        "sim-demos"
+      ],
+      "owners": [
+        "P"
+      ],
+      "branch": "sim/il",
+      "url": "/commit/8859f1a"
+    },
     {
       "date": "2026-12-07",
       "title": [
@@ -2991,8 +3141,8 @@
         "方向：协作装配演示"
       ],
       "note": [
-        "After a discussion with Prof. Rönnau on 1 Dec, the semester application is a collaborative assembly at a distance: the arm stages the next parts, follows the person's progress with a camera, reports mistakes on a screen and tidies up; a language model turns requests into a product choice. Conclusions: use a designed kit with tags or colours instead of arbitrary objects; the language model only interprets, while task graphs and step checks stay deterministic; a browser display faces the assembler; the model sits behind an adapter (hosted for the prototype, local Qwen3-VL 8B for the demo); work is split into three streams (robot and integration, perception and kit, tasks/language/display). Kit, deadline and two stream owners are still open. Design page: guides/assembly-demo.",
-        "12 月 1 日与 Rönnau 教授讨论后，本学期的应用定为有距离的协作装配：机械臂准备下一步零件，用相机跟踪人的装配进度，在屏幕上提示错误，最后收拾桌面；语言模型把人的请求转换为成品选择。结论：用专门设计、带标签或颜色的装配件，不做任意物体；语言模型只负责理解，任务图和步骤检查保持确定性；面向装配者的屏幕用网页实现；模型放在适配层后面（原型用托管模型，演示用本地 Qwen3-VL 8B）；工作分成三条线（机器人与集成、感知与装配件、任务/语言/屏幕）。装配件、截止时间和两条工作线的负责人尚待确定。设计页面：guides/assembly-demo。"
+        "After a discussion with Prof. Rönnau on 1 Dec, the semester application is a collaborative assembly at a distance: the arm stages the next parts, follows the person's progress with a camera, reports mistakes on a screen and tidies up; a language model turns requests into a product choice. Conclusions: use a designed kit with tags or colours instead of arbitrary objects; the language model only interprets, while task graphs and step checks stay deterministic; a browser display faces the assembler; the model sits behind an adapter (hosted for the prototype, local Qwen3-VL 8B for the demo); work is split into three streams (robot and integration, perception and kit, tasks/language/display). Kit, deadline and two stream owners are still open. Design page: guides/assembly-demo. Update 8 Dec: the 7 Dec meeting made the input a STEP file of an unseen product, so the hand-written task graphs are replaced by order constraints derived from the CAD and used as a partial order; tags remain only as a fallback for perception; streams are now A robot and integration, B perception and monitoring, C CAD and planning (design page, version 2).",
+        "12 月 1 日与 Rönnau 教授讨论后，本学期的应用定为有距离的协作装配：机械臂准备下一步零件，用相机跟踪人的装配进度，在屏幕上提示错误，最后收拾桌面；语言模型把人的请求转换为成品选择。结论：用专门设计、带标签或颜色的装配件，不做任意物体；语言模型只负责理解，任务图和步骤检查保持确定性；面向装配者的屏幕用网页实现；模型放在适配层后面（原型用托管模型，演示用本地 Qwen3-VL 8B）；工作分成三条线（机器人与集成、感知与装配件、任务/语言/屏幕）。装配件、截止时间和两条工作线的负责人尚待确定。设计页面：guides/assembly-demo。12 月 8 日补充：12 月 7 日会议把输入定为没见过的产品的 STEP 文件，因此手写任务图改为从 CAD 推出、以偏序使用的先后约束；标签只作为感知的备用方案；工作线改为 A 机器人与集成、B 感知与监测、C CAD 与规划（设计页第二版）。"
       ],
       "tasks": [
         "asm-design"

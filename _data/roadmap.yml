@@ -197,5 +197,5 @@ milestones:
       - ["Agree on the direction with Björn and Prof. Rönnau.", "与 Björn 和 Rönnau 教授商定方向。"]
       - ["Write a scenario specification with acceptance measures such as success rate, latency and operator interventions.", "写出场景规格，以及验收指标，例如成功率、延迟和操作员干预次数。"]
     note:
-      - "Still open. The option discussed with Prof. Rönnau on 1 Dec is the [collaborative assembly demo](../assembly-demo/) at a distance. Desk tidying is also under consideration: blocks into boxes in simulation, then desk objects, then the arm."
-      - "方向尚未确定。12 月 1 日与 Rönnau 教授讨论的方案是保持距离的[协作装配演示](../assembly-demo_CN/)；目前也在考虑桌面整理：先在仿真中把物块放进盒子，再处理桌面物品，最后上机械臂。"
+      - "Set on 7 Dec: a [collaborative assembly demo](../assembly-demo/) driven by CAD. From the STEP file of an unseen product the system derives the order constraints, the arm stages the next parts, and a camera checks the build for mistakes. Desk tidying stays as a supporting function. Milestones M0–M4 are in the design page; M1 (offline chain) and M2 (camera-only monitoring) do not need the arm."
+      - "12 月 7 日确定：以 CAD 为输入的[协作装配演示](../assembly-demo_CN/)。系统从没见过的产品的 STEP 文件推出先后约束，机械臂备好后续零件，相机检查装配错误。桌面整理保留为配套功能。里程碑 M0–M4 见设计页，其中 M1（离线链路）和 M2（只用相机的监测）不需要机械臂。"
