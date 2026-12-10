@@ -2,8 +2,8 @@
 layout: handbook
 lang: zh-CN
 translation_key: sim-imitation
-title: 仿真中的模仿学习
-nav_title: "仿真中的模仿学习"
+title: 仿真中的模仿学习（2026-12-10）
+nav_title: "仿真模仿学习（12-10）"
 section: Experiments
 math: true
 nav_order: 19.6

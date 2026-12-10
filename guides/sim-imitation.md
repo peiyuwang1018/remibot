@@ -2,8 +2,8 @@
 layout: handbook
 lang: en
 translation_key: sim-imitation
-title: Imitation learning in simulation
-nav_title: "Imitation learning in simulation"
+title: Imitation learning in simulation (10 Dec 2026)
+nav_title: "Sim imitation learning (10 Dec)"
 section: Experiments
 math: true
 nav_order: 19.6
