@@ -160,7 +160,7 @@ The cheapest fix is in the data. One demonstrator following one strategy produce
 ## 6. On Remibot: a first experiment without a camera
 {: #remibot}
 
-Planned, not yet run. A camera is needed for any task that depends on where objects are. One task does not: bringing the arm from different starting poses to a fixed working pose above the cooktop along a demonstrated style of motion. It needs joint angles only, it exercises the whole pipeline, and compounding error shows directly as the distance from the demonstrated paths.
+Planned on the arm, not yet run; the same task now runs in simulation (task A in [Imitation learning in simulation](../sim-imitation/#task-a)). A camera is needed for any task that depends on where objects are. One task does not: bringing the arm from different starting poses to a fixed working pose above the cooktop along a demonstrated style of motion. It needs joint angles only, it exercises the whole pipeline, and compounding error shows directly as the distance from the demonstrated paths.
 
 | Step | Plan |
 | --- | --- |

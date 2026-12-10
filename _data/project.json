@@ -1333,8 +1333,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "7 Dec: sim/il environment set up on the Legion (worktree, uv, check_env all OK; RTX 4060), written up step by step as a reproducible guide. Task A written (remibot_sim/tasks/reach_pose.py, Remibot/ReachPose-v0): seeded starts with a collision-free path to prep, 20 Hz joint targets, success within 0.02 rad for 0.5 s, failure kinds; gravity feed-forward stands in for the drives' integral action; the scripted expert succeeds on all 50 evaluation seeds. Still open: task B. A Python environment around the model with two tasks: A, reach a fixed working pose from varied starting poses (joint angles only, the camera-free experiment of the behaviour cloning chapter); B, reach or push an object placed at random, observed by the simulated camera. Reset with seeded initial conditions so that evaluation sets are fixed.",
-        "12 月 7 日：在 Legion 上搭好 sim/il 环境（worktree、uv，check_env 全部通过；RTX 4060），步骤整理成可复现的文档。任务 A 已写好（remibot_sim/tasks/reach_pose.py，Remibot/ReachPose-v0）：带种子的起始姿态，到 prep 的直线路径无碰撞；20 Hz 关节目标；在 0.02 rad 以内保持 0.5 s 算成功，失败分类；用重力前馈代替驱动的积分作用；脚本专家在 50 个评估种子上全部成功。仍待：任务 B。围绕模型的 Python 环境，两个任务：A，从不同起始姿态到达固定工作姿态（只用关节角，即行为克隆章中不需要相机的实验）；B，到达或推动随机摆放的物体，由仿真相机观测。用带种子的初始条件复位，保证评估集合固定。"
+        "7 Dec: sim/il environment set up on the Legion (worktree, uv, check_env all OK; RTX 4060), written up step by step as a reproducible guide. Task A written (remibot_sim/tasks/reach_pose.py, Remibot/ReachPose-v0): seeded starts with a collision-free path to prep, 20 Hz joint targets, success within 0.02 rad for 0.5 s, failure kinds; gravity feed-forward stands in for the drives' integral action; the scripted expert succeeds on all 50 evaluation seeds. Still open: task B. A Python environment around the model with two tasks: A, reach a fixed working pose from varied starting poses (joint angles only, the camera-free experiment of the behaviour cloning chapter); B, reach or push an object placed at random, observed by the simulated camera. Reset with seeded initial conditions so that evaluation sets are fixed. 10 Dec: the start path is now checked every 0.02 rad instead of at 12 poses; seed 378's path had touched the mount between two checks (the only one of 1000 training starts, the evaluation starts are unchanged).",
+        "12 月 7 日：在 Legion 上搭好 sim/il 环境（worktree、uv，check_env 全部通过；RTX 4060），步骤整理成可复现的文档。任务 A 已写好（remibot_sim/tasks/reach_pose.py，Remibot/ReachPose-v0）：带种子的起始姿态，到 prep 的直线路径无碰撞；20 Hz 关节目标；在 0.02 rad 以内保持 0.5 s 算成功，失败分类；用重力前馈代替驱动的积分作用；脚本专家在 50 个评估种子上全部成功。仍待：任务 B。围绕模型的 Python 环境，两个任务：A，从不同起始姿态到达固定工作姿态（只用关节角，即行为克隆章中不需要相机的实验）；B，到达或推动随机摆放的物体，由仿真相机观测。用带种子的初始条件复位，保证评估集合固定。12 月 10 日：起点路径改为每 0.02 rad 检查一次，不再只查 12 个姿态；种子 378 的路径在两个检查点之间碰到了底座（1000 个训练起点中仅此一个，评估起点不变）。"
       ],
       "parent": "sim-il"
     },
@@ -1357,8 +1357,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "7 Dec, first version on sim/il: remibot_sim/episodes.py reads the teach recording format 2 (simulated episodes add the commands), trims, resamples to 20 fps and sets a_t = q_{t+1}; scripts/convert_to_lerobot.py writes a LeRobot 0.7 dataset (state, velocity, action; splits.json) and reads it back; replaying the converted actions solves task A. Still open: the 3–4 Dec arm recordings (five joints) and the catch segment at their end; camera frames. One code path from a recording to a training episode in the LeRobot dataset format: trim idle stretches, drop catches, resample to the policy rate, action = next joint target, attach camera frames by timestamp, split by episode. Tested on the teach recordings of 3–4 Dec and on simulated episodes.",
-        "12 月 7 日，第一版在 sim/il：remibot_sim/episodes.py 读取示教录制格式 2（仿真片段另带指令），裁剪、重采样到 20 fps、a_t = q_{t+1}；scripts/convert_to_lerobot.py 写出 LeRobot 0.7 数据集（状态、速度、动作；splits.json）并读回检查；按转换后的动作开环回放能完成任务 A。仍待：12 月 3–4 日的实机录制（五个关节）及其末尾的接住段；相机帧。从录制到 LeRobot 数据集格式训练片段的同一条代码路径：裁掉静止段、去掉接住段、重采样到策略频率、动作取下一步关节目标、按时间戳挂相机帧、按片段划分。用 12 月 3–4 日的示教录制和仿真片段测试。"
+        "7 Dec, first version on sim/il: remibot_sim/episodes.py reads the teach recording format 2 (simulated episodes add the commands), trims, resamples to 20 fps and sets a_t = q_{t+1}; scripts/convert_to_lerobot.py writes a LeRobot 0.7 dataset (state, velocity, action; splits.json) and reads it back; replaying the converted actions solves task A. Still open: the 3–4 Dec arm recordings (five joints) and the catch segment at their end; camera frames. One code path from a recording to a training episode in the LeRobot dataset format: trim idle stretches, drop catches, resample to the policy rate, action = next joint target, attach camera frames by timestamp, split by episode. Tested on the teach recordings of 3–4 Dec and on simulated episodes. 10 Dec: the converter runs on the Legion on both sets (read-back checks pass); the arm recordings are what is left.",
+        "12 月 7 日，第一版在 sim/il：remibot_sim/episodes.py 读取示教录制格式 2（仿真片段另带指令），裁剪、重采样到 20 fps、a_t = q_{t+1}；scripts/convert_to_lerobot.py 写出 LeRobot 0.7 数据集（状态、速度、动作；splits.json）并读回检查；按转换后的动作开环回放能完成任务 A。仍待：12 月 3–4 日的实机录制（五个关节）及其末尾的接住段；相机帧。从录制到 LeRobot 数据集格式训练片段的同一条代码路径：裁掉静止段、去掉接住段、重采样到策略频率、动作取下一步关节目标、按时间戳挂相机帧、按片段划分。用 12 月 3–4 日的示教录制和仿真片段测试。12 月 10 日：转换器在 Legion 上处理了两套数据（读回检查通过）；剩下的是实机录制。"
       ],
       "parent": "sim-il"
     },
@@ -1384,8 +1384,8 @@
       "branch": null,
       "status": "active",
       "detail": [
-        "7 Dec: task A done on sim/il: scripts/record_demos.py records the minimum-jerk expert on training seeds (100 Hz, raw format), with optional DART-style noise on the executed target and the clean command kept; 200 episodes → 15 079 frames at 20 fps. Still open: task B. Generate demonstrations for tasks A and B with a scripted planner (and optionally noise injection, as DART does), recorded in the same raw format as a teach recording and passed through the converter.",
-        "12 月 7 日：任务 A 在 sim/il 上完成：scripts/record_demos.py 在训练种子上录制最小加加速度专家（100 Hz，原始格式），可在执行目标上加 DART 式噪声并保留干净指令；200 条 → 20 fps 下 15 079 帧。仍待：任务 B。用脚本化规划器为任务 A 和 B 生成示范（可选噪声注入，类似 DART），录成与示教录制相同的原始格式，再经过转换器。"
+        "7 Dec: task A done on sim/il: scripts/record_demos.py records the minimum-jerk expert on training seeds (100 Hz, raw format), with optional DART-style noise on the executed target and the clean command kept; 200 episodes → 15 079 frames at 20 fps. Still open: task B. Generate demonstrations for tasks A and B with a scripted planner (and optionally noise injection, as DART does), recorded in the same raw format as a teach recording and passed through the converter. 10 Dec, on the Legion: 200 of 200 clean episodes and 200 of 200 with DART noise (0.02 rad) succeed; datasets remibot_task_a (15 079 frames, 27–107 per episode, action = next state) and remibot_task_a_dart (16 991 frames, action = clean command), each split 180 train / 20 val. Consecutive actions differ by at most 2.86° (J5/J6 at 1 rad/s); in the DART set the command leads the noisy state by at most 7.49°, inside the 0.15 rad lead clamp.",
+        "12 月 7 日：任务 A 在 sim/il 上完成：scripts/record_demos.py 在训练种子上录制最小加加速度专家（100 Hz，原始格式），可在执行目标上加 DART 式噪声并保留干净指令；200 条 → 20 fps 下 15 079 帧。仍待：任务 B。用脚本化规划器为任务 A 和 B 生成示范（可选噪声注入，类似 DART），录成与示教录制相同的原始格式，再经过转换器。12 月 10 日，在 Legion 上：干净示范 200 条全部成功，带 DART 噪声（0.02 rad）的 200 条也全部成功；数据集 remibot_task_a（15 079 帧，每条 27–107 帧，动作为下一步状态）和 remibot_task_a_dart（16 991 帧，动作为干净指令），各按 180 训练 / 20 验证划分。相邻动作之差最大 2.86°（J5/J6 以 1 rad/s 运动）；DART 数据中指令领先带噪状态最多 7.49°，在 0.15 rad 的领先限幅以内。"
       ],
       "parent": "sim-il"
     },
@@ -1404,14 +1404,14 @@
         "sim-env"
       ],
       "dates": [
-        "2026-12-14",
-        "2026-12-22"
+        "2026-12-10",
+        "2026-12-17"
       ],
-      "branch": null,
-      "status": "planned",
+      "branch": "sim/il",
+      "status": "active",
       "detail": [
-        "Fixed initial-condition sets, success criteria per task, failure categories, success rate with its Wilson interval, and the distance from the demonstrations over time to measure compounding error. The same harness later runs on the arm.",
-        "固定的初始条件集合、每个任务的成功标准、失败分类、带 Wilson 区间的成功率，以及离示范的距离随时间的变化（用来测误差累积）。之后同一套工具用于实机。"
+        "Fixed initial-condition sets, success criteria per task, failure categories, success rate with its Wilson interval, and the distance from the demonstrations over time to measure compounding error. The same harness later runs on the arm. 10 Dec: written on sim/il (remibot_sim/evaluation.py, scripts/evaluate.py, remibot_sim/video.py): 50 fixed starts, success rate with the 95 % Wilson interval, failure kinds, time to success against the expert, off-path distance to the expert's path from the same start, report.json and a video of four episodes (failures first). Checked with the expert (0° off-path, all successes). Step-by-step guide: Imitation learning in simulation. 10 Dec, Legion: expert 50/50 (93–100 %), 0° off-path, so the harness is consistent. Task A part done; task B (camera) follows with the task.",
+        "固定的初始条件集合、每个任务的成功标准、失败分类、带 Wilson 区间的成功率，以及离示范的距离随时间的变化（用来测误差累积）。之后同一套工具用于实机。12 月 10 日：在 sim/il 上写好（remibot_sim/evaluation.py、scripts/evaluate.py、remibot_sim/video.py）：50 个固定起点，带 95 % Wilson 区间的成功率、失败分类、与专家对比的到达时间、到专家同起点路径的偏离距离，输出 report.json 和四个回合的视频（失败的排前面）。已用专家检查（偏离 0°，全部成功）。逐步说明见“仿真中的模仿学习”。12 月 10 日，Legion：专家 50/50（93–100 %），偏离 0°，评估工具自洽。任务 A 部分已完成；任务 B（相机）随任务本身一起做。"
       ],
       "parent": "sim-il"
     },
@@ -1431,14 +1431,14 @@
         "sim-eval"
       ],
       "dates": [
-        "2026-12-17",
+        "2026-12-10",
         "2026-12-23"
       ],
-      "branch": null,
-      "status": "planned",
+      "branch": "sim/il",
+      "status": "active",
       "detail": [
-        "Task A: a small MLP with squared error, then a mixture output; with and without joint velocities in the observation. Results go into the behaviour cloning chapter as a simulation section.",
-        "任务 A：先用平方误差训练小型多层感知机，再换成混合高斯输出；观测中分别带与不带关节速度。结果写进行为克隆章的仿真小节。"
+        "Task A: a small MLP with squared error, then a mixture output; with and without joint velocities in the observation. Results go into the behaviour cloning chapter as a simulation section. 10 Dec: remibot_sim/bc.py and scripts/train_bc.py written (MLP 256-256, predicts the change of the joint target, normalised MSE, AdamW). A preliminary run in the cloud container (54 episodes, 10 starts) already shows the copycat effect: angles only 8/10, with velocities 0/10 (all timeouts) despite a seven times lower validation loss. Full run on the Legion pending: bc_state, bc_state_vel, bc_dart_state. 10 Dec, Legion (180 episodes, 50 starts): bc_state 30/50 (46–72 %, 10 table collisions, 10 timeouts); bc_state_vel 0/50 (all timeouts, lowest val loss: copycat confirmed); bc_dart_state 37/50 (60–84 %, faster than the expert). Validation loss rises from about epoch 30 and does not predict success; 180 demonstrations cover the start space thinly (validation states a median 8° from the nearest training state). 10 Dec, sweep (25–400 demonstrations, 40/300 epochs, three seeds, 60 policies): with a feedback expert, whose step depends only on the joint angles, every policy succeeds 50/50 from 25 demonstrations on; with the minimum-jerk expert success stays near 80 % (40 epochs) or 60 % (300 epochs) whatever the number of demonstrations. The gap is information the policy cannot observe (the phase of the motion), not coverage; longer training hurts. Next: write the results into the behaviour cloning chapter; then action chunking (ACT) and task B.",
+        "任务 A：先用平方误差训练小型多层感知机，再换成混合高斯输出；观测中分别带与不带关节速度。结果写进行为克隆章的仿真小节。12 月 10 日：写好 remibot_sim/bc.py 和 scripts/train_bc.py（MLP 256-256，预测关节目标的变化量，归一化均方误差，AdamW）。云端容器里的初步运行（54 个回合、10 个起点）已经出现照抄效应：只用关节角 8/10；加速度后 0/10（全部超时），尽管验证损失低了七倍。Legion 上的完整运行待做：bc_state、bc_state_vel、bc_dart_state。12 月 10 日，Legion（180 个回合、50 个起点）：bc_state 30/50（46–72 %，10 次碰桌面、10 次超时）；bc_state_vel 0/50（全部超时，验证损失最低：照抄问题确认）；bc_dart_state 37/50（60–84 %，比专家还快）。验证损失约从第 30 轮开始上升，不能预测成功率；180 条示范对起始空间的覆盖很稀（验证状态离最近训练状态的中位数为 8°）。12 月 10 日，扫描（25–400 条示范、40/300 轮、三个种子，共 60 个策略）：用每一步只取决于关节角的反馈专家时，从 25 条示范起所有策略都是 50/50；用最小加加速度专家时，无论示范多少，成功率都停在约 80 %（40 轮）或 60 %（300 轮）。差距来自策略观测不到的信息（运动所处的阶段），而不是覆盖不足；训练越久越差。下一步：把结果写进行为克隆一章；然后做动作分块（ACT）和任务 B。"
       ],
       "parent": "sim-il"
     },
@@ -1852,6 +1852,86 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-10",
+      "title": [
+        "BC sweep: the expert decides, not the amount of data",
+        "BC 扫描：决定结果的是专家，不是数据量"
+      ],
+      "note": [
+        "60 angles-only MLP policies trained on 25–400 demonstrations. With an expert whose step depends only on the joint angles, all succeed from all 50 starts, already with 25 demonstrations. With the minimum-jerk expert, whose speed depends on where the episode started, success stays near 80 % after 40 epochs and near 60 % after 300, whatever the number of demonstrations. This corrects the earlier conclusion that the gap came from thin coverage: the policy lacks information the expert used. Teach recordings will have the same ambiguity, which is what action chunking and Diffusion Policy address; until then, train for few epochs and select by rollouts.",
+        "训练了 60 个只看关节角的 MLP 策略，示范数量 25–400。专家每一步只取决于关节角时，所有策略从全部 50 个起点都成功，25 条示范就够了。用最小加加速度专家时（速度取决于这一回合从哪里出发），无论示范多少，40 轮后成功率都在约 80 %，300 轮后约 60 %。这更正了之前“差距来自覆盖太稀”的结论：策略缺的是专家用到的信息。示教录制也会有同样的不确定，这正是动作分块和 Diffusion Policy 要解决的；在那之前，少训练几轮，用实际运行来挑选策略。"
+      ],
+      "tasks": [
+        "sim-bc"
+      ],
+      "owners": [
+        "P"
+      ],
+      "branch": "sim/il",
+      "url": "/guides/sim-imitation/#bc-sweep"
+    },
+    {
+      "date": "2026-12-10",
+      "title": [
+        "First BC results in simulation: 30/50, copycat 0/50, DART 37/50",
+        "仿真中的首批 BC 结果：30/50，照抄 0/50，DART 37/50"
+      ],
+      "note": [
+        "On the Legion's 50 evaluation starts the expert succeeds 50/50. The MLP on joint angles reaches 30/50; with joint velocities in the input it reaches 0/50 although its validation loss is the lowest, the copycat problem of the behaviour cloning chapter; trained on DART data it reaches 37/50, better but within the overlap of the intervals. Conclusion: the pipeline works end to end, and validation loss is no guide to success. The gap to the expert comes mainly from thin coverage of the start space by 180 demonstrations, which the next experiments vary.",
+        "在 Legion 的 50 个评估起点上，专家 50/50。只用关节角的 MLP 达到 30/50；输入加上关节速度后是 0/50，尽管它的验证损失最低，这就是行为克隆一章里的照抄问题；用 DART 数据训练达到 37/50，更好，但仍在区间重叠范围内。结论：整条流程端到端跑通了，验证损失不能指导成功率。和专家的差距主要来自 180 条示范对起始空间覆盖太稀，下一批实验会改变这一点。"
+      ],
+      "tasks": [
+        "sim-bc",
+        "sim-eval"
+      ],
+      "owners": [
+        "P"
+      ],
+      "branch": "sim/il",
+      "url": "/guides/sim-imitation/#bc-results"
+    },
+    {
+      "date": "2026-12-10",
+      "title": [
+        "Simulation: evaluation, BC baseline and a guide to reproduce it",
+        "仿真：评估工具、BC 基线和可复现的说明"
+      ],
+      "note": [
+        "The evaluation harness and the behaviour cloning baseline are written on sim/il, and the whole simulation route has a step-by-step page: setup, model, task A, demonstrations (with DART), the converter, evaluation and the baseline, each with commands, expected output and what the numbers mean. A first small run already reproduces the copycat problem: joint velocities in the input lower the validation loss but the policy never starts moving.",
+        "评估工具和行为克隆基线已在 sim/il 上写好，整条仿真路线有了逐步说明页面：环境搭建、模型、任务 A、示范（含 DART）、转换器、评估和基线，每一步都有命令、预期输出和数字的含义。第一次小规模运行已经复现了照抄问题：输入里加了关节速度，验证损失下降，但策略始终不开始运动。"
+      ],
+      "tasks": [
+        "sim-eval",
+        "sim-bc",
+        "sim-il"
+      ],
+      "owners": [
+        "P"
+      ],
+      "branch": "sim/il",
+      "url": "/guides/sim-imitation/"
+    },
+    {
+      "date": "2026-12-10",
+      "title": [
+        "Task A demonstrations and datasets on the Legion",
+        "任务 A 的示范与数据集已在 Legion 上生成"
+      ],
+      "note": [
+        "Recorded 200 clean and 200 DART-noise (0.02 rad) expert episodes, all successful, and converted them to LeRobot datasets: remibot_task_a (15 079 frames at 20 fps) and remibot_task_a_dart (16 991 frames), 180/20 train/val each. The pipeline from expert to dataset now runs end to end; next is the evaluation harness and the behaviour cloning baseline.",
+        "录制了 200 条干净示范和 200 条带 DART 噪声（0.02 rad）的专家示范，全部成功，并转成 LeRobot 数据集：remibot_task_a（20 fps 下 15 079 帧）和 remibot_task_a_dart（16 991 帧），各按 180/20 划分训练和验证。从专家到数据集的流程已经端到端跑通；下一步是评估工具和行为克隆基线。"
+      ],
+      "tasks": [
+        "sim-demos",
+        "ep-convert"
+      ],
+      "owners": [
+        "P"
+      ],
+      "branch": "sim/il",
+      "url": "/commit/c568d99"
+    },
     {
       "date": "2026-12-08",
       "title": [
