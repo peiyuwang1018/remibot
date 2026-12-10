@@ -7,7 +7,7 @@ nav_title: "Drive 12 diagnosis (5 Dec)"
 section: Experiments
 nav_order: 19.5
 permalink: /guides/drive12-report/
-summary: J2's drive (MAB MD20, CAN ID 12) is dark and missing from the bus. Measurements on 5 Dec show a healthy motor and healthy 12 V and 5 V rails on the drive board, but the microcontroller's 3.3 V rail is shorted to ground. MAB's assessment (8 Dec): overvoltage on the DC bus from regenerative braking, as the arm runs on a 24 V lab supply that cannot take energy back. What was measured, what it shows, and what has to change before a new drive goes in.
+summary: "J2's drive (MAB MD20, CAN ID 12) is dark and missing from the bus. Measurements on 5 Dec show a healthy motor and healthy 12 V and 5 V rails on the drive board, but the microcontroller's 3.3 V rail is shorted to ground. MAB's assessment (8 Dec): overvoltage on the DC bus from regenerative braking, as the arm runs on a 24 V lab supply that cannot take energy back. What was measured, what it shows, and what has to change before a new drive goes in."
 ---
 
 ## 0. Summary
