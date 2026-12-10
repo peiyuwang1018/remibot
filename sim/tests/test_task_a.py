@@ -85,6 +85,17 @@ class TaskATest(unittest.TestCase):
         self.assertTrue(np.allclose(obs[6:], 0.0))
 
 
+class StartPathTest(unittest.TestCase):
+    def test_path_checked_finely_enough(self):
+        """Seed 378 once passed with 12 checks although its path hit the mount near the start."""
+        env = ReachPoseEnv()
+        for seed in (378, 10000):
+            env.reset(seed=seed)
+            q0 = env.start
+            for s in np.linspace(0.0, 1.0, 400):
+                self.assertFalse(env.arm.collisions(q0 + s * (env.goal - q0)), (seed, s))
+
+
 class SimArmTest(unittest.TestCase):
     def test_gravity_feedforward_removes_the_sag(self):
         for feedforward, at_most in ((False, 0.05), (True, 1e-3)):

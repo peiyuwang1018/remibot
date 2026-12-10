@@ -52,7 +52,7 @@ class TaskAConfig:
     start_high: tuple = (1.2, 1.6, 1.9, 0.9, 0.8, 2.0)
     min_start_distance: float = 0.3     # rad, largest joint error at the start
     min_tcp_height: float = 0.05        # m above the table surface, start and path
-    path_checks: int = 12               # poses checked along the straight path to the goal
+    path_step: float = 0.02             # rad: largest joint move between poses checked along the path
     control_hz: float = 20.0
     max_steps: int = 300                # 15 s
     success_tolerance: float = 0.02     # rad, every joint
@@ -98,7 +98,8 @@ class ReachPoseEnv(gym.Env):
         c, arm = self.config, self.arm
         if np.max(np.abs(q - self.goal)) < c.min_start_distance:
             return False
-        for s in np.linspace(0.0, 1.0, c.path_checks):
+        checks = max(2, int(np.ceil(np.max(np.abs(self.goal - q)) / c.path_step)) + 1)
+        for s in np.linspace(0.0, 1.0, checks):
             p = q + s * (self.goal - q)
             if arm.collisions(p, GRIPPER_OPEN):
                 return False
