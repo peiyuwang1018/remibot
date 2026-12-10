@@ -2,6 +2,7 @@
 """Evaluate a task A policy on the 50 fixed evaluation seeds (10000-10049).
 
     uv run python scripts/evaluate.py expert                         # the scripted expert, the reference
+    uv run python scripts/evaluate.py expert_feedback                # the expert that sees only the angles
     uv run python scripts/evaluate.py out/policies/bc_state          # a trained policy
     uv run python scripts/evaluate.py out/policies/bc_state --viewer # watch it in the MuJoCo window
     uv run python scripts/evaluate.py out/policies/bc_state --seeds 10000 10007
@@ -36,6 +37,8 @@ from remibot_sim.tasks import EVAL_SEEDS, ReachPoseEnv  # noqa: E402
 def load_policy(spec: str):
     if spec == "expert":
         return ExpertPolicy()
+    if spec.startswith("expert_"):
+        return ExpertPolicy(spec.removeprefix("expert_"))
     from remibot_sim.bc import BCPolicy
 
     path = Path(spec)
@@ -71,7 +74,7 @@ def watch(policy, seeds) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("policy", help="'expert' or a folder written by train_bc.py")
+    parser.add_argument("policy", help="'expert', 'expert_feedback' or a folder written by train_bc.py")
     parser.add_argument("--seeds", type=int, nargs="+", help="evaluation seeds (default 10000-10049)")
     parser.add_argument("--viewer", action="store_true", help="show the episodes in real time instead")
     parser.add_argument("--video-episodes", type=int, default=4)

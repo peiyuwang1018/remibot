@@ -34,3 +34,48 @@ class JointSpaceExpert:
         """Next joint target; after the motion it keeps commanding the goal."""
         self.k += 1
         return self.target(self.k * self.dt)
+
+    def moving(self) -> bool:
+        """True while the planned motion is still running (not in the final hold)."""
+        return self.k * self.dt <= self.duration
+
+
+class FeedbackExpert:
+    """An expert whose action depends only on the measured joint angles (a Markovian expert).
+
+    The minimum-jerk expert's speed at a pose depends on where the episode started (its phase),
+    which the joint angles do not show; a policy that sees only the angles cannot know it. This
+    expert moves along the same straight joint-space line to the goal, but each step is computed
+    from the current error e = goal - q alone:
+
+        delta = e * min(rate * dt, min_j(v_j * dt / |e_j|))
+
+    far from the goal the step is limited by the joint speeds v_j (the slowest-bound joint at its
+    limit, the others scaled so the path stays straight); near the goal it shrinks in proportion
+    to the error, an exponential approach with time constant 1/rate. Starting from rest it asks
+    for full speed at once; the position loop and the 0.15 rad lead clamp smooth that out.
+    """
+
+    def __init__(self, start, goal, dt: float, joint_speed=JOINT_SPEED, rate: float = 3.0,
+                 tolerance: float = 0.02) -> None:
+        self.goal = np.asarray(goal, dtype=float)
+        self.dt = float(dt)
+        self.speed = np.asarray(joint_speed, dtype=float)
+        self.rate, self.tolerance = float(rate), float(tolerance)
+        self.k = 0
+        self._error = np.inf
+
+    def act(self, obs) -> np.ndarray:
+        self.k += 1
+        q = np.asarray(obs, dtype=float)[:6]
+        e = self.goal - q
+        self._error = float(np.max(np.abs(e)))
+        with np.errstate(divide="ignore"):
+            limit = np.min(np.where(np.abs(e) > 1e-9, self.speed * self.dt / np.abs(e), np.inf))
+        return q + e * min(self.rate * self.dt, limit)
+
+    def moving(self) -> bool:
+        return self._error > self.tolerance
+
+
+EXPERTS = {"minjerk": JointSpaceExpert, "feedback": FeedbackExpert}

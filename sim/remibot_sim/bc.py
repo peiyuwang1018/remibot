@@ -42,6 +42,7 @@ class BCConfig:
     lr: float = 1e-3
     weight_decay: float = 1e-4
     seed: int = 0
+    keep: str = "last"        # "last" epoch, or the epoch with the lowest validation loss ("best")
 
 
 class MLP(nn.Module):
@@ -96,6 +97,7 @@ def fit(frames: dict, train_episodes, val_episodes, config: BCConfig, device: Op
     optimiser = torch.optim.AdamW(model.parameters(), lr=config.lr, weight_decay=config.weight_decay)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimiser, T_max=config.epochs)
     history = []
+    best = (float("inf"), 0, None)
     n = len(x_tr)
     if log:
         log(f"  {int(train.sum())} train frames ({len(set(episode[train]))} episodes), "
@@ -119,9 +121,15 @@ def fit(frames: dict, train_episodes, val_episodes, config: BCConfig, device: Op
             val_deg = torch.rad2deg(torch.max(torch.abs(model(x_va) - y_va))).item() if len(x_va) else float("nan")
         row = {"epoch": epoch, "train_loss": total / n, "val_loss": val_loss, "val_max_error_deg": val_deg}
         history.append(row)
+        if config.keep == "best" and val_loss < best[0]:
+            best = (val_loss, epoch, {k: v.detach().clone() for k, v in model.state_dict().items()})
         if log and (epoch == 1 or epoch % max(1, config.epochs // 10) == 0):
             log(f"  epoch {epoch:4d}  train {row['train_loss']:.5f}  val {val_loss:.5f}  "
                 f"val worst action error {val_deg:.3f} deg  ({time.monotonic() - started:.0f} s)")
+    if config.keep == "best" and best[2] is not None:
+        model.load_state_dict(best[2])
+        if log:
+            log(f"  keeping epoch {best[1]} (lowest validation loss {best[0]:.5f})")
     return model.cpu().eval(), history
 
 
@@ -150,7 +158,8 @@ class BCPolicy:
     def load(cls, folder) -> "BCPolicy":
         folder = Path(folder)
         meta = json.loads((folder / "config.json").read_text())
-        config = BCConfig(**{**meta["config"], "hidden": tuple(meta["config"]["hidden"])})
+        fields = {k: v for k, v in meta["config"].items() if k in BCConfig.__dataclass_fields__}
+        config = BCConfig(**{**fields, "hidden": tuple(fields["hidden"])})
         model = MLP(meta["n_in"], meta["n_out"], config.hidden)
         model.load_state_dict(torch.load(folder / "model.pt", map_location="cpu"))
         return cls(model, config.with_velocity, folder.name)

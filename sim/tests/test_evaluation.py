@@ -55,6 +55,27 @@ class ExpertEvaluationTest(unittest.TestCase):
         self.assertIn("success 2/2", report.summary())
 
 
+class FeedbackExpertTest(unittest.TestCase):
+    def test_action_depends_only_on_the_angles(self):
+        from remibot_sim.experts import FeedbackExpert
+
+        env = ReachPoseEnv()
+        q = np.array([0.3, 0.9, 1.0, 0.4, 0.2, -0.5])
+        a = FeedbackExpert(np.zeros(6), env.goal, env.dt).act(q)
+        b = FeedbackExpert(np.ones(6), env.goal, env.dt)
+        b.act(np.zeros(6))
+        self.assertTrue(np.allclose(a, b.act(q)))
+        step = np.abs(a - q) / env.dt
+        self.assertTrue(np.all(step <= np.array([0.5, 0.5, 0.5, 0.5, 1.0, 1.0]) + 1e-9))
+        e = env.goal - q
+        self.assertTrue(np.allclose(np.cross(np.r_[(a - q)[:3]], np.r_[e[:3]]), 0.0, atol=1e-12))
+
+    def test_it_succeeds(self):
+        report = evaluate(ExpertPolicy("feedback"), seeds=[10000, 10001])
+        self.assertEqual(report.successes, 2)
+        self.assertEqual(report.policy, "expert_feedback")
+
+
 @unittest.skipUnless(HAS_TORCH, "torch not installed (uv sync --extra learn)")
 class BehaviourCloningTest(unittest.TestCase):
     def test_fit_save_load_act(self):

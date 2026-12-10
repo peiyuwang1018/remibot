@@ -96,6 +96,17 @@ episodes (failures first) with the arm, the goal pose as a ghost and the joint e
     uv run python scripts/train_bc.py --dataset remibot_task_a_dart            # -> bc_dart_state
     uv run python scripts/evaluate.py out/policies/bc_state --viewer           # watch it live
 
+Sweeps over the number of demonstrations, the epochs and the expert (`feedback`: an expert whose step
+depends only on the joint angles, see `remibot_sim/experts.py`):
+
+    uv run python scripts/record_demos.py --episodes 1000 --out out/demos/task_a_1k
+    uv run python scripts/convert_to_lerobot.py out/demos/task_a_1k --name remibot_task_a_1k
+    uv run python scripts/record_demos.py --episodes 1000 --expert feedback --out out/demos/task_a_fb_1k
+    uv run python scripts/convert_to_lerobot.py out/demos/task_a_fb_1k --name remibot_task_a_fb_1k
+    uv run python scripts/evaluate.py expert_feedback
+    uv run python scripts/sweep_bc.py --datasets remibot_task_a_1k remibot_task_a_fb_1k \
+        --episodes 25 50 100 200 400 900 --epochs 40 300 --seeds 0 1 2 --tag scaling
+
 The baseline (`remibot_sim/bc.py`) is an MLP (two hidden layers of 256) from the joint angles,
 optionally with the joint velocities, to the change of the joint target, trained with squared error on
 normalised inputs and outputs. A low validation loss does not mean a working policy: with velocities in
@@ -117,6 +128,6 @@ the input the network can predict the next step from the current speed and never
 | `remibot_sim/episodes.py` | S3 | raw episode format (teach recording format 2), trimming, resampling, actions |
 | `scripts/record_demos.py`, `scripts/convert_to_lerobot.py` | S4, S3 | record expert demonstrations; convert episodes to a LeRobot dataset |
 | `remibot_sim/evaluation.py`, `scripts/evaluate.py`, `remibot_sim/video.py` | S5 | evaluation on the fixed seeds, report and explainer video |
-| `remibot_sim/bc.py`, `scripts/train_bc.py` | S6 | behaviour cloning baseline (MLP) |
+| `remibot_sim/bc.py`, `scripts/train_bc.py`, `scripts/sweep_bc.py` | S6 | behaviour cloning baseline (MLP) and sweeps |
 
 

@@ -3,6 +3,7 @@
 
     uv run python scripts/record_demos.py --episodes 100
     uv run python scripts/record_demos.py --episodes 100 --noise 0.02 --out out/demos/task_a_noise
+    uv run python scripts/record_demos.py --episodes 1000 --expert feedback --out out/demos/task_a_fb
 
 Training seeds start at 0 (EVAL_SEEDS, 10000-10049, are kept for evaluation). Samples are taken
 at 100 Hz, as the console's teach recordings, with the joint targets in meta.commands.
@@ -28,7 +29,7 @@ sys.path.insert(0, str(SIM_DIR))
 
 from remibot_sim import episodes  # noqa: E402
 from remibot_sim.arm import ARM_JOINTS  # noqa: E402
-from remibot_sim.experts import JointSpaceExpert  # noqa: E402
+from remibot_sim.experts import EXPERTS  # noqa: E402
 from remibot_sim.tasks import EVAL_SEEDS, ReachPoseEnv  # noqa: E402
 
 RATE_HZ = 100
@@ -36,7 +37,7 @@ RECORD_HOLD = 1.5    # s at the goal before an episode ends (the task needs 0.5 
                      # can keep 0.5 s of standing still at the goal: the policy has to learn to stop
 
 
-def record(env: ReachPoseEnv, seed: int, noise: float, rng: np.random.Generator):
+def record(env: ReachPoseEnv, seed: int, noise: float, rng: np.random.Generator, expert_kind: str = "minjerk"):
     samples = []
     every = int(round(1.0 / (RATE_HZ * env.arm.dt)))
     count = {"n": 0}
@@ -49,12 +50,12 @@ def record(env: ReachPoseEnv, seed: int, noise: float, rng: np.random.Generator)
     obs, info = env.reset(seed=seed)
     samples.append((env.arm.data.time, env.arm.q(), env.arm.qdot()))
     env.on_substep = on_substep
-    expert = JointSpaceExpert(obs[:6], env.goal, env.dt)
+    expert = EXPERTS[expert_kind](obs[:6], env.goal, env.dt)
     commands = []
     while True:
         t = env.arm.data.time
         clean = expert.act(obs)
-        moving = expert.k * env.dt <= expert.duration
+        moving = expert.moving()
         executed = clean + rng.normal(0.0, noise, size=6) if noise > 0 and moving else clean
         obs, _, terminated, truncated, info = env.step(executed)
         commands.append((t, clean))
@@ -69,7 +70,7 @@ def record(env: ReachPoseEnv, seed: int, noise: float, rng: np.random.Generator)
         q=np.array([s[1] for s in samples]),
         qdot=np.array([s[2] for s in samples]),
         commands=np.array([[c[0] - t[0], *c[1]] for c in commands]),
-        meta={"source": "sim", "task": "A", "seed": seed, "expert": "JointSpaceExpert (min-jerk)",
+        meta={"source": "sim", "task": "A", "seed": seed, "expert": type(expert).__name__,
               "noise_rad": noise, "control_hz": 1.0 / env.dt, "success": bool(info["success"]),
               "failure": info["failure"], "created": datetime.now().isoformat(timespec="seconds")},
     ), info
@@ -81,6 +82,8 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=0, help="first training seed")
     parser.add_argument("--noise", type=float, default=0.0, help="std of the executed-target noise, rad")
     parser.add_argument("--out", type=Path, default=SIM_DIR / "out" / "demos" / "task_a")
+    parser.add_argument("--expert", choices=sorted(EXPERTS), default="minjerk",
+                        help="minjerk: speed depends on the phase; feedback: on the joint angles only")
     args = parser.parse_args()
     seeds = range(args.seed, args.seed + args.episodes)
     if set(seeds) & set(EVAL_SEEDS):
@@ -90,7 +93,7 @@ def main() -> int:
     rng = np.random.default_rng(args.seed)
     written, failed, frames = 0, {}, 0
     for seed in seeds:
-        episode, info = record(env, seed, args.noise, rng)
+        episode, info = record(env, seed, args.noise, rng, args.expert)
         if info["success"]:
             episodes.save(episode, args.out / f"{episode.name}.json")
             written += 1
@@ -98,7 +101,7 @@ def main() -> int:
         else:
             failed[info["failure"]] = failed.get(info["failure"], 0) + 1
     print(f"{written} episodes written to {args.out} ({frames} samples at {RATE_HZ} Hz, "
-          f"noise {args.noise} rad)")
+          f"noise {args.noise} rad, expert {args.expert})")
     if failed:
         print(f"not written (failed): {failed}")
     return 0

@@ -62,6 +62,9 @@ def main() -> int:
     parser.add_argument("--hidden", type=int, nargs="+", default=[256, 256])
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--episodes", type=int, help="train on only the first N training episodes")
+    parser.add_argument("--keep", choices=("last", "best"), default="last",
+                        help="keep the last epoch or the one with the lowest validation loss")
     parser.add_argument("--cpu", action="store_true", help="train on the CPU even if a GPU is there")
     args = parser.parse_args()
 
@@ -76,7 +79,8 @@ def main() -> int:
     tail = args.dataset.removeprefix("remibot_task_a").strip("_")
     name = args.name or (f"bc_{tail}_state{suffix}" if tail else f"bc_state{suffix}")
     config = BCConfig(with_velocity=args.velocity, hidden=tuple(args.hidden), epochs=args.epochs,
-                      lr=args.lr, seed=args.seed)
+                      lr=args.lr, seed=args.seed, keep=args.keep)
+    train = splits["train"][: args.episodes] if args.episodes else splits["train"]
 
     started = time.monotonic()
     frames = load_frames(root)
@@ -84,10 +88,10 @@ def main() -> int:
           f"loaded in {time.monotonic() - started:.1f} s")
     print(f"Training {name}: input {'angles + velocities' if args.velocity else 'angles'} -> "
           f"delta to the next target, MLP {list(config.hidden)}, {config.epochs} epochs")
-    model, history = fit(frames, splits["train"], splits["val"], config, device="cpu" if args.cpu else None)
+    model, history = fit(frames, train, splits["val"], config, device="cpu" if args.cpu else None)
     folder = save(model, config, history, SIM_DIR / "out" / "policies" / name,
                   meta={"dataset": args.dataset, "action": splits.get("action"), "fps": splits.get("fps"),
-                        "train_episodes": len(splits["train"]), "val_episodes": len(splits["val"])})
+                        "train_episodes": len(train), "val_episodes": len(splits["val"])})
     last = history[-1]
     print(f"Done in {time.monotonic() - started:.0f} s: val loss {last['val_loss']:.5f}, "
           f"worst val action error {last['val_max_error_deg']:.3f} deg")

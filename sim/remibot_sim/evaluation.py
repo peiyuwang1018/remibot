@@ -33,7 +33,7 @@ from typing import Optional
 
 import numpy as np
 
-from .experts import JointSpaceExpert
+from .experts import EXPERTS
 from .tasks import EVAL_SEEDS, ReachPoseEnv
 
 
@@ -48,16 +48,20 @@ def wilson(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 class ExpertPolicy:
-    """The scripted minimum-jerk expert as a policy: the upper reference of the evaluation."""
+    """A scripted expert as a policy: the upper reference of the evaluation.
 
-    name = "expert"
+    kind "minjerk" (the default, the demonstrations' expert) or "feedback" (remibot_sim.experts).
+    """
+
     with_velocity = False
 
-    def __init__(self) -> None:
-        self._expert: Optional[JointSpaceExpert] = None
+    def __init__(self, kind: str = "minjerk") -> None:
+        self.kind = kind
+        self.name = "expert" if kind == "minjerk" else f"expert_{kind}"
+        self._expert = None
 
     def reset(self, env: ReachPoseEnv, obs) -> None:
-        self._expert = JointSpaceExpert(np.asarray(obs)[:6], env.goal, env.dt)
+        self._expert = EXPERTS[self.kind](np.asarray(obs)[:6], env.goal, env.dt)
 
     def act(self, obs) -> np.ndarray:
         return self._expert.act(obs)
