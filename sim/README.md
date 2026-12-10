@@ -81,6 +81,26 @@ trim the still start and keep 0.5 s of stillness at the end, resample to 20 fps,
 data. The converter needs the learn extra (`lerobot[dataset,training]`); it writes `splits.json` (last 10 %
 of the episodes for validation) and reads the dataset back to check it.
 
+## Evaluation and the behaviour cloning baseline
+
+`scripts/evaluate.py` runs a policy from the 50 fixed evaluation starts (seeds 10000-10049, never used
+for training) and reports the success rate with its 95 % Wilson interval, the failure kinds, the time to
+success next to the expert's and the off-path distance: for every state the policy visits, how far it is
+from the expert's path from the same start. It writes `out/eval/<policy>/report.json` and a video of four
+episodes (failures first) with the arm, the goal pose as a ghost and the joint errors over time.
+
+    uv run python scripts/evaluate.py expert                                   # reference: 50/50
+    uv run python scripts/train_bc.py --dataset remibot_task_a                 # -> out/policies/bc_state
+    uv run python scripts/evaluate.py out/policies/bc_state
+    uv run python scripts/train_bc.py --dataset remibot_task_a --velocity      # -> bc_state_vel
+    uv run python scripts/train_bc.py --dataset remibot_task_a_dart            # -> bc_dart_state
+    uv run python scripts/evaluate.py out/policies/bc_state --viewer           # watch it live
+
+The baseline (`remibot_sim/bc.py`) is an MLP (two hidden layers of 256) from the joint angles,
+optionally with the joint velocities, to the change of the joint target, trained with squared error on
+normalised inputs and outputs. A low validation loss does not mean a working policy: with velocities in
+the input the network can predict the next step from the current speed and never learn to start moving.
+
 ## Layout
 
 | Path | Step | Content |
@@ -96,6 +116,7 @@ of the episodes for validation) and reads the dataset back to check it.
 | `scripts/run_task_a.py`, `tests/` | S2 | run the expert on task A; unit tests |
 | `remibot_sim/episodes.py` | S3 | raw episode format (teach recording format 2), trimming, resampling, actions |
 | `scripts/record_demos.py`, `scripts/convert_to_lerobot.py` | S4, S3 | record expert demonstrations; convert episodes to a LeRobot dataset |
+| `remibot_sim/evaluation.py`, `scripts/evaluate.py`, `remibot_sim/video.py` | S5 | evaluation on the fixed seeds, report and explainer video |
+| `remibot_sim/bc.py`, `scripts/train_bc.py` | S6 | behaviour cloning baseline (MLP) |
 
-Tasks (S2), scripted demonstrations (S4), the episode converter (S3) and evaluation (S5) get their own subpackages
-under `remibot_sim/` as they are written.
+
