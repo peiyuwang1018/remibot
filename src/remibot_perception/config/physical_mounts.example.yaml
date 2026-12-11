@@ -1,0 +1,8 @@
+# Template only. Fill from a measured hand-eye calibration and then change the scope
+# to physical_measured. The launch refuses this template and all simulation files.
+schema: 1
+scope: physical_calibration_template
+provenance: null
+mounts:
+  external_camera: {parent: base_link, xyz_m: null, rpy_rad: null}
+  gripper_camera: {parent: gripper_base, xyz_m: null, rpy_rad: null}

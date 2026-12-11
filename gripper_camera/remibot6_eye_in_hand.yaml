@@ -1,0 +1,19 @@
+# Operating settings for the Remibot6 Microdia gripper camera.
+schema: 1
+usb_id: "0c45:6368"
+profile:
+  width: 1920
+  height: 1080
+  fourcc: MJPG
+  fps: 30
+controls:
+  auto_exposure: 1                  # Manual V4L2 exposure mode
+  exposure_time_absolute: 100      # Units of 100 microseconds
+  exposure_dynamic_framerate: 0
+  power_line_frequency: 1          # 50 Hz
+  white_balance_automatic: 1
+  brightness: factory_default
+  contrast: factory_default
+  saturation: factory_default
+  gamma: factory_default
+  sharpness: factory_default

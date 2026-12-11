@@ -1,0 +1,22 @@
+# Screening alternatives in the sim/il tabletop coordinate system, base_link at z=0.
+external:
+  elevated_right: {xyz_m: [0.75, -0.45, 0.62], look_at_m: [0.30, 0, 0.0]}
+  elevated_left: {xyz_m: [0.72, 0.52, 0.64], look_at_m: [0.31, 0, 0.0]}
+  front_reference: {xyz_m: [0.75, 0.0, 0.395], look_at_m: [0.25, 0, 0.04]}
+  high_oblique: {xyz_m: [0.47, -0.38, 0.87], look_at_m: [0.32, 0, 0.0]}
+gripper:
+  initial_tcp: {xyz_m: [0.030, 0, 0.045], rpy_rad: [0, 0.4465, 0]}
+  raised_tcp: {xyz_m: [0.030, 0, 0.070], look_at_m: [0.124, 0, 0]}
+  raised_forward: {xyz_m: [0.050, 0, 0.070], look_at_m: [0.137, 0, -0.016]}
+  offset_high: {xyz_m: [0.041, 0.045, 0.081], look_at_m: [0.143, 0, -0.015]}
+  near_tip: {xyz_m: [0.072, 0, 0.066], look_at_m: [0.154, 0, -0.022]}
+  near_tip_left: {xyz_m: [0.078, 0.065, 0.070], look_at_m: [0.151, 0, -0.018]}
+  near_tip_right: {xyz_m: [0.078, -0.065, 0.070], look_at_m: [0.151, 0, -0.018]}
+poses:
+  pick:
+    joints: [0.6952, 1.38929, 0.78284, -0.14027, 0.27022, 0.0]
+  place:
+    joints: [-0.47897, 1.63364, 1.07272, -0.15789, -0.10924, 0.0]
+  prop:
+    joints: [-0.03797, 1.85158, 1.65713, -0.55421, -0.27842, 0.0]
+finger_openings_m: [-0.0259, -0.0059, 0.0141]

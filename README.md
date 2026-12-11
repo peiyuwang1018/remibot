@@ -48,6 +48,65 @@ This repository logically spans two ROS2 workspaces:
 - `pyyaml` (used by scripts to read `motor_config.yaml`)
 - `ros2 joy` (joystick driver)
 
+### Remibot6 dual-camera perception
+
+The `feat/camera` work builds on the six-axis Remibot6 description and MoveIt
+configuration. A fixed RealSense D435i provides an eye-to-hand RGB-D view. A
+Microdia RGB camera on the gripper provides an eye-in-hand view. Both cameras
+support standalone diagnostics and a ROS 2 Humble interface.
+
+```mermaid
+flowchart LR
+    D435i["D435i · external RGB-D"] --> RGBD["perception/ · RGB-D, IR and point cloud"]
+    Microdia["Microdia · gripper RGB"] --> Gripper["gripper_camera/ · V4L2 and calibration"]
+    RGBD --> ROS["remibot_perception · ROS 2 adapter"]
+    Gripper --> ROS
+    URDF["Remibot6 URDF + CAD meshes"] --> MuJoCo["MuJoCo · virtual cameras and joint states"]
+    MuJoCo --> ROS
+    URDF --> RSP["robot_state_publisher"]
+    ROS -->|"/joint_states · simulation"| RSP
+    RSP --> RViz["RViz"]
+    ROS --> Topics["Images, CameraInfo, cloud and timing"]
+    ROS --> CameraTF["Camera TF and frusta"]
+    Topics --> Preview["Qt live previews"]
+    CameraTF --> RViz
+```
+
+| Layer | Responsibility |
+|---|---|
+| `perception/` | D435i acquisition, SDK alignment, active stereo viewer, Open3D point clouds, and depth/geometry evaluation. |
+| `gripper_camera/` | Stable V4L2 device selection, verified 1080p MJPEG operating profile, focus evaluation, and pinhole/fisheye calibration with held-out comparisons. |
+| `src/remibot_perception/` | Physical and simulated ROS 2 publishers, camera timing and approximate synchronization, optical TF, virtual mounting evaluation, and visualization launch. |
+| `src/remibot_description/`, `src/remibot6_moveit_config/` | Existing six-axis robot description and MoveIt configuration. The robot state publisher owns robot link transforms from `/joint_states`. |
+
+Physical camera publishers preserve source timestamps and pair the two RGB
+streams approximately in ROS time. Simulation shares one clock across the
+cameras and joint states and defaults to DDS domain 46. The nominal TF viewer
+uses domain 47. Physical mounting transforms require a measured extrinsics
+file. The Microdia publishes uncalibrated CameraInfo until a matching intrinsic
+calibration is supplied.
+
+**Quick start.** Run the ROS commands from the sourced Humble workspace after
+building `remibot_perception`. Close standalone viewers before opening the same
+physical cameras from ROS. [Docker setup and ROS build commands](docs/ros_camera_integration.md#launch)
+
+```bash
+./scripts/run_gripper_camera.sh                         # Standalone gripper viewer
+ros2 launch remibot_perception cameras.launch.py         # Physical cameras
+ros2 launch remibot_perception cameras.launch.py mode:=sim sim_motion:=true rviz:=true
+ros2 launch remibot_perception cameras.launch.py mode:=frames rviz:=true
+ros2 launch remibot_perception cameras.launch.py mode:=evaluate
+```
+
+- D435i development workflow. [Docker and USB setup](docs/realsense_docker.md), [RGB-D and IR viewer](docs/rgbd_perception.md), [point cloud viewer](docs/point_cloud.md), and [depth evaluation](docs/depth_evaluation.md).
+- Microdia development workflow. [Operating profile, focus testing, and intrinsic calibration](docs/gripper_camera.md).
+- ROS topic contracts, launch modes, and validation results. [ROS camera integration guide](docs/ros_camera_integration.md) and [simulated mounting views](docs/assets/remibot6-camera-mounts.png).
+
+**Validation limits.** Physical dual-camera ROS publishing and the MuJoCo
+viewpoints were tested. A D435i restart produced USB errors, so the optimized
+alignment path still needs a hardware rerun. Physical hand-eye calibration and
+the Microdia's physical intrinsics remain pending.
+
 ---
 
 ## 3. Directory Structure
@@ -60,7 +119,10 @@ kitchen_arm_ws/
 │   ├── kitchen_arm.SLDASM/     # 5-DOF URDF and meshes (package kitchen_arm)
 │   ├── kitchen_arm_moveit_config/  # 5-DOF MoveIt config
 │   ├── remibot_description/    # 6-DOF URDF and meshes, with the gripper
+│   ├── remibot_perception/     # Remibot6 physical and simulated camera launch
 │   └── remibot6_moveit_config/ # 6-DOF MoveIt config
+├── perception/                 # D435i acquisition and geometry tools
+├── gripper_camera/             # Microdia acquisition and calibration tools
 ├── scripts/                    # Core control/debug scripts for this project (details below)
 ├── build/ install/ log/        # colcon build artifacts (excluded via .gitignore)
 ├── start_kitchen_arm.sh        # One-click launch script

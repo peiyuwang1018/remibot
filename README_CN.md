@@ -46,6 +46,59 @@
 - `pyyaml`（脚本读取 `motor_config.yaml`）
 - `ros2 joy`（手柄驱动）
 
+### Remibot6 双相机感知架构
+
+`feat/camera` 基于已有的六轴 Remibot6 描述和 MoveIt 配置。固定的
+RealSense D435i 提供眼在手外（Eye-to-Hand）RGB-D 视角，夹爪上的 Microdia
+提供眼在手上（Eye-in-Hand）RGB 视角。两路相机均支持独立调试和 ROS 2 Humble 接入。
+
+```mermaid
+flowchart LR
+    D435i["D435i · 外部 RGB-D"] --> RGBD["perception/ · RGB-D、红外与点云"]
+    Microdia["Microdia · 夹爪 RGB"] --> Gripper["gripper_camera/ · V4L2 与标定"]
+    RGBD --> ROS["remibot_perception · ROS 2 接口"]
+    Gripper --> ROS
+    URDF["Remibot6 URDF 与 CAD 网格"] --> MuJoCo["MuJoCo · 虚拟相机与关节状态"]
+    MuJoCo --> ROS
+    URDF --> RSP["robot_state_publisher"]
+    ROS -->|"/joint_states · 仿真"| RSP
+    RSP --> RViz["RViz"]
+    ROS --> Topics["图像、CameraInfo、点云与时间戳"]
+    ROS --> CameraTF["相机 TF 与视锥"]
+    Topics --> Preview["Qt 实时预览"]
+    CameraTF --> RViz
+```
+
+| 模块 | 职责 |
+|---|---|
+| `perception/` | D435i 采集与 SDK 对齐，主动双目和红外预览，Open3D 点云及深度与几何评估。 |
+| `gripper_camera/` | V4L2 稳定设备识别，已验证的 1080p MJPEG 工作配置，对焦评估，以及针孔与鱼眼模型的留出集比较。 |
+| `src/remibot_perception/` | 实体和仿真相机的 ROS 2 发布，时间戳与近似同步，光学坐标 TF，虚拟安装评估与可视化启动。 |
+| `src/remibot_description/`、`src/remibot6_moveit_config/` | 现有的六轴机器人描述与 MoveIt 配置。机械臂连杆 TF 由 robot state publisher 根据 `/joint_states` 发布。 |
+
+实体相机保留设备源时间戳，两路 RGB 按 ROS 时间近似配对。仿真中的相机与关节状态
+共用一个时钟，默认使用 DDS 域 46，名义 TF 查看模式默认使用域 47。
+实体相机安装 TF 需要显式提供实测外参。Microdia 在提供匹配的内参前发布未标定的 CameraInfo。
+
+**快速启动。** ROS 命令需在已编译 `remibot_perception` 并加载环境的 Humble
+工作区执行。打开 ROS 实体相机前，先关闭占用同一设备的独立查看器。
+[Docker 配置与 ROS 编译命令](docs/ros_camera_integration.md#launch)
+
+```bash
+./scripts/run_gripper_camera.sh                         # 独立夹爪相机查看器
+ros2 launch remibot_perception cameras.launch.py         # 实体双相机
+ros2 launch remibot_perception cameras.launch.py mode:=sim sim_motion:=true rviz:=true
+ros2 launch remibot_perception cameras.launch.py mode:=frames rviz:=true
+ros2 launch remibot_perception cameras.launch.py mode:=evaluate
+```
+
+- D435i 工具。[Docker 与 USB 配置](docs/realsense_docker.md)、[RGB-D 和红外预览](docs/rgbd_perception.md)、[点云查看器](docs/point_cloud.md)、[深度评估](docs/depth_evaluation.md)。
+- Microdia 工具。[工作参数、对焦评估与内参标定](docs/gripper_camera.md)。
+- ROS 话题、坐标系、运行模式和测试结果。[ROS 相机集成指南](docs/ros_camera_integration.md)、[仿真安装视角](docs/assets/remibot6-camera-mounts.png)。
+
+**验证范围。** 已验证实体双相机 ROS 发布和 MuJoCo 视角。D435i 在重开时出现 USB 错误，
+优化后的对齐路径尚待实机复测。实体手眼标定和 Microdia 的实体内参标定仍待完成。
+
 ---
 
 ## 3. 目录结构
@@ -58,7 +111,10 @@ kitchen_arm_ws/
 │   ├── kitchen_arm.SLDASM/     # 五轴 URDF 与网格（包名 kitchen_arm）
 │   ├── kitchen_arm_moveit_config/  # 五轴 MoveIt 配置
 │   ├── remibot_description/    # 六轴 URDF 与网格（含夹爪）
+│   ├── remibot_perception/     # Remibot6 实体和仿真相机启动
 │   └── remibot6_moveit_config/ # 六轴 MoveIt 配置
+├── perception/                 # D435i 采集与几何工具
+├── gripper_camera/             # Microdia 采集与标定工具
 ├── scripts/                    # 本项目的核心控制/调试脚本（见下方详细说明）
 ├── build/ install/ log/        # colcon 编译产物（已在 .gitignore 中排除）
 ├── start_kitchen_arm.sh        # 一键启动脚本

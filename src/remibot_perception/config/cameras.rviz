@@ -1,0 +1,35 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Table reference
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: Remibot6
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Camera frusta
+      Topic:
+        Value: /camera_frusta
+        Durability Policy: Transient Local
+  Global Options:
+    Fixed Frame: base_link
+    Background Color: 40; 43; 50
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.65
+      Pitch: 0.55
+      Yaw: 5.3
+      Focal Point:
+        X: 0.12
+        Y: 0.0
+        Z: 0.20

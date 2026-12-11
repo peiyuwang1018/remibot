@@ -1,0 +1,4 @@
+services:
+  remibot:
+    devices:
+      - "${GRIPPER_VIDEO_DEVICE:?Set GRIPPER_VIDEO_DEVICE to the stable Microdia capture path}:/dev/gripper-rgb:rw"

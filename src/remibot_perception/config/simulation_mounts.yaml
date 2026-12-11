@@ -1,0 +1,100 @@
+# Simulation-only configuration selected by mounting_evaluation.
+# Scene follows the sim/il tabletop datum. Gripper FOV is assumed.
+schema: 1
+scope: simulation_only
+table_z_m: -0.055
+mounts:
+  external_camera:
+    parent: base_link
+    xyz_m:
+    - 0.75
+    - -0.45
+    - 0.62
+    rpy_rad:
+    - 0.0
+    - 0.7723487975629226
+    - 2.356194490192345
+  gripper_camera:
+    parent: gripper_base
+    xyz_m:
+    - 0.072
+    - 0
+    - 0.066
+    rpy_rad:
+    - 0.0
+    - 0.8206776369910396
+    - 0.0
+optics:
+  external_camera:
+    width: 640
+    height: 480
+    fovy_deg: 58
+  gripper_camera:
+    width: 640
+    height: 360
+    fovy_deg: 50
+targets:
+  pick:
+    xyz_m:
+    - 0.26
+    - -0.17
+    - -0.028
+    half_size_m:
+    - 0.027
+    - 0.021
+    - 0.027
+    rgba:
+    - 0.9
+    - 0.25
+    - 0.1
+    - 1
+  place:
+    xyz_m:
+    - 0.34
+    - 0.16
+    - -0.043
+    half_size_m:
+    - 0.065
+    - 0.055
+    - 0.012
+    rgba:
+    - 0.1
+    - 0.65
+    - 0.29
+    - 1
+  prop:
+    xyz_m:
+    - 0.45
+    - -0.02
+    - -0.02
+    half_size_m:
+    - 0.025
+    - 0.025
+    - 0.035
+    rgba:
+    - 0.17
+    - 0.38
+    - 0.91
+    - 1
+demo_poses:
+- joint1: 0.6952
+  joint2: 1.38929
+  joint3: 0.78284
+  joint4: -0.14027
+  joint5: 0.27022
+  joint6: 0.0
+  finger_left: 0.0141
+- joint1: -0.47897
+  joint2: 1.63364
+  joint3: 1.07272
+  joint4: -0.15789
+  joint5: -0.10924
+  joint6: 0.0
+  finger_left: -0.0059
+- joint1: -0.03797
+  joint2: 1.85158
+  joint3: 1.65713
+  joint4: -0.55421
+  joint5: -0.27842
+  joint6: 0.0
+  finger_left: 0.0141

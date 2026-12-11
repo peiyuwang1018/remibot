@@ -1,0 +1,46 @@
+name: remibot
+
+services:
+  remibot:
+    container_name: ${REMIBOT_CONTAINER_NAME:-remibot}
+    image: ${REMIBOT_IMAGE:-remibot-realsense:local}
+    build:
+      context: ./docker
+      args:
+        REMIBOT_BASE_IMAGE: ${REMIBOT_BASE_IMAGE:-osrf/ros:humble-desktop-jammy}
+    command: [bash]
+    stdin_open: true
+    tty: true
+    shm_size: 512m
+    environment:
+      DISPLAY: ${DISPLAY:-:1}
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    device_cgroup_rules:
+      - "c 189:* rw"
+    volumes:
+      - ${REMIBOT_WORKSPACE:-.}:/root/kitchen_arm_ws
+      - remibot_build:/root/kitchen_arm_ws/build
+      - remibot_install:/root/kitchen_arm_ws/install
+      - remibot_log:/root/kitchen_arm_ws/log
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - type: bind
+        source: /dev/bus/usb/${REALSENSE_USB_BUS:?Set REALSENSE_USB_BUS to the three-digit bus from lsusb -d 8086:0b3a}
+        target: /dev/bus/usb/${REALSENSE_USB_BUS}
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - remibot_network
+
+networks:
+  remibot_network:
+    external: true
+
+volumes:
+  remibot_build:
+    external: true
+  remibot_install:
+    external: true
+  remibot_log:
+    external: true
