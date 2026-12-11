@@ -1578,8 +1578,8 @@
       "status": "active",
       "parent": "demo-design",
       "detail": [
-        "8 Dec, first round done (web search): assembly order from CAD, instructions from CAD, human–robot collaborative assembly, assembly state monitoring, CAD-only perception, tidying and shared workspaces. Positioning and references are in §13 of the design page; the closest system is D-RMGPT (order relations given by hand). Still open: a systematic search in IEEE Xplore, Scopus and the CIRP journals, and a dedicated search on assembly mistake detection before claiming CAD-predicted error-prone spots and visibility checkpoints as new.",
-        "12 月 8 日完成第一轮（网页检索）：从 CAD 推装配顺序、从 CAD 生成说明、人机协作装配、装配状态监测、只用 CAD 的感知、桌面整理与共享工作空间。定位和参考文献见设计页 §13；最接近的系统是 D-RMGPT（先后关系人工给出）。仍待：在 IEEE Xplore、Scopus 和 CIRP 期刊中系统检索；在把“从 CAD 预测易错点”和“按可见性安排检查点”称为新做法之前，针对装配错误检测专门检索一轮。"
+        "8 Dec, first round done (web search): assembly order from CAD, instructions from CAD, human–robot collaborative assembly, assembly state monitoring, CAD-only perception, tidying and shared workspaces. Positioning and references are in §13 of the design page; the closest system is D-RMGPT (order relations given by hand). Still open: a systematic search in IEEE Xplore, Scopus and the CIRP journals, and a dedicated search on assembly mistake detection before claiming CAD-predicted error-prone spots and visibility checkpoints as new. 11 Dec, second round on the planner side (LLMs with assembly and CAD): GOPR-CAD (LLM over encapsulated CAD operations, deterministic compiler), CADMate (MLLM predicting 6-DoF assembly actions), Timmermann's KIT/FZI thesis (knowledge graph from STEP, LLM sequences with validation feedback) and von Arx et al. 2026 (human assembly plans from meshes, physics disassembly with a design-for-assembly cost), the closest to this demo; full text still to read. Summaries: https://peiyuwang1018.github.io/cad2mise/references.html.",
+        "12 月 8 日完成第一轮（网页检索）：从 CAD 推装配顺序、从 CAD 生成说明、人机协作装配、装配状态监测、只用 CAD 的感知、桌面整理与共享工作空间。定位和参考文献见设计页 §13；最接近的系统是 D-RMGPT（先后关系人工给出）。仍待：在 IEEE Xplore、Scopus 和 CIRP 期刊中系统检索；在把“从 CAD 预测易错点”和“按可见性安排检查点”称为新做法之前，针对装配错误检测专门检索一轮。 12 月 11 日，规划器方向第二轮（LLM 与装配、CAD）：GOPR-CAD（LLM 在封装的 CAD 操作上决策，确定性编译器生成几何）、CADMate（多模态 LLM 预测 6 自由度装配动作）、Timmermann 的 KIT/FZI 博士论文（从 STEP 建知识图谱，LLM 生成序列，验证反馈修正），以及 von Arx 等人 2026 年的工作（只用网格生成给人用的装配计划，物理仿真拆卸加装配友好性代价），与本演示最接近，全文待读。摘要整理见 https://peiyuwang1018.github.io/cad2mise/references.html。"
       ]
     },
     {
@@ -1688,8 +1688,8 @@
       "status": "active",
       "parent": "asm",
       "detail": [
-        "Code lives in its own repository, cad2mise (github.com/peiyuwang1018/cad2mise), so it runs without ROS and the arm. 8 Dec, version 0.1: OCP reader with instance paths and cylinder axes, fasteners recognised from standard numbers with the hex key per screw, bought units merged by --unit patterns and contact. On the gripper STEP: 101 solids → 96 items (69 fasteners). Still open: interlocked groups detected from geometry instead of named by hand.",
-        "代码放在独立仓库 cad2mise（github.com/peiyuwang1018/cad2mise），不依赖 ROS 和机械臂即可运行。12 月 8 日 0.1 版：OCP 读取器（含实例路径和圆柱轴线）、按标准号识别紧固件并给出每颗螺钉的内六角扳手、按 --unit 模式和接触关系合并外购单元。夹爪 STEP：101 个实体 → 96 个项（69 个紧固件）。仍待：从几何上识别互锁零件组，而不是靠人工指定。"
+        "Code lives in its own repository, cad2mise (github.com/peiyuwang1018/cad2mise), so it runs without ROS and the arm. 8 Dec, version 0.1: OCP reader with instance paths and cylinder axes, fasteners recognised from standard numbers with the hex key per screw, bought units merged by --unit patterns and contact. On the gripper STEP: 101 solids → 96 items (69 fasteners). Still open: interlocked groups detected from geometry instead of named by hand. 11 Dec: part roles on the gripper confirmed (5909K1 is the needle cage of a needle bearing, 零部件4 a flanged bronze bushing, MSB04-10 a shoulder screw used as the pivot); recognising such roles, mates and moving parts is part of the 0.2 relation graph. Notes in the cad2mise handbook (https://peiyuwang1018.github.io/cad2mise/).",
+        "代码放在独立仓库 cad2mise（github.com/peiyuwang1018/cad2mise），不依赖 ROS 和机械臂即可运行。12 月 8 日 0.1 版：OCP 读取器（含实例路径和圆柱轴线）、按标准号识别紧固件并给出每颗螺钉的内六角扳手、按 --unit 模式和接触关系合并外购单元。夹爪 STEP：101 个实体 → 96 个项（69 个紧固件）。仍待：从几何上识别互锁零件组，而不是靠人工指定。 12 月 11 日：确认夹爪零件的作用（5909K1 是滚针轴承的滚针保持架，零部件4 是带法兰的铜衬套，MSB04-10 是作转轴的台阶螺钉）；识别这类角色、配合和活动件属于 0.2 的关系图。记录见 cad2mise 手册（https://peiyuwang1018.github.io/cad2mise/）。"
       ]
     },
     {
@@ -1714,8 +1714,8 @@
       "status": "active",
       "parent": "asm",
       "detail": [
-        "cad2mise 0.1 (8 Dec): ray-based directional blocking with samples pulled 0.25 mm inside each part (coincident tessellated surfaces no longer collide), rules blocking / fastener / nut / support / tool, reasons in English and Chinese, transitive reduction, steps with fasteners and tools, disassembly check. Three known-answer tests pass (housing example of Figure 2, motor bracket, tool access). The gripper plan takes about 1 min and still has a cycle in the finger stack and no straight removal for the middle links: needs disjunctive constraints or the Assemble Them All / ASAP backend.",
-        "cad2mise 0.1（12 月 8 日）：基于射线的方向阻挡判断，采样点向零件内部收进 0.25 mm（网格不同的重合曲面不再误判为干涉）；规则：阻挡、紧固件、螺母、支撑、工具；中英文理由；传递约简；带紧固件和工具的步骤；拆卸校验。三个答案已知的测试通过（图 2 箱体例子、电机支架、工具可达）。夹爪约 1 分钟算完，但手指叠层仍有循环约束，中间连杆找不到直线拆出路径：需要析取约束或 Assemble Them All / ASAP 后端。"
+        "cad2mise 0.1 (8 Dec): ray-based directional blocking with samples pulled 0.25 mm inside each part (coincident tessellated surfaces no longer collide), rules blocking / fastener / nut / support / tool, reasons in English and Chinese, transitive reduction, steps with fasteners and tools, disassembly check. Three known-answer tests pass (housing example of Figure 2, motor bracket, tool access). The gripper plan takes about 1 min and still has a cycle in the finger stack and no straight removal for the middle links: needs disjunctive constraints or the Assemble Them All / ASAP backend. 9 Dec: browser step player (viewer/index.html). 11 Dec: tested on the gripper in the player. The plan is geometrically valid but not how a person assembles: slider connectors placed before the rails with nothing under them, the rails then slid in along their axis, nine screws in one step. Cause: the partial order only holds necessary relations and ties were broken by volume. Reference order agreed (base, servo, rails with their screws, slider connectors, each pivot shaft with wrench room, Finger_Base, Finger_Middle_Layer); the goal is a feasible, reasonable order, not an optimal one. Version 0.2 designed: disassembly search with connectivity and stability, preferred insertion directions from clamping screws (checked on the gripper: rails now before the connectors), fastener ownership, moving parts and the configuration needed to close the linkage loop, a multi-layer relation graph (contact, mates, kinematics, tool space) with a checker; an LLM planner over the checker is under discussion. Details: https://peiyuwang1018.github.io/cad2mise/gripper-findings.html and https://peiyuwang1018.github.io/cad2mise/design-v02.html.",
+        "cad2mise 0.1（12 月 8 日）：基于射线的方向阻挡判断，采样点向零件内部收进 0.25 mm（网格不同的重合曲面不再误判为干涉）；规则：阻挡、紧固件、螺母、支撑、工具；中英文理由；传递约简；带紧固件和工具的步骤；拆卸校验。三个答案已知的测试通过（图 2 箱体例子、电机支架、工具可达）。夹爪约 1 分钟算完，但手指叠层仍有循环约束，中间连杆找不到直线拆出路径：需要析取约束或 Assemble Them All / ASAP 后端。 12 月 9 日：浏览器分步播放器（viewer/index.html）。12 月 11 日：在播放器里检查夹爪的计划：几何上成立，但不是人的装法——滑块连接件在导轨之前悬空装上，导轨随后沿轴向插入，一步拧九颗螺钉。原因：偏序只记录必须的先后关系，并列时按体积挑选。确定了标准装配顺序（舵机座、舵机、导轨及其螺钉、滑块连接件、逐个轴系并留出扳手位、Finger_Base、Finger_Middle_Layer）；目标是可行而合理的顺序，不求最优。完成 0.2 设计：带连通性和稳定性的拆卸搜索、由夹紧螺钉推出的首选装入方向（已在夹爪上验证：导轨排到了连接件之前）、紧固件归属、活动件及闭合连杆闭环所需的位形、多层关系图（接触、配合、运动、工具空间）加检查器；在检查器之上用 LLM 做规划还在讨论。详见 https://peiyuwang1018.github.io/cad2mise/gripper-findings.html 和 https://peiyuwang1018.github.io/cad2mise/design-v02.html。"
       ]
     },
     {
@@ -1854,6 +1854,35 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-11",
+      "title": [
+        "Assembly planner: gripper test, reference order and the 0.2 design",
+        "装配规划器：夹爪测试、标准顺序与 0.2 设计"
+      ],
+      "note": [
+        "cad2mise 0.1 on the gripper avoids geometric conflicts but is not how a person assembles: connectors hanging before the rails, the rails slid in along their axis, screws in the wrong step. The partial order only holds necessary relations and ties were broken by volume. Reference order agreed; the goal is a feasible, reasonable order. Version 0.2 adds preferred insertion directions (checked: rails before connectors), fastener ownership, stability, moving parts and the configuration that closes the linkage loop, on a multi-layer relation graph with a checker; an LLM planner over the checker is under discussion. The planner now has its own handbook: https://peiyuwang1018.github.io/cad2mise/",
+        "cad2mise 0.1 在夹爪上的计划几何上不冲突，但不是人的装法：连接件在导轨之前悬空，导轨沿轴向插入，螺钉归错步骤。原因是偏序只记录必须的先后关系，并列时按体积挑选。确定了标准装配顺序；目标是可行而合理的顺序。0.2 加入首选装入方向（已验证：导轨排到连接件之前）、紧固件归属、稳定性、活动件以及闭合连杆闭环所需的位形，建在多层关系图和检查器之上；在检查器之上用 LLM 规划还在讨论。规划器有了自己的手册：https://peiyuwang1018.github.io/cad2mise/"
+      ],
+      "tasks": [
+        "asm-seq",
+        "asm-cad",
+        "demo-lit"
+      ],
+      "owners": [
+        "P"
+      ],
+      "reports": [
+        {
+          "page": "assembly-demo",
+          "anchor": "status",
+          "label": [
+            "Assembly demo · status",
+            "协作装配演示 · 状态"
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": [

@@ -305,5 +305,32 @@
         "@learning-overview"
       ]
     ]
+  },
+  {
+    "id": "cad2mise",
+    "title": "cad2mise",
+    "credit": "Peiyu Wang · MIT",
+    "en": "Our assembly planner for the collaborative assembly demo: from a STEP assembly to order constraints, steps, tools and the reason for each constraint. Its own handbook has the method, the gripper findings, the 0.2 design and the papers read so far.",
+    "cn": "协作装配演示的装配规划器：从 STEP 装配体推出先后约束、分步计划、每一步的工具和每条约束的理由。它有自己的手册，记录方法、夹爪测试、0.2 设计和读过的论文。",
+    "links": [
+      [
+        "Repository",
+        "代码仓库",
+        "https://github.com/peiyuwang1018/cad2mise"
+      ],
+      [
+        "Handbook",
+        "规划器手册",
+        "https://peiyuwang1018.github.io/cad2mise/"
+      ],
+      [
+        "Assembly demo",
+        "协作装配演示",
+        "@assembly-demo"
+      ]
+    ],
+    "category": "research",
+    "logo": "/assets/references/cad2mise.svg",
+    "artwork_source": "https://github.com/peiyuwang1018/cad2mise"
   }
 ]

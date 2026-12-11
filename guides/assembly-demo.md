@@ -14,13 +14,14 @@ summary: Semester demo. Given the STEP file of a product nobody has seen, the sy
 ## 0. Status
 {: #status}
 
-| Item | State (2026-12-08) |
+| Item | State (2026-12-11) |
 | --- | --- |
 | Direction | Set after discussion on 1 Dec: LLM-supported task planning for collaborative assembly at a distance. Made concrete at the meeting on 7 Dec: take a CAD file (STEP), derive the parts and the assembly logic from it, guide a person through assembling a product they have never seen, always have the parts for the next one or two steps ready, and monitor for assembly mistakes |
 | Page version | Second version. The 2 Dec version had a hand-written task graph per product; this version derives the order constraints and the step plan from the CAD geometry (§3) |
 | Object set and deadline | Deadline not fixed. Algorithms are developed and tested on the gripper's STEP file; the physical demo uses a purpose-designed 3D-printed kit (§7) |
 | Design | Draft, to be reviewed with Björn |
-| Code | The upstream pipeline (offline layer in §2) lives in its own repository, [cad2mise](https://github.com/peiyuwang1018/cad2mise). Version 0.1 of 8 Dec: STEP reading, fasteners and bought units, blocking and tool-access rules, three known-answer tests passing; the gripper still has a cycle. Online part not started |
+| Code | The upstream pipeline (offline layer in §2) lives in its own repository, [cad2mise](https://github.com/peiyuwang1018/cad2mise). Version 0.1 of 8 Dec: STEP reading, fasteners and bought units, blocking and tool-access rules, three known-answer tests passing. 9 Dec: browser step player. 11 Dec: tested on the gripper; the plan avoids geometric conflicts but is not how a person assembles (parts left hanging, a rail slid in along its axis, screws grouped with the wrong step). Reference order for the gripper agreed; version 0.2 designed (preferred insertion directions, fastener ownership, stability and moving parts, a multi-layer relation graph with a checker; an LLM planner under discussion). Online part not started |
+| Planner handbook | Method, gripper findings, 0.2 design, references and the dated log of the planner: [cad2mise handbook](https://peiyuwang1018.github.io/cad2mise/) (Chinese for now). This page keeps the demo-level decisions |
 
 This page collects the decisions for the demo. Each conclusion is added here with its date, and the dated discussion goes into the [project board](../project-board/) log.
 
