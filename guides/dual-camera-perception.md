@@ -17,6 +17,10 @@ summary: External RGB-D and gripper RGB, camera diagnostics, optical calibration
 <li class="cm-next"><strong>Next</strong>Physical accuracy, focus and hand-eye calibration.</li>
 </ul>
 
+**Author:** Junjie Tang (dual-camera perception, camera evaluation and calibration tools, ROS 2 integration, and virtual mounting design)  
+**Development date:** 2026-12-10 · **Branch:** `feat/camera`
+
+
 ## 1. Architecture
 {: #architecture}
 
