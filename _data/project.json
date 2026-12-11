@@ -1482,11 +1482,11 @@
         "2026-12-07",
         "2026-12-18"
       ],
-      "branch": "feat/wrist-camera",
-      "status": "planned",
+      "branch": "feat/camera",
+      "status": "active",
       "detail": [
-        "A small USB board camera with an M12 wide-angle lens goes on the gripper for close-up views; the D435i stays fixed at the table edge. The first picture (6 Dec) shows clear barrel distortion and far focus. Refocus to 10–20 cm and lock the lens, write sim/tools/calibrate_camera.py (OpenCV fisheye model, live or from saved images), store K, D and a suggested pinhole view in sim/remibot_sim/model/cameras/wrist_cam.yaml, and measure the board for the gripper adapter. Brief: sim/tasks/2026-12-07-wrist-camera.md on branch sim/il.",
-        "一个带 M12 广角镜头的小 USB 板载相机装在夹爪上看近处；D435i 固定在桌边。12 月 6 日的第一张画面桶形畸变明显，焦点在远处。任务：重新对焦到 10–20 cm 并锁死镜头；写 sim/tools/calibrate_camera.py（OpenCV 鱼眼模型，可实时也可读已存图片）；把 K、D 和建议的针孔视角存到 sim/remibot_sim/model/cameras/wrist_cam.yaml；量好板子尺寸给夹爪转接件用。任务说明：sim/il 分支上的 sim/tasks/2026-12-07-wrist-camera.md。"
+        "A small USB board camera with an M12 wide-angle lens goes on the gripper for close-up views; the D435i stays fixed at the table edge. The first picture (6 Dec) shows clear barrel distortion and far focus. Refocus to 10–20 cm and lock the lens, write sim/tools/calibrate_camera.py (OpenCV fisheye model, live or from saved images), store K, D and a suggested pinhole view in sim/remibot_sim/model/cameras/wrist_cam.yaml, and measure the board for the gripper adapter. Brief: sim/tasks/2026-12-07-wrist-camera.md on branch sim/il. Update (10 Dec): verified 1080p30 operating profile, focus tool and held-out pinhole/fisheye comparison implemented; physical focus and calibration, board measurement and mount remain pending.",
+        "一个带 M12 广角镜头的小 USB 板载相机装在夹爪上看近处；D435i 固定在桌边。12 月 6 日的第一张画面桶形畸变明显，焦点在远处。任务：重新对焦到 10–20 cm 并锁死镜头；写 sim/tools/calibrate_camera.py（OpenCV 鱼眼模型，可实时也可读已存图片）；把 K、D 和建议的针孔视角存到 sim/remibot_sim/model/cameras/wrist_cam.yaml；量好板子尺寸给夹爪转接件用。任务说明：sim/il 分支上的 sim/tasks/2026-12-07-wrist-camera.md。 12 月 10 日更新：已验证 1080p30 运行配置，完成对焦工具和独立验证集针孔/鱼眼模型比较；真实对焦、标定、板尺寸及安装仍待完成。"
       ],
       "parent": "sim-il"
     },
@@ -1852,6 +1852,22 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-10",
+      "title": [
+        "Dual-camera perception and six-axis ROS integration",
+        "双相机感知与六轴 ROS 集成"
+      ],
+      "note": [
+        "D435i RGB-D/IR, colored point cloud and evaluation tools; Microdia 1080p30 acquisition, optics and calibration tools; simultaneous standalone capture near 30 FPS. ROS 2 camera interfaces, timing, optical TF and MuJoCo virtual mounts implemented. Physical hand-eye and lens measurements remain pending; optimized D435i ROS alignment requires a hardware rerun after USB errors.",
+        "完成 D435i RGB-D/红外、彩色点云与评估工具，以及 Microdia 1080p30 采集、光学与标定工具；独立双相机采集约 30 FPS。实现 ROS 2 相机接口、时间戳、光学 TF 与 MuJoCo 虚拟安装。真实手眼及镜头测量待做；USB 错误后优化的 D435i ROS 对齐路径仍需实机重测。"
+      ],
+      "tasks": [
+        "wrist-cam"
+      ],
+      "branch": "feat/camera",
+      "url": "/guides/dual-camera-perception/"
+    },
     {
       "date": "2026-12-10",
       "title": [
