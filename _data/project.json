@@ -1476,7 +1476,9 @@
         "Wrist camera: focus and fisheye calibration",
         "手腕相机：对焦与鱼眼标定"
       ],
-      "owners": [],
+      "owners": [
+        "J"
+      ],
       "depends": [],
       "dates": [
         "2026-12-07",
@@ -1866,7 +1868,10 @@
         "wrist-cam"
       ],
       "branch": "feat/camera",
-      "url": "/guides/dual-camera-perception/"
+      "url": "/guides/dual-camera-perception/",
+      "owners": [
+        "J"
+      ]
     },
     {
       "date": "2026-12-10",
