@@ -17,6 +17,10 @@ summary: 外部 RGB-D 与夹爪 RGB、相机调试与标定、点云、ROS 2 时
 <li class="cm-next"><strong>下一步</strong>物理精度、对焦与手眼标定。</li>
 </ul>
 
+**作者：** Junjie Tang（双相机感知、相机评估与标定工具、ROS 2 集成及虚拟安装设计）  
+**开发日期：** 2026-12-10 · **开发分支：** `feat/camera`
+
+
 ## 1. 架构
 {: #architecture}
 
