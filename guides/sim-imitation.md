@@ -329,7 +329,7 @@ Mean successes out of 50 over three training seeds; the seeds differ by at most 
 | --- | --- |
 | Results into the theory | the baseline and the sweep as the simulation section of the behaviour cloning chapter |
 | Mixture output | the same MLP with a Gaussian mixture head, as the bridge to multimodal policies |
-| Task B | reach or push an object placed at random, seen through the simulated D435i camera; needs the camera in the model |
+| Task B | reach or push an object placed at random, seen through a simulated D435i. The [dual-camera viewpoints](../dual-camera-perception/#integration) are validated in the ROS 2/MuJoCo scene on `feat/camera`. Task B still needs that observation integrated |
 | ACT and Diffusion Policy | trained with LeRobot on the Legion's GPU, compared with the baseline on the same evaluation starts |
 | Arm recordings | the teach recordings of 3–4 December (five axes) through the same converter, once the arm runs again |
 {: .notation}

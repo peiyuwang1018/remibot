@@ -82,7 +82,10 @@ The gripper and camera each have a USB connection to the Ubuntu 22.04 PC. The pl
 | Peripheral | PC interface | Bench check |
 | --- | --- | --- |
 | Uno-compatible board → PWM position servo | USB serial, owned by the proposed gripper ROS 2 node | Query `STATUS` in Serial Monitor, then jog the horn and check finger travel. [Servo wiring and test sketch](../gripper-servo/) |
+| Microdia gripper RGB | USB 2.0, V4L2 capture node | Verified 1920×1080 MJPEG, 30 FPS, manual 10 ms exposure. [Operating profile and calibration](../dual-camera-perception/#calibration) |
 | Intel RealSense D435i | One USB 3 data cable directly to the PC, with `realsense2_camera` | Check colour and depth frames separately. Enable gyro and accelerometer when collecting inertial data. [D435i reference](https://github.com/realsenseai/librealsense/blob/master/doc/d435i.md) · [Official ROS wrapper](https://github.com/realsenseai/realsense-ros) |
+
+The Remibot6 dual-camera workflow uses the `feat/camera` Docker environment and the `remibot_perception` launch. Check the D435i USB speed with `lsusb -t` and follow the [dual-camera guide](../dual-camera-perception/#launch). The official RealSense wrapper below is a standalone diagnostic. Close whichever process owns the camera before switching drivers.
 
 With Humble-compatible librealsense utilities and the ROS wrapper installed, connect the camera. Check its negotiated USB speed with `lsusb -t`. USB 3 commonly appears as `5000M`; if it shows `480M`, check the cable and port. Verify device discovery and start the camera driver:
 

@@ -20,7 +20,7 @@ summary: 外部 RGB-D 与夹爪 RGB、相机调试与标定、点云、ROS 2 时
 ## 1. 架构
 {: #architecture}
 
-2026 年 12 月 10 日的 `feat/camera` 开发基于 `feat/six-axis` 的 `8bff0d5`。外部 D435i 提供全局 RGB-D（Eye-to-Hand），夹爪 Microdia 提供局部 RGB（Eye-in-Hand）。保留现有六轴 URDF 和 MoveIt 配置，MuJoCo 根据已安装的 URDF 构建相机场景。
+相机代码已发布在 [`feat/camera` 的 `546bc14`](https://github.com/peiyuwang1018/remibot/commit/546bc14d755e48584e8528649313e9401b72bd3e)。该分支以六轴分支的 `8bff0d5` 为基线。外部 D435i 提供全局 RGB-D（Eye-to-Hand），夹爪 Microdia 提供局部 RGB（Eye-in-Hand）。保留现有六轴 URDF 和 MoveIt 配置，MuJoCo 根据已安装的 URDF 构建相机场景。
 
 | 模块 | 职责 |
 | --- | --- |
@@ -69,6 +69,11 @@ D435i 工具记录深度偏差、重复精度、有效覆盖率、平面残差�
 
 以上仅为仿真候选参数。夹爪虚拟相机假设垂直 FOV 为 50°，闭合时遮挡明显；真实支架、走线和对焦需要验证。
 
+<figure>
+  <a href="{{ '/assets/remibot6-camera-mounts.png' | relative_url }}"><img src="{{ '/assets/remibot6-camera-mounts.png' | relative_url }}" alt="取放姿态下的 MuJoCo 全景、外部相机和夹爪相机画面" loading="lazy" decoding="async"></a>
+  <figcaption>MuJoCo 取放姿态。左列为全景，中列为外部 RGB，右列为夹爪 RGB。黄十字标记 TCP，绿十字标记目标表面。</figcaption>
+</figure>
+
 ## 5. 检查结果与限制
 {: #checks}
 
@@ -77,7 +82,7 @@ D435i 工具记录深度偏差、重复精度、有效覆盖率、平面残差�
 ## 6. 复现
 {: #launch}
 
-在已 source 的 Humble 工作区按链接说明构建 `remibot_perception`。真实相机启动前关闭占用相机的其他 Viewer。
+从 `feat/camera` 工作树启动。在已加载 Humble 环境的工作区按下方链接编译 `remibot_perception`。启动实体模式前关闭占用同一设备的查看器。仿真开启 `rviz:=true` 后，RViz 显示机器人、光轴和视锥，单独的 Qt 窗口显示实时 RGB 与深度。
 
 ```bash
 ./scripts/run_gripper_camera.sh

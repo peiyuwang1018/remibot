@@ -137,14 +137,14 @@ milestones:
       - "One recorded demonstration that a policy can be trained on, with nothing missing and every stream on one clock."
       - "录下一条可以直接用来训练策略的示教：内容齐全，所有数据流用同一个时钟。"
     evidence:
-      - ["Cameras: a D435i fixed at the table edge (minimum depth about 28 cm, so not on the wrist) and a wide-angle USB camera on the wrist, calibrated with the fisheye model.", "相机：固定在桌边的 D435i（最小深度约 28 cm，所以不装在手腕上），以及手腕上的广角 USB 相机（按鱼眼模型标定）。"]
+      - ["Cameras: an external D435i RGB-D camera and a gripper-mounted Microdia RGB camera. Select the Microdia lens model from checkerboard measurements and verify both camera-to-robot transforms.", "相机：外部 D435i RGB-D 相机和夹爪 Microdia RGB 相机。根据棋盘格实测结果选择 Microdia 镜头模型，并验证两台相机到机器人的变换。"]
       - ["Record RGB, measured joints, gripper state and the command accepted for execution.", "记录 RGB、实测关节、夹爪状态和被接收执行的指令。"]
       - ["Record source and receipt timestamps, task, outcome and calibration version.", "记录源及接收时间戳、任务、结果和标定版本。"]
       - ["Keep raw streams and export aligned episodes in the same format as the simulated ones.", "保存原始流，导出与仿真片段格式一致的对齐片段。"]
       - ["Compare frame overlays with commanded events.", "用帧叠加对照指令事件。"]
     note:
-      - "Drag teaching, the trajectory library and replay first ran together on the arm on 4 Dec; recording with cameras has not started."
-      - "拖动示教、轨迹库和回放已于 12 月 4 日首次在实机上跑通；带相机的录制尚未开始。"
+      - "Drag teaching, the trajectory library and replay ran together on the arm on 4 Dec. The [dual-camera ROS integration](../dual-camera-perception/) passed an initial publish test. A teaching episode with camera streams is still pending."
+      - "拖动示教、轨迹库和回放已于 12 月 4 日首次在实机上跑通。[双相机 ROS 集成](../dual-camera-perception_CN/)已通过初次发布测试，带相机数据流的示教片段仍待录制。"
 
   - id: contact
     lane: hw

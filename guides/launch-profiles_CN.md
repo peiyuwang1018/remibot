@@ -11,6 +11,8 @@ legacy: launch-profiles
 summary: 按仿真、实机检查或上学期的厨房演示选择要启动的进程。
 ---
 
+**六轴双相机。** 在 `feat/camera` 上，实体双相机和 MuJoCo 相机都通过 `remibot_perception/cameras.launch.py` 启动。仿真默认使用 DDS 域 46。[双相机启动命令](../dual-camera-perception_CN/#launch)
+
 ## 各模式会启动什么？
 
 | 模式 | 启动内容 | 典型用途 |

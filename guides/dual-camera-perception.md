@@ -20,7 +20,7 @@ summary: External RGB-D and gripper RGB, camera diagnostics, optical calibration
 ## 1. Architecture
 {: #architecture}
 
-The 10 December 2026 development on `feat/camera` builds on `feat/six-axis` at `8bff0d5`. The external D435i observes the workspace in RGB-D (eye-to-hand); the Microdia observes the gripper's local working area in RGB (eye-in-hand). The existing six-axis URDF and MoveIt configuration are preserved. MuJoCo builds a camera scene from the installed URDF.
+The camera code is published as [`546bc14` on `feat/camera`](https://github.com/peiyuwang1018/remibot/commit/546bc14d755e48584e8528649313e9401b72bd3e), based on the six-axis commit `8bff0d5`. The external D435i observes the workspace in RGB-D (eye-to-hand); the Microdia observes the gripper's local working area in RGB (eye-in-hand). The existing six-axis URDF and MoveIt configuration are preserved. MuJoCo builds a camera scene from the installed URDF.
 
 | Layer | Responsibility |
 | --- | --- |
@@ -69,6 +69,11 @@ Each image has adjacent CameraInfo and timing topics. Source clock domains are r
 
 These are simulation-only candidates. The virtual gripper assumes 50° vertical FOV; full closure substantially occludes the target. Bracket, cable and physical focus checks remain necessary.
 
+<figure>
+  <a href="{{ '/assets/remibot6-camera-mounts.png' | relative_url }}"><img src="{{ '/assets/remibot6-camera-mounts.png' | relative_url }}" alt="MuJoCo overview, external camera and gripper camera in the pick and place poses" loading="lazy" decoding="async"></a>
+  <figcaption>MuJoCo pick and place poses. The columns show the overview, external RGB, and gripper RGB. Yellow marks the TCP and green marks the target surface.</figcaption>
+</figure>
+
 ## 5. Checks and limits
 {: #checks}
 
@@ -77,7 +82,7 @@ The 12 s physical ROS test with IR enabled received D435i RGB 17.28 FPS, aligned
 ## 6. Reproduce
 {: #launch}
 
-In the sourced Humble workspace, build `remibot_perception` as described in the linked guide. Close other camera viewers before physical launch.
+Start from the `feat/camera` worktree. Build `remibot_perception` in the sourced Humble workspace using the guide below. Close other camera viewers before physical launch. In simulation, `rviz:=true` opens RViz for the robot, optical axes and frusta, plus a separate Qt window for live RGB and depth.
 
 ```bash
 ./scripts/run_gripper_camera.sh

@@ -11,6 +11,8 @@ legacy: launch-profiles
 summary: Choose the process set for simulation, hardware inspection or the original kitchen demo.
 ---
 
+**Remibot6 dual cameras.** On `feat/camera`, launch the physical and MuJoCo camera streams through `remibot_perception/cameras.launch.py`. The simulation defaults to DDS domain 46. [Camera launch commands](../dual-camera-perception/#launch)
+
 ## Profile reference
 
 | Profile | What actually starts | When to use it |

@@ -81,7 +81,10 @@ pgrep -af candle
 | 外设 | PC 端接口 | 台架检查 |
 | --- | --- | --- |
 | Arduino Uno 兼容板 → PWM 位置舵机 | USB 串口，规划由夹爪 ROS 2 节点独占 | 用串口监视器查询 `STATUS`，核对 Uno 回执后再测试摇臂和两指。[舵机接线与测试程序](../gripper-servo_CN/) |
+| Microdia 夹爪 RGB | USB 2.0，V4L2 视频采集 | 已验证 1920×1080 MJPEG、30 FPS、手动曝光 10 ms。[工作配置和标定工具](../dual-camera-perception_CN/#calibration) |
 | Intel RealSense D435i | 单条 USB 3 数据线直连上位机，使用 `realsense2_camera` | 分别检查彩色图、深度图；需要惯性数据时启用陀螺仪和加速度计。[D435i 资料](https://github.com/realsenseai/librealsense/blob/master/doc/d435i.md) · [官方 ROS 驱动](https://github.com/realsenseai/realsense-ros) |
+
+Remibot6 的双相机工作流使用 `feat/camera` 的 Docker 环境与 `remibot_perception`。先用 `lsusb -t` 核对 D435i 的 USB 速率，再按[双相机指南](../dual-camera-perception_CN/#launch)启动。下方官方 RealSense 驱动命令适合单独诊断。切换驱动前，先关闭占用同一设备的进程。
 
 安装与 Humble 匹配的 librealsense 工具和 ROS 驱动后，连接相机。用 `lsusb -t` 检查 USB 协商速率，USB 3 常见显示为 `5000M`；若为 `480M`，检查线缆及端口。用以下命令分别验证设备发现和数据发布。
 
