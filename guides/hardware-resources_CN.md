@@ -10,6 +10,8 @@ nav_order: 6
 permalink: /guides/hardware-resources_CN/
 ---
 
+**六轴设计更新（2026-12-11）：** 最新 30 V 单链供电、STM32 Nucleo、双相机和触觉采集见[总体电气架构](../electrical-architecture_CN/)。下方 Uno 条目为此前台架基线。
+
 ## 每个关节用了哪款电机？
 
 下表按五轴课设报告的表 7 整理执行器选型，CAN 地址来自表 14 和[五轴基线映射文件](https://github.com/peiyuwang1018/remibot/blob/a11ee42e2f510c31d7e328ab0f4e94f5cbead5a5/scripts/motor_config.yaml)。对照改装后的实物时，请逐轴核对外壳标签、同步带走向和保存的标定值。

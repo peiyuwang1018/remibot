@@ -11,6 +11,8 @@ nav_order: 13
 permalink: /guides/gripper-servo/
 ---
 
+**Integration update (11 Dec 2026):** The six-axis design now selects STM32 Nucleo rather than Arduino Uno; the servo is supplied directly by the external 12 V → 5 V buck converter. See [Six-axis electrical architecture](../electrical-architecture/#communication). The Uno procedure below is retained as a historical standalone bench test, not the new wiring or firmware.
+
 The [gripper](../gripper/) uses one positional servo for both fingers. The horn acts as a crank and the connecting rod turns its rotation into slider travel. The arm can stay powered down throughout this bench test.
 
 ## 1. Wiring and power

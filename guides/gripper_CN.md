@@ -12,6 +12,8 @@ permalink: /guides/gripper_CN/
 widget: gripper-viewer
 ---
 
+**电气集成更新（2026-12-11）：** 新的[六轴电气架构](../electrical-architecture_CN/)采用 STM32 Nucleo 替代 Uno 集成方案，并增加 12 路 Velostat 触觉及夹爪 RGB 相机。以下 CAD 与 Uno 台架教程保留作为历史参考。
+
 中间壳体里的一个位置舵机同时驱动两根手指。舵机带动曲柄转动，两根中间连杆把滑块连接件向外推或向内拉；每根手指装在两个滑块上，沿一对平行的 MGN7 直线导轨滑动。手臂转接件把整个夹爪固定在腕部。Peiyu 在 2026 年 12 月 5 日完成了 CAD，零件还没有打印。
 
 舵机接到 Arduino Uno 并在台架上点动，是另一篇教程：[夹爪舵机台架测试](../gripper-servo_CN/)。

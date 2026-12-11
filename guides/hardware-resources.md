@@ -11,6 +11,8 @@ nav_order: 6
 permalink: /guides/hardware-resources/
 ---
 
+**Six-axis design update (11 Dec 2026):** See the [new electrical architecture](../electrical-architecture/) for the proposed 30 V single-chain supply, STM32 Nucleo, dual cameras and tactile acquisition. The Uno entry below describes the earlier bench baseline.
+
 ## Which actuator is on which joint?
 
 The course report’s Table 7 is the design assignment for the five-axis arm. Table 14 and the [baseline mapping file](https://github.com/peiyuwang1018/remibot/blob/a11ee42e2f510c31d7e328ab0f4e94f5cbead5a5/scripts/motor_config.yaml) give the corresponding CAN addresses. Before reusing the table on a rebuilt arm, match the housing label, belt routing and saved calibration to that joint.

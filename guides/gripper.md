@@ -12,6 +12,8 @@ permalink: /guides/gripper/
 widget: gripper-viewer
 ---
 
+**Electrical integration update (11 Dec 2026):** The proposed [six-axis electrical architecture](../electrical-architecture/) replaces the Uno integration plan with STM32 Nucleo and adds 12 Velostat tactile channels plus a wrist RGB camera. The earlier CAD and Uno bench test below remain historical references.
+
 One positional servo in the central housing drives both fingers. The servo turns a crank; two middle links push the slider connectors outwards or inwards, and each finger rides on two carriages along a pair of parallel MGN7 linear rails. The arm connector bolts the whole unit to the wrist. Peiyu finished the CAD on 5 Dec 2026; the parts are not printed yet.
 
 Wiring the servo to an Arduino Uno and jogging it on the bench is a separate tutorial: [Gripper servo bench test](../gripper-servo/).

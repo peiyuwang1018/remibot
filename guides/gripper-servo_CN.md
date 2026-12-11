@@ -11,6 +11,8 @@ nav_order: 13
 permalink: /guides/gripper-servo_CN/
 ---
 
+**集成更新（2026-12-11）：** 六轴方案现选用 STM32 Nucleo 代替 Arduino Uno，舵机由外部 12 V → 5 V 降压模块直接供电。详见[六轴电气架构](../electrical-architecture_CN/#communication)。下文 Uno 流程保留为历史独立台架测试，不是新版接线或固件。
+
 [夹爪](../gripper_CN/)用一个位置舵机驱动两个手指。舵盘上的摇臂充当曲柄，连杆推动滑块，将舵机转角转换为两指的开合。台架测试只需要夹爪这一路，机械臂可以保持断电。
 
 ## 1. 接线与供电
