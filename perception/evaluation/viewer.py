@@ -289,7 +289,6 @@ class EvaluationViewer(QWidget):
                 emitter = None
             self.dimension = DimensionDialog(self, self.output, replace(self.frame, sdk_aligned_depth=None), self.config, emitter,
                                              cloud, {"variant": "raw", "roi": None})
-            self.dimension.show()
         except (RuntimeError, ValueError) as exc:
             self.status.setText(str(exc))
 

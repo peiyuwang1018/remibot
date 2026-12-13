@@ -207,8 +207,10 @@ quality saves an original decoded PNG and the metrics and histogram.
 ### Measure the practical focus range
 
 1. Keep the camera and gripper fixed. Use a flat, textured, evenly lit target
-   larger than the ROI. On **Image quality, focus and FOV**, click the raw
-   image to place the ROI and lock it. Keep the profile, ROI, lighting and
+   larger than the ROI. On **Image quality, focus and FOV**, set **ROI size**
+   as a percentage of the raw image width and height (40% by default). Click
+   the raw image to place the ROI, then enable **Lock ROI** to keep its size
+   and position fixed. Keep the profile, ROI, lighting and
    actual controls fixed. Use a distinct series name for each experiment.
 2. Position the target by hand and measure its perpendicular distance from
    a consistent datum near the lens. Enter the actual distance in mm. Try

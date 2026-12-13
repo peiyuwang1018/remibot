@@ -23,8 +23,16 @@ from .settings import start_configured
 from .v4l2 import BUFFER_ERROR, Camera
 
 
-def roi_bounds(width, height):
-    return (3 * width // 10, 3 * height // 10, 7 * width // 10, 7 * height // 10)
+def roi_bounds(width, height, *, percent=40, center=None):
+    x0, x1 = width * (100 - percent) // 200, width * (100 + percent) // 200
+    y0, y1 = height * (100 - percent) // 200, height * (100 + percent) // 200
+    if center is None:
+        return x0, y0, x1, y1
+    roi_width, roi_height = x1 - x0, y1 - y0
+    x, y = center
+    x0 = min(max(0, x - roi_width // 2), width - roi_width)
+    y0 = min(max(0, y - roi_height // 2), height - roi_height)
+    return x0, y0, x0 + roi_width, y0 + roi_height
 
 
 def laplacian_variance(bgr, bounds):

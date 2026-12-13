@@ -208,7 +208,6 @@ class CloudControls(QWidget):
                 self.pipeline.emitter_settings, cloud,
                 {"variant": "raw" if raw else "filtered", "settings": asdict(self.result.settings)},
             )
-            self.dimension_dialog.show()
         except (RuntimeError, ValueError) as exc:
             self.feedback.setText(str(exc))
 

@@ -57,7 +57,7 @@ class DebugViewer(QWidget):
         self.quality = CaptureQuality()
         self.image = None
         self.frame = None
-        self.roi = None
+        self.roi_center = None
         self.last_frame_at = time.monotonic()
         self.next_timeout = self.last_frame_at + 1
         self.next_display = 0.0
@@ -153,7 +153,18 @@ class DebugViewer(QWidget):
         layout.addWidget(QLabel("Histogram of full-frame grayscale, from 0 to 255"))
         roi = QHBoxLayout()
         self.lock_roi = QCheckBox("Lock ROI")
+        self.roi_size = QSpinBox()
+        self.roi_size.setRange(5, 100)
+        self.roi_size.setSingleStep(5)
+        self.roi_size.setSuffix(" %")
+        self.roi_size.setValue(40)
+        self.roi_size.setToolTip("ROI width and height as a percentage of the raw frame")
+        self.roi_size.setKeyboardTracking(False)
+        self.roi_size.valueChanged.connect(self.clear_focus)
+        self.lock_roi.toggled.connect(self.roi_size.setDisabled)
         roi.addWidget(QLabel("Click the raw preview to reposition the ROI"))
+        roi.addWidget(QLabel("ROI size"))
+        roi.addWidget(self.roi_size)
         roi.addWidget(self.lock_roi)
         roi.addWidget(self.button("Center ROI", self.center_roi))
         roi.addWidget(self.button("Record image and quality", partial(self.record, "quality")))
@@ -265,7 +276,7 @@ class DebugViewer(QWidget):
         self.last_frame_at = time.monotonic()
         self.next_timeout = self.last_frame_at + 1
         if reset_roi:
-            self.roi = None
+            self.roi_center = None
         self.calibration.invalidate_detection()
 
     def defaults(self):
@@ -304,19 +315,18 @@ class DebugViewer(QWidget):
 
     def center_roi(self):
         if not self.lock_roi.isChecked():
-            self.roi = None
+            self.roi_center = None
             self.clear_focus()
 
     def set_roi_center(self, x, y):
         if self.image is None or self.lock_roi.isChecked() or self.tabs.currentWidget() == self.calibration_tab:
             return
-        height, width = self.image.shape[:2]
-        x0, y0, x1, y1 = roi_bounds(width, height)
-        half_w, half_h = (x1 - x0) // 2, (y1 - y0) // 2
-        x0 = min(max(0, x - half_w), width - (2 * half_w))
-        y0 = min(max(0, y - half_h), height - (2 * half_h))
-        self.roi = x0, y0, x0 + 2 * half_w, y0 + 2 * half_h
+        self.roi_center = (x, y)
         self.clear_focus()
+
+    def image_roi(self, image):
+        height, width = image.shape[:2]
+        return roi_bounds(width, height, percent=self.roi_size.value(), center=self.roi_center)
 
     def toggle_undistorted(self, *_):
         comparison = self.calibration.display_comparison
@@ -353,8 +363,7 @@ class DebugViewer(QWidget):
             return False
         self.image, self.frame = image, frame
         self.last_frame_at = frame.host_seconds
-        bounds = self.roi or roi_bounds(image.shape[1], image.shape[0])
-        self.quality.update(frame, image, bounds)
+        self.quality.update(frame, image, self.image_roi(image))
         return True
 
     def tick(self):
@@ -367,7 +376,7 @@ class DebugViewer(QWidget):
             self.next_metrics = now + 0.25
 
     def present(self, now):
-        bounds = self.roi or roi_bounds(self.image.shape[1], self.image.shape[0])
+        bounds = self.image_roi(self.image)
         calibration_active = self.tabs.currentWidget() == self.calibration_tab
         if calibration_active:
             self.calibration.observe(self.image, self.quality.report(), bounds)
@@ -457,7 +466,7 @@ class DebugViewer(QWidget):
                                      "visible_height_mm": height}
             self.fov_summary.setText(f"FOV from physical measurements  {angles['horizontal']:.2f} deg H x "
                                      f"{angles['vertical']:.2f} deg V")
-        roi = self.roi or roi_bounds(self.image.shape[1], self.image.shape[0])
+        roi = self.image_roi(self.image)
         path = record_image(self.output, kind, self.image, self.camera, quality, roi, details)
         self.status.setText(f"Saved {path}")
         if kind == "focus":

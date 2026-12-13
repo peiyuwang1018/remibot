@@ -11,12 +11,12 @@ from .metrics import measure_distance
 from .recording import save_dimension
 
 
-def _open(visualizer, title, size=4):
-    if not visualizer.create_window(title, width=900, height=660):
+def _open(visualizer, title, *, width=900, height=660, left=50, top=50):
+    if not visualizer.create_window(title, width=width, height=height, left=left, top=top):
         raise RuntimeError("Open3D could not open a window on the current display")
     options = visualizer.get_render_option()
     options.background_color = np.array([0.06, 0.07, 0.09])
-    options.point_size = size
+    options.point_size = 4
 
 
 def _aim(visualizer):
@@ -51,24 +51,22 @@ class PlaneWindow:
 
 class DimensionDialog(QDialog):
     def __init__(self, parent, output, frame, config, emitter, cloud, filters):
-        super().__init__(parent)
+        # A transient dialog can raise the main window over the point cloud.
+        super().__init__()
         if len(cloud) < 2:
             raise ValueError("The displayed cloud needs at least two valid points")
         self.recording = (output, frame, config, emitter, cloud)
         self.filters = filters
         self.cloud = cloud
         self.setWindowTitle("Point-to-point dimension")
-        self.viewer = o3d.visualization.VisualizerWithVertexSelection()
-        _open(self.viewer, "Frozen RGB optical cloud - Shift+left-click two points")
-        self.viewer.add_geometry(as_open3d(cloud))
-        self.viewer.register_selection_moved_callback(self.clear_picks)
-        _aim(self.viewer)
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel("Shift+left-click two points in the Open3D window."))
+        instructions = QLabel("In the frozen point cloud, hold Shift and left-click each endpoint.")
+        instructions.setWordWrap(True)
+        layout.addWidget(instructions)
         self.truth = QLineEdit()
         self.truth.setPlaceholderText("Measured reference length in mm (optional)")
         layout.addWidget(self.truth)
-        self.status = QLabel()
+        self.status = QLabel("Selected: 0 / 2 points")
         self.status.setWordWrap(True)
         self.feedback = QLabel()
         self.feedback.setWordWrap(True)
@@ -82,8 +80,26 @@ class DimensionDialog(QDialog):
         layout.addWidget(self.feedback)
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.poll)
-        self.timer.start(15)
         self.finished.connect(self._destroy)
+
+        self.adjustSize()
+        screen = (parent or self).screen().availableGeometry()
+        width = min(900, max(240, screen.width() - self.width() - 96))
+        height = min(660, max(240, screen.height() - 100))
+        left, top = screen.x() + 24, screen.y() + 60
+        self.move(left + width + 40, top)
+        self.viewer = o3d.visualization.VisualizerWithVertexSelection()
+        self.show()
+        try:
+            _open(self.viewer, "Frozen RGB optical cloud - Shift+left-click two points",
+                  width=width, height=height, left=left, top=top)
+            self.viewer.add_geometry(as_open3d(cloud))
+            self.viewer.register_selection_moved_callback(self.clear_picks)
+            _aim(self.viewer)
+        except (RuntimeError, ValueError):
+            self.close()
+            raise
+        self.timer.start(15)
 
     def clear_picks(self):
         if self.viewer is not None:
@@ -112,7 +128,8 @@ class DimensionDialog(QDialog):
                          f"Signed error {measurement['signed_error_mm']:+.3f} mm")
             self.status.setText(text)
         except ValueError as exc:
-            self.status.setText(str(exc))
+            count = len(self.viewer.get_picked_points())
+            self.status.setText(f"Selected: {count} / 2 points" if count != 2 else str(exc))
 
     def save(self):
         try:

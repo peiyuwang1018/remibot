@@ -64,9 +64,12 @@ Plane residual is surface consistency against the fitted plane.
 
 **Measure in 3D** opens a frozen RGB-optical point cloud. The existing Open3D
 controls also offer **Measure two points** for the displayed raw or filtered
-cloud. Shift+left-click two distinct points in the Open3D window. Enter a ruler
-reference length in mm for comparison, then save. Save clears the picks for the
-next pair. Points stay frozen as the underlying view continues acquiring. Use
+cloud. Switch to **Frozen RGB optical cloud** if it is behind another window.
+Hold Shift and left-click each visible endpoint once without dragging. Scroll
+to zoom in if the endpoint is hard to hit. The dimension panel shows the
+selection count until two points are picked, then shows the distance. Enter a
+ruler reference length in mm for comparison, then save. Save clears the picks
+for the next pair. Points stay frozen as the underlying view continues acquiring. Use
 actual visible surface features and a reference length between the same two
 features. [Open3D vertex selection](https://www.open3d.org/docs/release/python_api/open3d.visualization.VisualizerWithVertexSelection.html)
 
