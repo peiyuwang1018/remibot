@@ -1,0 +1,2245 @@
+{
+  "elapsed_seconds": 8.006762737000827,
+  "subscriber": {
+    "external_camera/color": {
+      "frames": 238,
+      "fps": 29.740839181907468,
+      "payload_MB_s": 27.394442323909885,
+      "reordered": 0,
+      "matching_camera_info": 238,
+      "geometry_errors": 0,
+      "subscriber_age_p95_ms": 9.89703264999998
+    },
+    "external_camera/depth": {
+      "frames": 236,
+      "fps": 29.49157920992451,
+      "payload_MB_s": 36.21898256830662,
+      "reordered": 0,
+      "matching_camera_info": 236,
+      "geometry_errors": 0,
+      "subscriber_age_p95_ms": 11.013728
+    },
+    "external_camera/left_ir": {
+      "frames": 237,
+      "fps": 29.617095020600154,
+      "payload_MB_s": 9.093113208356643,
+      "reordered": 0,
+      "matching_camera_info": 237,
+      "geometry_errors": 0,
+      "subscriber_age_p95_ms": 11.620962599999999
+    },
+    "external_camera/right_ir": {
+      "frames": 240,
+      "fps": 29.993811967864485,
+      "payload_MB_s": 9.2082159071966,
+      "reordered": 0,
+      "matching_camera_info": 240,
+      "geometry_errors": 0,
+      "subscriber_age_p95_ms": 11.974493299999999
+    },
+    "external_camera/aligned_depth": {
+      "frames": 232,
+      "fps": 28.98851376208881,
+      "payload_MB_s": 35.60510150782685,
+      "reordered": 0,
+      "matching_camera_info": 232,
+      "geometry_errors": 0,
+      "subscriber_age_p95_ms": 13.281516349999999
+    },
+    "gripper_camera/color": {
+      "frames": 223,
+      "fps": 27.83011451935982,
+      "payload_MB_s": 173.25833742884603,
+      "reordered": 0,
+      "matching_camera_info": 222,
+      "geometry_errors": 0,
+      "subscriber_age_p95_ms": 29.1459384
+    },
+    "external_camera/points": {
+      "frames": 38,
+      "fps": 4.741180274551819,
+      "payload_MB_s": 5.522051976846961,
+      "reordered": 0,
+      "matching_camera_info": null,
+      "geometry_errors": 0,
+      "subscriber_age_p95_ms": 14.533051249999998
+    }
+  },
+  "processes": {
+    "pid_124": {
+      "median_cpu_percent_one_core": 83.2195885,
+      "peak_rss_mib": 224.191406
+    }
+  },
+  "launched_process_tree": {
+    "processes": {
+      "124": {
+        "name": "component_conta",
+        "cpu_ticks": 971,
+        "rss_mib": 224.19140625,
+        "cpu_percent_one_core": 83.17968470856304
+      },
+      "110": {
+        "name": "ros2",
+        "cpu_ticks": 39,
+        "rss_mib": 63.0859375,
+        "cpu_percent_one_core": 0.0
+      }
+    },
+    "unstable_pids": [],
+    "cpu_percent_one_core": 83.17968470856304,
+    "end_rss_mib": 287.27734375,
+    "external_probe_cpu_percent_one_core": 66.21555818682744
+  },
+  "sum_camera_process_median_cpu_percent_one_core": 83.2195885,
+  "sum_camera_process_peak_rss_mib": 224.191406,
+  "observer_last_counters": {
+    "external_camera/aligned_depth/image": {
+      "fps": "29.996299",
+      "intra_process_received": "0",
+      "payload_MB_s": "36.859453",
+      "received": "339"
+    },
+    "external_camera/color/image_raw": {
+      "fps": "29.996299",
+      "intra_process_received": "0",
+      "payload_MB_s": "27.644590",
+      "received": "339"
+    },
+    "external_camera/depth/image": {
+      "fps": "29.996299",
+      "intra_process_received": "0",
+      "payload_MB_s": "36.859453",
+      "received": "339"
+    },
+    "gripper_camera/color/image_raw": {
+      "fps": "29.996299",
+      "intra_process_received": "0",
+      "payload_MB_s": "186.600980",
+      "received": "338"
+    }
+  },
+  "sync": {
+    "pairs": 240,
+    "median_ms": 9.124449,
+    "absolute_p95_ms": 9.127313
+  },
+  "diagnostic_samples": [
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158468538426867,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "196608000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "6.044918",
+          "duration_p50_ms": "0.720317",
+          "duration_p95_ms": "0.945533",
+          "fps": "29.998862",
+          "payload_MB_s": "36.862602",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.467488",
+          "duration_p95_ms": "0.927531",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "1.016273",
+          "duration_p95_ms": "1.980331",
+          "fps": "4.999810",
+          "payload_MB_s": "0.000000",
+          "samples_total": "22",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.104349",
+          "duration_p50_ms": "0.613144",
+          "duration_p95_ms": "0.791748",
+          "fps": "29.998862",
+          "payload_MB_s": "27.646951",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.133123",
+          "duration_p50_ms": "0.690669",
+          "duration_p95_ms": "0.882186",
+          "fps": "29.998862",
+          "payload_MB_s": "36.862602",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.422573",
+          "duration_p50_ms": "0.195907",
+          "duration_p95_ms": "0.277469",
+          "fps": "29.998862",
+          "payload_MB_s": "9.215650",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.581506",
+          "duration_p95_ms": "0.754214",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.134865",
+          "duration_p95_ms": "0.164597",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.072287",
+          "duration_p95_ms": "0.088511",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.031952",
+          "duration_p95_ms": "0.051683",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "6.142119",
+          "duration_p50_ms": "0.640243",
+          "duration_p95_ms": "0.724640",
+          "fps": "4.999810",
+          "payload_MB_s": "5.817379",
+          "samples_total": "22",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "4.089080",
+          "duration_p95_ms": "5.938980",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002828",
+          "duration_p95_ms": "0.003810",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.728697",
+          "duration_p50_ms": "0.173382",
+          "duration_p95_ms": "0.283978",
+          "fps": "29.998862",
+          "payload_MB_s": "9.215650",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.012606",
+          "duration_p95_ms": "0.015299",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.015680",
+          "duration_p95_ms": "0.018812",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.017844",
+          "duration_p95_ms": "0.021186",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.019695",
+          "duration_p95_ms": "0.023334",
+          "fps": "29.998862",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "81.150526",
+          "peak_rss_mib": "224.066406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158468547622555,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "18.553674",
+          "duration_p50_ms": "2.960397",
+          "duration_p95_ms": "4.448871",
+          "fps": "28.997035",
+          "payload_MB_s": "180.384754",
+          "samples_total": "127",
+          "window_samples": "29"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.778250",
+          "duration_p95_ms": "0.939369",
+          "fps": "29.996932",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "6.464619",
+          "duration_p95_ms": "13.012523",
+          "fps": "29.996932",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "10.680321",
+          "duration_p95_ms": "18.398305",
+          "fps": "28.997035",
+          "payload_MB_s": "0.000000",
+          "samples_total": "127",
+          "window_samples": "29"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.013899",
+          "duration_p95_ms": "0.016888",
+          "fps": "29.996932",
+          "payload_MB_s": "0.000000",
+          "samples_total": "128",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "81.841045",
+          "peak_rss_mib": "224.066406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158468554129742,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.127330",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124833",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158468566805801,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "29.999721",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.863657",
+          "received": "129"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "29.999721",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.647743",
+          "received": "129"
+        },
+        "external_camera/depth/image": {
+          "fps": "29.999721",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.863657",
+          "received": "129"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "29.999721",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.622264",
+          "received": "128"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158469538408084,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "242688000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "7.185786",
+          "duration_p50_ms": "0.753142",
+          "duration_p95_ms": "0.937396",
+          "fps": "30.000591",
+          "payload_MB_s": "36.864726",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.635319",
+          "duration_p95_ms": "0.680164",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "1.879381",
+          "duration_p95_ms": "1.905320",
+          "fps": "5.000098",
+          "payload_MB_s": "0.000000",
+          "samples_total": "27",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.204569",
+          "duration_p50_ms": "0.654560",
+          "duration_p95_ms": "0.853791",
+          "fps": "30.000591",
+          "payload_MB_s": "27.648544",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.297717",
+          "duration_p50_ms": "0.781324",
+          "duration_p95_ms": "0.924800",
+          "fps": "30.000591",
+          "payload_MB_s": "36.864726",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.557165",
+          "duration_p50_ms": "0.221853",
+          "duration_p95_ms": "0.291720",
+          "fps": "30.000591",
+          "payload_MB_s": "9.216181",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.626868",
+          "duration_p95_ms": "0.756425",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.136296",
+          "duration_p95_ms": "0.169063",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.077455",
+          "duration_p95_ms": "0.105664",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.038727",
+          "duration_p95_ms": "0.052521",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "6.432410",
+          "duration_p50_ms": "0.614471",
+          "duration_p95_ms": "0.794817",
+          "fps": "5.000098",
+          "payload_MB_s": "5.817715",
+          "samples_total": "27",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "4.356260",
+          "duration_p95_ms": "7.041116",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002863",
+          "duration_p95_ms": "0.003422",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.740902",
+          "duration_p50_ms": "0.200587",
+          "duration_p95_ms": "0.256408",
+          "fps": "30.000591",
+          "payload_MB_s": "9.216181",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.013235",
+          "duration_p95_ms": "0.015725",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.016552",
+          "duration_p95_ms": "0.020094",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.018718",
+          "duration_p95_ms": "0.022210",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.020639",
+          "duration_p95_ms": "0.024762",
+          "fps": "30.000591",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "82.543702",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158469547493561,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "18.629556",
+          "duration_p50_ms": "2.818687",
+          "duration_p95_ms": "4.267316",
+          "fps": "31.004017",
+          "payload_MB_s": "192.869787",
+          "samples_total": "158",
+          "window_samples": "31"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.781568",
+          "duration_p95_ms": "0.915493",
+          "fps": "30.003887",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "6.549861",
+          "duration_p95_ms": "13.149215",
+          "fps": "30.003887",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "10.787040",
+          "duration_p95_ms": "18.391097",
+          "fps": "31.004017",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "31"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.012885",
+          "duration_p95_ms": "0.017722",
+          "fps": "30.003887",
+          "payload_MB_s": "0.000000",
+          "samples_total": "158",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "81.730700",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158469554173398,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.127218",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124344",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158469566756078,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "30.001431",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.865758",
+          "received": "159"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "30.001431",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.649319",
+          "received": "159"
+        },
+        "external_camera/depth/image": {
+          "fps": "30.001431",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.865758",
+          "received": "159"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "30.001431",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.632902",
+          "received": "158"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158470538463117,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "288768000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "6.977638",
+          "duration_p50_ms": "0.785060",
+          "duration_p95_ms": "1.012465",
+          "fps": "29.998349",
+          "payload_MB_s": "36.861971",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.519101",
+          "duration_p95_ms": "0.787022",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "1.871489",
+          "duration_p95_ms": "1.975567",
+          "fps": "4.999725",
+          "payload_MB_s": "0.000000",
+          "samples_total": "32",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.102884",
+          "duration_p50_ms": "0.646110",
+          "duration_p95_ms": "0.744517",
+          "fps": "29.998349",
+          "payload_MB_s": "27.646479",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.260140",
+          "duration_p50_ms": "0.786736",
+          "duration_p95_ms": "0.954605",
+          "fps": "29.998349",
+          "payload_MB_s": "36.861971",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.437769",
+          "duration_p50_ms": "0.220736",
+          "duration_p95_ms": "0.277734",
+          "fps": "29.998349",
+          "payload_MB_s": "9.215493",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.625680",
+          "duration_p95_ms": "0.780074",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.138183",
+          "duration_p95_ms": "0.171512",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.075674",
+          "duration_p95_ms": "0.090910",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.038797",
+          "duration_p95_ms": "0.061845",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "6.535680",
+          "duration_p50_ms": "0.589258",
+          "duration_p95_ms": "0.637211",
+          "fps": "4.999725",
+          "payload_MB_s": "5.817280",
+          "samples_total": "32",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "4.137514",
+          "duration_p95_ms": "6.847831",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002863",
+          "duration_p95_ms": "0.003583",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.805148",
+          "duration_p50_ms": "0.180786",
+          "duration_p95_ms": "0.297807",
+          "fps": "29.998349",
+          "payload_MB_s": "9.215493",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.013131",
+          "duration_p95_ms": "0.016102",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.016204",
+          "duration_p95_ms": "0.020052",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.018194",
+          "duration_p95_ms": "0.022186",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.020080",
+          "duration_p95_ms": "0.024351",
+          "fps": "29.998349",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "74.634180",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158470547732698,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "16.838729",
+          "duration_p50_ms": "2.918630",
+          "duration_p95_ms": "4.263346",
+          "fps": "29.992765",
+          "payload_MB_s": "186.578991",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.773466",
+          "duration_p95_ms": "0.931162",
+          "fps": "29.992765",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "6.541584",
+          "duration_p95_ms": "11.651406",
+          "fps": "29.992765",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "10.868267",
+          "duration_p95_ms": "16.714070",
+          "fps": "29.992765",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.013095",
+          "duration_p95_ms": "0.015784",
+          "fps": "29.992765",
+          "payload_MB_s": "0.000000",
+          "samples_total": "188",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "74.703789",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158470554153839,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.127397",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124519",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158470566811948,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "29.998339",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.861959",
+          "received": "189"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "29.998339",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.646469",
+          "received": "189"
+        },
+        "external_camera/depth/image": {
+          "fps": "29.998339",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.861959",
+          "received": "189"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "29.998339",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.613665",
+          "received": "188"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158471538854989,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "334848000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "7.153094",
+          "duration_p50_ms": "0.732050",
+          "duration_p95_ms": "0.968029",
+          "fps": "29.988177",
+          "payload_MB_s": "36.849472",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.555000",
+          "duration_p95_ms": "0.715710",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "1.913883",
+          "duration_p95_ms": "2.552240",
+          "fps": "4.998030",
+          "payload_MB_s": "0.000000",
+          "samples_total": "37",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.260495",
+          "duration_p50_ms": "0.625121",
+          "duration_p95_ms": "0.862700",
+          "fps": "29.988177",
+          "payload_MB_s": "27.637104",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.396066",
+          "duration_p50_ms": "0.751640",
+          "duration_p95_ms": "0.930118",
+          "fps": "29.988177",
+          "payload_MB_s": "36.849472",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.593973",
+          "duration_p50_ms": "0.218432",
+          "duration_p95_ms": "0.263748",
+          "fps": "29.988177",
+          "payload_MB_s": "9.212368",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.613388",
+          "duration_p95_ms": "0.738545",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.135493",
+          "duration_p95_ms": "0.203007",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.071274",
+          "duration_p95_ms": "0.101334",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.035305",
+          "duration_p95_ms": "0.047905",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "8.201298",
+          "duration_p50_ms": "0.693043",
+          "duration_p95_ms": "0.887776",
+          "fps": "4.998030",
+          "payload_MB_s": "5.815307",
+          "samples_total": "37",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "4.177115",
+          "duration_p95_ms": "6.989467",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002863",
+          "duration_p95_ms": "0.003810",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.962506",
+          "duration_p50_ms": "0.178551",
+          "duration_p95_ms": "0.288367",
+          "fps": "29.988177",
+          "payload_MB_s": "9.212368",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.013166",
+          "duration_p95_ms": "0.016535",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.016378",
+          "duration_p95_ms": "0.021089",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.018509",
+          "duration_p95_ms": "0.023963",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.020569",
+          "duration_p95_ms": "0.025618",
+          "fps": "29.988177",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "86.615925",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158471547574215,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "19.133695",
+          "duration_p50_ms": "3.525943",
+          "duration_p95_ms": "4.821996",
+          "fps": "30.004789",
+          "payload_MB_s": "186.653790",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.758275",
+          "duration_p95_ms": "0.939634",
+          "fps": "30.004789",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "7.344349",
+          "duration_p95_ms": "13.069228",
+          "fps": "30.004789",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "12.258019",
+          "duration_p95_ms": "18.987844",
+          "fps": "30.004789",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.013689",
+          "duration_p95_ms": "0.018313",
+          "fps": "30.004789",
+          "payload_MB_s": "0.000000",
+          "samples_total": "218",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "86.229215",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158471554168844,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.127582",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124413",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158471566809981,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "30.000101",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.864124",
+          "received": "219"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "30.000101",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.648093",
+          "received": "219"
+        },
+        "external_camera/depth/image": {
+          "fps": "30.000101",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.864124",
+          "received": "219"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "30.000101",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.624628",
+          "received": "218"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158472538547036,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "380928000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "7.603535",
+          "duration_p50_ms": "0.936862",
+          "duration_p95_ms": "1.116988",
+          "fps": "30.009298",
+          "payload_MB_s": "36.875425",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.658261",
+          "duration_p95_ms": "0.920795",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "1.917585",
+          "duration_p95_ms": "1.983892",
+          "fps": "5.001550",
+          "payload_MB_s": "0.000000",
+          "samples_total": "42",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.237859",
+          "duration_p50_ms": "0.688643",
+          "duration_p95_ms": "0.859256",
+          "fps": "30.009298",
+          "payload_MB_s": "27.656569",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.843004",
+          "duration_p50_ms": "0.851270",
+          "duration_p95_ms": "1.042438",
+          "fps": "30.009298",
+          "payload_MB_s": "36.875425",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.603705",
+          "duration_p50_ms": "0.220177",
+          "duration_p95_ms": "0.291318",
+          "fps": "30.009298",
+          "payload_MB_s": "9.218856",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.638462",
+          "duration_p95_ms": "0.896978",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.140558",
+          "duration_p95_ms": "0.205402",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.069878",
+          "duration_p95_ms": "0.105703",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.037819",
+          "duration_p95_ms": "0.062827",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "7.326005",
+          "duration_p50_ms": "0.793686",
+          "duration_p95_ms": "0.845676",
+          "fps": "5.001550",
+          "payload_MB_s": "5.819403",
+          "samples_total": "42",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "4.620927",
+          "duration_p95_ms": "7.442281",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002899",
+          "duration_p95_ms": "0.003614",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.919529",
+          "duration_p50_ms": "0.209701",
+          "duration_p95_ms": "0.254941",
+          "fps": "30.009298",
+          "payload_MB_s": "9.218856",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.013096",
+          "duration_p95_ms": "0.014750",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.016518",
+          "duration_p95_ms": "0.018536",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.018439",
+          "duration_p95_ms": "0.020680",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.020534",
+          "duration_p95_ms": "0.023285",
+          "fps": "30.009298",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "85.777975",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158472547553941,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "17.947332",
+          "duration_p50_ms": "3.884826",
+          "duration_p95_ms": "5.213216",
+          "fps": "30.000608",
+          "payload_MB_s": "186.627784",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.729011",
+          "duration_p95_ms": "0.920254",
+          "fps": "30.000608",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "6.619738",
+          "duration_p95_ms": "12.055850",
+          "fps": "30.000608",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "12.252571",
+          "duration_p95_ms": "17.803571",
+          "fps": "30.000608",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.012467",
+          "duration_p95_ms": "0.015976",
+          "fps": "30.000608",
+          "payload_MB_s": "0.000000",
+          "samples_total": "248",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "86.659393",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158472554244952,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.125884",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124205",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158472566900687,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "29.997296",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.860677",
+          "received": "249"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "29.997296",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.645508",
+          "received": "249"
+        },
+        "external_camera/depth/image": {
+          "fps": "29.997296",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.860677",
+          "received": "249"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "29.997296",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.607178",
+          "received": "248"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158473538986525,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "427008000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "8.662878",
+          "duration_p50_ms": "0.864401",
+          "duration_p95_ms": "1.117830",
+          "fps": "29.986865",
+          "payload_MB_s": "36.847860",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.661509",
+          "duration_p95_ms": "0.904923",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "2.042043",
+          "duration_p95_ms": "2.539431",
+          "fps": "4.997811",
+          "payload_MB_s": "0.000000",
+          "samples_total": "47",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.191706",
+          "duration_p50_ms": "0.646493",
+          "duration_p95_ms": "0.834983",
+          "fps": "29.986865",
+          "payload_MB_s": "27.635895",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.848930",
+          "duration_p50_ms": "0.866775",
+          "duration_p95_ms": "1.096262",
+          "fps": "29.986865",
+          "payload_MB_s": "36.847860",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.577330",
+          "duration_p50_ms": "0.229326",
+          "duration_p95_ms": "0.312495",
+          "fps": "29.986865",
+          "payload_MB_s": "9.211965",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.639579",
+          "duration_p95_ms": "0.971825",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.137240",
+          "duration_p95_ms": "0.164726",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.069598",
+          "duration_p95_ms": "0.085842",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.038762",
+          "duration_p95_ms": "0.062414",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "8.503768",
+          "duration_p50_ms": "0.794174",
+          "duration_p95_ms": "1.053009",
+          "fps": "4.997811",
+          "payload_MB_s": "5.815053",
+          "samples_total": "47",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "4.540574",
+          "duration_p95_ms": "8.448479",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002864",
+          "duration_p95_ms": "0.003880",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.937682",
+          "duration_p50_ms": "0.203799",
+          "duration_p95_ms": "0.288214",
+          "fps": "29.986865",
+          "payload_MB_s": "9.211965",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.012921",
+          "duration_p95_ms": "0.015977",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.016273",
+          "duration_p95_ms": "0.019971",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.018229",
+          "duration_p95_ms": "0.022346",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.020289",
+          "duration_p95_ms": "0.024490",
+          "fps": "29.986865",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "80.182174",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158473547592746,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "15.985382",
+          "duration_p50_ms": "3.626864",
+          "duration_p95_ms": "4.549052",
+          "fps": "29.998848",
+          "payload_MB_s": "186.616837",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.711621",
+          "duration_p95_ms": "0.860018",
+          "fps": "29.998848",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "6.708157",
+          "duration_p95_ms": "10.507476",
+          "fps": "29.998848",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "11.456755",
+          "duration_p95_ms": "15.856771",
+          "fps": "29.998848",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.013933",
+          "duration_p95_ms": "0.016171",
+          "fps": "29.998848",
+          "payload_MB_s": "0.000000",
+          "samples_total": "278",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "79.263211",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158473554150638,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.126411",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124413",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158473566838989,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "30.001834",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.866254",
+          "received": "279"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "30.001834",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.649691",
+          "received": "279"
+        },
+        "external_camera/depth/image": {
+          "fps": "30.001834",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.866254",
+          "received": "279"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "30.001834",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.635411",
+          "received": "278"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158474538487678,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "473088000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "7.145752",
+          "duration_p50_ms": "0.760720",
+          "duration_p95_ms": "0.970491",
+          "fps": "30.014914",
+          "payload_MB_s": "36.882327",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.626204",
+          "duration_p95_ms": "0.772565",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "1.895514",
+          "duration_p95_ms": "1.993796",
+          "fps": "5.002486",
+          "payload_MB_s": "0.000000",
+          "samples_total": "52",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.032688",
+          "duration_p50_ms": "0.620127",
+          "duration_p95_ms": "0.702080",
+          "fps": "30.014914",
+          "payload_MB_s": "27.661745",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.340879",
+          "duration_p50_ms": "0.781743",
+          "duration_p95_ms": "0.990399",
+          "fps": "30.014914",
+          "payload_MB_s": "36.882327",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.371393",
+          "duration_p50_ms": "0.198142",
+          "duration_p95_ms": "0.273792",
+          "fps": "30.014914",
+          "payload_MB_s": "9.220582",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.620373",
+          "duration_p95_ms": "0.772317",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.132246",
+          "duration_p95_ms": "0.159802",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.072077",
+          "duration_p95_ms": "0.087421",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.032931",
+          "duration_p95_ms": "0.047409",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "6.443312",
+          "duration_p50_ms": "0.698490",
+          "duration_p95_ms": "0.784439",
+          "fps": "5.002486",
+          "payload_MB_s": "5.820492",
+          "samples_total": "52",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "4.291412",
+          "duration_p95_ms": "6.976212",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002863",
+          "duration_p95_ms": "0.003810",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.664963",
+          "duration_p50_ms": "0.184244",
+          "duration_p95_ms": "0.250153",
+          "fps": "30.014914",
+          "payload_MB_s": "9.220582",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.013060",
+          "duration_p95_ms": "0.014541",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.016587",
+          "duration_p95_ms": "0.017925",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.018473",
+          "duration_p95_ms": "0.020174",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.020568",
+          "duration_p95_ms": "0.022154",
+          "fps": "30.014914",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "84.520503",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158474547551923,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "18.117045",
+          "duration_p50_ms": "3.540435",
+          "duration_p95_ms": "4.782437",
+          "fps": "29.001196",
+          "payload_MB_s": "180.410641",
+          "samples_total": "307",
+          "window_samples": "29"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.685779",
+          "duration_p95_ms": "0.887592",
+          "fps": "30.001237",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "8.475441",
+          "duration_p95_ms": "12.080222",
+          "fps": "30.001237",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "12.964157",
+          "duration_p95_ms": "17.817888",
+          "fps": "29.001196",
+          "payload_MB_s": "0.000000",
+          "samples_total": "307",
+          "window_samples": "29"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.013235",
+          "duration_p95_ms": "0.016116",
+          "fps": "30.001237",
+          "payload_MB_s": "0.000000",
+          "samples_total": "308",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "85.585238",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158474554233924,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.126442",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124763",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158474566800540,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "30.001099",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.865350",
+          "received": "309"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "30.001099",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.649013",
+          "received": "309"
+        },
+        "external_camera/depth/image": {
+          "fps": "30.001099",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.865350",
+          "received": "309"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "30.001099",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.630837",
+          "received": "308"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158475538475832,
+      "status": {
+        "external_camera": {
+          "explicit_image_copy_bytes": "519168000"
+        },
+        "external_camera/aligned_depth": {
+          "capture_to_publish_p95_ms": "6.842004",
+          "duration_p50_ms": "0.640871",
+          "duration_p95_ms": "0.853516",
+          "fps": "30.000357",
+          "payload_MB_s": "36.864439",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/aligned_metric": {
+          "duration_p50_ms": "0.389405",
+          "duration_p95_ms": "0.703792",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/cloud_generate": {
+          "duration_p50_ms": "1.874282",
+          "duration_p95_ms": "1.950997",
+          "fps": "5.000060",
+          "payload_MB_s": "0.000000",
+          "samples_total": "57",
+          "window_samples": "5"
+        },
+        "external_camera/color": {
+          "capture_to_publish_p95_ms": "1.184030",
+          "duration_p50_ms": "0.584928",
+          "duration_p95_ms": "0.701431",
+          "fps": "30.000357",
+          "payload_MB_s": "27.648329",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/depth": {
+          "capture_to_publish_p95_ms": "3.033645",
+          "duration_p50_ms": "0.637099",
+          "duration_p95_ms": "0.817316",
+          "fps": "30.000357",
+          "payload_MB_s": "36.864439",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/left_ir": {
+          "capture_to_publish_p95_ms": "1.446071",
+          "duration_p50_ms": "0.185186",
+          "duration_p95_ms": "0.252772",
+          "fps": "30.000357",
+          "payload_MB_s": "9.216110",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/native_metric": {
+          "duration_p50_ms": "0.403687",
+          "duration_p95_ms": "0.739481",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/pack_color": {
+          "duration_p50_ms": "0.131792",
+          "duration_p95_ms": "0.167744",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/pack_left_ir": {
+          "duration_p50_ms": "0.065547",
+          "duration_p95_ms": "0.070834",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/pack_right_ir": {
+          "duration_p50_ms": "0.027168",
+          "duration_p95_ms": "0.037585",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/points": {
+          "capture_to_publish_p95_ms": "6.295051",
+          "duration_p50_ms": "0.636820",
+          "duration_p95_ms": "0.704958",
+          "fps": "5.000060",
+          "payload_MB_s": "5.817669",
+          "samples_total": "57",
+          "window_samples": "5"
+        },
+        "external_camera/processing": {
+          "duration_p50_ms": "3.248879",
+          "duration_p95_ms": "6.693546",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/registration": {
+          "duration_p50_ms": "0.002444",
+          "duration_p95_ms": "0.004040",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/right_ir": {
+          "capture_to_publish_p95_ms": "1.645476",
+          "duration_p50_ms": "0.170485",
+          "duration_p95_ms": "0.234100",
+          "fps": "30.000357",
+          "payload_MB_s": "9.216110",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/source_color": {
+          "duration_p50_ms": "0.011245",
+          "duration_p95_ms": "0.015906",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/source_depth": {
+          "duration_p50_ms": "0.013969",
+          "duration_p95_ms": "0.019747",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/source_left_ir": {
+          "duration_p50_ms": "0.015784",
+          "duration_p95_ms": "0.022160",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "external_camera/source_right_ir": {
+          "duration_p50_ms": "0.017461",
+          "duration_p95_ms": "0.024305",
+          "fps": "30.000357",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "83.908416",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158475547806873,
+      "status": {
+        "gripper_camera": {},
+        "gripper_camera/color": {
+          "capture_to_publish_p95_ms": "18.496899",
+          "duration_p50_ms": "3.156338",
+          "duration_p95_ms": "4.249513",
+          "fps": "29.992312",
+          "payload_MB_s": "186.576172",
+          "samples_total": "337",
+          "window_samples": "30"
+        },
+        "gripper_camera/color_convert": {
+          "duration_p50_ms": "0.798853",
+          "duration_p95_ms": "1.051241",
+          "fps": "29.992312",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "gripper_camera/jpeg_decode": {
+          "duration_p50_ms": "6.331290",
+          "duration_p95_ms": "13.077598",
+          "fps": "29.992312",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "gripper_camera/processing": {
+          "duration_p50_ms": "10.636425",
+          "duration_p95_ms": "18.338669",
+          "fps": "29.992312",
+          "payload_MB_s": "0.000000",
+          "samples_total": "337",
+          "window_samples": "30"
+        },
+        "gripper_camera/source_color": {
+          "duration_p50_ms": "0.013340",
+          "duration_p95_ms": "0.015271",
+          "fps": "29.992312",
+          "payload_MB_s": "0.000000",
+          "samples_total": "338",
+          "window_samples": "30"
+        },
+        "process": {
+          "cpu_percent_one_core": "83.895475",
+          "peak_rss_mib": "224.191406",
+          "pid": "124"
+        }
+      }
+    },
+    {
+      "kind": "camera",
+      "stamp_ns": 1797158475554212649,
+      "status": {
+        "approximate_color_sync": {
+          "absolute_p95_ms": "9.127383",
+          "pairs_in_window": "30",
+          "signed_median_ms": "9.124309",
+          "unpaired_external": "0",
+          "unpaired_gripper": "0"
+        }
+      }
+    },
+    {
+      "kind": "observer",
+      "stamp_ns": 1797158475566925724,
+      "status": {
+        "external_camera/aligned_depth/image": {
+          "fps": "29.996299",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.859453",
+          "received": "339"
+        },
+        "external_camera/color/image_raw": {
+          "fps": "29.996299",
+          "intra_process_received": "0",
+          "payload_MB_s": "27.644590",
+          "received": "339"
+        },
+        "external_camera/depth/image": {
+          "fps": "29.996299",
+          "intra_process_received": "0",
+          "payload_MB_s": "36.859453",
+          "received": "339"
+        },
+        "gripper_camera/color/image_raw": {
+          "fps": "29.996299",
+          "intra_process_received": "0",
+          "payload_MB_s": "186.600980",
+          "received": "338"
+        }
+      }
+    }
+  ],
+  "configuration": "C",
+  "source": "synthetic",
+  "profile": "all",
+  "command": [
+    "ros2",
+    "launch",
+    "remibot_perception_cpp",
+    "perception_cpp.launch.py",
+    "external:=true",
+    "gripper:=true",
+    "rgb:=true",
+    "depth:=true",
+    "native_depth:=true",
+    "aligned_depth:=true",
+    "cloud_hz:=5.0",
+    "infrared:=true",
+    "demand_driven:=false",
+    "compressed:=false",
+    "source:=synthetic",
+    "layout:=shared",
+    "ipc:=false",
+    "observer:=true",
+    "fps:=30",
+    "workspace:=/repo"
+  ],
+  "warmup_seconds": 5.0,
+  "source_fps_setting": 30,
+  "requested_topics": [
+    "external_camera/color",
+    "external_camera/depth",
+    "external_camera/left_ir",
+    "external_camera/right_ir",
+    "external_camera/aligned_depth",
+    "external_camera/points",
+    "gripper_camera/color"
+  ]
+}

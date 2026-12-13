@@ -1,0 +1,15 @@
+[INFO] [launch]: All log files can be found below /tmp/ros-log/2026-12-13-10-06-55-019903-5b56ae3e3f74-1645
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [1647]
+[INFO] [cameras-2]: process started with pid [1649]
+[robot_state_publisher-1] [WARN] [1797156415.139020162] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1797156415.139367205] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1797156415.139448082] [robot_state_publisher]: got segment finger_left
+[robot_state_publisher-1] [INFO] [1797156415.139460653] [robot_state_publisher]: got segment finger_right
+[robot_state_publisher-1] [INFO] [1797156415.139470990] [robot_state_publisher]: got segment gripper_base
+[robot_state_publisher-1] [INFO] [1797156415.139481955] [robot_state_publisher]: got segment link1
+[robot_state_publisher-1] [INFO] [1797156415.139493060] [robot_state_publisher]: got segment link2
+[robot_state_publisher-1] [INFO] [1797156415.139503885] [robot_state_publisher]: got segment link3
+[robot_state_publisher-1] [INFO] [1797156415.139513943] [robot_state_publisher]: got segment link4
+[robot_state_publisher-1] [INFO] [1797156415.139524559] [robot_state_publisher]: got segment link5
+[robot_state_publisher-1] [INFO] [1797156415.139535384] [robot_state_publisher]: got segment tcp

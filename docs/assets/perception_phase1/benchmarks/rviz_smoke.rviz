@@ -1,0 +1,36 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: D435i synthetic RGB
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /external_camera/color/image_raw
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Microdia synthetic RGB
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /gripper_camera/color/image_raw
+      Value: true
+  Enabled: true
+  Global Options:
+    Fixed Frame: external_camera_color_optical_frame
+    Frame Rate: 30
+  Name: root
+Window Geometry:
+  Width: 1100
+  Height: 740
+  X: 0
+  Y: 0

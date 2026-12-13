@@ -1,0 +1,41 @@
+# Microdia data-path optimization
+
+Microdia continues to acquire 1920 × 1080 MJPG at the configured 30 FPS profile. A full-size RGB subscriber still receives that raster with its original CameraInfo stamp and frame. The camera can also publish native JPEG on `/gripper_camera/color/image_raw/compressed`. The driver bytes are validated against the active JPEG frame header and copied out of the mapped V4L2 buffer before requeue. The owned compressed payload can then move into the ROS message. When compressed output is the only requested product, the pipeline skips JPEG decode, RGB conversion and JPEG encode. A physical downstream decoder compatibility check remains necessary.
+
+Decoded products share a reused codec scratch raster where OpenCV permits it. The AI-only path reuses RGB scratch and writes the resize directly to output message storage. A raw RGB message needs its own buffer when recipients may retain ownership. The AI output scales the focal lengths and principal point for the resized pixel centers, including after optional calibrated rectification. All five requested sizes were checked in the intrinsic scaling test. [Image geometry and JPEG header tests](../src/remibot_perception_cpp/test/products.cpp)
+
+## Comparable external readers
+
+These are generated 1080p JPEG trials in Humble with the same JPEG pattern, a single original gripper source, a shared single-threaded executor and best-effort depth one. Equivalence is strongest within a matched pair. Each repeat records five seconds after warm-up. CPU is percentage of one logical core. Process scheduling and the shared memory subsystem were host-visible. Older Phase 1 results for a combined, all-streams workload remain in the [Phase 1 report](perception_performance_optimization.md).
+
+| Case | Subscriber FPS | Subscriber P95 age (ms) | Launched publisher CPU (%) |
+|---|---:|---:|---:|
+| Original Phase 1 C++ raw, Python reader | 27.38–29.76 | 24.23–43.18 | 55.76–56.56 |
+| Current C++ raw, Python reader | 28.22–29.50 | 23.56–23.57 | 55.25–57.60 |
+| Current C++ raw, C++ reader | 29.20–29.60 | 22.32–22.83 | 54.31–61.85 |
+| Current 640 × 360 RGB, Python reader | 28.98–29.35 | 23.31–23.59 | 73.45–80.66 |
+| Native MJPEG, Python reader | 30.02–30.03 | 1.16–1.18 | 1.19–1.19 |
+| Decoded and re-encoded JPEG, Python reader | 30.03 | 25.86–28.08 | 71.80–74.57 |
+
+![Repeated Microdia distribution trials](assets/perception_phase12/figures/01_distribution.png)
+
+Native JPEG was approximately **1.88 MB/s** in this fixture versus **175.56–183.50 MB/s** of received full-size RGB. Its source fixture was encoded at a different quality than the re-encode path, which delivered 1.21 MB/s. Compare compression ratios and image quality using a real scene before choosing a codec configuration. The compressed subscriber counted payload and validated the JPEG marker. A consumer that needs pixels still pays its own decode cost. [Distribution CSV and stage JSON](assets/perception_phase12/benchmarks/distribution/)
+
+![Delivered payload by Microdia output resolution](assets/perception_phase12/figures/02_resolution_and_payload.png)
+
+Smaller output directly lowers delivery bandwidth. CPU varies with the resize ratio and the chosen OpenCV interpolation. In the captured diagnostic windows, 1280 × 720 resize P95 was 6.53 ms, 960 × 540 was 0.88 ms, 640 × 360 was 4.29–4.42 ms and 320 × 180 was 5.81 ms. Resizing is useful for consumers constrained by data movement. A lower pixel count alone gives no basis for a CPU or model-quality guarantee. No working AI resolution has been selected.
+
+## Confirmed costs and remaining attribution
+
+- **Decode and message construction.** In the four current full-size typed-reader cases, JPEG decode P95 in the recorded source windows was 14.29–14.89 ms. RGB message allocation and initialization was 0.66–0.99 ms and color conversion was 0.77–0.98 ms. The raw `publish` call was 4.21–4.53 ms. These are individual stage windows with different work and boundaries. The native compressed path removed the decode, color and encode stages, with native JPEG stage P95 of 0.16–0.20 ms. [Raw publisher stages](assets/perception_phase12/benchmarks/distribution/phase12_python_1.json) · [Native stage](assets/perception_phase12/benchmarks/distribution/passthrough_1.json)
+- **External reader and fan-out.** Typed C++ used 10.50–11.70% of one core in its reader tree. The typed Python probe used 15.00–15.78% in the corresponding current cases. With two additional C++ readers the Python subscriber delivered 27.79 FPS and raw publish-call P95 was 6.57 ms. A deliberate 65 ms Python callback delay yielded 14.64 FPS and 52.81 ms P95 age. The test establishes that consumer progress and fan-out can change delivery at the same source rate. [Fan-out trial](assets/perception_phase12/benchmarks/distribution/readers3.json) · [Slow-reader trial](assets/perception_phase12/benchmarks/distribution/slow_python.json)
+- **Serialized readers and memory.** Untyped CDR delivery gave 29.76 FPS to Python and 29.80 FPS to C++. C++ serialized reader CPU was 46.40% in its single trial, above its typed reader trials. Python serialized-probe CPU was 15.35%. These APIs use different take and buffer paths. Their differences do not isolate deserialization time. The publisher-call measurement includes ROS and middleware work without split timing for serialization, fragmentation, transport, allocator and subscriber scheduling. Copy counters cover explicit buffers, and do not estimate all RMW copies. [C++ CDR](assets/perception_phase12/benchmarks/distribution/cpp_cdr.json) · [Python CDR](assets/perception_phase12/benchmarks/distribution/python_cdr.json)
+- **IPC and SHM.** The in-process observer took 218/218 images via IPC with IPC enabled and 0/218 via IPC in the disabled case. The external Python reader still received images in both cases. In single C++ external trials, UDP-only delivered 29.40 FPS and explicit UDP plus larger SHM segment delivered 30.20 FPS. These cases do not prove which configured transport delivered each image. Keep the existing middleware as the default. [IPC on](assets/perception_phase12/benchmarks/distribution/ipc_on.json) · [IPC off](assets/perception_phase12/benchmarks/distribution/ipc_off.json) · [Fast DDS transport behavior](https://fast-dds.docs.eprosima.com/en/2.6.x/fastdds/transport/shared_memory/shared_memory.html)
+
+Composition and separation should be selected with the workload and failure domains in view. Direct native JPEG is the efficient full-resolution transport for compatible external consumers. For local pixel consumers, retain ROS-owned `UniquePtr` publication and const shared reads when using IPC. For external AI users, begin with a decoded size explicitly chosen for the test and leave the full raster available when calibration or precision tasks require it. [Launch configurations](perception_architecture.md#operating-profiles) · [Physical validation](perception_physical_validation.md)
+
+## Repeat of the combined Phase 1 workload
+
+With all image products, optional IR and cloud active, the original Phase 1 binary delivered **11.77–13.29 FPS** Microdia in standalone C++ at 64 MiB container shared memory and **20.55–21.64 FPS** at 512 MiB. The corresponding composed IPC-off rates were **25.97–26.86 FPS** and **26.63–27.83 FPS**. In the current build under 512 MiB, standalone delivered **9.66–25.02 FPS** and composed IPC-off **27.59–27.99 FPS**.
+
+Each range is two eight-second windows with the same all-streams probe and a separate C++ observer. The original measurement was reproduced at 64 MiB and improved with larger shared memory in those trials. The current standalone spread at fixed 512 MiB shows that shared-memory size alone does not determine delivery. Source and publisher counters were near their requested rates in the comparable runs. Scheduler, subscriber and transport interactions remain plausible contributors. Fast DDS SHM port-lock errors were also observed in an initial repeat harness that reused a domain while earlier launch children were still present. That harness was corrected to supervise process groups and isolate trials. Treat those errors separately from device and valid-reader performance. [All-stream retest](assets/perception_phase12/benchmarks/historical/) · [Recovery comparisons](perception_reliability.md)

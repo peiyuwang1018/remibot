@@ -1,0 +1,10 @@
+{
+  "/external_camera/color/image_raw": [
+    "rviz",
+    "perception_observer"
+  ],
+  "/gripper_camera/color/image_raw": [
+    "rviz",
+    "perception_observer"
+  ]
+}

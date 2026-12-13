@@ -1,0 +1,3 @@
+configuration,source,profile,stream,frames,fps,payload_MB_s,reordered,matching_camera_info,geometry_errors,subscriber_age_p95_ms,launched_tree_cpu_pct_one_core,launched_tree_end_rss_mib,external_probe_cpu_pct_one_core,cpu_pct_one_core_sum_medians,rss_mib_sum_process_peaks,sync_pairs,sync_abs_p95_ms
+D,synthetic,rgbd,external_camera/depth,121,30.014062541271443,37.13168007536182,0,120,0,11.314392,12.236975963196835,168.01171875,29.264811976624394,12.342293999999999,105.289062,0,
+D,synthetic,rgbd,external_camera/color,119,29.75115159806284,27.388449972942496,0,119,0,5.3866322,12.236975963196835,168.01171875,29.264811976624394,12.342293999999999,105.289062,0,

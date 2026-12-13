@@ -1,0 +1,220 @@
+{
+  "tag": "dual_split",
+  "reader": "python",
+  "output_mode": "raw",
+  "layout": "split",
+  "ipc": true,
+  "transport": "default",
+  "other_readers": 0,
+  "ai_size": [
+    640,
+    360
+  ],
+  "source": "synthetic",
+  "baseline": false,
+  "seconds": 5.023551635007607,
+  "dual": true,
+  "publisher_command": [
+    "ros2",
+    "launch",
+    "remibot_perception_cpp",
+    "perception_cpp.launch.py",
+    "external:=true",
+    "source:=synthetic",
+    "layout:=split",
+    "workspace:=/repo",
+    "executor:=single",
+    "ipc:=true",
+    "observer:=false",
+    "aligned_depth:=false",
+    "native_depth:=false",
+    "cloud_hz:=0"
+  ],
+  "external_observer_cpu": {
+    "cpu_percent_one_core": 0.0,
+    "end_rss_mib": 0,
+    "processes": []
+  },
+  "launched_cpu": {
+    "cpu_percent_one_core": 62.10745358438573,
+    "end_rss_mib": 319.375,
+    "processes": [
+      "ros2",
+      "component_conta",
+      "component_conta",
+      "component_conta"
+    ]
+  },
+  "probe_cpu_percent_one_core": 50.38130756659711,
+  "subscriber": {
+    "fps": 29.06310327987281,
+    "payload_MB_s": 180.79575288343278,
+    "frames": 146,
+    "age_p50_ms": 26.9669785,
+    "age_p95_ms": 43.6605985,
+    "age_max_ms": 46.074797,
+    "invalid_frames": 0,
+    "monotonic_errors": 0
+  },
+  "publisher_stages": {
+    "approximate_color_sync": {
+      "absolute_p95_ms": "0.012064",
+      "pairs_in_window": "30",
+      "signed_median_ms": "-0.010790",
+      "unpaired_external": "0",
+      "unpaired_gripper": "0"
+    },
+    "gripper_camera": {
+      "calibration": "unavailable",
+      "fault": "",
+      "last_valid_frame_age_ms": "16.338391",
+      "last_valid_stamp_ns": "1797158280370568447",
+      "queue_capacity": "1",
+      "queue_size": "0",
+      "source": "synthetic",
+      "state": "STREAMING",
+      "timestamp_valid": "true"
+    },
+    "gripper_camera/allocate_rgb_message": {
+      "duration_max_ms": "0.914794",
+      "duration_p50_ms": "0.616428",
+      "duration_p95_ms": "0.762970",
+      "fps": "30.000351",
+      "payload_MB_s": "186.626184",
+      "samples_total": "158",
+      "window_samples": "30"
+    },
+    "gripper_camera/color": {
+      "capture_to_publish_max_ms": "20.673463",
+      "capture_to_publish_p50_ms": "16.608328",
+      "capture_to_publish_p95_ms": "19.661700",
+      "duration_max_ms": "4.646323",
+      "duration_p50_ms": "3.477164",
+      "duration_p95_ms": "4.131625",
+      "fps": "30.000351",
+      "payload_MB_s": "186.626184",
+      "samples_total": "157",
+      "window_samples": "30"
+    },
+    "gripper_camera/color_convert": {
+      "duration_max_ms": "0.868697",
+      "duration_p50_ms": "0.697968",
+      "duration_p95_ms": "0.851220",
+      "fps": "30.000351",
+      "payload_MB_s": "0.000000",
+      "samples_total": "158",
+      "window_samples": "30"
+    },
+    "gripper_camera/image_publish_color": {
+      "duration_max_ms": "4.634310",
+      "duration_p50_ms": "3.468399",
+      "duration_p95_ms": "4.121273",
+      "fps": "30.000351",
+      "payload_MB_s": "0.000000",
+      "samples_total": "157",
+      "window_samples": "30"
+    },
+    "gripper_camera/jpeg_decode": {
+      "duration_max_ms": "14.447561",
+      "duration_p50_ms": "11.931040",
+      "duration_p95_ms": "13.948265",
+      "fps": "30.000351",
+      "payload_MB_s": "0.000000",
+      "samples_total": "158",
+      "window_samples": "30"
+    },
+    "gripper_camera/processing": {
+      "duration_max_ms": "20.613511",
+      "duration_p50_ms": "16.542582",
+      "duration_p95_ms": "19.602412",
+      "fps": "30.000351",
+      "payload_MB_s": "0.000000",
+      "samples_total": "157",
+      "window_samples": "30"
+    },
+    "gripper_camera/source_color": {
+      "duration_max_ms": "0.020045",
+      "duration_p50_ms": "0.013270",
+      "duration_p95_ms": "0.018686",
+      "fps": "30.000351",
+      "payload_MB_s": "0.000000",
+      "samples_total": "158",
+      "window_samples": "30"
+    },
+    "external_camera": {
+      "calibration": "available",
+      "explicit_image_copy_bytes": "200908800",
+      "fault": "",
+      "last_valid_frame_age_ms": "16.405558",
+      "last_valid_stamp_ns": "1797158282370569892",
+      "queue_capacity": "1",
+      "queue_size": "0",
+      "source": "synthetic",
+      "state": "STREAMING",
+      "timestamp_valid": "true"
+    },
+    "external_camera/color": {
+      "capture_to_publish_max_ms": "0.488260",
+      "capture_to_publish_p50_ms": "0.376031",
+      "capture_to_publish_p95_ms": "0.436763",
+      "duration_max_ms": "0.024305",
+      "duration_p50_ms": "0.018334",
+      "duration_p95_ms": "0.023254",
+      "fps": "29.998252",
+      "payload_MB_s": "27.646389",
+      "samples_total": "218",
+      "window_samples": "30"
+    },
+    "external_camera/image_publish_color": {
+      "duration_max_ms": "0.015575",
+      "duration_p50_ms": "0.011873",
+      "duration_p95_ms": "0.015191",
+      "fps": "29.998252",
+      "payload_MB_s": "0.000000",
+      "samples_total": "218",
+      "window_samples": "30"
+    },
+    "external_camera/pack_color": {
+      "duration_max_ms": "0.237743",
+      "duration_p50_ms": "0.180018",
+      "duration_p95_ms": "0.228671",
+      "fps": "29.998252",
+      "payload_MB_s": "0.000000",
+      "samples_total": "218",
+      "window_samples": "30"
+    },
+    "external_camera/processing": {
+      "duration_max_ms": "0.725521",
+      "duration_p50_ms": "0.341773",
+      "duration_p95_ms": "0.583004",
+      "fps": "29.998252",
+      "payload_MB_s": "0.000000",
+      "samples_total": "218",
+      "window_samples": "30"
+    },
+    "external_camera/source_color": {
+      "duration_max_ms": "0.019137",
+      "duration_p50_ms": "0.014143",
+      "duration_p95_ms": "0.018871",
+      "fps": "29.998252",
+      "payload_MB_s": "0.000000",
+      "samples_total": "218",
+      "window_samples": "30"
+    },
+    "external_camera/source_depth": {
+      "duration_max_ms": "0.031988",
+      "duration_p50_ms": "0.018264",
+      "duration_p95_ms": "0.024054",
+      "fps": "29.998252",
+      "payload_MB_s": "0.000000",
+      "samples_total": "218",
+      "window_samples": "30"
+    },
+    "process": {
+      "cpu_percent_one_core": "1.444975",
+      "peak_rss_mib": "82.371094",
+      "pid": "1680"
+    }
+  },
+  "internal_observer": {}
+}

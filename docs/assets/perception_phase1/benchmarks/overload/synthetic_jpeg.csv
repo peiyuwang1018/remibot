@@ -1,0 +1,2 @@
+configuration,source,profile,stream,frames,fps,payload_MB_s,reordered,matching_camera_info,geometry_errors,subscriber_age_p95_ms,launched_tree_cpu_pct_one_core,launched_tree_end_rss_mib,external_probe_cpu_pct_one_core,cpu_pct_one_core_sum_medians,rss_mib_sum_process_peaks,sync_pairs,sync_abs_p95_ms
+D,synthetic,jpeg,gripper_camera/color,532,88.60598955431995,551.1036983970206,0,531,0,19.8437771,183.67538835632968,260.609375,47.43290289846383,182.498289,204.183594,0,
