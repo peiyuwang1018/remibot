@@ -29,4 +29,4 @@
 
 该拟合推算的原图视场角为水平 **97.8°**、垂直 **56.6°**。每种姿态只保留一张后，估计为 **100.1° × 57.9°**。这两个结果都是模型对画面边界的外推。要验证全幅参数，优先把棋盘移到最左侧及四角，在这些位置分别改变水平和竖直倾角，保留不同姿态的图像作额外验证。
 
-[主会话记录](../data/gripper_optics/20261211T192312.717362Z-calibration/session.json) · [项目中的标定和留出验证流程](gripper_camera.md#compare-standard-and-fisheye-intrinsics)
+[已发布的主会话清单](../data/camera_evaluation_summary/inventory.csv)（会话 `20261211T192312.717362Z-calibration`） · [项目中的标定和留出验证流程](gripper_camera.md#compare-standard-and-fisheye-intrinsics)
