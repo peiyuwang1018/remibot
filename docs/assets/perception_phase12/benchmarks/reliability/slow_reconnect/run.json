@@ -1,0 +1,40 @@
+{
+  "requested_seconds": 15.0,
+  "elapsed_seconds": 15.855900173002738,
+  "windows": 15,
+  "arguments": {
+    "seconds": 15.0,
+    "window": 1.0,
+    "output": "/compare/reliability_clean/slow_reconnect",
+    "topics": [
+      "external_camera/color/image_raw",
+      "gripper_camera/ai/image_raw"
+    ],
+    "launch": [
+      "source:=synthetic",
+      "workspace:=/repo",
+      "executor:=single",
+      "aligned_depth:=false",
+      "native_depth:=false",
+      "cloud_hz:=0",
+      "ai_width:=640",
+      "ai_height:=360",
+      "gripper_raw:=false"
+    ],
+    "launch_warmup": 4.0,
+    "diagnostics_only": false,
+    "delay_ms": 65.0,
+    "pause_at": 3.0,
+    "pause_seconds": 1.0,
+    "reconnect_at": 8.0,
+    "cpu_workers": 0,
+    "memory_workers": 0
+  },
+  "state_transitions_observed": {
+    "external_camera:STREAMING": 1,
+    "gripper_camera:STREAMING": 1
+  },
+  "paused": true,
+  "subscriber_disconnected": true,
+  "subscriber_reconnected": true
+}

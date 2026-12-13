@@ -1,0 +1,46 @@
+Starting >>> kitchen_arm
+Starting >>> remibot_description
+Starting >>> remibot_console
+Finished <<< kitchen_arm [0.96s]
+Starting >>> kitchen_arm_moveit_config
+Finished <<< remibot_description [0.98s]
+Starting >>> remibot6_moveit_config
+Finished <<< remibot_console [0.99s]
+--- stderr: remibot_console
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< kitchen_arm_moveit_config [0.85s]
+Finished <<< remibot6_moveit_config [0.84s]
+Starting >>> remibot_bringup
+--- stderr: remibot_bringup
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< remibot_bringup [0.92s]
+
+Summary: 6 packages finished [2.99s]
+  2 packages had stderr output: remibot_bringup remibot_console
+Starting >>> remibot_console
+--- stderr: remibot_console
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< remibot_console [0.89s]
+Starting >>> remibot_bringup
+Finished <<< remibot_bringup [0.88s]
+--- stderr: remibot_bringup
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+
+Summary: 2 packages finished [2.01s]
+  2 packages had stderr output: remibot_bringup remibot_console

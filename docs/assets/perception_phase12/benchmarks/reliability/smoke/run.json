@@ -1,0 +1,40 @@
+{
+  "requested_seconds": 15.0,
+  "elapsed_seconds": 15.874712349992478,
+  "windows": 15,
+  "arguments": {
+    "seconds": 15.0,
+    "window": 1.0,
+    "output": "/compare/reliability_clean/smoke",
+    "topics": [
+      "external_camera/color/image_raw",
+      "gripper_camera/ai/image_raw"
+    ],
+    "launch": [
+      "source:=synthetic",
+      "workspace:=/repo",
+      "executor:=single",
+      "aligned_depth:=false",
+      "native_depth:=false",
+      "cloud_hz:=0",
+      "ai_width:=640",
+      "ai_height:=360",
+      "gripper_raw:=false"
+    ],
+    "launch_warmup": 4.0,
+    "diagnostics_only": false,
+    "delay_ms": 0,
+    "pause_at": null,
+    "pause_seconds": 1,
+    "reconnect_at": null,
+    "cpu_workers": 0,
+    "memory_workers": 0
+  },
+  "state_transitions_observed": {
+    "external_camera:STREAMING": 1,
+    "gripper_camera:STREAMING": 1
+  },
+  "paused": false,
+  "subscriber_disconnected": false,
+  "subscriber_reconnected": false
+}

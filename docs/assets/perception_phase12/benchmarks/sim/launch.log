@@ -1,0 +1,23 @@
+[INFO] [launch]: All log files can be found below /tmp/ros-log/2026-12-13-10-44-47-393509-9dcceebb9425-615
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [616]
+[INFO] [cameras-2]: process started with pid [618]
+[robot_state_publisher-1] [WARN] [1797158687.500916948] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1797158687.501284596] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1797158687.501370781] [robot_state_publisher]: got segment finger_left
+[robot_state_publisher-1] [INFO] [1797158687.501382863] [robot_state_publisher]: got segment finger_right
+[robot_state_publisher-1] [INFO] [1797158687.501393619] [robot_state_publisher]: got segment gripper_base
+[robot_state_publisher-1] [INFO] [1797158687.501404235] [robot_state_publisher]: got segment link1
+[robot_state_publisher-1] [INFO] [1797158687.501415759] [robot_state_publisher]: got segment link2
+[robot_state_publisher-1] [INFO] [1797158687.501427492] [robot_state_publisher]: got segment link3
+[robot_state_publisher-1] [INFO] [1797158687.501438877] [robot_state_publisher]: got segment link4
+[robot_state_publisher-1] [INFO] [1797158687.501449842] [robot_state_publisher]: got segment link5
+[robot_state_publisher-1] [INFO] [1797158687.501461017] [robot_state_publisher]: got segment tcp
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [cameras-2]: sending signal 'SIGINT' to process[cameras-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1797158701.174200131] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1797158701.180494220] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 616]
+[INFO] [cameras-2]: process has finished cleanly [pid 618]
+[INFO] [launch]: process[cameras-2] was required: shutting down launched system

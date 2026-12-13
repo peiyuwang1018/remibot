@@ -1,0 +1,929 @@
+{
+  "requested_seconds": 1800.0,
+  "elapsed_seconds": 1800.0068731369975,
+  "state_transitions_observed": {
+    "external_camera:STREAMING": 1,
+    "gripper_camera:STREAMING": 1
+  },
+  "first_10_minutes": {
+    "elapsed_seconds": 600.099,
+    "topics": {
+      "external_camera/color/image_raw": {
+        "windows": 20,
+        "frames": 17635,
+        "reordered_total": 0,
+        "fps": {
+          "min": 29.091008640260412,
+          "median": 29.35978065573279,
+          "max": 29.731755378880166
+        },
+        "age_p50_ms": {
+          "min": 2.270107,
+          "median": 2.4069295,
+          "max": 2.600613
+        },
+        "age_p95_ms": {
+          "min": 2.9194901,
+          "median": 3.1769599,
+          "max": 3.650040449999998
+        },
+        "age_max_ms": {
+          "min": 4.177739,
+          "median": 5.235837999999999,
+          "max": 10.654874
+        },
+        "windows_below_28_fps": 0
+      },
+      "external_camera/depth/image": {
+        "windows": 20,
+        "frames": 17554,
+        "reordered_total": 0,
+        "fps": {
+          "min": 28.664524141587982,
+          "median": 29.265211733310068,
+          "max": 29.597385226900673
+        },
+        "age_p50_ms": {
+          "min": 4.177576999999999,
+          "median": 5.62892175,
+          "max": 6.1692135
+        },
+        "age_p95_ms": {
+          "min": 5.379969549999999,
+          "median": 8.552539499999998,
+          "max": 9.210702349999998
+        },
+        "age_max_ms": {
+          "min": 7.757632,
+          "median": 11.078219,
+          "max": 15.990434
+        },
+        "windows_below_28_fps": 0
+      },
+      "external_camera/aligned_depth/image": {
+        "windows": 20,
+        "frames": 17537,
+        "reordered_total": 0,
+        "fps": {
+          "min": 28.631193299562877,
+          "median": 29.247815611412516,
+          "max": 29.633314894503815
+        },
+        "age_p50_ms": {
+          "min": 7.174341,
+          "median": 8.541968500000001,
+          "max": 9.3460135
+        },
+        "age_p95_ms": {
+          "min": 10.046000199999998,
+          "median": 13.065648225,
+          "max": 14.071729699999999
+        },
+        "age_max_ms": {
+          "min": 14.263247,
+          "median": 17.569657,
+          "max": 21.928824
+        },
+        "windows_below_28_fps": 0
+      },
+      "external_camera/points": {
+        "windows": 20,
+        "frames": 2913,
+        "reordered_total": 0,
+        "fps": {
+          "min": 4.666401295114251,
+          "median": 4.8663449218807795,
+          "max": 4.966659221314125
+        },
+        "age_p50_ms": {
+          "min": 8.474456,
+          "median": 11.11237925,
+          "max": 12.397927
+        },
+        "age_p95_ms": {
+          "min": 11.737297799999999,
+          "median": 17.491668275000002,
+          "max": 18.791647749999996
+        },
+        "age_max_ms": {
+          "min": 13.402603,
+          "median": 20.3160795,
+          "max": 24.205016
+        }
+      },
+      "gripper_camera/ai/image_raw": {
+        "windows": 20,
+        "frames": 17726,
+        "reordered_total": 0,
+        "fps": {
+          "min": 29.297810140064925,
+          "median": 29.573963741536655,
+          "max": 29.783805559066078
+        },
+        "age_p50_ms": {
+          "min": 11.2687875,
+          "median": 11.983615,
+          "max": 12.5545565
+        },
+        "age_p95_ms": {
+          "min": 16.553190899999997,
+          "median": 16.96240545,
+          "max": 18.553303749999998
+        },
+        "age_max_ms": {
+          "min": 19.655913,
+          "median": 20.6120345,
+          "max": 24.307839
+        },
+        "windows_below_28_fps": 0
+      }
+    },
+    "resources": {
+      "rss_mib": {
+        "min": 108.59,
+        "median": 108.795,
+        "max": 113.58
+      },
+      "threads": {
+        "min": 21.0,
+        "median": 23.0,
+        "max": 26.0
+      },
+      "process_cpu_pct": {
+        "min": 71.27,
+        "median": 73.03,
+        "max": 77.5
+      }
+    },
+    "last_health": {
+      "external_camera": {
+        "calibration": "available",
+        "explicit_image_copy_bytes": "16679116800",
+        "fault": "",
+        "last_valid_frame_age_ms": "25.959855",
+        "last_valid_stamp_ns": "1797158307597853114",
+        "queue_capacity": "1",
+        "queue_size": "0",
+        "source": "synthetic",
+        "state": "STREAMING"
+      },
+      "gripper_camera": {
+        "calibration": "unavailable",
+        "fault": "",
+        "last_valid_frame_age_ms": "26.106511",
+        "last_valid_stamp_ns": "1797158307604486249",
+        "queue_capacity": "1",
+        "queue_size": "0",
+        "source": "synthetic",
+        "state": "STREAMING"
+      },
+      "perception": {
+        "configured_cameras": "2",
+        "healthy_cameras": "2"
+      }
+    }
+  },
+  "full_soak": {
+    "elapsed_seconds": 1800.001,
+    "topics": {
+      "external_camera/color/image_raw": {
+        "windows": 60,
+        "frames": 52642,
+        "reordered_total": 0,
+        "fps": {
+          "min": 28.075221938671344,
+          "median": 29.29330119048996,
+          "max": 29.731755378880166
+        },
+        "age_p50_ms": {
+          "min": 2.270107,
+          "median": 2.4365965000000003,
+          "max": 2.9985340000000003
+        },
+        "age_p95_ms": {
+          "min": 2.9194901,
+          "median": 3.1649686999999997,
+          "max": 3.9729104499999988
+        },
+        "age_max_ms": {
+          "min": 4.177739,
+          "median": 5.5631889999999995,
+          "max": 10.654874
+        },
+        "windows_below_28_fps": 0
+      },
+      "external_camera/depth/image": {
+        "windows": 60,
+        "frames": 52776,
+        "reordered_total": 0,
+        "fps": {
+          "min": 28.664524141587982,
+          "median": 29.347459860416166,
+          "max": 29.76421899321177
+        },
+        "age_p50_ms": {
+          "min": 4.177576999999999,
+          "median": 5.63714625,
+          "max": 7.670763
+        },
+        "age_p95_ms": {
+          "min": 5.379969549999999,
+          "median": 8.792494049999998,
+          "max": 9.277375199999996
+        },
+        "age_max_ms": {
+          "min": 7.757632,
+          "median": 11.078219,
+          "max": 15.990434
+        },
+        "windows_below_28_fps": 0
+      },
+      "external_camera/aligned_depth/image": {
+        "windows": 60,
+        "frames": 52731,
+        "reordered_total": 0,
+        "fps": {
+          "min": 28.631193299562877,
+          "median": 29.332093988331483,
+          "max": 29.729682124056964
+        },
+        "age_p50_ms": {
+          "min": 7.174341,
+          "median": 8.55262375,
+          "max": 11.43033
+        },
+        "age_p95_ms": {
+          "min": 10.046000199999998,
+          "median": 13.698585299999998,
+          "max": 14.756851399999999
+        },
+        "age_max_ms": {
+          "min": 14.263247,
+          "median": 18.119507,
+          "max": 22.681911
+        },
+        "windows_below_28_fps": 0
+      },
+      "external_camera/points": {
+        "windows": 60,
+        "frames": 8731,
+        "reordered_total": 0,
+        "fps": {
+          "min": 4.665497103368287,
+          "median": 4.86413454674015,
+          "max": 4.966659221314125
+        },
+        "age_p50_ms": {
+          "min": 8.474456,
+          "median": 11.25602,
+          "max": 14.178103
+        },
+        "age_p95_ms": {
+          "min": 11.737297799999999,
+          "median": 18.48305845,
+          "max": 20.48112825
+        },
+        "age_max_ms": {
+          "min": 13.402603,
+          "median": 21.401865,
+          "max": 27.17349
+        }
+      },
+      "gripper_camera/ai/image_raw": {
+        "windows": 60,
+        "frames": 53183,
+        "reordered_total": 0,
+        "fps": {
+          "min": 29.22873571361319,
+          "median": 29.545433967984135,
+          "max": 29.831809268957517
+        },
+        "age_p50_ms": {
+          "min": 11.2687875,
+          "median": 12.1913155,
+          "max": 14.8919125
+        },
+        "age_p95_ms": {
+          "min": 16.553190899999997,
+          "median": 17.871927799999998,
+          "max": 19.966949
+        },
+        "age_max_ms": {
+          "min": 19.655913,
+          "median": 22.728956500000002,
+          "max": 26.791093
+        },
+        "windows_below_28_fps": 0
+      }
+    },
+    "resources": {
+      "rss_mib": {
+        "min": 108.59,
+        "median": 109.0,
+        "max": 113.58
+      },
+      "threads": {
+        "min": 21.0,
+        "median": 26.0,
+        "max": 26.0
+      },
+      "process_cpu_pct": {
+        "min": 71.27,
+        "median": 75.2,
+        "max": 81.72
+      }
+    },
+    "last_health": {
+      "external_camera": {
+        "calibration": "available",
+        "explicit_image_copy_bytes": "49857638400",
+        "fault": "",
+        "last_valid_frame_age_ms": "4.218429",
+        "last_valid_stamp_ns": "1797159507631174238",
+        "queue_capacity": "1",
+        "queue_size": "0",
+        "source": "synthetic",
+        "state": "STREAMING"
+      },
+      "gripper_camera": {
+        "calibration": "unavailable",
+        "fault": "",
+        "last_valid_frame_age_ms": "37.722129",
+        "last_valid_stamp_ns": "1797159507604474808",
+        "queue_capacity": "1",
+        "queue_size": "0",
+        "source": "synthetic",
+        "state": "STREAMING"
+      },
+      "perception": {
+        "configured_cameras": "2",
+        "healthy_cameras": "2"
+      }
+    }
+  },
+  "companion": {
+    "elapsed_seconds": 1200.044,
+    "windows": 40,
+    "stages": {
+      "external_camera/aligned_depth": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 31.005278
+        },
+        "duration_p50_ms": {
+          "min": 0.540995,
+          "median": 0.64864,
+          "max": 0.951807
+        },
+        "duration_p95_ms": {
+          "min": 0.750917,
+          "median": 0.8961285,
+          "max": 1.266707
+        },
+        "duration_max_ms": {
+          "min": 0.807933,
+          "median": 1.0041185000000001,
+          "max": 1.44091
+        },
+        "capture_to_publish_p50_ms": {
+          "min": 3.370107,
+          "median": 3.8274660000000003,
+          "max": 5.114228
+        },
+        "capture_to_publish_p95_ms": {
+          "min": 4.705063,
+          "median": 6.3842645000000005,
+          "max": 9.046124
+        },
+        "capture_to_publish_max_ms": {
+          "min": 4.985241,
+          "median": 7.44908,
+          "max": 10.023624
+        }
+      },
+      "external_camera/aligned_metric": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 31.005278
+        },
+        "duration_p50_ms": {
+          "min": 0.489872,
+          "median": 0.627165,
+          "max": 0.771684
+        },
+        "duration_p95_ms": {
+          "min": 0.773982,
+          "median": 0.9835615,
+          "max": 1.341128
+        },
+        "duration_max_ms": {
+          "min": 0.849278,
+          "median": 1.23121,
+          "max": 1.64904
+        }
+      },
+      "external_camera/cloud_generate": {
+        "fps": {
+          "min": 4.997851,
+          "median": 5.000126,
+          "max": 5.000851
+        },
+        "duration_p50_ms": {
+          "min": 0.8703,
+          "median": 1.571621,
+          "max": 2.904949
+        },
+        "duration_p95_ms": {
+          "min": 1.174173,
+          "median": 2.3130379999999997,
+          "max": 3.288505
+        },
+        "duration_max_ms": {
+          "min": 1.179495,
+          "median": 2.3929655,
+          "max": 3.543079
+        }
+      },
+      "external_camera/color": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 30.005108
+        },
+        "duration_p50_ms": {
+          "min": 0.424605,
+          "median": 0.4924385,
+          "max": 0.713507
+        },
+        "duration_p95_ms": {
+          "min": 0.58056,
+          "median": 0.6902174999999999,
+          "max": 1.001084
+        },
+        "duration_max_ms": {
+          "min": 0.64192,
+          "median": 0.7680535,
+          "max": 1.294664
+        },
+        "capture_to_publish_p50_ms": {
+          "min": 0.741955,
+          "median": 0.826519,
+          "max": 1.289743
+        },
+        "capture_to_publish_p95_ms": {
+          "min": 1.01009,
+          "median": 1.2138265,
+          "max": 1.684217
+        },
+        "capture_to_publish_max_ms": {
+          "min": 1.054681,
+          "median": 1.345808,
+          "max": 2.898331
+        }
+      },
+      "external_camera/depth": {
+        "fps": {
+          "min": 29.00108,
+          "median": 30.000825,
+          "max": 31.005278
+        },
+        "duration_p50_ms": {
+          "min": 0.657702,
+          "median": 0.7301115,
+          "max": 1.076824
+        },
+        "duration_p95_ms": {
+          "min": 0.827952,
+          "median": 0.956669,
+          "max": 1.44538
+        },
+        "duration_max_ms": {
+          "min": 0.883361,
+          "median": 1.0583855,
+          "max": 1.627041
+        },
+        "capture_to_publish_p50_ms": {
+          "min": 2.027254,
+          "median": 2.3089895,
+          "max": 3.192214
+        },
+        "capture_to_publish_p95_ms": {
+          "min": 2.572369,
+          "median": 2.978077,
+          "max": 4.049512
+        },
+        "capture_to_publish_max_ms": {
+          "min": 2.629714,
+          "median": 3.194877,
+          "max": 4.691698
+        }
+      },
+      "external_camera/image_publish_aligned_depth": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 31.005278
+        },
+        "duration_p50_ms": {
+          "min": 0.534081,
+          "median": 0.6409915,
+          "max": 0.941645
+        },
+        "duration_p95_ms": {
+          "min": 0.743842,
+          "median": 0.886297,
+          "max": 1.254802
+        },
+        "duration_max_ms": {
+          "min": 0.797875,
+          "median": 0.9944109999999999,
+          "max": 1.428549
+        }
+      },
+      "external_camera/image_publish_color": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 30.005108
+        },
+        "duration_p50_ms": {
+          "min": 0.417761,
+          "median": 0.485402,
+          "max": 0.703973
+        },
+        "duration_p95_ms": {
+          "min": 0.57212,
+          "median": 0.6769025,
+          "max": 0.989212
+        },
+        "duration_max_ms": {
+          "min": 0.633469,
+          "median": 0.7582405,
+          "max": 1.282162
+        }
+      },
+      "external_camera/image_publish_depth": {
+        "fps": {
+          "min": 29.00108,
+          "median": 30.000825,
+          "max": 31.005278
+        },
+        "duration_p50_ms": {
+          "min": 0.651731,
+          "median": 0.721974,
+          "max": 1.066732
+        },
+        "duration_p95_ms": {
+          "min": 0.815584,
+          "median": 0.947569,
+          "max": 1.434708
+        },
+        "duration_max_ms": {
+          "min": 0.825532,
+          "median": 1.0491665000000001,
+          "max": 1.616076
+        }
+      },
+      "external_camera/native_metric": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 30.005108
+        },
+        "duration_p50_ms": {
+          "min": 0.452926,
+          "median": 0.6250335,
+          "max": 0.788307
+        },
+        "duration_p95_ms": {
+          "min": 0.787866,
+          "median": 0.9464605,
+          "max": 1.226527
+        },
+        "duration_max_ms": {
+          "min": 0.853678,
+          "median": 1.0307650000000002,
+          "max": 1.527026
+        }
+      },
+      "external_camera/pack_color": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 30.005108
+        },
+        "duration_p50_ms": {
+          "min": 0.125471,
+          "median": 0.148676,
+          "max": 0.310133
+        },
+        "duration_p95_ms": {
+          "min": 0.175506,
+          "median": 0.202362,
+          "max": 0.375555
+        },
+        "duration_max_ms": {
+          "min": 0.183614,
+          "median": 0.253631,
+          "max": 0.640243
+        }
+      },
+      "external_camera/points": {
+        "fps": {
+          "min": 4.997851,
+          "median": 5.000126,
+          "max": 5.000851
+        },
+        "duration_p50_ms": {
+          "min": 0.446849,
+          "median": 0.6464939999999999,
+          "max": 0.939029
+        },
+        "duration_p95_ms": {
+          "min": 0.610125,
+          "median": 0.8081145000000001,
+          "max": 1.360498
+        },
+        "duration_max_ms": {
+          "min": 0.620056,
+          "median": 0.819736,
+          "max": 1.46508
+        },
+        "capture_to_publish_p50_ms": {
+          "min": 3.642438,
+          "median": 5.274433999999999,
+          "max": 7.830996
+        },
+        "capture_to_publish_p95_ms": {
+          "min": 4.310238,
+          "median": 6.4845,
+          "max": 8.768454
+        },
+        "capture_to_publish_max_ms": {
+          "min": 4.332243,
+          "median": 6.59249,
+          "max": 9.000435
+        }
+      },
+      "external_camera/processing": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 30.005108
+        },
+        "duration_p50_ms": {
+          "min": 3.274128,
+          "median": 3.7113275,
+          "max": 5.012246
+        },
+        "duration_p95_ms": {
+          "min": 4.545127,
+          "median": 6.2583400000000005,
+          "max": 8.968707
+        },
+        "duration_max_ms": {
+          "min": 4.887541,
+          "median": 7.3297675,
+          "max": 9.879118
+        }
+      },
+      "external_camera/registration": {
+        "fps": {
+          "min": 29.00108,
+          "median": 30.000825,
+          "max": 31.005278
+        },
+        "duration_p50_ms": {
+          "min": 0.002374,
+          "median": 0.00262,
+          "max": 0.003352
+        },
+        "duration_p95_ms": {
+          "min": 0.003251,
+          "median": 0.0037715,
+          "max": 0.005587
+        },
+        "duration_max_ms": {
+          "min": 0.003352,
+          "median": 0.004330499999999999,
+          "max": 0.033384
+        }
+      },
+      "external_camera/source_color": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 30.005108
+        },
+        "duration_p50_ms": {
+          "min": 0.011873,
+          "median": 0.014038,
+          "max": 0.019591
+        },
+        "duration_p95_ms": {
+          "min": 0.01584,
+          "median": 0.018304,
+          "max": 0.024741
+        },
+        "duration_max_ms": {
+          "min": 0.017111,
+          "median": 0.019625,
+          "max": 0.062997
+        }
+      },
+      "external_camera/source_depth": {
+        "fps": {
+          "min": 29.987108,
+          "median": 30.0007545,
+          "max": 30.005108
+        },
+        "duration_p50_ms": {
+          "min": 0.015121,
+          "median": 0.0174435,
+          "max": 0.02413
+        },
+        "duration_p95_ms": {
+          "min": 0.01958,
+          "median": 0.0228975,
+          "max": 0.030688
+        },
+        "duration_max_ms": {
+          "min": 0.020952,
+          "median": 0.024759,
+          "max": 0.06642
+        }
+      },
+      "gripper_camera/ai": {
+        "fps": {
+          "min": 29.994726,
+          "median": 30.0000505,
+          "max": 30.007131
+        },
+        "duration_p50_ms": {
+          "min": 0.268158,
+          "median": 0.3331815,
+          "max": 0.509323
+        },
+        "duration_p95_ms": {
+          "min": 0.317285,
+          "median": 0.4631755,
+          "max": 0.699483
+        },
+        "duration_max_ms": {
+          "min": 0.42827,
+          "median": 0.5061789999999999,
+          "max": 1.334056
+        },
+        "capture_to_publish_p50_ms": {
+          "min": 9.42216,
+          "median": 10.9679865,
+          "max": 16.08053
+        },
+        "capture_to_publish_p95_ms": {
+          "min": 11.159336,
+          "median": 15.8955555,
+          "max": 19.861344
+        },
+        "capture_to_publish_max_ms": {
+          "min": 12.824008,
+          "median": 17.37909,
+          "max": 21.187588
+        }
+      },
+      "gripper_camera/color_convert": {
+        "fps": {
+          "min": 29.994726,
+          "median": 30.0000505,
+          "max": 30.007131
+        },
+        "duration_p50_ms": {
+          "min": 0.632418,
+          "median": 0.6616845,
+          "max": 1.056046
+        },
+        "duration_p95_ms": {
+          "min": 0.684371,
+          "median": 0.7655814999999999,
+          "max": 1.328763
+        },
+        "duration_max_ms": {
+          "min": 0.723912,
+          "median": 0.8231245,
+          "max": 1.451181
+        }
+      },
+      "gripper_camera/image_publish_ai": {
+        "fps": {
+          "min": 29.994726,
+          "median": 30.0000505,
+          "max": 30.007131
+        },
+        "duration_p50_ms": {
+          "min": 0.262432,
+          "median": 0.3266155,
+          "max": 0.501151
+        },
+        "duration_p95_ms": {
+          "min": 0.31042,
+          "median": 0.454908,
+          "max": 0.689677
+        },
+        "duration_max_ms": {
+          "min": 0.401382,
+          "median": 0.4968205,
+          "max": 1.325604
+        }
+      },
+      "gripper_camera/jpeg_decode": {
+        "fps": {
+          "min": 29.994726,
+          "median": 30.0000505,
+          "max": 30.007131
+        },
+        "duration_p50_ms": {
+          "min": 5.851252,
+          "median": 6.8119985,
+          "max": 11.847168
+        },
+        "duration_p95_ms": {
+          "min": 7.563227,
+          "median": 11.5355735,
+          "max": 14.870639
+        },
+        "duration_max_ms": {
+          "min": 9.513788,
+          "median": 12.712104,
+          "max": 16.468516
+        }
+      },
+      "gripper_camera/processing": {
+        "fps": {
+          "min": 29.994726,
+          "median": 30.0000505,
+          "max": 30.007131
+        },
+        "duration_p50_ms": {
+          "min": 9.355585,
+          "median": 10.8420935,
+          "max": 16.007374
+        },
+        "duration_p95_ms": {
+          "min": 11.030425,
+          "median": 15.803717500000001,
+          "max": 19.734831
+        },
+        "duration_max_ms": {
+          "min": 12.756057,
+          "median": 17.2674075,
+          "max": 21.060577
+        }
+      },
+      "gripper_camera/resize": {
+        "fps": {
+          "min": 29.994726,
+          "median": 30.0000505,
+          "max": 30.007131
+        },
+        "duration_p50_ms": {
+          "min": 1.952083,
+          "median": 2.4980054999999997,
+          "max": 3.386806
+        },
+        "duration_p95_ms": {
+          "min": 3.289423,
+          "median": 3.668529,
+          "max": 4.565181
+        },
+        "duration_max_ms": {
+          "min": 3.366732,
+          "median": 4.337320999999999,
+          "max": 5.691783
+        }
+      },
+      "gripper_camera/source_color": {
+        "fps": {
+          "min": 29.994726,
+          "median": 30.0000505,
+          "max": 30.007131
+        },
+        "duration_p50_ms": {
+          "min": 0.011908,
+          "median": 0.013829,
+          "max": 0.018962
+        },
+        "duration_p95_ms": {
+          "min": 0.015551,
+          "median": 0.01771,
+          "max": 0.025304
+        },
+        "duration_max_ms": {
+          "min": 0.016343,
+          "median": 0.019451,
+          "max": 0.06586
+        }
+      }
+    }
+  }
+}

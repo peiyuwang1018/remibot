@@ -1,0 +1,138 @@
+Starting >>> remibot_description
+Starting >>> kitchen_arm
+Starting >>> remibot_console
+Starting >>> remibot_perception_cpp
+Finished <<< kitchen_arm [1.18s]
+Starting >>> kitchen_arm_moveit_config
+Finished <<< remibot_description [1.22s]
+--- stderr: remibot_console
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< remibot_console [1.21s]
+Starting >>> remibot6_moveit_config
+Starting >>> remibot_perception
+Finished <<< kitchen_arm_moveit_config [1.17s]
+Finished <<< remibot6_moveit_config [1.16s]
+Starting >>> remibot_bringup
+--- stderr: remibot_perception
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< remibot_perception [1.51s]
+--- stderr: remibot_bringup
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< remibot_bringup [1.58s]
+[Processing: remibot_perception_cpp]
+Finished <<< remibot_perception_cpp [42.8s]
+
+Summary: 8 packages finished [43.2s]
+  3 packages had stderr output: remibot_bringup remibot_console remibot_perception
+Starting >>> remibot_perception_cpp
+UpdateCTestConfiguration  from :/work/build/remibot_perception_cpp/CTestConfiguration.ini
+Parse Config file:/work/build/remibot_perception_cpp/CTestConfiguration.ini
+   Site: [container]
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261213-1526 - Experimental
+UpdateCTestConfiguration  from :/work/build/remibot_perception_cpp/CTestConfiguration.ini
+Parse Config file:/work/build/remibot_perception_cpp/CTestConfiguration.ini
+Test project /work/build/remibot_perception_cpp
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: perception_graph
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_graph.xunit.xml" "--package-name" "remibot_perception_cpp" "--output-file" "/work/build/remibot_perception_cpp/ament_cmake_pytest/perception_graph.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/repo/src/remibot_perception_cpp/test/test_graph.py" "-o" "cache_dir=/work/build/remibot_perception_cpp/ament_cmake_pytest/perception_graph/.cache" "--junit-xml=/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_graph.xunit.xml" "--junit-prefix=remibot_perception_cpp"
+1: Test timeout computed to be: 65
+1: -- run_test.py: invoking following command in '/work/build/remibot_perception_cpp':
+1:  - /usr/bin/python3 -u -m pytest /repo/src/remibot_perception_cpp/test/test_graph.py -o cache_dir=/work/build/remibot_perception_cpp/ament_cmake_pytest/perception_graph/.cache --junit-xml=/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_graph.xunit.xml --junit-prefix=remibot_perception_cpp
+1: ============================= test session starts ==============================
+1: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+1: cachedir: /work/build/remibot_perception_cpp/ament_cmake_pytest/perception_graph/.cache
+1: rootdir: /repo/src/remibot_perception_cpp/test
+1: plugins: ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-1.0.14, ament-flake8-0.12.15, ament-copyright-0.12.15, colcon-core-0.21.1
+1: collected 3 items
+1: 
+1: ../../../repo/src/remibot_perception_cpp/test/test_graph.py ...          [100%]
+1: 
+1: - generated xml file: /work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_graph.xunit.xml -
+1: ============================== 3 passed in 18.20s ==============================
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_graph.xunit.xml'
+1/2 Test #1: perception_graph .................   Passed   18.77 sec
+test 2
+    Start 2: perception_products
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_products.gtest.xml" "--package-name" "remibot_perception_cpp" "--output-file" "/work/build/remibot_perception_cpp/ament_cmake_gtest/perception_products.txt" "--command" "/work/build/remibot_perception_cpp/perception_products" "--gtest_output=xml:/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_products.gtest.xml"
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/work/build/remibot_perception_cpp':
+2:  - /work/build/remibot_perception_cpp/perception_products --gtest_output=xml:/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_products.gtest.xml
+2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+2: [==========] Running 7 tests from 3 test suites.
+2: [----------] Global test environment set-up.
+2: [----------] 5 tests from Products
+2: [ RUN      ] Products.RowStrideAndRGBBytes
+2: [       OK ] Products.RowStrideAndRGBBytes (0 ms)
+2: [ RUN      ] Products.NativeAndRegisteredOpticalDepth
+2: [       OK ] Products.NativeAndRegisteredOpticalDepth (0 ms)
+2: [ RUN      ] Products.TemporalKeepsInvalidAndPreservesMotionEdges
+2: [       OK ] Products.TemporalKeepsInvalidAndPreservesMotionEdges (0 ms)
+2: [ RUN      ] Products.CameraInfoResizingAndFisheye
+2: [       OK ] Products.CameraInfoResizingAndFisheye (11 ms)
+2: [ RUN      ] Products.ResizeScalesAllSupportedGripperRasters
+2: [       OK ] Products.ResizeScalesAllSupportedGripperRasters (0 ms)
+2: [----------] 5 tests from Products (11 ms total)
+2: 
+2: [----------] 1 test from Timing
+2: [ RUN      ] Timing.TimestampDomainsAndBoundedPairing
+2: [       OK ] Timing.TimestampDomainsAndBoundedPairing (0 ms)
+2: [----------] 1 test from Timing (0 ms total)
+2: 
+2: [----------] 1 test from Recovery
+2: [ RUN      ] Recovery.BoundedBackoffAndInjectedWindowValidation
+2: [       OK ] Recovery.BoundedBackoffAndInjectedWindowValidation (0 ms)
+2: [----------] 1 test from Recovery (0 ms total)
+2: 
+2: [----------] Global test environment tear-down
+2: [==========] 7 tests from 3 test suites ran. (12 ms total)
+2: [  PASSED  ] 7 tests.
+2: -- run_test.py: return code 0
+2: -- run_test.py: inject classname prefix into gtest result file '/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_products.gtest.xml'
+2: -- run_test.py: verify result file '/work/build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_products.gtest.xml'
+2/2 Test #2: perception_products ..............   Passed    0.15 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest     =   0.15 sec*proc (1 test)
+pytest    =  18.77 sec*proc (1 test)
+
+Total Test time (real) =  18.92 sec
+Finished <<< remibot_perception_cpp [19.0s]
+
+Summary: 1 package finished [19.4s]
+build/remibot_perception_cpp/Testing/20261213-1526/Test.xml: 2 tests, 0 errors, 0 failures, 0 skipped
+build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_graph.xunit.xml: 3 tests, 0 errors, 0 failures, 0 skipped
+build/remibot_perception_cpp/test_results/remibot_perception_cpp/perception_products.gtest.xml: 7 tests, 0 errors, 0 failures, 0 skipped
+
+Summary: 12 tests, 0 errors, 0 failures, 0 skipped
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.081s
+
+OK
+
+The CTest wrapper count includes the two group invocations. The two package xUnit reports above enumerate the ten independent tests.

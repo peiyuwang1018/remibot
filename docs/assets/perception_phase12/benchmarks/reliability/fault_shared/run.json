@@ -1,0 +1,52 @@
+{
+  "requested_seconds": 13.0,
+  "elapsed_seconds": 13.979491096004494,
+  "windows": 49,
+  "arguments": {
+    "seconds": 13.0,
+    "window": 0.25,
+    "output": "/compare/reliability_clean/fault_shared",
+    "topics": [
+      "external_camera/color/image_raw",
+      "gripper_camera/color/image_raw"
+    ],
+    "launch": [
+      "source:=synthetic",
+      "workspace:=/repo",
+      "executor:=single",
+      "aligned_depth:=false",
+      "native_depth:=false",
+      "cloud_hz:=0",
+      "layout:=shared",
+      "gripper_faults:=init:0:450,invalid:1450:350,stale:2000:320,timestamp:2520:320,disconnect:3100:650,timeout:4750:1500,exception:7400:470,processing_delay:8750:420",
+      "source_timeout_ms:=1000",
+      "health_period_ms:=100",
+      "retry_initial_ms:=100",
+      "retry_max_ms:=300",
+      "retry_attempts:=25",
+      "recovery_stable_ms:=350",
+      "warn_age_ms:=250",
+      "error_age_ms:=950"
+    ],
+    "launch_warmup": 0.0,
+    "diagnostics_only": false,
+    "delay_ms": 0,
+    "pause_at": null,
+    "pause_seconds": 1,
+    "reconnect_at": null,
+    "cpu_workers": 0,
+    "memory_workers": 0
+  },
+  "state_transitions_observed": {
+    "external_camera:INITIALIZING": 1,
+    "gripper_camera:INITIALIZING": 1,
+    "external_camera:STREAMING": 1,
+    "gripper_camera:DEGRADED": 7,
+    "gripper_camera:STREAMING": 7,
+    "gripper_camera:DISCONNECTED": 2,
+    "gripper_camera:RECOVERING": 3
+  },
+  "paused": false,
+  "subscriber_disconnected": false,
+  "subscriber_reconnected": false
+}

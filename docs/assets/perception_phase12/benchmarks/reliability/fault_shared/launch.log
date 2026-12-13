@@ -1,0 +1,30 @@
+[INFO] [launch]: All log files can be found below /tmp/ros-log/2026-12-13-10-42-43-332854-9dcceebb9425-36
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [50]
+[component_container-1] [INFO] [1797158563.719874533] [perception_container]: Load Library: /compare/install/remibot_perception_cpp/lib/libcameras.so
+[component_container-1] [INFO] [1797158563.812245583] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797158563.812309978] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[component_container-1] [INFO] [1797158563.812322898] [perception_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/external_camera_cpp' in container '/perception_container'
+[component_container-1] [INFO] [1797158563.824884338] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797158563.824919608] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[component_container-1] [INFO] [1797158563.824932040] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::GripperCamera>
+[component_container-1] [INFO] [1797158563.824943494] [perception_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::GripperCamera>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/gripper_camera_cpp' in container '/perception_container'
+[component_container-1] [INFO] [1797158563.832627445] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797158563.832686182] [perception_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_sync_cpp' in container '/perception_container'
+[component_container-1] [WARN] [1797158564.581248155] [gripper_camera_cpp]: Injected initialization failure. Retrying in 100 ms
+[component_container-1] [WARN] [1797158564.681512262] [gripper_camera_cpp]: Injected initialization failure. Retrying in 200 ms
+[component_container-1] [WARN] [1797158564.881798685] [gripper_camera_cpp]: Injected initialization failure. Retrying in 300 ms
+[component_container-1] [WARN] [1797158567.683868286] [gripper_camera_cpp]: Injected device disconnect. Retrying in 100 ms
+[component_container-1] [WARN] [1797158567.818811127] [gripper_camera_cpp]: Injected device disconnect. Retrying in 200 ms
+[component_container-1] [WARN] [1797158568.054389563] [gripper_camera_cpp]: Injected device disconnect. Retrying in 300 ms
+[component_container-1] [WARN] [1797158570.333359815] [gripper_camera_cpp]: No valid camera frame before timeout. Retrying in 100 ms
+[component_container-1] [WARN] [1797158571.990310059] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 100 ms
+[component_container-1] [WARN] [1797158572.125910527] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 200 ms
+[component_container-1] [WARN] [1797158572.361233194] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 300 ms
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container-1]: sending signal 'SIGINT' to process[component_container-1]
+[INFO] [component_container-1]: process has finished cleanly [pid 50]
+[component_container-1] [INFO] [1797158576.110506272] [rclcpp]: signal_handler(SIGINT/SIGTERM)

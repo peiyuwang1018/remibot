@@ -1,0 +1,30 @@
+{
+  "requested_seconds": 1800.0,
+  "elapsed_seconds": 1800.0068731369975,
+  "windows": 60,
+  "arguments": {
+    "seconds": 1800.0,
+    "window": 30.0,
+    "output": "/next/soak",
+    "topics": [
+      "external_camera/color/image_raw",
+      "external_camera/depth/image",
+      "external_camera/aligned_depth/image",
+      "external_camera/points",
+      "gripper_camera/ai/image_raw"
+    ],
+    "delay_ms": 0,
+    "pause_at": null,
+    "pause_seconds": 1,
+    "reconnect_at": null,
+    "cpu_workers": 0,
+    "memory_workers": 0
+  },
+  "state_transitions_observed": {
+    "external_camera:STREAMING": 1,
+    "gripper_camera:STREAMING": 1
+  },
+  "paused": false,
+  "subscriber_disconnected": false,
+  "subscriber_reconnected": false
+}

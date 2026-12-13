@@ -1,0 +1,16 @@
+[INFO] [launch]: All log files can be found below /tmp/ros-log/2026-12-13-10-28-23-058538-c651359b4c03-126
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [141]
+[component_container-1] [INFO] [1797157703.489616292] [perception_container]: Load Library: /next/install/remibot_perception_cpp/lib/libcameras.so
+[component_container-1] [INFO] [1797157703.603004324] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797157703.603061175] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[component_container-1] [INFO] [1797157703.603073886] [perception_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/external_camera_cpp' in container '/perception_container'
+[component_container-1] [INFO] [1797157703.615503105] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797157703.615540471] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[component_container-1] [INFO] [1797157703.615552693] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::GripperCamera>
+[component_container-1] [INFO] [1797157703.615584890] [perception_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::GripperCamera>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/gripper_camera_cpp' in container '/perception_container'
+[component_container-1] [INFO] [1797157703.622031408] [perception_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797157703.622069263] [perception_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_sync_cpp' in container '/perception_container'

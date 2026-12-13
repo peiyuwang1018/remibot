@@ -1,0 +1,38 @@
+[INFO] [launch]: All log files can be found below /tmp/ros-log/2026-12-13-10-42-57-697784-9dcceebb9425-96
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [112]
+[INFO] [component_container-2]: process started with pid [114]
+[INFO] [component_container-3]: process started with pid [116]
+[component_container-1] [INFO] [1797158578.081256268] [external_camera_container]: Load Library: /compare/install/remibot_perception_cpp/lib/libcameras.so
+[component_container-2] [INFO] [1797158578.084552393] [gripper_camera_container]: Load Library: /compare/install/remibot_perception_cpp/lib/libcameras.so
+[component_container-3] [INFO] [1797158578.086317162] [camera_sync_container]: Load Library: /compare/install/remibot_perception_cpp/lib/libcameras.so
+[component_container-3] [INFO] [1797158578.172757288] [camera_sync_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-3] [INFO] [1797158578.172836139] [camera_sync_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797158578.175869099] [external_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-1] [INFO] [1797158578.175952980] [external_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[component_container-1] [INFO] [1797158578.175970789] [external_camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[component_container-2] [INFO] [1797158578.176433004] [gripper_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-2] [INFO] [1797158578.176488389] [gripper_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::ExternalCamera>
+[component_container-2] [INFO] [1797158578.176501659] [gripper_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::GripperCamera>
+[component_container-2] [INFO] [1797158578.176514160] [gripper_camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::GripperCamera>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_sync_cpp' in container '/camera_sync_container'
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/gripper_camera_cpp' in container '/gripper_camera_container'
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/external_camera_cpp' in container '/external_camera_container'
+[component_container-2] [WARN] [1797158578.942739112] [gripper_camera_cpp]: Injected initialization failure. Retrying in 100 ms
+[component_container-2] [WARN] [1797158579.043018436] [gripper_camera_cpp]: Injected initialization failure. Retrying in 200 ms
+[component_container-2] [WARN] [1797158579.243261048] [gripper_camera_cpp]: Injected initialization failure. Retrying in 300 ms
+[component_container-2] [WARN] [1797158582.045355598] [gripper_camera_cpp]: Injected device disconnect. Retrying in 100 ms
+[component_container-2] [WARN] [1797158582.184232837] [gripper_camera_cpp]: Injected device disconnect. Retrying in 200 ms
+[component_container-2] [WARN] [1797158582.420377948] [gripper_camera_cpp]: Injected device disconnect. Retrying in 300 ms
+[component_container-2] [WARN] [1797158584.700193076] [gripper_camera_cpp]: No valid camera frame before timeout. Retrying in 100 ms
+[component_container-2] [WARN] [1797158586.357428049] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 100 ms
+[component_container-2] [WARN] [1797158586.486370535] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 200 ms
+[component_container-2] [WARN] [1797158586.700807133] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 300 ms
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container-3]: sending signal 'SIGINT' to process[component_container-3]
+[INFO] [component_container-3]: process has finished cleanly [pid 116]
+[INFO] [component_container-1]: process has finished cleanly [pid 112]
+[INFO] [component_container-2]: process has finished cleanly [pid 114]
+[component_container-3] [INFO] [1797158590.480127996] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container-2] [INFO] [1797158590.480134352] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container-1] [INFO] [1797158590.480156981] [rclcpp]: signal_handler(SIGINT/SIGTERM)

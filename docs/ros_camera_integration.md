@@ -1,5 +1,10 @@
 # Remibot6 camera integration
 
+The opt-in Humble C++ perception pipeline is available in
+`remibot_perception_cpp`. See the [Phase 1 architecture](perception_architecture.md)
+and [verification commands](perception_benchmark_protocol.md). The [Phase 1 final report](perception_phase1_final_report.md) covers native JPEG, recovery and hardware acceptance. The launch
+examples below describe the Python reference and simulation workflows.
+
 ## Architecture
 
 The camera integration branches from `feat/six-axis` at commit `8bff0d5`.

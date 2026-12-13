@@ -1,0 +1,27 @@
+[INFO] [launch]: All log files can be found below /tmp/ros-log/2026-12-13-10-43-12-031248-9dcceebb9425-183
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [external_camera-1]: process started with pid [197]
+[INFO] [gripper_camera-2]: process started with pid [199]
+[INFO] [component_container-3]: process started with pid [201]
+[component_container-3] [INFO] [1797158592.415330945] [perception_consumers]: Load Library: /compare/install/remibot_perception_cpp/lib/libcameras.so
+[component_container-3] [INFO] [1797158592.507282507] [perception_consumers]: Found class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[component_container-3] [INFO] [1797158592.507347390] [perception_consumers]: Instantiate class: rclcpp_components::NodeFactoryTemplate<remibot::CameraSync>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_sync_cpp' in container '/perception_consumers'
+[gripper_camera-2] [WARN] [1797158593.012865902] [gripper_camera_cpp]: Injected initialization failure. Retrying in 100 ms
+[gripper_camera-2] [WARN] [1797158593.113311162] [gripper_camera_cpp]: Injected initialization failure. Retrying in 200 ms
+[gripper_camera-2] [WARN] [1797158593.313593845] [gripper_camera_cpp]: Injected initialization failure. Retrying in 300 ms
+[gripper_camera-2] [WARN] [1797158596.116192194] [gripper_camera_cpp]: Injected device disconnect. Retrying in 100 ms
+[gripper_camera-2] [WARN] [1797158596.251041770] [gripper_camera_cpp]: Injected device disconnect. Retrying in 200 ms
+[gripper_camera-2] [WARN] [1797158596.481206498] [gripper_camera_cpp]: Injected device disconnect. Retrying in 300 ms
+[gripper_camera-2] [WARN] [1797158598.771304821] [gripper_camera_cpp]: No valid camera frame before timeout. Retrying in 100 ms
+[gripper_camera-2] [WARN] [1797158600.427076666] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 100 ms
+[gripper_camera-2] [WARN] [1797158600.560910527] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 200 ms
+[gripper_camera-2] [WARN] [1797158600.790502753] [gripper_camera_cpp]: Injected acquisition exception. Retrying in 300 ms
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container-3]: sending signal 'SIGINT' to process[component_container-3]
+[INFO] [component_container-3]: process has finished cleanly [pid 201]
+[INFO] [gripper_camera-2]: process has finished cleanly [pid 199]
+[INFO] [external_camera-1]: process has finished cleanly [pid 197]
+[component_container-3] [INFO] [1797158604.851715440] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[gripper_camera-2] [INFO] [1797158604.851737301] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[external_camera-1] [INFO] [1797158604.851728291] [rclcpp]: signal_handler(SIGINT/SIGTERM)
