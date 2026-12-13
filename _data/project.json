@@ -1855,6 +1855,25 @@
   ],
   "log": [
     {
+      "date": "2026-12-13",
+      "title": [
+        "Dual-camera perception Phase 1 software milestone",
+        "双相机感知第一阶段软件里程碑"
+      ],
+      "note": [
+        "C++ composition, demand-driven native MJPEG, camera diagnostics and recovery completed. Four image streams exceeded 28 FPS in every window of a 30-minute synthetic soak. Stationary physical acceptance remains pending.",
+        "完成 C++ 组合部署、按需原生 MJPEG、相机诊断与恢复。30 分钟合成测试中，四路图像在所有窗口均超过 28 FPS。静态实机验收仍待进行。"
+      ],
+      "tasks": [
+        "wrist-cam"
+      ],
+      "branch": "feat/camera",
+      "url": "/guides/dual-camera-perception/#checks",
+      "owners": [
+        "J"
+      ]
+    },
+    {
       "date": "2026-12-11",
       "title": [
         "Assembly planner: gripper test, reference order and the 0.2 design",
