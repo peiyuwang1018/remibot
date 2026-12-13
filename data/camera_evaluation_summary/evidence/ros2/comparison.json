@@ -1,0 +1,2743 @@
+{
+  "scope": "simulation_only",
+  "external_rgb_intrinsics": {
+    "width": 640,
+    "height": 480,
+    "fx": 604.9947509765625,
+    "fy": 605.02197265625,
+    "ppx": 320.5419921875,
+    "ppy": 244.3321075439453,
+    "model": "distortion.inverse_brown_conrady",
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "scores": {
+    "external_camera": {
+      "elevated_right": {
+        "summary": {
+          "minimum_clearance_m": 0.1,
+          "tcp_visible": 3,
+          "target_visible_mean": 0.617283950617284,
+          "camera_to_target_m": [
+            0.7998224803042234,
+            0.9811727676612311
+          ],
+          "angle_from_table_normal_deg": [
+            40.95998605706562,
+            48.51128474080637
+          ],
+          "workspace_visible_mean": 0.7789173789173789,
+          "workspace_self_occluded_mean": 0.09572649572649572,
+          "regions_visible": {
+            "pick": 0.9382716049382717,
+            "place": 0.7901234567901235
+          }
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8383913167489273,
+            "camera_to_tcp_m": 0.8114276057582577,
+            "angle_from_table_normal_deg": 42.31018257628098,
+            "workspace": {
+              "visible": 0.8358974358974359,
+              "self_occluded": 0.020512820512820513,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.12307692307692308
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.5555555555555556,
+                "self_occluded": 0.4444444444444444,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.8888888888888888,
+              "self_occluded": 0.1111111111111111,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8383913167489273,
+            "camera_to_tcp_m": 0.8114276057582577,
+            "angle_from_table_normal_deg": 42.31018257628098,
+            "workspace": {
+              "visible": 0.8358974358974359,
+              "self_occluded": 0.020512820512820513,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.12307692307692308
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.8888888888888888,
+                "self_occluded": 0.1111111111111111,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8383913167489273,
+            "camera_to_tcp_m": 0.8114276057582577,
+            "angle_from_table_normal_deg": 42.31018257628098,
+            "workspace": {
+              "visible": 0.8256410256410256,
+              "self_occluded": 0.02564102564102564,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.1282051282051282
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9811727676612311,
+            "camera_to_tcp_m": 0.9475187792122691,
+            "angle_from_table_normal_deg": 48.51128474080637,
+            "workspace": {
+              "visible": 0.7948717948717948,
+              "self_occluded": 0.06666666666666667,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.11794871794871795
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.7777777777777778,
+                "self_occluded": 0.2222222222222222,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9811727676612311,
+            "camera_to_tcp_m": 0.9475187792122691,
+            "angle_from_table_normal_deg": 48.51128474080637,
+            "workspace": {
+              "visible": 0.7794871794871795,
+              "self_occluded": 0.09743589743589744,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.10256410256410256
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.5555555555555556,
+                "self_occluded": 0.4444444444444444,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9811727676612311,
+            "camera_to_tcp_m": 0.9475187792122691,
+            "angle_from_table_normal_deg": 48.51128474080637,
+            "workspace": {
+              "visible": 0.7794871794871795,
+              "self_occluded": 0.09743589743589744,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.10256410256410256
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.6666666666666666,
+                "self_occluded": 0.3333333333333333,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.7998224803042234,
+            "camera_to_tcp_m": 0.7781923270652475,
+            "angle_from_table_normal_deg": 40.95998605706562,
+            "workspace": {
+              "visible": 0.7282051282051282,
+              "self_occluded": 0.1641025641025641,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.08717948717948718
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.7777777777777778,
+                "self_occluded": 0.2222222222222222,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.7998224803042234,
+            "camera_to_tcp_m": 0.7781923270652475,
+            "angle_from_table_normal_deg": 40.95998605706562,
+            "workspace": {
+              "visible": 0.717948717948718,
+              "self_occluded": 0.18461538461538463,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.07692307692307693
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.6666666666666666,
+                "self_occluded": 0.3333333333333333,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.7998224803042234,
+            "camera_to_tcp_m": 0.7781923270652475,
+            "angle_from_table_normal_deg": 40.95998605706562,
+            "workspace": {
+              "visible": 0.7128205128205128,
+              "self_occluded": 0.18461538461538463,
+              "outside": 0.020512820512820513,
+              "scene_occluded": 0.08205128205128205
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.6666666666666666,
+                "self_occluded": 0.3333333333333333,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          }
+        ],
+        "mount": {
+          "parent": "base_link",
+          "xyz_m": [
+            0.75,
+            -0.45,
+            0.62
+          ],
+          "rpy_rad": [
+            0.0,
+            0.7723487975629226,
+            2.356194490192345
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.783960113960114
+      },
+      "elevated_left": {
+        "summary": {
+          "minimum_clearance_m": 0.1,
+          "tcp_visible": 3,
+          "target_visible_mean": 0.45679012345679015,
+          "camera_to_target_m": [
+            0.8502352615599991,
+            1.0475208828467335
+          ],
+          "angle_from_table_normal_deg": [
+            37.99940118193279,
+            52.3405915083889
+          ],
+          "workspace_visible_mean": 0.8051282051282052,
+          "workspace_self_occluded_mean": 0.09116809116809116,
+          "regions_visible": {
+            "pick": 0.3950617283950617,
+            "place": 0.9506172839506173
+          }
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 1.0475208828467335,
+            "camera_to_tcp_m": 1.0253110817220414,
+            "angle_from_table_normal_deg": 52.3405915083889,
+            "workspace": {
+              "visible": 0.8512820512820513,
+              "self_occluded": 0.02564102564102564,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.11282051282051282
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.4444444444444444,
+                "self_occluded": 0.5555555555555556,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 1.0475208828467335,
+            "camera_to_tcp_m": 1.0253110817220414,
+            "angle_from_table_normal_deg": 52.3405915083889,
+            "workspace": {
+              "visible": 0.841025641025641,
+              "self_occluded": 0.046153846153846156,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.10256410256410256
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.1111111111111111,
+                "self_occluded": 0.8888888888888888,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 1.0475208828467335,
+            "camera_to_tcp_m": 1.0253110817220414,
+            "angle_from_table_normal_deg": 52.3405915083889,
+            "workspace": {
+              "visible": 0.841025641025641,
+              "self_occluded": 0.046153846153846156,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.10256410256410256
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.0,
+                "self_occluded": 1.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8502352615599991,
+            "camera_to_tcp_m": 0.8099174912860533,
+            "angle_from_table_normal_deg": 37.99940118193279,
+            "workspace": {
+              "visible": 0.8307692307692308,
+              "self_occluded": 0.06153846153846154,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.09743589743589744
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.7777777777777778,
+                "self_occluded": 0.2222222222222222,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8502352615599991,
+            "camera_to_tcp_m": 0.8099174912860533,
+            "angle_from_table_normal_deg": 37.99940118193279,
+            "workspace": {
+              "visible": 0.8102564102564103,
+              "self_occluded": 0.07179487179487179,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.1076923076923077
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.7777777777777778,
+                "self_occluded": 0.2222222222222222,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8502352615599991,
+            "camera_to_tcp_m": 0.8099174912860533,
+            "angle_from_table_normal_deg": 37.99940118193279,
+            "workspace": {
+              "visible": 0.8153846153846154,
+              "self_occluded": 0.07179487179487179,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.10256410256410256
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8682603296247042,
+            "camera_to_tcp_m": 0.8477025358746786,
+            "angle_from_table_normal_deg": 44.054520512389416,
+            "workspace": {
+              "visible": 0.7589743589743589,
+              "self_occluded": 0.15384615384615385,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.07692307692307693
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.0,
+                "self_occluded": 1.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8682603296247042,
+            "camera_to_tcp_m": 0.8477025358746786,
+            "angle_from_table_normal_deg": 44.054520512389416,
+            "workspace": {
+              "visible": 0.7487179487179487,
+              "self_occluded": 0.17435897435897435,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.06666666666666667
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.0,
+                "self_occluded": 1.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.8682603296247042,
+            "camera_to_tcp_m": 0.8477025358746786,
+            "angle_from_table_normal_deg": 44.054520512389416,
+            "workspace": {
+              "visible": 0.7487179487179487,
+              "self_occluded": 0.16923076923076924,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.07179487179487179
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.0,
+                "self_occluded": 1.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          }
+        ],
+        "mount": {
+          "parent": "base_link",
+          "xyz_m": [
+            0.72,
+            0.52,
+            0.64
+          ],
+          "rpy_rad": [
+            0.0,
+            0.7683567791458942,
+            -2.2384619153882515
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.6205982905982906
+      },
+      "front_reference": {
+        "summary": {
+          "minimum_clearance_m": 0.1,
+          "tcp_visible": 5,
+          "target_visible_mean": 0.6419753086419753,
+          "camera_to_target_m": [
+            0.4837778415760689,
+            0.6519394143630219
+          ],
+          "angle_from_table_normal_deg": [
+            38.42545285072419,
+            52.70748174439291
+          ],
+          "workspace_visible_mean": 0.5669515669515669,
+          "workspace_self_occluded_mean": 0.05811965811965811,
+          "regions_visible": {
+            "pick": 0.8641975308641975,
+            "place": 0.9012345679012346
+          }
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.6519394143630219,
+            "camera_to_tcp_m": 0.6302070060041332,
+            "angle_from_table_normal_deg": 52.70748174439291,
+            "workspace": {
+              "visible": 0.6,
+              "self_occluded": 0.015384615384615385,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.12307692307692308
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.5555555555555556,
+                "self_occluded": 0.4444444444444444,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.6519394143630219,
+            "camera_to_tcp_m": 0.6302070060041332,
+            "angle_from_table_normal_deg": 52.70748174439291,
+            "workspace": {
+              "visible": 0.6,
+              "self_occluded": 0.020512820512820513,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.11794871794871795
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.4444444444444444,
+                "self_occluded": 0.5555555555555556,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.6519394143630219,
+            "camera_to_tcp_m": 0.6302070060041332,
+            "angle_from_table_normal_deg": 52.70748174439291,
+            "workspace": {
+              "visible": 0.6,
+              "self_occluded": 0.020512820512820513,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.11794871794871795
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.7777777777777778,
+                "self_occluded": 0.2222222222222222,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.6118210522693707,
+            "camera_to_tcp_m": 0.5769284246374906,
+            "angle_from_table_normal_deg": 46.000861197514624,
+            "workspace": {
+              "visible": 0.5743589743589743,
+              "self_occluded": 0.05641025641025641,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.1076923076923077
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.6666666666666666,
+                "self_occluded": 0.3333333333333333,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.6118210522693707,
+            "camera_to_tcp_m": 0.5769284246374906,
+            "angle_from_table_normal_deg": 46.000861197514624,
+            "workspace": {
+              "visible": 0.5538461538461539,
+              "self_occluded": 0.07692307692307693,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.1076923076923077
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.6666666666666666,
+                "self_occluded": 0.3333333333333333,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.6118210522693707,
+            "camera_to_tcp_m": 0.5769284246374906,
+            "angle_from_table_normal_deg": 46.000861197514624,
+            "workspace": {
+              "visible": 0.558974358974359,
+              "self_occluded": 0.07179487179487179,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.1076923076923077
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.7777777777777778,
+                "self_occluded": 0.2222222222222222,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.7777777777777778,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.4837778415760689,
+            "camera_to_tcp_m": 0.4614788015048174,
+            "angle_from_table_normal_deg": 38.42545285072419,
+            "workspace": {
+              "visible": 0.5384615384615384,
+              "self_occluded": 0.09230769230769231,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.1076923076923077
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.4837778415760689,
+            "camera_to_tcp_m": 0.4614788015048174,
+            "angle_from_table_normal_deg": 38.42545285072419,
+            "workspace": {
+              "visible": 0.5538461538461539,
+              "self_occluded": 0.07692307692307693,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.1076923076923077
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.4837778415760689,
+            "camera_to_tcp_m": 0.4614788015048174,
+            "angle_from_table_normal_deg": 38.42545285072419,
+            "workspace": {
+              "visible": 0.5230769230769231,
+              "self_occluded": 0.09230769230769231,
+              "outside": 0.26153846153846155,
+              "scene_occluded": 0.12307692307692308
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          }
+        ],
+        "mount": {
+          "parent": "base_link",
+          "xyz_m": [
+            0.75,
+            0.0,
+            0.395
+          ],
+          "rpy_rad": [
+            0.0,
+            0.6174058917515727,
+            3.141592653589793
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.7007122507122507
+      },
+      "high_oblique": {
+        "summary": {
+          "minimum_clearance_m": 0.1,
+          "tcp_visible": 4,
+          "target_visible_mean": 0.5061728395061729,
+          "camera_to_target_m": [
+            0.9192932067626737,
+            1.0575916035975323
+          ],
+          "angle_from_table_normal_deg": [
+            18.84794930916919,
+            31.680476445680085
+          ],
+          "workspace_visible_mean": 0.8074074074074074,
+          "workspace_self_occluded_mean": 0.10883190883190882,
+          "regions_visible": {
+            "pick": 0.9012345679012346,
+            "place": 0.6049382716049382
+          }
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.7777777777777778,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9192932067626737,
+            "camera_to_tcp_m": 0.8843622094979509,
+            "angle_from_table_normal_deg": 18.84794930916919,
+            "workspace": {
+              "visible": 0.8564102564102564,
+              "self_occluded": 0.035897435897435895,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.09743589743589744
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.2222222222222222,
+                "self_occluded": 0.7777777777777778,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.8888888888888888,
+              "self_occluded": 0.1111111111111111,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9192932067626737,
+            "camera_to_tcp_m": 0.8843622094979509,
+            "angle_from_table_normal_deg": 18.84794930916919,
+            "workspace": {
+              "visible": 0.8461538461538461,
+              "self_occluded": 0.05128205128205128,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.09230769230769231
+            },
+            "regions": {
+              "pick": {
+                "visible": 0.8888888888888888,
+                "self_occluded": 0.1111111111111111,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9192932067626737,
+            "camera_to_tcp_m": 0.8843622094979509,
+            "angle_from_table_normal_deg": 18.84794930916919,
+            "workspace": {
+              "visible": 0.8564102564102564,
+              "self_occluded": 0.03076923076923077,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.10256410256410256
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 1.0575916035975323,
+            "camera_to_tcp_m": 1.0136916412519539,
+            "angle_from_table_normal_deg": 31.680476445680085,
+            "workspace": {
+              "visible": 0.8153846153846154,
+              "self_occluded": 0.10256410256410256,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.07179487179487179
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.4444444444444444,
+                "self_occluded": 0.5555555555555556,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 1.0575916035975323,
+            "camera_to_tcp_m": 1.0136916412519539,
+            "angle_from_table_normal_deg": 31.680476445680085,
+            "workspace": {
+              "visible": 0.8102564102564103,
+              "self_occluded": 0.11282051282051282,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.06666666666666667
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.4444444444444444,
+                "self_occluded": 0.5555555555555556,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 1.0575916035975323,
+            "camera_to_tcp_m": 1.0136916412519539,
+            "angle_from_table_normal_deg": 31.680476445680085,
+            "workspace": {
+              "visible": 0.8102564102564103,
+              "self_occluded": 0.1076923076923077,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.07179487179487179
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.5555555555555556,
+                "self_occluded": 0.4444444444444444,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9269929881072456,
+            "camera_to_tcp_m": 0.9003558652173219,
+            "angle_from_table_normal_deg": 22.889261934212076,
+            "workspace": {
+              "visible": 0.764102564102564,
+              "self_occluded": 0.17435897435897435,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.05128205128205128
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.3333333333333333,
+                "self_occluded": 0.6666666666666666,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9269929881072456,
+            "camera_to_tcp_m": 0.9003558652173219,
+            "angle_from_table_normal_deg": 22.889261934212076,
+            "workspace": {
+              "visible": 0.764102564102564,
+              "self_occluded": 0.17435897435897435,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.05128205128205128
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.3333333333333333,
+                "self_occluded": 0.6666666666666666,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.1,
+            "camera_to_target_m": 0.9269929881072456,
+            "camera_to_tcp_m": 0.9003558652173219,
+            "angle_from_table_normal_deg": 22.889261934212076,
+            "workspace": {
+              "visible": 0.7435897435897436,
+              "self_occluded": 0.18974358974358974,
+              "outside": 0.010256410256410256,
+              "scene_occluded": 0.05641025641025641
+            },
+            "regions": {
+              "pick": {
+                "visible": 1.0,
+                "self_occluded": 0.0,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              },
+              "place": {
+                "visible": 0.3333333333333333,
+                "self_occluded": 0.6666666666666666,
+                "outside": 0.0,
+                "scene_occluded": 0.0
+              }
+            }
+          }
+        ],
+        "mount": {
+          "parent": "base_link",
+          "xyz_m": [
+            0.47,
+            -0.38,
+            0.87
+          ],
+          "rpy_rad": [
+            0.0,
+            1.1317801023074605,
+            1.9467572806662021
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.7162962962962962
+      }
+    },
+    "gripper_camera": {
+      "initial_tcp": {
+        "summary": {
+          "minimum_clearance_m": -0.01824963998904319,
+          "tcp_visible": 6,
+          "target_visible_mean": 0.1728395061728395,
+          "camera_to_target_m": [
+            0.13109220941334018,
+            0.15327069698750206
+          ],
+          "angle_from_table_normal_deg": [
+            15.905903518299736,
+            19.630562619378377
+          ],
+          "gripper_image_fraction": 0.6608651620370369
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.018183261737718247,
+            "camera_to_target_m": 0.13867655809119966,
+            "camera_to_tcp_m": 0.10421612159354232,
+            "angle_from_table_normal_deg": 18.42693033523117,
+            "gripper_image_fraction": 0.61703125
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.018183261737718247,
+            "camera_to_target_m": 0.13867655809119966,
+            "camera_to_tcp_m": 0.10421612159354232,
+            "angle_from_table_normal_deg": 18.42693033523117,
+            "gripper_image_fraction": 0.7010460069444444
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.018183261737718247,
+            "camera_to_target_m": 0.13867655809119966,
+            "camera_to_tcp_m": 0.10421612159354232,
+            "angle_from_table_normal_deg": 18.42693033523117,
+            "gripper_image_fraction": 0.6645876736111112
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01715630394286034,
+            "camera_to_target_m": 0.15327069698750206,
+            "camera_to_tcp_m": 0.10421612159354235,
+            "angle_from_table_normal_deg": 15.905903518299736,
+            "gripper_image_fraction": 0.61703125
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01715630394286034,
+            "camera_to_target_m": 0.15327069698750206,
+            "camera_to_tcp_m": 0.10421612159354235,
+            "angle_from_table_normal_deg": 15.905903518299736,
+            "gripper_image_fraction": 0.7010460069444444
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01715630394286034,
+            "camera_to_target_m": 0.15327069698750206,
+            "camera_to_tcp_m": 0.10421612159354235,
+            "angle_from_table_normal_deg": 15.905903518299736,
+            "gripper_image_fraction": 0.6645876736111112
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01824963998904319,
+            "camera_to_target_m": 0.13109220941334018,
+            "camera_to_tcp_m": 0.10421612159354232,
+            "angle_from_table_normal_deg": 19.630562619378377,
+            "gripper_image_fraction": 0.61703125
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.7777777777777778,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01824963998904319,
+            "camera_to_target_m": 0.13109220941334018,
+            "camera_to_tcp_m": 0.10421612159354232,
+            "angle_from_table_normal_deg": 19.630562619378377,
+            "gripper_image_fraction": 0.7008376736111112
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.7777777777777778,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01824963998904319,
+            "camera_to_target_m": 0.13109220941334018,
+            "camera_to_tcp_m": 0.10421612159354232,
+            "angle_from_table_normal_deg": 19.630562619378377,
+            "gripper_image_fraction": 0.6645876736111112
+          }
+        ],
+        "mount": {
+          "parent": "gripper_base",
+          "xyz_m": [
+            0.03,
+            0,
+            0.045
+          ],
+          "rpy_rad": [
+            0,
+            0.4465,
+            0
+          ]
+        },
+        "clearance_screen_passed": false,
+        "visibility_score": 0.37062331211419747
+      },
+      "raised_tcp": {
+        "summary": {
+          "minimum_clearance_m": -0.01034115332816042,
+          "tcp_visible": 6,
+          "target_visible_mean": 0.4567901234567901,
+          "camera_to_target_m": [
+            0.14532355170503714,
+            0.16829234397389314
+          ],
+          "angle_from_table_normal_deg": [
+            9.006974122688675,
+            12.664417953787702
+          ],
+          "gripper_image_fraction": 0.5058762538580246
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.010220058708738048,
+            "camera_to_target_m": 0.15317654862416188,
+            "camera_to_tcp_m": 0.11720068259186887,
+            "angle_from_table_normal_deg": 11.846078877658147,
+            "gripper_image_fraction": 0.41546006944444447
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.010220058708738048,
+            "camera_to_target_m": 0.15317654862416188,
+            "camera_to_tcp_m": 0.11720068259186887,
+            "angle_from_table_normal_deg": 11.846078877658147,
+            "gripper_image_fraction": 0.5460980902777778
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.8888888888888888,
+              "self_occluded": 0.1111111111111111,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.010220058708738048,
+            "camera_to_target_m": 0.15317654862416188,
+            "camera_to_tcp_m": 0.11720068259186887,
+            "angle_from_table_normal_deg": 11.846078877658147,
+            "gripper_image_fraction": 0.5561501736111111
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.010280720943858474,
+            "camera_to_target_m": 0.16829234397389314,
+            "camera_to_tcp_m": 0.11720068259186893,
+            "angle_from_table_normal_deg": 9.006974122688675,
+            "gripper_image_fraction": 0.41546006944444447
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.010280720943858474,
+            "camera_to_target_m": 0.16829234397389314,
+            "camera_to_tcp_m": 0.11720068259186893,
+            "angle_from_table_normal_deg": 9.006974122688675,
+            "gripper_image_fraction": 0.5460980902777778
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.010280720943858474,
+            "camera_to_target_m": 0.16829234397389314,
+            "camera_to_tcp_m": 0.11720068259186893,
+            "angle_from_table_normal_deg": 9.006974122688675,
+            "gripper_image_fraction": 0.5561458333333333
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01034115332816042,
+            "camera_to_target_m": 0.14532355170503714,
+            "camera_to_tcp_m": 0.11720068259186887,
+            "angle_from_table_normal_deg": 12.664417953787702,
+            "gripper_image_fraction": 0.41546006944444447
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01034115332816042,
+            "camera_to_target_m": 0.14532355170503714,
+            "camera_to_tcp_m": 0.11720068259186887,
+            "angle_from_table_normal_deg": 12.664417953787702,
+            "gripper_image_fraction": 0.5458637152777778
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": -0.01034115332816042,
+            "camera_to_target_m": 0.14532355170503714,
+            "camera_to_tcp_m": 0.11720068259186887,
+            "angle_from_table_normal_deg": 12.664417953787702,
+            "gripper_image_fraction": 0.5561501736111111
+          }
+        ],
+        "mount": {
+          "parent": "gripper_base",
+          "xyz_m": [
+            0.03,
+            0,
+            0.07
+          ],
+          "rpy_rad": [
+            0.0,
+            0.6400881527617462,
+            0.0
+          ]
+        },
+        "clearance_screen_passed": false,
+        "visibility_score": 0.5358469569830246
+      },
+      "raised_forward": {
+        "summary": {
+          "minimum_clearance_m": 0.007544770411172282,
+          "tcp_visible": 6,
+          "target_visible_mean": 0.5308641975308642,
+          "camera_to_target_m": [
+            0.13037500225165558,
+            0.1536204283320234
+          ],
+          "angle_from_table_normal_deg": [
+            4.59863839696667,
+            9.19685915972004
+          ],
+          "gripper_image_fraction": 0.5198341049382715
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007610292868968857,
+            "camera_to_target_m": 0.13832291329305826,
+            "camera_to_tcp_m": 0.10186265262597474,
+            "angle_from_table_normal_deg": 8.44662079506874,
+            "gripper_image_fraction": 0.44171006944444446
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.8888888888888888,
+              "self_occluded": 0.1111111111111111,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007610292868968857,
+            "camera_to_target_m": 0.13832291329305826,
+            "camera_to_tcp_m": 0.10186265262597474,
+            "angle_from_table_normal_deg": 8.44662079506874,
+            "gripper_image_fraction": 0.5955338541666667
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007610292868968857,
+            "camera_to_target_m": 0.13832291329305826,
+            "camera_to_tcp_m": 0.10186265262597474,
+            "angle_from_table_normal_deg": 8.44662079506874,
+            "gripper_image_fraction": 0.5223914930555555
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.7777777777777778,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007616331450054337,
+            "camera_to_target_m": 0.1536204283320234,
+            "camera_to_tcp_m": 0.10186265262597476,
+            "angle_from_table_normal_deg": 4.59863839696667,
+            "gripper_image_fraction": 0.44171006944444446
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007616331450054337,
+            "camera_to_target_m": 0.1536204283320234,
+            "camera_to_tcp_m": 0.10186265262597476,
+            "angle_from_table_normal_deg": 4.59863839696667,
+            "gripper_image_fraction": 0.5955338541666667
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007616331450054337,
+            "camera_to_target_m": 0.1536204283320234,
+            "camera_to_tcp_m": 0.10186265262597476,
+            "angle_from_table_normal_deg": 4.59863839696667,
+            "gripper_image_fraction": 0.5223914930555555
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007544770411172282,
+            "camera_to_target_m": 0.13037500225165558,
+            "camera_to_tcp_m": 0.10186265262597473,
+            "angle_from_table_normal_deg": 9.19685915972004,
+            "gripper_image_fraction": 0.44171006944444446
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007544770411172282,
+            "camera_to_target_m": 0.13037500225165558,
+            "camera_to_tcp_m": 0.10186265262597473,
+            "angle_from_table_normal_deg": 9.19685915972004,
+            "gripper_image_fraction": 0.5951345486111111
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.007544770411172282,
+            "camera_to_target_m": 0.13037500225165558,
+            "camera_to_tcp_m": 0.10186265262597473,
+            "angle_from_table_normal_deg": 9.19685915972004,
+            "gripper_image_fraction": 0.5223914930555555
+          }
+        ],
+        "mount": {
+          "parent": "gripper_base",
+          "xyz_m": [
+            0.05,
+            0,
+            0.07
+          ],
+          "rpy_rad": [
+            0.0,
+            0.7796178809537866,
+            0.0
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.5707903163580247
+      },
+      "offset_high": {
+        "summary": {
+          "minimum_clearance_m": 0.01998759603086632,
+          "tcp_visible": 6,
+          "target_visible_mean": 0.48148148148148145,
+          "camera_to_target_m": [
+            0.14971557032249735,
+            0.17272778729461494
+          ],
+          "angle_from_table_normal_deg": [
+            8.817180469422027,
+            26.290022150481168
+          ],
+          "gripper_image_fraction": 0.41219810956790126
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.02002977497823012,
+            "camera_to_target_m": 0.16084705476183858,
+            "camera_to_tcp_m": 0.12439855304624725,
+            "angle_from_table_normal_deg": 8.817180469422027,
+            "gripper_image_fraction": 0.34188368055555557
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.02002977497823012,
+            "camera_to_target_m": 0.16084705476183858,
+            "camera_to_tcp_m": 0.12439855304624725,
+            "angle_from_table_normal_deg": 8.817180469422027,
+            "gripper_image_fraction": 0.43909288194444446
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.02002977497823012,
+            "camera_to_target_m": 0.16084705476183858,
+            "camera_to_tcp_m": 0.12439855304624725,
+            "angle_from_table_normal_deg": 8.817180469422027,
+            "gripper_image_fraction": 0.45563368055555553
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.01998759603086632,
+            "camera_to_target_m": 0.17272778729461494,
+            "camera_to_tcp_m": 0.12439855304624729,
+            "angle_from_table_normal_deg": 18.223010436519136,
+            "gripper_image_fraction": 0.34188368055555557
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.01998759603086632,
+            "camera_to_target_m": 0.17272778729461494,
+            "camera_to_tcp_m": 0.12439855304624729,
+            "angle_from_table_normal_deg": 18.223010436519136,
+            "gripper_image_fraction": 0.43909288194444446
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.01998759603086632,
+            "camera_to_target_m": 0.17272778729461494,
+            "camera_to_tcp_m": 0.12439855304624729,
+            "angle_from_table_normal_deg": 18.223010436519136,
+            "gripper_image_fraction": 0.45563368055555553
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.02003677709287485,
+            "camera_to_target_m": 0.14971557032249735,
+            "camera_to_tcp_m": 0.12439855304624726,
+            "angle_from_table_normal_deg": 26.290022150481168,
+            "gripper_image_fraction": 0.3418359375
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.7777777777777778,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.02003677709287485,
+            "camera_to_target_m": 0.14971557032249735,
+            "camera_to_tcp_m": 0.12439855304624726,
+            "angle_from_table_normal_deg": 26.290022150481168,
+            "gripper_image_fraction": 0.43909288194444446
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.02003677709287485,
+            "camera_to_target_m": 0.14971557032249735,
+            "camera_to_tcp_m": 0.12439855304624726,
+            "angle_from_table_normal_deg": 26.290022150481168,
+            "gripper_image_fraction": 0.45563368055555553
+          }
+        ],
+        "mount": {
+          "parent": "gripper_base",
+          "xyz_m": [
+            0.041,
+            0.045,
+            0.081
+          ],
+          "rpy_rad": [
+            0.0,
+            0.7109024804276075,
+            -0.4154920959408907
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.5622443576388888
+      },
+      "near_tip": {
+        "summary": {
+          "minimum_clearance_m": 0.028137374426541555,
+          "tcp_visible": 6,
+          "target_visible_mean": 0.5555555555555556,
+          "camera_to_target_m": [
+            0.11258248366180136,
+            0.13590800646039747
+          ],
+          "angle_from_table_normal_deg": [
+            3.0529856380367586,
+            8.41365556586939
+          ],
+          "gripper_image_fraction": 0.4639641203703704
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541566,
+            "camera_to_target_m": 0.1205542209928475,
+            "camera_to_tcp_m": 0.08402380615040002,
+            "angle_from_table_normal_deg": 7.633256396419029,
+            "gripper_image_fraction": 0.45783854166666665
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.8888888888888888,
+              "self_occluded": 0.1111111111111111,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541566,
+            "camera_to_target_m": 0.1205542209928475,
+            "camera_to_tcp_m": 0.08402380615040002,
+            "angle_from_table_normal_deg": 7.633256396419029,
+            "gripper_image_fraction": 0.5199826388888888
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541566,
+            "camera_to_target_m": 0.1205542209928475,
+            "camera_to_tcp_m": 0.08402380615040002,
+            "angle_from_table_normal_deg": 7.633256396419029,
+            "gripper_image_fraction": 0.4142925347222222
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.2222222222222222,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541555,
+            "camera_to_target_m": 0.13590800646039747,
+            "camera_to_tcp_m": 0.08402380615040003,
+            "angle_from_table_normal_deg": 3.0529856380367586,
+            "gripper_image_fraction": 0.45783854166666665
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541555,
+            "camera_to_target_m": 0.13590800646039747,
+            "camera_to_tcp_m": 0.08402380615040003,
+            "angle_from_table_normal_deg": 3.0529856380367586,
+            "gripper_image_fraction": 0.5199826388888888
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541555,
+            "camera_to_target_m": 0.13590800646039747,
+            "camera_to_tcp_m": 0.08402380615040003,
+            "angle_from_table_normal_deg": 3.0529856380367586,
+            "gripper_image_fraction": 0.4142925347222222
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541573,
+            "camera_to_target_m": 0.11258248366180136,
+            "camera_to_tcp_m": 0.08402380615039999,
+            "angle_from_table_normal_deg": 8.41365556586939,
+            "gripper_image_fraction": 0.45783854166666665
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541573,
+            "camera_to_target_m": 0.11258248366180136,
+            "camera_to_tcp_m": 0.08402380615039999,
+            "angle_from_table_normal_deg": 8.41365556586939,
+            "gripper_image_fraction": 0.5193185763888889
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 1.0,
+              "self_occluded": 0.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.028137374426541573,
+            "camera_to_target_m": 0.11258248366180136,
+            "camera_to_tcp_m": 0.08402380615039999,
+            "angle_from_table_normal_deg": 8.41365556586939,
+            "gripper_image_fraction": 0.4142925347222222
+          }
+        ],
+        "mount": {
+          "parent": "gripper_base",
+          "xyz_m": [
+            0.072,
+            0,
+            0.066
+          ],
+          "rpy_rad": [
+            0.0,
+            0.8206776369910396,
+            0.0
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.5915164930555555
+      },
+      "near_tip_left": {
+        "summary": {
+          "minimum_clearance_m": 0.03135573573192243,
+          "tcp_visible": 3,
+          "target_visible_mean": 0.3333333333333333,
+          "camera_to_target_m": [
+            0.1268407565091479,
+            0.14855635297150102
+          ],
+          "angle_from_table_normal_deg": [
+            21.16077623932254,
+            39.25681285407711
+          ],
+          "gripper_image_fraction": 0.4339115547839506
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03535759306034839,
+            "camera_to_target_m": 0.13969951020455484,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 21.16077623932254,
+            "gripper_image_fraction": 0.3901128472222222
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03447293624715565,
+            "camera_to_target_m": 0.13969951020455484,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 21.16077623932254,
+            "gripper_image_fraction": 0.4833984375
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03135573573192243,
+            "camera_to_target_m": 0.13969951020455484,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 21.16077623932254,
+            "gripper_image_fraction": 0.42844618055555556
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03535759306034843,
+            "camera_to_target_m": 0.14855635297150102,
+            "camera_to_tcp_m": 0.10602358228243379,
+            "angle_from_table_normal_deg": 28.839376415988717,
+            "gripper_image_fraction": 0.3901171875
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03447293624715566,
+            "camera_to_target_m": 0.14855635297150102,
+            "camera_to_tcp_m": 0.10602358228243379,
+            "angle_from_table_normal_deg": 28.839376415988717,
+            "gripper_image_fraction": 0.4833984375
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.3333333333333333,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03135573573192246,
+            "camera_to_target_m": 0.14855635297150102,
+            "camera_to_tcp_m": 0.10602358228243379,
+            "angle_from_table_normal_deg": 28.839376415988717,
+            "gripper_image_fraction": 0.42844618055555556
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.3333333333333333,
+              "self_occluded": 0.6666666666666666,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.035357593060348386,
+            "camera_to_target_m": 0.1268407565091479,
+            "camera_to_tcp_m": 0.10602358228243375,
+            "angle_from_table_normal_deg": 39.25681285407711,
+            "gripper_image_fraction": 0.38959201388888887
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03447293624715566,
+            "camera_to_target_m": 0.1268407565091479,
+            "camera_to_tcp_m": 0.10602358228243375,
+            "angle_from_table_normal_deg": 39.25681285407711,
+            "gripper_image_fraction": 0.48324652777777777
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.5555555555555556,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03135573573192248,
+            "camera_to_target_m": 0.1268407565091479,
+            "camera_to_tcp_m": 0.10602358228243375,
+            "angle_from_table_normal_deg": 39.25681285407711,
+            "gripper_image_fraction": 0.42844618055555556
+          }
+        ],
+        "mount": {
+          "parent": "gripper_base",
+          "xyz_m": [
+            0.078,
+            0.065,
+            0.07
+          ],
+          "rpy_rad": [
+            0.0,
+            0.7329840328866801,
+            -0.7274919581493411
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.36824660011574073
+      },
+      "near_tip_right": {
+        "summary": {
+          "minimum_clearance_m": 0.03138498684915955,
+          "tcp_visible": 3,
+          "target_visible_mean": 0.37037037037037035,
+          "camera_to_target_m": [
+            0.13230677685550632,
+            0.15179876904494183
+          ],
+          "angle_from_table_normal_deg": [
+            22.159705011793037,
+            36.812414049607405
+          ],
+          "gripper_image_fraction": 0.4348924575617284
+        },
+        "observations": [
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03565203557232416,
+            "camera_to_target_m": 0.1332853658661654,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 36.812414049607405,
+            "gripper_image_fraction": 0.39227864583333333
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.034291275921334276,
+            "camera_to_target_m": 0.1332853658661654,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 36.812414049607405,
+            "gripper_image_fraction": 0.48998697916666667
+          },
+          {
+            "pose": "pick",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.5555555555555556,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03138498684915957,
+            "camera_to_target_m": 0.1332853658661654,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 36.812414049607405,
+            "gripper_image_fraction": 0.4226302083333333
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.035652035572324194,
+            "camera_to_target_m": 0.15179876904494183,
+            "camera_to_tcp_m": 0.10602358228243376,
+            "angle_from_table_normal_deg": 23.256607758890453,
+            "gripper_image_fraction": 0.39227864583333333
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.4444444444444444,
+              "self_occluded": 0.4444444444444444,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.034291275921334255,
+            "camera_to_target_m": 0.15179876904494183,
+            "camera_to_tcp_m": 0.10602358228243376,
+            "angle_from_table_normal_deg": 23.256607758890453,
+            "gripper_image_fraction": 0.48998697916666667
+          },
+          {
+            "pose": "place",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.6666666666666666,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.1111111111111111,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03138498684915955,
+            "camera_to_target_m": 0.15179876904494183,
+            "camera_to_tcp_m": 0.10602358228243376,
+            "angle_from_table_normal_deg": 23.256607758890453,
+            "gripper_image_fraction": 0.4226302083333333
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0259,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.1111111111111111,
+              "self_occluded": 0.8888888888888888,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.035652035572324166,
+            "camera_to_target_m": 0.13230677685550632,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 22.159705011793037,
+            "gripper_image_fraction": 0.39227864583333333
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": -0.0059,
+            "tcp_visibility": "robot_occluded",
+            "target": {
+              "visible": 0.0,
+              "self_occluded": 1.0,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.034291275921334255,
+            "camera_to_target_m": 0.13230677685550632,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 22.159705011793037,
+            "gripper_image_fraction": 0.4893923611111111
+          },
+          {
+            "pose": "prop",
+            "finger_joint_m": 0.0141,
+            "tcp_visibility": "visible",
+            "target": {
+              "visible": 0.7777777777777778,
+              "self_occluded": 0.2222222222222222,
+              "outside": 0.0,
+              "scene_occluded": 0.0
+            },
+            "body_clearance_m": 0.03138498684915955,
+            "camera_to_target_m": 0.13230677685550632,
+            "camera_to_tcp_m": 0.10602358228243373,
+            "angle_from_table_normal_deg": 22.159705011793037,
+            "gripper_image_fraction": 0.42256944444444444
+          }
+        ],
+        "mount": {
+          "parent": "gripper_base",
+          "xyz_m": [
+            0.078,
+            -0.065,
+            0.07
+          ],
+          "rpy_rad": [
+            0.0,
+            0.7329840328866801,
+            0.7274919581493411
+          ]
+        },
+        "clearance_screen_passed": true,
+        "visibility_score": 0.38661798321759255
+      }
+    }
+  },
+  "selected": {
+    "external_camera": {
+      "candidate": "elevated_right",
+      "minimum_clearance_m": 0.1,
+      "tcp_visible": 3,
+      "target_visible_mean": 0.617283950617284,
+      "camera_to_target_m": [
+        0.7998224803042234,
+        0.9811727676612311
+      ],
+      "angle_from_table_normal_deg": [
+        40.95998605706562,
+        48.51128474080637
+      ],
+      "workspace_visible_mean": 0.7789173789173789,
+      "workspace_self_occluded_mean": 0.09572649572649572,
+      "regions_visible": {
+        "pick": 0.9382716049382717,
+        "place": 0.7901234567901235
+      },
+      "clearance_screen_passed": true
+    },
+    "gripper_camera": {
+      "candidate": "near_tip",
+      "minimum_clearance_m": 0.028137374426541555,
+      "tcp_visible": 6,
+      "target_visible_mean": 0.5555555555555556,
+      "camera_to_target_m": [
+        0.11258248366180136,
+        0.13590800646039747
+      ],
+      "angle_from_table_normal_deg": [
+        3.0529856380367586,
+        8.41365556586939
+      ],
+      "gripper_image_fraction": 0.4639641203703704,
+      "clearance_screen_passed": true
+    }
+  },
+  "selected_mounts": {
+    "external_camera": {
+      "parent": "base_link",
+      "xyz_m": [
+        0.75,
+        -0.45,
+        0.62
+      ],
+      "rpy_rad": [
+        0.0,
+        0.7723487975629226,
+        2.356194490192345
+      ]
+    },
+    "gripper_camera": {
+      "parent": "gripper_base",
+      "xyz_m": [
+        0.072,
+        0,
+        0.066
+      ],
+      "rpy_rad": [
+        0.0,
+        0.8206776369910396,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "requested": {
+    "width": 1920,
+    "height": 1080,
+    "fourcc": "MJPG",
+    "fps": 30
+  },
+  "negotiated": {
+    "width": 1920,
+    "height": 1080,
+    "fourcc": "MJPG",
+    "fps": 30.0
+  },
+  "warmup_frames": 10,
+  "control_readback": {
+    "exposure_dynamic_framerate": 0,
+    "power_line_frequency": 1,
+    "auto_exposure": 1,
+    "exposure_time_absolute": 100
+  },
+  "active_controls": {
+    "brightness": {
+      "minimum": -64,
+      "maximum": 64,
+      "step": 1,
+      "default": 0,
+      "flags": 4096,
+      "value": 0
+    },
+    "contrast": {
+      "minimum": 0,
+      "maximum": 95,
+      "step": 1,
+      "default": 32,
+      "flags": 4096,
+      "value": 32
+    },
+    "saturation": {
+      "minimum": 0,
+      "maximum": 128,
+      "step": 1,
+      "default": 50,
+      "flags": 4096,
+      "value": 50
+    },
+    "white_balance_automatic": {
+      "minimum": 0,
+      "maximum": 1,
+      "step": 1,
+      "default": 1,
+      "flags": 0,
+      "value": 1
+    },
+    "gamma": {
+      "minimum": 100,
+      "maximum": 300,
+      "step": 1,
+      "default": 100,
+      "flags": 4096,
+      "value": 100
+    },
+    "power_line_frequency": {
+      "minimum": 0,
+      "maximum": 2,
+      "step": 1,
+      "default": 1,
+      "flags": 0,
+      "value": 1
+    },
+    "white_balance_temperature": {
+      "minimum": 2800,
+      "maximum": 6500,
+      "step": 1,
+      "default": 4600,
+      "flags": 4112,
+      "value": 4600
+    },
+    "sharpness": {
+      "minimum": 1,
+      "maximum": 7,
+      "step": 1,
+      "default": 2,
+      "flags": 4096,
+      "value": 2
+    },
+    "auto_exposure": {
+      "minimum": 0,
+      "maximum": 3,
+      "step": 1,
+      "default": 3,
+      "flags": 0,
+      "value": 1
+    },
+    "exposure_time_absolute": {
+      "minimum": 1,
+      "maximum": 5000,
+      "step": 1,
+      "default": 157,
+      "flags": 4096,
+      "value": 100
+    },
+    "exposure_dynamic_framerate": {
+      "minimum": 0,
+      "maximum": 1,
+      "step": 1,
+      "default": 0,
+      "flags": 0,
+      "value": 0
+    }
+  },
+  "frames": 894,
+  "fps": 29.774829812879588,
+  "timestamp_fps": 29.777628804416153,
+  "interval_ms": {
+    "mean": 33.5823,
+    "std": 1.9132,
+    "p95": 36.1216,
+    "p99": 36.2895,
+    "max": 36.401
+  },
+  "sequence_gaps": 0,
+  "sequence_duplicates": 0,
+  "nonincreasing_timestamps": 0,
+  "seconds": 30.0253605350008,
+  "decoded_frames": 894,
+  "decoded_fps": 29.774829812879588,
+  "driver_clock_monotonic": true,
+  "consecutive_identical_payloads": 0,
+  "video_payload_mbps": 63.78903053528143,
+  "decode_ms": {
+    "mean": 13.8503,
+    "std": 5.5019,
+    "p95": 24.799,
+    "p99": 26.2836,
+    "max": 28.0892
+  },
+  "central_luma_8bit": {
+    "mean": 141.2329,
+    "std": 1.081,
+    "p95": 142.1762,
+    "p99": 142.5366,
+    "max": 143.3821
+  },
+  "capture_failures": {
+    "timeouts": 0,
+    "driver_error_buffers": 0,
+    "decode_failures": 0,
+    "io_errors": 0
+  },
+  "io_error_details": [],
+  "cpu_percent_one_core": 43.07392644935531,
+  "peak_rss_mib": 98.109375
+}

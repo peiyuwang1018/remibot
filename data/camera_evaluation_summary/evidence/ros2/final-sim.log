@@ -1,0 +1,268 @@
+{
+  "received": {
+    "gripper_camera/color": {
+      "received": 140,
+      "fps": 11.720417213211537,
+      "payload_MB_s": 8.051888994738395
+    },
+    "external_camera/color": {
+      "received": 128,
+      "fps": 10.706380920771176,
+      "payload_MB_s": 9.815636107871567
+    },
+    "external_camera/depth": {
+      "received": 142,
+      "fps": 11.975109860522156,
+      "payload_MB_s": 14.51896174289336
+    },
+    "external_camera/aligned_depth": {
+      "received": 142,
+      "fps": 11.977980321162963,
+      "payload_MB_s": 14.51896174289336
+    },
+    "external_camera/points": {
+      "received": 55,
+      "fps": 4.751517137599488,
+      "payload_MB_s": 4.60541956414331
+    }
+  },
+  "checks": {
+    "gripper_camera/color": 140,
+    "gripper_camera/color/matching_camera_info": 140,
+    "external_camera/color": 128,
+    "external_camera/color/matching_camera_info": 127,
+    "external_camera/depth": 142,
+    "external_camera/depth/matching_camera_info": 142,
+    "external_camera/aligned_depth": 142,
+    "external_camera/aligned_depth/matching_camera_info": 142,
+    "external_camera/points": 55
+  },
+  "data": {
+    "gripper_camera/color/camera_info": {
+      "k": [
+        386.01124569172055,
+        0.0,
+        319.5,
+        0.0,
+        386.01124569172055,
+        179.5,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_model": "plumb_bob"
+    },
+    "external_camera/depth/camera_info": {
+      "k": [
+        604.9947145116864,
+        0.0,
+        320.5419921638986,
+        0.0,
+        605.0219671060585,
+        244.33210756533833,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_model": "plumb_bob"
+    },
+    "external_camera/aligned_depth/camera_info": {
+      "k": [
+        604.9947145116864,
+        0.0,
+        320.5419921638986,
+        0.0,
+        605.0219671060585,
+        244.33210756533833,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_model": "plumb_bob"
+    },
+    "gripper_camera/color": {
+      "size": [
+        640,
+        360
+      ],
+      "frame": "gripper_camera_optical_frame",
+      "encoding": "rgb8"
+    },
+    "external_camera/color": {
+      "size": [
+        640,
+        480
+      ],
+      "frame": "external_camera_color_optical_frame",
+      "encoding": "rgb8"
+    },
+    "external_camera/color/camera_info": {
+      "k": [
+        604.9947145116864,
+        0.0,
+        320.5419921638986,
+        0.0,
+        605.0219671060585,
+        244.33210756533833,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_model": "plumb_bob"
+    },
+    "external_camera/depth": {
+      "size": [
+        640,
+        480
+      ],
+      "frame": "external_camera_depth_optical_frame",
+      "encoding": "32FC1",
+      "valid_fraction": 0.8225846354166667,
+      "median_depth_m": 0.8797362446784973
+    },
+    "external_camera/aligned_depth": {
+      "size": [
+        640,
+        480
+      ],
+      "frame": "external_camera_color_optical_frame",
+      "encoding": "32FC1",
+      "valid_fraction": 0.8225846354166667,
+      "median_depth_m": 0.8797362446784973
+    },
+    "external_camera/points": {
+      "points": 63127,
+      "sample_xyz_m": [
+        -0.1330624371767044,
+        0.05660540983080864,
+        0.9091964960098267
+      ],
+      "frame": "external_camera_color_optical_frame",
+      "min_z_m": 0.6926952600479126,
+      "sample_transformed_xyz_m": [
+        -0.5130129700854962,
+        0.4918182017580984,
+        -0.055000117813572946
+      ]
+    }
+  },
+  "errors": {},
+  "exact_stamp_tf": {
+    "gripper_camera_optical_frame": {
+      "exact_stamp_lookups": 35,
+      "position_span_m": [
+        0.19980346233420393,
+        0.3524911716085496,
+        0.02165167103407474
+      ]
+    },
+    "external_camera_color_optical_frame": {
+      "exact_stamp_lookups": 32,
+      "position_span_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "sync_pairs": 144,
+  "sync_signed_median_ms": 0.0,
+  "sync_abs_p95_ms": 0.0,
+  "cloud_vs_aligned_z": {
+    "compared_points": 2694,
+    "p95_abs_error_m": 0.0
+  },
+  "publisher_diagnostics": {
+    "external_camera": {},
+    "gripper_camera": {},
+    "external_camera/color": {
+      "fps": "11.97",
+      "payload_MB_s": "11.03",
+      "capture_to_publish_p95_ms": "51.39"
+    },
+    "external_camera/depth": {
+      "fps": "11.97",
+      "payload_MB_s": "14.7",
+      "capture_to_publish_p95_ms": "52.73"
+    },
+    "external_camera/aligned_depth": {
+      "fps": "11.96",
+      "payload_MB_s": "14.7",
+      "capture_to_publish_p95_ms": "54.01"
+    },
+    "external_camera/points": {
+      "fps": "5.06",
+      "payload_MB_s": "5.09",
+      "capture_to_publish_p95_ms": "57.63"
+    },
+    "gripper_camera/color": {
+      "fps": "11.96",
+      "payload_MB_s": "8.27",
+      "capture_to_publish_p95_ms": "65.35"
+    },
+    "approximate_color_sync": {
+      "pairs_in_window": "150",
+      "signed_median_ms": "0.0",
+      "absolute_p95_ms": "0.0",
+      "unpaired_external": "0",
+      "unpaired_gripper": "0"
+    },
+    "process": {
+      "pid": "6854",
+      "cpu_percent_one_core": "91.8",
+      "peak_rss_mib": "482.38"
+    }
+  }
+}
+
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-10-18-39-15-219757-dea0915682a3-6851
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [6852]
+[INFO] [cameras-2]: process started with pid [6854]
+[robot_state_publisher-1] [WARN] [1796927955.311329308] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1796927955.311419544] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1796927955.311481075] [robot_state_publisher]: got segment finger_left
+[robot_state_publisher-1] [INFO] [1796927955.311493506] [robot_state_publisher]: got segment finger_right
+[robot_state_publisher-1] [INFO] [1796927955.311503424] [robot_state_publisher]: got segment gripper_base
+[robot_state_publisher-1] [INFO] [1796927955.311514040] [robot_state_publisher]: got segment link1
+[robot_state_publisher-1] [INFO] [1796927955.311524516] [robot_state_publisher]: got segment link2
+[robot_state_publisher-1] [INFO] [1796927955.311535342] [robot_state_publisher]: got segment link3
+[robot_state_publisher-1] [INFO] [1796927955.311545539] [robot_state_publisher]: got segment link4
+[robot_state_publisher-1] [INFO] [1796927955.311556434] [robot_state_publisher]: got segment link5
+[robot_state_publisher-1] [INFO] [1796927955.311567329] [robot_state_publisher]: got segment tcp
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [cameras-2]: sending signal 'SIGINT' to process[cameras-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1796927971.601481092] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 6852]
+[INFO] [cameras-2]: process has finished cleanly [pid 6854]
+[INFO] [launch]: process[cameras-2] was required: shutting down launched system
+

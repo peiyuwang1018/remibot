@@ -1,0 +1,183 @@
+{
+  "before": {
+    "brightness": {
+      "minimum": -64,
+      "maximum": 64,
+      "step": 1,
+      "default": 0,
+      "flags": 4096,
+      "value": 0
+    },
+    "contrast": {
+      "minimum": 0,
+      "maximum": 95,
+      "step": 1,
+      "default": 32,
+      "flags": 4096,
+      "value": 32
+    },
+    "saturation": {
+      "minimum": 0,
+      "maximum": 128,
+      "step": 1,
+      "default": 50,
+      "flags": 4096,
+      "value": 50
+    },
+    "white_balance_automatic": {
+      "minimum": 0,
+      "maximum": 1,
+      "step": 1,
+      "default": 1,
+      "flags": 0,
+      "value": 1
+    },
+    "gamma": {
+      "minimum": 100,
+      "maximum": 300,
+      "step": 1,
+      "default": 100,
+      "flags": 4096,
+      "value": 100
+    },
+    "power_line_frequency": {
+      "minimum": 0,
+      "maximum": 2,
+      "step": 1,
+      "default": 1,
+      "flags": 0,
+      "value": 2
+    },
+    "white_balance_temperature": {
+      "minimum": 2800,
+      "maximum": 6500,
+      "step": 1,
+      "default": 4600,
+      "flags": 4112,
+      "value": 4600
+    },
+    "sharpness": {
+      "minimum": 1,
+      "maximum": 7,
+      "step": 1,
+      "default": 2,
+      "flags": 4096,
+      "value": 2
+    },
+    "auto_exposure": {
+      "minimum": 0,
+      "maximum": 3,
+      "step": 1,
+      "default": 3,
+      "flags": 0,
+      "value": 3
+    },
+    "exposure_time_absolute": {
+      "minimum": 1,
+      "maximum": 5000,
+      "step": 1,
+      "default": 157,
+      "flags": 4112,
+      "value": 157
+    },
+    "exposure_dynamic_framerate": {
+      "minimum": 0,
+      "maximum": 1,
+      "step": 1,
+      "default": 0,
+      "flags": 0,
+      "value": 1
+    }
+  },
+  "tested_readback": {},
+  "after": {
+    "brightness": {
+      "minimum": -64,
+      "maximum": 64,
+      "step": 1,
+      "default": 0,
+      "flags": 4096,
+      "value": 0
+    },
+    "contrast": {
+      "minimum": 0,
+      "maximum": 95,
+      "step": 1,
+      "default": 32,
+      "flags": 4096,
+      "value": 32
+    },
+    "saturation": {
+      "minimum": 0,
+      "maximum": 128,
+      "step": 1,
+      "default": 50,
+      "flags": 4096,
+      "value": 50
+    },
+    "white_balance_automatic": {
+      "minimum": 0,
+      "maximum": 1,
+      "step": 1,
+      "default": 1,
+      "flags": 0,
+      "value": 1
+    },
+    "gamma": {
+      "minimum": 100,
+      "maximum": 300,
+      "step": 1,
+      "default": 100,
+      "flags": 4096,
+      "value": 100
+    },
+    "power_line_frequency": {
+      "minimum": 0,
+      "maximum": 2,
+      "step": 1,
+      "default": 1,
+      "flags": 0,
+      "value": 2
+    },
+    "white_balance_temperature": {
+      "minimum": 2800,
+      "maximum": 6500,
+      "step": 1,
+      "default": 4600,
+      "flags": 4112,
+      "value": 4600
+    },
+    "sharpness": {
+      "minimum": 1,
+      "maximum": 7,
+      "step": 1,
+      "default": 2,
+      "flags": 4096,
+      "value": 2
+    },
+    "auto_exposure": {
+      "minimum": 0,
+      "maximum": 3,
+      "step": 1,
+      "default": 3,
+      "flags": 0,
+      "value": 3
+    },
+    "exposure_time_absolute": {
+      "minimum": 1,
+      "maximum": 5000,
+      "step": 1,
+      "default": 157,
+      "flags": 4112,
+      "value": 157
+    },
+    "exposure_dynamic_framerate": {
+      "minimum": 0,
+      "maximum": 1,
+      "step": 1,
+      "default": 0,
+      "flags": 0,
+      "value": 1
+    }
+  }
+}

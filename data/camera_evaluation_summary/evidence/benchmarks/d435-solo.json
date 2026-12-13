@@ -1,0 +1,36 @@
+{
+  "seconds": 60.01500207400386,
+  "rgb": {
+    "frames": 1800,
+    "fps": 29.99250083804778,
+    "timestamp_fps": 29.981629326962377,
+    "interval_ms": {
+      "mean": 33.3538,
+      "std": 0.0408,
+      "p95": 33.3633,
+      "p99": 33.3655,
+      "max": 33.5405
+    },
+    "sequence_gaps": 0,
+    "sequence_duplicates": 0,
+    "nonincreasing_timestamps": 0
+  },
+  "depth": {
+    "frames": 1800,
+    "fps": 29.99250083804778,
+    "timestamp_fps": 29.981629326962377,
+    "interval_ms": {
+      "mean": 33.3538,
+      "std": 0.0408,
+      "p95": 33.3633,
+      "p99": 33.3657,
+      "max": 33.5405
+    },
+    "sequence_gaps": 0,
+    "sequence_duplicates": 0,
+    "nonincreasing_timestamps": 0
+  },
+  "errors": [],
+  "cpu_percent_one_core": 20.363735993760443,
+  "peak_rss_mib": 102.21875
+}

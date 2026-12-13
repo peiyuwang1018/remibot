@@ -1,0 +1,28 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-10-18-49-49-484244-dea0915682a3-9533
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [9534]
+[INFO] [joint_state_publisher_gui-2]: process started with pid [9536]
+[INFO] [cameras-3]: process started with pid [9538]
+[robot_state_publisher-1] [WARN] [1796928589.579255739] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1796928589.579352051] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1796928589.579409740] [robot_state_publisher]: got segment finger_left
+[robot_state_publisher-1] [INFO] [1796928589.579421822] [robot_state_publisher]: got segment finger_right
+[robot_state_publisher-1] [INFO] [1796928589.579432787] [robot_state_publisher]: got segment gripper_base
+[robot_state_publisher-1] [INFO] [1796928589.579444032] [robot_state_publisher]: got segment link1
+[robot_state_publisher-1] [INFO] [1796928589.579454019] [robot_state_publisher]: got segment link2
+[robot_state_publisher-1] [INFO] [1796928589.579465543] [robot_state_publisher]: got segment link3
+[robot_state_publisher-1] [INFO] [1796928589.579476438] [robot_state_publisher]: got segment link4
+[robot_state_publisher-1] [INFO] [1796928589.579487404] [robot_state_publisher]: got segment link5
+[robot_state_publisher-1] [INFO] [1796928589.579498439] [robot_state_publisher]: got segment tcp
+[joint_state_publisher_gui-2] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[joint_state_publisher_gui-2] [INFO] [1796928589.838137288] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[joint_state_publisher_gui-2] [INFO] [1796928589.847231574] [joint_state_publisher]: Centering
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [cameras-3]: sending signal 'SIGINT' to process[cameras-3]
+[INFO] [joint_state_publisher_gui-2]: sending signal 'SIGINT' to process[joint_state_publisher_gui-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1796928589.874360430] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [joint_state_publisher_gui-2]: process has died [pid 9536, exit code -2, cmd '/opt/ros/humble/lib/joint_state_publisher_gui/joint_state_publisher_gui --ros-args'].
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 9534]
+[INFO] [cameras-3]: process has finished cleanly [pid 9538]
+[INFO] [launch]: process[cameras-3] was required: shutting down launched system
