@@ -117,7 +117,7 @@ Build both perception packages in the sourced Humble lab workspace. The C++ comm
 
 ```bash
 source /opt/ros/humble/setup.bash
-colcon build --packages-select remibot_perception remibot_perception_cpp --cmake-args -DCMAKE_BUILD_TYPE=Release
+colcon build --packages-up-to remibot_perception remibot_perception_cpp --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
 ros2 launch remibot_perception_cpp perception_cpp.launch.py source:=synthetic \
   layout:=shared ipc:=true executor:=single
